@@ -54,7 +54,7 @@ CACHE = BASE / "cache"
 TEXTOS = BASE / "textos_completos"
 TEXTOS_PDF = TEXTOS / "PDF"   # arquivos baixados
 TEXTOS_TXT = TEXTOS / "TXT"   # texto extraído com pdftotext
-DATA_LIMITE = date(2026, 11, 14)
+DATA_LIMITE = date(2026, 11, 25)
 ANO_MIN, ANO_MAX_VOLUME = 2020, 2027   # 2027 = volumes futuros já publicados online (ver CO3)
 OPENALEX = "https://api.openalex.org/works"
 UA = "rsl_prisma/1.0 (revisao sistematica PPGCAP/UDESC; python-requests)"

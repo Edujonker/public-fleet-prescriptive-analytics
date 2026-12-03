@@ -88,3 +88,10 @@ artigos/atualizacoes/cofre_senha.txt
 # Histórico do R e PDFs de artigos duplicados (os PDFs de artigos/ já não são versionados)
 .Rhistory
 backup_arquivos_desatualizados/pdfs_artigos_duplicados_*/
+# Artigos organizados por eixo (hardlinks dos PDFs de terceiros) e caches do livro
+artigos_por_eixo/**/*.pdf
+logs_livro/img_cache/
+# Textos extraídos de artigos de terceiros (resumos e conclusões completos): uso local
+logs_livro/artigos/analise.json
+logs_livro/artigos/dossies/
+logs_livro/artigos/leitura_dirigida.json

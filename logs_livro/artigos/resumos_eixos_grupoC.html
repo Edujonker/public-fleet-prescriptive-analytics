@@ -1,0 +1,132 @@
+<section class="eixo-resumo" data-eixo="02">
+<h3>Panorama</h3>
+<p>Esta síntese cobre os 60 artigos listados no dossiê do eixo 02 (de 515 atribuídos ao eixo) e não o eixo inteiro. A literatura listada trata de tornar compreensíveis as decisões de modelos opacos, em geral redes neurais e ensembles de árvores, por meio de atribuição de importância (SHAP, LIME), explicações contrafactuais, mapas de saliência (Grad-CAM) e modelos interpretáveis por construção. O problema que quase todos os textos declaram é o mesmo: modelos precisos, porém opacos, geram desconfiança, dificultam auditoria e entram em conflito com exigências regulatórias de transparência e responsabilização, como as citadas em [02.1], [02.25] e [02.40].</p>
+<p>O acervo é recente e concentrado. Pelas contagens do topo do dossiê, 162 artigos do eixo são de 2025 e 223 de 2026, ou seja, cerca de três quartos do total (385 de 515). Na lista de 60, 58 artigos são de 2026, um é de 2023 ([02.5]) e um consta como de 2019 ([02.6]), cuja data parece inconsistente com o conteúdo sobre IA explicável em Internet das Coisas industrial. Os domínios dominantes, também segundo as contagens do topo, são saúde (195 artigos) e finanças e crédito (94). SHAP aparece em 397 artigos e LIME em 308, o que confirma a hegemonia dessas técnicas pós-hoc.</p>
+<p>Quanto à maturidade, predominam revisões narrativas e sistemáticas ([02.1], [02.2], [02.11], [02.20], [02.25], [02.31], [02.33], [02.42], [02.43]) e propostas conceituais ou arquiteturais ([02.22], [02.48], [02.49], [02.57]). Os experimentos com dados reais são minoria na lista e, quando existem, medem sobretudo desempenho preditivo e usam SHAP de forma descritiva, como em [02.13], [02.26], [02.28] e [02.55]. A avaliação da explicação em si é rara. A revisão [02.42] registra que, entre 19 estudos de detecção de fraude com XAI, apenas sete verificaram se as explicações eram confiáveis ou úteis. As revisões [02.25] e [02.33] apontam avaliação heterogênea e falta de padrões para qualidade e estabilidade das explicações.</p>
+<p>Observação crítica: grande parte do acervo vem de periódicos de qualidade variável e de curadoria incerta. Há títulos de arquivo no lugar do nome do periódico ([02.12], [02.50], [02.51]), resumos sem extração útil ([02.19], [02.54]) e textos genéricos que repetem a narrativa de "caixa-preta" ([02.20], [02.30], [02.47], [02.53], [02.57]). As revisões servem como mapa de conceitos, e a fundamentação metodológica deve priorizar trabalhos com dados abertos e protocolo explícito, como [02.26], [02.28], [02.42] e [02.43].</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Interpretabilidade versus explicabilidade</dt>
+<dd>Interpretabilidade é a propriedade de um modelo cujo funcionamento interno pode ser compreendido diretamente, como uma árvore rasa ou uma regressão logística. Explicabilidade designa técnicas que produzem justificativas sobre modelos complexos, geralmente depois do treinamento.</dd>
+<dt>Explicação pós-hoc</dt>
+<dd>Procedimento aplicado a um modelo já treinado para descrever suas previsões, sem alterar sua estrutura. SHAP, LIME e Grad-CAM são os exemplos mais frequentes no acervo.</dd>
+<dt>SHAP (valores de Shapley)</dt>
+<dd>Método de atribuição baseado na teoria de jogos cooperativos, que reparte a diferença entre a previsão e um valor base entre os atributos. Para modelos de árvores, a variante TreeExplainer calcula os valores de forma exata.</dd>
+<dt>LIME</dt>
+<dd>Técnica que explica uma previsão individual ajustando um modelo simples e ponderado por proximidade em torno da instância. Sua qualidade depende da fidelidade local do modelo substituto.</dd>
+<dt>Explicação contrafactual</dt>
+<dd>Descreve a menor mudança nos atributos que alteraria a decisão do modelo. Serve para orientar ação e contestação.</dd>
+<dt>Fidelidade da explicação</dt>
+<dd>Grau em que a explicação reproduz o comportamento real do modelo explicado. É a métrica mais usada para avaliar explicações sem participação de usuários.</dd>
+<dt>Avaliação centrada no humano</dt>
+<dd>Verificação, com usuários reais, de que a explicação melhora compreensão, confiança calibrada e qualidade da decisão. Difere de métricas computacionais, que não garantem utilidade prática.</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Revisões setoriais de XAI em saúde, com foco em apoio à decisão clínica, confiança e regulação (ver [02.9], [02.11], [02.25], [02.34], [02.38], [02.43], [02.45]).</li>
+<li>XAI em finanças, crédito e detecção de fraude, com ênfase em auditoria e conformidade regulatória (ver [02.1], [02.7], [02.12], [02.14], [02.18], [02.26], [02.29], [02.42], [02.59]).</li>
+<li>XAI em setor público, orçamento e governança, incluindo alocação orçamentária, identificação de beneficiários e compras públicas (ver [02.3], [02.13], [02.28], [02.39], [02.40], [02.52]).</li>
+<li>XAI em manutenção, infraestrutura e sistemas industriais ou críticos para segurança (ver [02.2], [02.4], [02.5], [02.6], [02.54], [02.58], [02.60]).</li>
+<li>Explicabilidade combinada com humano no circuito, incerteza e confiança do usuário, em propostas conceituais de decisão apoiada (ver [02.24], [02.43], [02.48], [02.49]).</li>
+<li>Explicabilidade com privacidade e segurança, como aprendizado federado explicável e XAI em redes e segurança de sistemas (ver [02.17], [02.31], [02.33], [02.41]).</li>
+<li>Revisões gerais de princípios, técnicas e frameworks de XAI (ver [02.19], [02.20], [02.30], [02.46], [02.47], [02.53]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[02.26] Faccia (2026). XAI em auditoria de fraude.</strong> Compara regressão logística ponderada e XGBoost em base pública de 284.807 transações, com 492 fraudes, sob forte desbalanceamento. O XGBoost elevou a precisão de 0,061 para 0,562 e reduziu os falsos positivos de 1.386 para 67, e o SHAP é usado para tornar os alertas auditáveis. Ressalva: usa um único conjunto público e não avalia a explicação com auditores.</li>
+<li><strong>[02.28] Francies (2026). Framework XAI para orçamento municipal.</strong> Combina SHAP, modelo causal estrutural e contrafactuais (DiCE) e propõe um índice de explicabilidade orçamentária que reúne fidelidade, interpretabilidade e equidade. Usa dados abertos de Chicago e Nova York, atributos defasados no tempo e holdout temporal, com R² de 0,959. Ressalva: o R² elevado decorre em parte da inércia orçamentária, pois a alocação anterior domina a importância, e o índice é criação dos próprios autores, sem validação externa.</li>
+<li><strong>[02.42] Khan et al. (2026). XAI em governança corporativa e fraude.</strong> Revisão sistemática (PRISMA 2020) de 55 estudos, dos quais 19 aplicam XAI à fraude e 16 destes usam SHAP. Apenas sete avaliaram a confiabilidade ou utilidade das explicações e nenhum examinou efeitos sobre supervisão ou governança. Ressalva: depende de estudos primários de qualidade heterogênea.</li>
+<li><strong>[02.43] Kohan (2026). Caminhos centrados no humano para IA confiável em saúde.</strong> Revisão sistemática de 112 estudos, com um escore composto de confiabilidade centrada no humano, que compara XAI, humano no circuito, arquiteturas híbridas neurossimbólicas e quantificação de incerteza. Ressalva: o escore é proposto pelos próprios autores e o contexto clínico é distante da gestão de frotas.</li>
+<li><strong>[02.13] Aryza (2026). ML explicável para beneficiários de programa social.</strong> Classifica elegíveis com Random Forest, Gradient Boosting e regressão logística em dados de governo local e usa SHAP para destacar os fatores de elegibilidade. Ressalva: o resumo afirma melhora de acurácia sem detalhar validação, e não há avaliação da explicação com gestores.</li>
+<li><strong>[02.3] Malik (2026). Orçamento explicável com aprendizado profundo.</strong> Rede hierárquica com atenção, SHAP e otimização de alocação, aplicada a painel de 15 anos de 3.142 condados e 50 estados dos EUA, com RMSE 3,87 contra 7,91 e 6,84 de modelos econométricos. Relata ganho alocativo de 23,7% em simulação contrafactual. Ressalva: o ganho é simulado e a comparação não inclui baselines de árvores.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>O uso de SHAP TreeExplainer exato sobre o HistGradientBoosting (estabilidade 0,979 entre modelos) está alinhado ao padrão dominante em [02.26] e [02.13], em que SHAP sustenta auditoria sobre modelos de árvores. A escolha é defensável, e a literatura mostra que a exatidão do cálculo não prova, por si só, utilidade da explicação.</li>
+<li>O resultado negativo de H4 é coerente com o que as revisões relatam. O LIME teve R² local médio de 0,243 (critério de 0,50) e a concordância com o SHAP foi baixa (Spearman 0,4481; Jaccard top-5 de 42,86%, meta 0,85). A revisão [02.42] registra explicações inconsistentes entre estudos, e [02.33] e [02.25] apontam ausência de métricas padrão. A meta de 0,85 deve ser justificada, e a estabilidade de 1,000 do LIME entre sementes não indica fidelidade.</li>
+<li>Os atributos mais importantes no SHAP (corretivas no mês, 30,1%; corretivas defasadas, 16,0%; valor de aquisição, 8,3%) indicam persistência histórica. [02.28] mostra um padrão parecido, em que a alocação anterior domina. A conclusão correta é que o modelo captura inércia, e não que esses atributos sejam alavancas de intervenção. Contrafactuais ou análise causal, como em [02.28], seriam o caminho para ações prescritivas.</li>
+<li>A validação temporal rolling-origin com embargo de 30 dias converge com a prática de atributos defasados e holdout temporal de [02.28] e com os alertas de vazamento de dados registrados em [02.42]. É uma prática a manter e a descrever com detalhe.</li>
+<li>Como cerca de 84% dos veículos-mês têm corretiva, a PR-AUC de 0,9510 deve ser lida contra essa prevalência. [02.26] mostra que, sob desbalanceamento, convém reportar também carga de alertas e capturas. Para a frota, isso se traduz em quantos veículos revisar por ciclo.</li>
+<li>A ausência de validação das explicações com usuários deve constar como limitação central. [02.42], [02.43] e [02.48] sustentam que a utilidade da explicação depende de revisão humana e de avaliação do desfecho, e [02.49] propõe critérios para essa validação, que pode ser indicada como trabalho futuro com gestores de frota.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Poucos estudos avaliam a explicação com usuários ou com métricas de fidelidade, e menos ainda testam efeito sobre a decisão ([02.42], [02.25]).</li>
+<li>Quase não há trabalhos sobre frotas públicas ou manutenção veicular. Os mais próximos tratam de infraestrutura ([02.2]), indústria ([02.4], [02.6]) e aviação ([02.5], [02.60]).</li>
+<li>O acervo é dominado por revisões genéricas, muitas de 2026 e de periódicos de qualidade incerta. Afirmações de ganho de acurácia ou de confiança sem protocolo devem ser tratadas como indício, e não como evidência.</li>
+<li>SHAP e LIME explicam o modelo, não o fenômeno. Importância de atributo não implica causalidade, e a interpretação operacional exige análise adicional.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[02.35] (supervisão de exames online, SHAP apenas incidental; eixo 07, anomalias e fraude); [02.44] (controle de acesso Zero Trust em redes governamentais; eixo 07); [02.50] (IA como catalisadora de resiliência digital em cibersegurança, texto genérico; eixo 05); [02.40] (direito e ética em compras públicas transfronteiriças, tema regulatório; eixo 05); [02.56] (governança digital agrícola com blockchain; eixo 05).</p>
+</section>
+
+<section class="eixo-resumo" data-eixo="01">
+<h3>Panorama</h3>
+<p>Esta síntese cobre os 40 artigos listados no dossiê do eixo 01 (de 187 atribuídos ao eixo) e não o eixo inteiro. A literatura listada trata de classificação e regressão supervisionadas, quase sempre com ensembles de árvores (Random Forest, XGBoost, LightGBM), redes neurais e SVM, acompanhadas de SHAP para interpretação. Os problemas recorrentes são prever custos, riscos ou desfechos, comparar algoritmos e conciliar acurácia com transparência em contextos sensíveis, como saúde ([01.1], [01.3], [01.12], [01.32]), finanças ([01.17], [01.37]) e gestão pública ([01.4], [01.5], [01.14]).</p>
+<p>Quanto ao perfil temporal, 105 dos 187 artigos do eixo são de 2026 e 52 de 2025, ou seja, 157 em 187. Na lista de 40, 30 são de 2026, oito de 2025 e dois de 2024 ([01.25], [01.26]). Pelas contagens do topo, os domínios mais frequentes são saúde (46 artigos), agricultura e meio ambiente (40) e finanças e crédito (29), mas o rótulo de agricultura aparece em estudos que claramente não pertencem a ele, como [01.4], [01.13], [01.19] e [01.21], o que indica erro da classificação automática. Random Forest (114), gradiente boosting (112) e redes neurais (130) lideram os métodos, e a validação cruzada aparece em 55 artigos.</p>
+<p>A maturidade é desigual. Há estudos experimentais com dados reais e métricas de erro, como [01.1] (dados de despesa em saúde dos EUA), [01.11] (31 projetos de aterro), [01.13] (3,3 milhões de lançamentos contábeis) e [01.21] (923.159 registros imobiliários). Há também propostas arquiteturais e revisões sem experimento ([01.14], [01.18], [01.24], [01.25], [01.26], [01.29]). Poucos trabalhos relatam validação temporal, calibração probabilística ou intervalos de confiança para diferenças entre modelos. Entre os resumos lidos, [01.13] é uma exceção ao reportar holdout temporal e validação entre setores, em que a F1 cai de 0,955 para 0,741.</p>
+<p>Observação crítica: o acervo é recente e parte dele vem de periódicos e eventos de qualidade variável. Há resultados muito altos (AUC acima de 0,96 em [01.37]; AUC de 0,999 em [01.13]) sem discussão suficiente de vazamento ou de generalização. Também há dados sintéticos ou exemplos ilustrativos em propostas de integração ([01.17]) e resumos sem conteúdo útil ([01.18], [01.28]). Esses números servem como ilustração de técnica, e não como referência de desempenho para a frota.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Classificação e regressão supervisionadas</dt>
+<dd>Aprendizado a partir de exemplos rotulados, em que a classificação prevê uma categoria (por exemplo, ocorrência de corretiva) e a regressão prevê um valor contínuo (por exemplo, custo mensal).</dd>
+<dt>Ensemble de árvores</dt>
+<dd>Combinação de várias árvores de decisão para reduzir variância ou viés. Random Forest e Extra Trees usam agregação de árvores independentes, e o gradiente boosting constrói árvores em sequência, cada uma corrigindo os erros da anterior.</dd>
+<dt>Gradiente boosting em histogramas</dt>
+<dd>Variante de boosting que discretiza atributos em faixas para acelerar o treinamento, como em HistGradientBoosting, XGBoost e LightGBM. Trata bem não linearidades e interações em dados tabulares.</dd>
+<dt>ROC-AUC e PR-AUC</dt>
+<dd>A ROC-AUC mede a capacidade de ordenar positivos acima de negativos. A PR-AUC resume a relação entre precisão e revocação e depende da prevalência da classe positiva, o que exige leitura cuidadosa quando a classe positiva é majoritária.</dd>
+<dt>Calibração</dt>
+<dd>Concordância entre probabilidades previstas e frequências observadas, medida por ECE e escore de Brier. Um modelo pode ordenar bem e ainda assim ter probabilidades mal calibradas.</dd>
+<dt>MAE, RMSE e R²</dt>
+<dd>MAE é o erro absoluto médio e é robusto a valores extremos. RMSE penaliza erros grandes. R² mede a fração da variância explicada, e as três métricas podem apontar vencedores diferentes.</dd>
+<dt>Validação temporal</dt>
+<dd>Esquema que treina com o passado e testa no futuro, como holdout temporal ou rolling-origin, para evitar que informação posterior contamine o treino.</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Previsão de custos e despesas com modelos de boosting e SHAP (ver [01.1], [01.11], [01.17], [01.21], [01.15]).</li>
+<li>Comparação de classificadores com interpretabilidade, sobretudo em diagnóstico e crédito (ver [01.3], [01.12], [01.32], [01.37]).</li>
+<li>ML interpretável em administração pública e apoio a política pública, incluindo distribuição de benefícios e governança de projetos (ver [01.4], [01.5], [01.14]).</li>
+<li>Equilíbrio entre desempenho e transparência por meio de modelos híbridos, com um modelo interpretável ao lado de um ensemble (ver [01.19], [01.2], [01.37]).</li>
+<li>Aprendizado de máquina em infraestrutura e indústria, com previsão de risco, demanda e rendimento (ver [01.7], [01.16], [01.24], [01.30]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[01.1] Abdullah (2026). ML explicável para uso e carga econômica em saúde.</strong> Usa um modelo em dois estágios (utilização e depois custo) sobre dados MEPS, com validação externa em HCUP, comparando XGBoost, Random Forest, LightGBM e regressão linear. O XGBoost obteve MAE de US$ 1.847 por paciente, e o SHAP aponta carga de doença crônica, idade e cobertura entre os principais fatores. Ressalva: o resumo não informa se a validação é temporal nem como o ganho se compara a baselines simples.</li>
+<li><strong>[01.17] Carter (2025). ML para finanças da saúde.</strong> Combina um classificador de gasto e um regressor condicional, gradiente boosting e valores de Shapley, com testes de equidade e governança de modelo. Propõe um pipeline reprodutível para previsão de custos. Ressalva: o exemplo apresentado usa dados sintéticos de demonstração, o que limita o peso dos resultados.</li>
+<li><strong>[01.11] Sari et al. (2026). Custo de aterros com XGBoost e SHAP.</strong> Estima o custo em 31 projetos de aterro de contratantes com aval governamental, com validação cruzada e métricas MAE, RMSE e MAPE. O XGBoost superou o Random Forest e o SHAP destacou custo de tratamento de chorume, imposto e altura do muro. Ressalva: a amostra é pequena, e MAPE abaixo de 1% sugere ajuste otimista.</li>
+<li><strong>[01.13] Ulambayar et al. (2026). ML para risco de detecção em auditoria pública.</strong> Rotula por métodos não supervisionados e classifica com Random Forest, Gradient Boosting e árvore, com SHAP ligado a requisitos de auditoria. Compara o resultado com uma amostragem por unidade monetária simulada e testa com McNemar, além de holdout temporal e validação entre setores. Ressalva: o rótulo vem de métodos não supervisionados e a baseline é simulada, e o desempenho cai fora do setor de origem.</li>
+<li><strong>[01.19] Ndolo et al. (2025). Modelo híbrido para corrupção em compras públicas.</strong> Associa regressão logística, Random Forest e agrupamento em dados de contratos quenianos. A logística entrega evidência transparente e o ensemble captura interações, com AUC aproximada de 0,98 em validação cruzada. Ressalva: a validação cruzada simples tende a superestimar o desempenho, e os rótulos de corrupção são incompletos.</li>
+<li><strong>[01.37] Djauhari et al. (2026). Classificação de inadimplência com ML interpretável.</strong> Compara XGBoost, LightGBM e Random Forest em dados de empréstimos entre pessoas e usa SHAP e LIME. Obtém AUC acima de 0,96 e F1 entre 0,937 e 0,940. Ressalva: a diferença entre os três modelos é pequena e não é testada, e a explicação não é avaliada.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>A classificação de risco de corretiva no mês seguinte, com HistGradientBoosting (ROC-AUC 0,8737), Random Forest (0,8693), Extra Trees (0,8585), árvore (0,8450) e regressão logística (0,8292), segue o padrão de comparar ensembles com baselines interpretáveis visto em [01.19] e [01.37]. A vantagem do boosting sobre o Random Forest é de 0,0044 de ROC-AUC e deve ser descrita como pequena, pois estudos como [01.37] comparam modelos próximos sem testar a diferença.</li>
+<li>A regressão do custo mensal mostra um caso que a literatura listada raramente discute. O HistGradientBoosting teve MAE de R$ 2.223,84, pior que a mediana histórica (R$ 2.133,49), mas RMSE de R$ 3.769 contra R$ 4.199 e R² de 0,119. Trabalhos como [01.11] e [01.21] reportam várias métricas e justificam essa prática. A conclusão adequada é que o modelo reduz erros grandes e não melhora o erro típico.</li>
+<li>A validação rolling-origin com embargo de 30 dias e as 1.000 repetições de robustez com controle r=0 (34 de 34 verificações aprovadas) estão acima do que a maioria dos estudos listados apresenta, que usa validação cruzada simples ([01.19], [01.11], [01.37]). Só [01.13] reporta holdout temporal e validação entre setores. A pesquisa deve destacar essa diferença metodológica.</li>
+<li>Com cerca de 84% dos veículos-mês com corretiva, a PR-AUC de 0,9510 é pouco informativa isoladamente, pois a referência trivial já é alta. Convém reportar a prevalência, a ROC-AUC e a calibração (ECE 0,0189; Brier 0,1046). Nenhum dos resumos lidos trata de calibração, e a pesquisa mede mas não aplica recalibração, o que deve constar como limitação.</li>
+<li>Para H1 e H2, o acervo não oferece referência direta. O ganho de MAE de 0,62% (IC de −0,26% a 1,52%) da fusão, frente à meta de 15%, não tem respaldo quantitativo na lista, e os ensembles com 8,65% a mais de erro que o SVR (e +0,0463 de AUC sobre o SVC) só encontram comparação indireta em [01.3], que inclui SVM em diagnóstico.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Poucos estudos reportam calibração, intervalos de confiança de diferenças entre modelos ou testes pareados, o que limita o uso do acervo como referência de desempenho.</li>
+<li>Os resultados muito altos ([01.37], [01.13], [01.19]) podem refletir rótulos derivados, vazamento ou validação cruzada sem ordem temporal, e não devem ser usados como meta.</li>
+<li>Quase não há trabalhos sobre manutenção veicular ou frotas no eixo. As analogias mais próximas são custo de infraestrutura ([01.7], [01.11]) e manutenção industrial ([01.24], [01.30]), de transferência limitada.</li>
+<li>A maior parte do acervo é de 2025 e 2026, com periódicos de qualidade variável, e convém confirmar em fontes consolidadas qualquer afirmação usada na dissertação.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>Fora do eixo 01 por tema principal: [01.6], [01.9], [01.10], [01.13], [01.19], [01.20], [01.23], [01.29], [01.38] e [01.39] (fraude, corrupção e cibersegurança; eixo 07); [01.22] e [01.36] (previsão de preços de ativos; eixo 09); [01.14] (governança de risco em projetos públicos; eixo 06); [01.34] e [01.28] (ética e viés algorítmico; eixo 05); [01.27], [01.31], [01.33], [01.35] e [01.40] (imagem e diagnóstico, deepfake e genômica, sem eixo correspondente entre os dez).</p>
+</section>

@@ -68,6 +68,27 @@ def _img(rel, leg):
             f"<p style='font-size:8.5pt;margin:2pt 0'><b>{_html.escape(leg)}</b> Fonte: elaborado pelo autor (2026).</p></div>")
 
 
+# A qualificação antecipa só parte dos resultados (ver seção 6.5 do relatório). Por padrão, a seção 6A omite os blocos que
+# decidem hipóteses ou apresentam experimentos ainda em consolidação. Use --completo para gerar a versão com todos eles.
+COMPLETO = "--completo" in sys.argv
+_RESERVADAS = ("6A.0", "6A.2", "6A.3", "6A.5")
+
+
+def _reservar(H):
+    """Remove os blocos reservados e renumera 6A.4 -> 6A.2."""
+    if COMPLETO:
+        return H
+    saida, pular = [], False
+    for item in H:
+        if item.startswith("<h2>6A."):
+            pular = any(item.startswith(f"<h2>{r} ") for r in _RESERVADAS)
+        if not pular:
+            saida.append(item)
+    saida.append("<h2>6A.3 Correções registradas</h2><p>Os erros encontrados e corrigidos durante a pesquisa, com data e efeito, estão registrados em "
+                 "<code>docs/hipoteses/desvios_do_protocolo.md</code>. Registrar cada correção é parte do protocolo de rigor descrito na seção 1.6.</p>")
+    return [x.replace("6A.4 Mapeamento", "6A.2 Mapeamento").replace("Figura 6A.4", "Figura 6A.2") for x in saida]
+
+
 def secao_desenvolvimentos() -> str:
     e = _html.escape
     H = ["<h1>6A. EXPERIMENTAÇÕES E ANÁLISES EM ANDAMENTO</h1>",
@@ -212,7 +233,7 @@ def secao_desenvolvimentos() -> str:
           "mercado usado no IPVA. O cálculo do projeto usa todo o período e valor contábil ou estimado; essa diferença precisa ser tratada antes da defesa.</li>",
           "<li>Busca diária de literatura com agendamento automático, atualização dos relatórios sem supervisão com comparação de métricas contra backup, e o "
           "relatório <code>PBS.pdf</code>, que inventaria scripts, bases, APIs e pendências a partir dos arquivos.</li></ul>"]
-    return "\n".join(H)
+    return "\n".join(_reservar(H))
 
 
 def injetar_desenvolvimentos(html_content: str) -> str:

@@ -1,0 +1,262 @@
+<section class="eixo-resumo" data-eixo="08">
+<h3>Panorama</h3>
+<p>O eixo 08 reúne nove artigos, seis de 2026, dois de 2025 e um de 2020. Apesar do título "grafos e redes complexas", quase nenhum trabalho analisa a estrutura de uma rede real com métodos de redes complexas, como detecção de comunidades, centralidade ou comparação com modelos nulos. A maior parte usa grafos como estrutura de representação: grafos de conhecimento (knowledge graphs) para apoiar decisão clínica ([08.7], [08.8], [08.5]), para fundamentar modelos de linguagem em operações de nuvem ([08.4]) ou para mapear tendências de pesquisa em construção ([08.9]).</p>
+<p>Os domínios são dispersos: saúde (três artigos), infraestrutura e energia, cibersegurança, direito e regulação, além de dois trabalhos sem domínio definido. O tema recorrente é a combinação de grafos com explicabilidade, em que o grafo fornece relações verificáveis que sustentam a explicação de uma recomendação ([08.4], [08.8], [08.7]). Há também propostas de redes neurais em grafos para tráfego ([08.6]) e para trajetórias de radicalização ([08.2]).</p>
+<p>A maturidade é baixa a moderada. Apenas [08.2] declara uma avaliação empírica extensa com dados reais; [08.5] relata acurácia de 87,3% para predição de doenças em uma plataforma integrada; [08.1], [08.4], [08.7] e [08.8] descrevem arquiteturas, demonstrações ou provas de conceito; [08.3] é uma revisão e [08.9] propõe um método bibliométrico. Em termos de proporção, cerca de um artigo em nove traz experimento amplo com dados reais, e os demais são propostas conceituais, protótipos ou revisões.</p>
+<p>Observação crítica: o acervo é heterogêneo e a classificação por palavras-chave inflou o eixo. O resumo de [08.6] não foi extraído, [08.7] e [08.9] aparecem truncados, e o resumo de [08.1] tem trechos redundantes e confusos. Nenhum artigo trata de redes de fornecedores, oficinas ou manutenção, de modo que o eixo oferece pouco respaldo direto à análise veículo&ndash;oficina.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Grafo bipartido e projeção</dt>
+<dd>Grafo com dois tipos de nós em que as arestas ligam apenas nós de tipos distintos, como veículo e oficina. A projeção cria um grafo de um só tipo, ligando dois nós do mesmo tipo quando compartilham vizinhos.</dd>
+<dt>Detecção de comunidades (Louvain)</dt>
+<dd>Particionamento da rede em grupos de nós mais densamente conectados entre si do que com o restante. O método de Louvain maximiza a modularidade de forma iterativa.</dd>
+<dt>Modularidade</dt>
+<dd>Medida da fração de arestas dentro das comunidades em comparação com o esperado em uma rede aleatória com os mesmos graus. Valores mais altos indicam partição mais definida, mas dependem do modelo nulo adotado.</dd>
+<dt>Modelo nulo por troca de arestas</dt>
+<dd>Rede aleatória que preserva o grau de cada nó e embaralha as conexões. Serve de referência para testar se a estrutura observada excede o acaso.</dd>
+<dt>Centralidade</dt>
+<dd>Conjunto de medidas da posição de um nó na rede, como grau, intermediação e proximidade. Indica o quanto o nó concentra ou intermedeia conexões.</dd>
+<dt>Grafo de conhecimento</dt>
+<dd>Representação de entidades e relações semânticas em um grafo, geralmente com ontologia. Permite consultas, inferência e ancoragem de respostas de modelos de linguagem, como em [08.4] e [08.7].</dd>
+<dt>GraphRAG</dt>
+<dd>Geração aumentada por recuperação em que o contexto fornecido ao modelo de linguagem vem de um grafo. A finalidade é reduzir respostas sem sustentação, conforme [08.4].</dd>
+<dt>Rede neural em grafos (GNN)</dt>
+<dd>Rede que propaga informação entre nós vizinhos para aprender representações de nós, arestas ou do grafo inteiro. Aparece em [08.2] e [08.6].</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Grafos de conhecimento para apoio à decisão clínica e explicação de recomendações, com ontologias curadas por especialistas (ver [08.7], [08.8], [08.5]).</li>
+<li>Grafos de conhecimento operacionais para ancorar modelos de linguagem e reduzir afirmações sem sustentação, em TI e telecomunicações (ver [08.4], [08.1]).</li>
+<li>Redes neurais em grafos para previsão e modelagem de trajetórias, combinadas com econometria e explicabilidade (ver [08.2], [08.6]).</li>
+<li>Grafos como instrumento de mapeamento do conhecimento e de síntese de literatura, incluindo regras de associação e agentes de IA (ver [08.9], [08.3]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[08.2] Sajjad et al. (2026). Alerta precoce com governança normativa.</strong> Integra econometria de séries, aprendizado profundo, explicabilidade (valores de Shapley exatos, permutação, contrafactuais) e um modelo em grafo, com dados reais de 2006 a 2025 e testes de Diebold&ndash;Mariano. Mostra um desenho em que a explicabilidade é componente do pipeline. A ressalva é o domínio (extremismo violento), distante da gestão de frotas, e a quantidade de módulos, que dificulta isolar o efeito do componente em grafo.</li>
+<li><strong>[08.4] Potluri (2026). Grafo de conhecimento operacional para IA explicável.</strong> Propõe uma arquitetura de cinco camadas, da ingestão à explicabilidade, com GraphRAG, pelo método de design science. É demonstrada em dois cenários ilustrativos. A ressalva é a ausência de avaliação quantitativa no resumo disponível.</li>
+<li><strong>[08.5] Prakash (2026). Assistente de saúde com detecção de interações medicamentosas.</strong> Usa Neo4j para modelar fármacos, doenças, genes e proteínas e sinalizar interações leves, moderadas e graves. Relata acurácia de 87,3% na predição de doenças e controles de segurança (JWT, bcrypt, RBAC). A ressalva é que a acurácia pertence ao módulo de classificação, não ao grafo.</li>
+<li><strong>[08.7] Mushtaq (2025). Recuperação semântica em grafo oncológico.</strong> Descreve um grafo acíclico dirigido povoado e mantido manualmente por especialistas. Destaca a curadoria como fonte de qualidade semântica. O resumo extraído é curto e não traz resultados, o que limita a citação.</li>
+<li><strong>[08.8] Ammar (2020). Recomendação explicável para experiências adversas na infância.</strong> Prototipa um agente de perguntas e respostas treinado com conceitos de uma ontologia própria, como prova de conceito. É o artigo mais antigo do eixo e defende o grafo semântico como via para credibilidade e transparência. A ressalva é o estágio de protótipo, sem validação ampla.</li>
+<li><strong>[08.3] Autoria não identificada (2026). Revisão sobre IA agêntica.</strong> Sintetiza quatro estudos e propõe uma taxonomia em quatro partes. Interessa pela discussão de confiança e explicabilidade, mas o título está truncado e a autoria é ilegível no dossiê, o que exige cautela na citação.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>A pesquisa constrói um grafo bipartido veículo&ndash;oficina no Neo4j. O uso de Neo4j como camada de consulta também aparece em [08.5], mas ali serve a um grafo de conhecimento, não à análise de estrutura de rede.</li>
+<li>A projeção oficina&ndash;oficina (803 oficinas, 6.937 arestas, aresta com pelo menos 2 veículos em comum) e o Louvain com 18 comunidades e modularidade 0,5646 não encontram contrapartida direta no eixo. Essa lacuna faz da etapa de validação contra 30 redes nulas por troca dupla de arestas uma contribuição metodológica a ser explicitada, e não uma prática corrente a ser citada.</li>
+<li>A pseudonimização por HMAC-SHA-256 se alinha à preocupação com segurança e controle de acesso de [08.5], embora esse artigo trate de autenticação de aplicação e não de pseudonimização de entidades.</li>
+<li>O índice HHI e a correlação de Spearman entre centralidade e glosa são análises de concentração e de associação. Como [08.2] e [08.4] mostram, a literatura do eixo trata a explicação como parte do pipeline. Na pesquisa, o equivalente é relatar o que a centralidade explica e o que não explica da glosa.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Falta literatura que aplique comunidades, centralidade e modelos nulos a redes de prestadores de serviço ou de manutenção. O eixo não deve ser citado como base para esses métodos.</li>
+<li>Os resultados de desempenho ([08.5]) e as arquiteturas ([08.4]) referem-se a sistemas de software, e não a achados sobre estrutura de rede.</li>
+<li>Vários resumos estão incompletos ([08.6], [08.7], [08.9]) ou têm autoria e título truncados ([08.3]). Convém consultar o PDF antes de qualquer citação.</li>
+<li>A conexão entre grafo e explicabilidade é, em geral, afirmada e não testada com métricas de fidelidade.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[08.1] (monitoramento de rede e resposta a incidentes em telecomunicações; sugestão: eixo 07, anomalias). [08.2] (alerta precoce de extremismo com econometria e aprendizado profundo; sugestão: eixo 09, séries temporais, ou eixo de IA explicável). [08.3] (revisão sobre IA agêntica; sugestão: eixo 10, revisões). [08.5] (assistente de saúde; sugestão: eixo de IA explicável aplicada). [08.9] (método bibliométrico por regras de associação; sugestão: eixo 10, metodologia).</p>
+</section>
+
+<section class="eixo-resumo" data-eixo="07">
+<h3>Panorama</h3>
+<p>O eixo 07 é o maior do grupo, com 71 artigos, dos quais 45 foram classificados no domínio de finanças e crédito, e os demais se dividem em cibersegurança, agricultura e meio ambiente, saúde, direito e regulação. A maioria é de 2025 e 2026, com poucos itens de 2021 a 2024. Os temas dominantes são detecção de fraude em bancos e pagamentos, fiscalização tributária, auditoria contínua, fraude em seguros e saúde, e governança de IA aplicada a esses processos.</p>
+<p>O eixo reúne propostas que combinam aprendizado supervisionado (florestas aleatórias, gradient boosting, redes neurais) com detecção não supervisionada (Isolation Forest e similares), explicações por SHAP ou LIME e, cada vez mais, supervisão humana ([07.2], [07.8], [07.14], [07.15]). Quanto ao setor público, destacam-se tributação e fiscalização ([07.9], [07.22], [07.33], [07.48]), pagamentos de saúde do governo ([07.14]) e finanças públicas ([07.17], [07.30]).</p>
+<p>A maturidade é baixa. A maior parte dos artigos é revisão, framework conceitual ou arquitetura sem avaliação independente ([07.10], [07.18], [07.26], [07.36], [07.63]). Os estudos com experimentos usam, com frequência, dados sintéticos ou gerados pelos autores ([07.4], [07.14]), e poucos usam registros reais, como [07.15] (inventário de varejo) e [07.51] (folha de pagamento de pequenas empresas). Estimativa qualitativa: algo próximo de um décimo do eixo traz dados reais com avaliação descrita no resumo.</p>
+<p>Observação crítica: há muitos títulos de produção em massa, com vocabulário repetitivo e promessas de desempenho sem protocolo claro. Cerca de uma dezena de resumos não foi extraída ou está truncada. Resultados como 99% de acurácia ([07.8]) merecem desconfiança quando o resumo não informa desbalanceamento de classes nem rótulos de referência.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Isolation Forest</dt>
+<dd>Algoritmo não supervisionado que isola observações por cortes aleatórios em árvores. Pontos atípicos são isolados com poucos cortes e recebem escores mais anômalos.</dd>
+<dt>Taxa de contaminação</dt>
+<dd>Proporção esperada de anomalias, usada para fixar o limiar de sinalização. É um parâmetro de decisão, não uma estimativa da fraude real.</dd>
+<dt>Triagem de auditoria</dt>
+<dd>Uso de escores para ordenar ou selecionar casos que merecem revisão humana, sem concluir sobre irregularidade. Em [07.9], o escore de risco se combina com custo e valor recuperável em uma prioridade de auditoria.</dd>
+<dt>Explicabilidade pós-hoc (SHAP e LIME)</dt>
+<dd>Técnicas que atribuem a cada atributo uma contribuição para a saída do modelo, global (SHAP) ou local (LIME). A fidelidade e a estabilidade dessas explicações precisam ser verificadas, e não presumidas.</dd>
+<dt>Humano no circuito (human-in-the-loop)</dt>
+<dd>Arranjo em que decisões de risco ou incerteza são encaminhadas a revisores, com registro de justificativas e substituições. [07.2] o avalia em três configurações de roteamento.</dd>
+<dt>Garantias processuais</dt>
+<dd>Requisitos jurídicos, como presunção de inocência e proporcionalidade, que limitam a transformação de um escore algorítmico em sanção. São o foco de [07.22].</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Detecção híbrida, combinando métodos não supervisionados e supervisionados com SHAP, em contextos tributários, de inventário e de pagamentos (ver [07.8], [07.15], [07.14], [07.5]).</li>
+<li>Fraude tributária e fiscalização pública, com frameworks de priorização de auditoria e análise de sistemas já em operação (ver [07.9], [07.22], [07.33], [07.48], [07.70]).</li>
+<li>Auditoria contínua e IA em contabilidade, majoritariamente em revisões (ver [07.30], [07.49], [07.55], [07.69]).</li>
+<li>Governança, supervisão humana e ética da detecção de fraude (ver [07.2], [07.26], [07.31], [07.36]).</li>
+<li>Grafos e redes neurais em grafos para anomalias em finanças públicas, redes elétricas e pagamentos (ver [07.13], [07.14], [07.17]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[07.15] Ramavath (2025). Isolation Forest com SHAP em inventário de varejo.</strong> Aplica Isolation Forest a registros reais de inventário e usa SHAP para indicar os fatores de cada anomalia, comparando com outros detectores. É o trabalho mais próximo da técnica adotada pela pesquisa. A ressalva é que o resumo não informa números nem como as anomalias foram confirmadas.</li>
+<li><strong>[07.14] Nasir et al. (2025). Anomalias em pagamentos de saúde do governo dos EUA.</strong> Compara Random Forest, XGBoost, Isolation Forest, autoencoder variacional e GNN em 60.000 solicitações sintéticas, com fraude injetada de 5,75%. Nenhum modelo dominou, e o Random Forest obteve o maior F1 (0,673). A ressalva é o caráter sintético dos dados.</li>
+<li><strong>[07.9] Ofoma (2026). Priorização de auditoria tributária.</strong> Propõe um Tax Risk Score e um Audit Priority Score, que combina risco, receita recuperável e custo, e recomenda medir rendimento de auditoria, carga de falsos positivos, equidade e deriva. Baseia-se em síntese de evidências, sem experimento. Serve como referência conceitual.</li>
+<li><strong>[07.2] Arobee et al. (2026). Humano no circuito na detecção de fraude.</strong> Avalia roteamento automático, por risco e por risco mais incerteza. O roteamento com incerteza reduz falsos positivos, mantém a revocação e melhora a rastreabilidade. A ressalva é a ausência, no resumo, de dados e números da avaliação.</li>
+<li><strong>[07.22] Altundag (2026). Sistemas KAŞİF e KURGAN.</strong> Analisa documentos oficiais sobre aprendizado de máquina na fiscalização tributária turca e alerta para riscos à presunção de inocência. Recomenda XAI e decisão final por auditores. É análise documental, sem avaliação independente do desempenho.</li>
+<li><strong>[07.8] Mupenzi (2026). Framework híbrido para fraude financeira e tributária.</strong> Une Isolation Forest, DBSCAN, Random Forest e regressão logística, com SHAP e painel interativo. Informa 99% de acurácia. A ressalva é a falta de detalhes sobre rótulos e desbalanceamento.</li>
+<li><strong>[07.30] Isma et al. (2026). Auditoria contínua com IA.</strong> Revisão PRISMA que aponta a carência de estudos sobre orçamento público e gestão de risco do setor público. Também registra lacunas nas métricas e nos testes em condições reais.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>O uso do Isolation Forest com 8 atributos por OS (custo aprovado, orçado, peças, mão de obra, km, duração, idade e número de itens) é compatível com [07.8], [07.14] e [07.15]. A diferença é que esses trabalhos buscam rótulos de fraude, enquanto a pesquisa não dispõe de rótulo de fraude confirmada.</li>
+<li>A contaminação de 0,85%, que resultou em 662 OS sinalizadas, é um parâmetro de capacidade de revisão, e não uma estimativa de irregularidade. A literatura de priorização ([07.9]) sustenta essa leitura ao propor medir rendimento de auditoria e carga de falsos positivos.</li>
+<li>O fato de as OS com glosa não terem escores mais atípicos mostra que o detector não prediz glosa. Esse resultado negativo contrasta com os relatos de alta acurácia ([07.8]) e deve ser mantido como limitação, o que condiz com a cautela de [07.30] sobre testes em condições reais.</li>
+<li>A estabilidade entre sementes, medida por Jaccard de 0,8055, é uma verificação que os artigos do eixo raramente relatam. Vale destacá-la como boa prática de reprodutibilidade.</li>
+<li>A triagem como apoio, com decisão final humana, segue [07.2] e [07.22]. A pesquisa deveria registrar quem revisa as 662 OS e como as decisões são documentadas.</li>
+<li>Como [07.15], a pesquisa pode explicar cada OS sinalizada com atribuições por SHAP, desde que a fidelidade e a estabilidade sejam verificadas, já que a hipótese H4 não foi sustentada (LIME com R² local de 0,243).</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Há pouca evidência com dados reais e rótulos confiáveis, e muitos estudos usam dados sintéticos ou injetados ([07.4], [07.14]).</li>
+<li>Pouquíssimos trabalhos tratam de manutenção de frotas ou de gestão patrimonial pública. O eixo se concentra em bancos, tributos e seguros, o que exige cuidado ao transferir conclusões.</li>
+<li>Métricas de acurácia elevadas ([07.8]) não substituem relatos de precisão, revocação, falsos positivos e rendimento de auditoria.</li>
+<li>Resumos ausentes ou truncados ([07.24], [07.28], [07.33], [07.57], [07.60], [07.65], [07.68], [07.71]) impedem avaliação sem consultar os PDFs.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[07.38] (guia de transformação digital financeira em formato de livro; sugestão: eixo de governança ou revisões). [07.61] (visualização e relatórios de analítica; sugestão: eixo 10). [07.64] (gateways de pagamento em nuvem e conformidade; sugestão: eixo de governança). [07.65] (segurança em nuvem na saúde; sugestão: eixo de governança). [07.66] (riscos ao contribuinte com big data na administração tributária; sugestão: eixo de governança e regulação). [07.67] (regulação eleitoral e plataformas digitais; sugestão: eixo de governança e regulação). [07.68] (resumo ausente, conteúdo não identificável). [07.27] (validação de qualidade de dados em ETL de saúde; sugestão: eixo de dados ou governança).</p>
+</section>
+
+<section class="eixo-resumo" data-eixo="09">
+<h3>Panorama</h3>
+<p>O eixo 09 tem 13 artigos, dez de 2026, dois de 2025 e um de 2021. O domínio mais frequente é finanças e crédito (seis artigos), seguido por energia, saúde e agricultura. Os temas são previsão financeira ([09.2], [09.6], [09.8]), previsão de carga elétrica ([09.4], [09.5]), previsão de vendas e demanda ([09.3], [09.13]), previsão de produção agrícola ([09.1]), orçamento e despesa pública ([09.10]) e tendência de infecções ([09.12]).</p>
+<p>A tendência comum é a hibridização de modelos estatísticos clássicos (ARIMA, SARIMAX) com aprendizado de máquina ou profundo, e a incorporação de explicabilidade por SHAP ([09.1], [09.3], [09.6]). Os resultados agregados nas revisões afirmam que modelos de aprendizado profundo e híbridos superam métodos estatísticos em acurácia, mas à custa de opacidade e de custo computacional ([09.2], [09.4], [09.6]).</p>
+<p>A maturidade é baixa. Cinco artigos são revisões ([09.1], [09.2], [09.4], [09.6], [09.9]), cinco são frameworks ou arquiteturas conceituais ([09.7], [09.8], [09.10], [09.11], [09.13]), e apenas [09.3] e [09.12] descrevem experimentos próprios, sem que o resumo traga os valores de erro. O artigo [09.5] não tem resumo extraído. Em proporção, menos de um sexto do eixo traz experimentos com dados reais descritos.</p>
+<p>Observação crítica: a literatura de previsão financeira do eixo trata principalmente de mercados, crédito e varejo, com séries longas e de alta frequência, o que difere de séries orçamentárias anuais de um órgão público. Apenas [09.10] se aproxima da previsão de gasto público, e como proposta conceitual.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Sazonal ingênuo</dt>
+<dd>Previsão que repete o valor observado no mesmo período da estação anterior. Serve como referência mínima que modelos mais complexos precisam superar.</dd>
+<dt>Suavização exponencial (ETS) amortecida</dt>
+<dd>Família de modelos que pondera observações recentes com pesos decrescentes e, na versão amortecida, atenua a tendência ao longo do horizonte. É adequada para séries curtas.</dd>
+<dt>SARIMA e SARIMAX</dt>
+<dd>Modelos autorregressivos integrados de médias móveis com componente sazonal. O SARIMAX acrescenta regressores exógenos, como em [09.1].</dd>
+<dt>Modelo híbrido residual</dt>
+<dd>Estratégia em que um modelo estatístico captura o padrão linear e sazonal, e um modelo de aprendizado de máquina é treinado sobre os resíduos. [09.1] propõe essa estrutura com SARIMAX e XGBoost, e [09.6] compara ARIMA, LSTM e híbridos.</dd>
+<dt>Validação de origem móvel (backtesting)</dt>
+<dd>Avaliação em que o modelo é reajustado em janelas sucessivas e testado em períodos posteriores, respeitando a ordem temporal. Evita o vazamento de informação do futuro.</dd>
+<dt>Decomposição de séries</dt>
+<dd>Separação da série em tendência, sazonalidade e resíduo, usada para interpretação. O Prophet fornece uma decomposição aditiva desse tipo.</dd>
+<dt>Quantificação de incerteza</dt>
+<dd>Apresentação de intervalos ou distribuições de previsão, e não apenas de um valor pontual. [09.9] observa que ela recebe pouca atenção na literatura analisada.</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Revisões sistemáticas de previsão com IA, que comparam modelos clássicos, aprendizado profundo e híbridos (ver [09.1], [09.2], [09.4], [09.6]).</li>
+<li>Híbridos de ARIMA ou SARIMAX com aprendizado de máquina, com explicabilidade por SHAP (ver [09.1], [09.3], [09.6]).</li>
+<li>Previsão e simulação em finanças públicas e planejamento, em frameworks conceituais (ver [09.10], [09.11], [09.9]).</li>
+<li>Previsão de carga e de geração de energia (ver [09.4], [09.5]).</li>
+<li>Previsão interpretável com variáveis explicativas e calibração temporal, aplicada a séries epidemiológicas (ver [09.12], [09.8]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[09.6] Jibrin et al. (2026). Análise preditiva e PLN em previsão financeira.</strong> Revisão PRISMA 2020 que parte de 1.856 registros e inclui 50 estudos de 2020 a 2026. Compara ARIMA, LSTM, FinBERT e híbridos ARIMA-LSTM, com melhor acurácia normalizada (0,91) para o híbrido. A ressalva é que a acurácia é normalizada e agregada entre estudos heterogêneos.</li>
+<li><strong>[09.1] Akbar et al. (2026). SARIMAX-XGBoost residual para arroz.</strong> Revisão com 60 artigos selecionados de 124 registros e um framework conceitual em que o SARIMAX modela a base e o XGBoost, os resíduos, com SHAP como camada explicativa. Aponta que poucos estudos combinam validação temporal e explicação dos resíduos. O framework não foi testado.</li>
+<li><strong>[09.2] Eyinade (2026). IA em previsão financeira.</strong> Revisão de 43 artigos de 2020 a 2025. Registra a troca entre acurácia e interpretabilidade e recomenda modelos auditáveis. A ressalva é que a afirmação de superioridade da IA vem de estudos com protocolos distintos.</li>
+<li><strong>[09.10] Azmi (2025). Analítica preditiva para orçamento nacional (PFMS 2.0).</strong> Propõe um framework hierárquico com previsão de séries, modelagem de utilização e simulação de cenários, incluindo a ideia de um gêmeo digital orçamentário. É o artigo mais próximo do problema orçamentário, mas é conceitual, sem resultados.</li>
+<li><strong>[09.9] Velasco (2026). Analítica quantitativa para políticas nas Filipinas.</strong> Revisão que descreve a evolução de modelos de séries clássicos para aprendizado de máquina e detecção de anomalias pela lei de Benford. Aponta validação desigual e pouca quantificação de incerteza. Útil como crítica metodológica.</li>
+<li><strong>[09.3] Bangar (2026). Previsão de vendas explicável.</strong> Compara regressão linear, Random Forest e XGBoost com MAE e RMSE e explica com SHAP. O resumo não traz valores nem descreve a validação temporal.</li>
+<li><strong>[09.12] Wang (2021). Previsão da tendência de COVID-19 por estado.</strong> Propõe uma abordagem interpretável com mobilidade e políticas e uma etapa de calibração para relações que variam no tempo. Relata previsões acuradas em duas semanas, sem números no resumo.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>A escolha entre sazonal ingênuo, ETS amortecido e SARIMA em log, com seleção por erro em 2 testes retrospectivos, segue a prática de validação temporal que [09.1] e [09.9] consideram indispensável e muitas vezes ausente.</li>
+<li>O sazonal ingênuo como referência protege contra a tendência, presente em [09.2] e [09.4], de comparar apenas modelos complexos entre si.</li>
+<li>O erro de 7,05% do SARIMA no total deve ser apresentado como resultado de um conjunto curto de testes. Como [09.9] alerta, a ausência de intervalos de previsão limita o uso decisório, e a pesquisa deveria reportar a incerteza.</li>
+<li>Híbridos com aprendizado de máquina ([09.1], [09.6]) são alternativas, mas, com poucos pontos anuais entre 2020 e 2026, a preferência por modelos simples é defensável. Essa decisão pode ser justificada pela literatura apenas como cautela, já que os artigos do eixo operam com séries mais longas.</li>
+<li>O Prophet, usado para decomposição e não para previsão final, evita a crítica de comparar modelos sem validação adequada e se alinha à finalidade interpretativa que [09.12] e [09.8] atribuem à calibração e à explicação.</li>
+<li>[09.10] reforça a relevância do tema orçamentário no setor público, mas não oferece evidência experimental. A pesquisa pode posicionar-se como um estudo aplicado com validação.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Quase nenhum artigo trata de previsão orçamentária anual de manutenção de frotas. A transferência de resultados de finanças de mercado e de varejo exige justificativa.</li>
+<li>Os resultados de superioridade de aprendizado profundo vêm de revisões e de protocolos heterogêneos. Não devem ser citados como evidência para séries curtas.</li>
+<li>Muitos trabalhos são conceituais, sem experimento ([09.7], [09.8], [09.10], [09.11], [09.13]), e [09.5] não tem resumo disponível.</li>
+<li>A incerteza da previsão e a validação externa são pouco abordadas ([09.9]).</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[09.11] (arquitetura de metadados e consolidação de planejamento no varejo; sugestão: eixo de governança e dados). [09.13] (big data em análise de demanda e precificação, em texto conceitual; sugestão: eixo de governança e dados, fronteira com previsão). Os demais pertencem à previsão, ainda que em domínios distantes.</p>
+</section>
+
+<section class="eixo-resumo" data-eixo="10">
+<h3>Panorama</h3>
+<p>O eixo 10 tem dez artigos, oito de 2026 e dois de 2025, todos classificados como revisões sistemáticas ou bibliométricas. Somente [10.9] trata do método de revisão em si, ao atualizar o SSF (Systematic Search Flow) com apoio de IA generativa. Os demais são revisões de conteúdo sobre IA em saúde ([10.1]), finanças ([10.3]), ESG ([10.2]), conformidade tributária ([10.4], [10.6]), vieses de decisão ([10.5]), marketing ([10.7]) e educação ([10.8], [10.10]).</p>
+<p>Esses artigos servem menos como teoria de metodologia e mais como exemplos de relato. Há mapeamentos bibliométricos com Scopus, VOSviewer e Biblioshiny ([10.2] com 145 artigos, [10.6] com 527 registros, [10.10] com 218 publicações) e revisões sistemáticas qualitativas ([10.5] com 20 artigos, [10.7] com 84 estudos, [10.8] com 19 artigos em cinco bases, incluindo a ACM Digital Library).</p>
+<p>Em relação à maturidade, trata-se de literatura secundária, e não há experimento com dados originais. O tema recorrente das conclusões é a limitação da qualidade dos dados, a falta de evidência empírica e a necessidade de explicabilidade e supervisão humana ([10.2], [10.4], [10.5], [10.7], [10.8]).</p>
+<p>Observação crítica: o acervo mistura revisões de qualidade diversa. [10.1] não tem resumo extraído, e em [10.3] o texto extraído é de um relatório de revisão por pares que expressa ressalvas ("Partly") sobre as conclusões. Há também um volume incomum de revisões muito recentes e restritas a uma só base, o que reduz a confiança no rigor de busca.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Revisão sistemática</dt>
+<dd>Síntese de estudos com pergunta, estratégia de busca, critérios de inclusão e exclusão e extração padronizada, descritos de modo reproduzível.</dd>
+<dt>PRISMA 2020</dt>
+<dd>Diretriz de relato de revisões sistemáticas, que inclui fluxograma de identificação, triagem e inclusão. Adotada em [10.5], [10.6] e [10.8].</dd>
+<dt>SSF (Systematic Search Flow)</dt>
+<dd>Método de busca sistematizada em etapas, de autoria de Ferenhof e Fernandes. [10.9] propõe sua atualização com IA generativa para busca, seleção e escrita.</dd>
+<dt>Revisão bibliométrica</dt>
+<dd>Análise quantitativa de produção científica por autores, periódicos, países e coocorrência de termos. Usa ferramentas como VOSviewer, como em [10.2] e [10.6].</dd>
+<dt>Avaliador único</dt>
+<dd>Triagem feita por uma só pessoa, sem dupla seleção independente. Aumenta o risco de erros e vieses de seleção, que devem ser declarados.</dd>
+<dt>Viés de automação</dt>
+<dd>Tendência de aceitar recomendações algorítmicas sem verificação crítica. Aparece em [10.1] e [10.4] como risco de uso de IA.</dd>
+<dt>Triagem assistida por computador</dt>
+<dd>Uso de regras ou modelos para filtrar registros antes da leitura humana. [10.9] aponta ganho de eficiência, desde que o julgamento do pesquisador permaneça.</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Atualização de métodos de revisão com IA generativa, incluindo tipologia de revisões (ver [10.9]).</li>
+<li>Mapeamentos bibliométricos de IA em finanças, ESG e tributação (ver [10.2], [10.6]).</li>
+<li>Revisões sistemáticas de aplicações de IA em finanças e tributação, com foco em desafios e governança (ver [10.3], [10.4]).</li>
+<li>Revisões sobre riscos humanos e cognitivos do uso de IA, como viés de automação e vieses de previsão (ver [10.1], [10.5]).</li>
+<li>Revisões de setores específicos com análise ética, em marketing e educação (ver [10.7], [10.8], [10.10]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[10.9] Ferenhof (2025). Revisão de literatura na era da IA, com SSF atualizado.</strong> Analisa 44 tipos de revisão em sete famílias e atualiza o SSF com IA generativa para busca, seleção e escrita. Afirma que a IA não substitui o julgamento do pesquisador. É o único artigo do eixo que trata do método, mas o resumo não descreve validação empírica do método atualizado.</li>
+<li><strong>[10.8] Madurapperuma (2026). Aprendizado adaptativo em educação superior.</strong> Segue o PRISMA 2020, busca em cinco bases e inclui 19 artigos. Exemplifica relato com bases e critérios explícitos, inclusive a ACM Digital Library. O tema está fora do escopo da pesquisa.</li>
+<li><strong>[10.6] Bidari e Molla (2026). Estrutura intelectual de IA e conformidade tributária.</strong> Bibliometria de 527 registros da Scopus entre 2004 e 2026, com Biblioshiny e VOSviewer. Útil para o tema tributário e como exemplo de mapeamento. Depende de uma única base.</li>
+<li><strong>[10.4] Ikudehinbu e Adeniyi (2026). Garantia de IA em conformidade tributária.</strong> Revisão sistemática e meta-análise. A conclusão extraída afirma que o efeito da IA depende da qualidade da governança e da supervisão humana, mediado pelo viés de automação. Não há resumo completo, o que limita a avaliação do método.</li>
+<li><strong>[10.2] Chaimae e Benomar (2026). Bibliometria de ESG e IA no setor financeiro.</strong> Analisa 145 artigos de 2020 a 2025 da Scopus. Aponta dados de baixa qualidade, falta de padronização e pouca evidência empírica. Escopo distante da pesquisa.</li>
+<li><strong>[10.5] Sianturi (2026). Vieses de previsão e frameworks de prevenção.</strong> Revisão PRISMA de 20 artigos sobre vieses cognitivos e de IA na decisão e no julgamento de auditoria. Interessa pela ligação com auditoria e decisão. A amostra é pequena.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>A pesquisa usa o SSF (Ferenhof e Fernandes) e o relato PRISMA 2020. [10.9] sustenta a escolha do SSF e confirma que a atualização com IA é uma discussão metodológica em curso, o que legitima a triagem assistida por computador, desde que com o julgamento do pesquisador.</li>
+<li>Os 5.320 registros identificados e 245 incluídos foram triados por regras assistidas por computador, com avaliador único e sem validação independente. [10.9] afirma que a IA não substitui o julgamento do pesquisador, e essa limitação deve ser declarada de forma explícita na seção de limitações.</li>
+<li>A ACM DL foi prevista e não consultada. Como [10.8] consultou essa base e [09.6] também, convém registrar a omissão como risco de cobertura, especialmente em temas de computação.</li>
+<li>O fluxograma PRISMA, com contagem de identificados, triados e incluídos, é a prática adotada nos exemplos do eixo ([10.5], [10.6], [10.8]) e a pesquisa deve manter esse padrão.</li>
+<li>As revisões bibliométricas ([10.2], [10.6]) indicam um complemento viável: mapas de coocorrência dos 245 incluídos para descrever a estrutura temática, como ferramenta descritiva e não substitutiva da síntese.</li>
+<li>[10.4] e [10.5] apoiam a discussão de governança, ao mostrar que a eficácia da IA depende de supervisão humana e do tratamento do viés de automação.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Só um artigo trata de método de revisão, e ele não apresenta avaliação empírica no resumo. Não há, no eixo, fundamento para triagem automatizada com validação de concordância.</li>
+<li>Várias revisões dependem de uma única base (Scopus), o que limita a cobertura. Elas devem ser citadas como exemplos de relato, e não como evidência de resultado.</li>
+<li>Os resumos de [10.1] e [10.3] não foram extraídos e, em [10.3], o texto disponível é de uma revisão por pares com reservas. [10.4] e [10.10] têm resumos parciais.</li>
+<li>A maioria das revisões do eixo é de domínio distinto do da pesquisa. Seu valor está na forma de relatar, não no conteúdo.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>Nenhum dos artigos de [10.1] a [10.10], exceto [10.9], contribui com método de revisão; são revisões de conteúdo. Marcados como fora do tema por pertencerem a outros domínios: [10.1] (IA generativa em saúde e viés de automação; sugestão: eixo de IA explicável e governança), [10.4] e [10.6] (IA e conformidade tributária; sugestão: eixo 07), [10.7] (personalização e engajamento em marketing; sem eixo correspondente), [10.8] e [10.10] (educação; sem eixo correspondente).</p>
+</section>

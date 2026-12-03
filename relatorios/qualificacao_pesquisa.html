@@ -276,6 +276,15 @@
         border-radius: 0 4px 4px 0;
     }
 
+    .box-wazlawick {
+        background-color: #fffbeb;
+        border-left: 4px solid #d97706;
+        padding: 10px 14px;
+        margin: 14px 0;
+        font-size: 10pt;
+        border-radius: 0 4px 4px 0;
+    }
+
     .box-lgpd {
         background-color: #ecfdf5;
         border-left: 4px solid #10b981;
@@ -492,23 +501,31 @@
 <!-- RESUMO E LISTA DE SIGLAS -->
 <div class="page-break">
     <h1>RESUMO EXECUTIVO DA QUALIFICAÇÃO</h1>
-    
+
     <div class="box-volpato">
-        <strong>Finalidade do Documento perante a Banca Examinadora:</strong> O presente relatório de qualificação tem por escopo comprovar a solidez epistemológica, a fundamentação teórica, a completude metodológica, a higienização dos dados e a factibilidade do percurso de pesquisa. Conforme as diretrizes acadêmicas de qualificação, este exame não visa à apresentação de conclusões definitivas ou de um modelo fechado, mas sim à demonstração das razões teóricas e metodológicas (os "porquês") que sustentam o delineamento experimental, o comportamento observado nos dados preliminares e a maturidade para a condução até a dissertação final.
+        <strong>Finalidade deste documento.</strong> Apresentar à banca, de forma direta, <em>o que</em> a pesquisa investiga (objeto e pergunta),
+        <em>como</em> investiga (hipóteses, métodos e metodologia), <em>com base em quê</em> (referencial teórico), <em>com quais ferramentas</em>
+        (tecnologias e bibliotecas) e <em>sob quais limites</em> (escopo, limitações e uso ético da inteligência artificial).
+        Parte dos resultados é antecipada para mostrar a viabilidade; os demais ficam reservados à dissertação, e o quadro da seção 6.5 diz exatamente quais.
     </div>
-
     <p>
-        A gestão de frotas públicas sob o império da Lei de Responsabilidade Fiscal (LC nº 101/2000) e da Nova Lei de Licitações (Lei nº 14.133/2021) opera historicamente sob rotinas reativas e fragmentação informacional entre cadastro patrimonial, ordens de serviço mecânicas e módulos de abastecimento. Esta dissertação propõe, desenvolve e avalia uma arquitetura analítico-prescritiva orientada por dados reais, integrando aprendizado de máquina supervisionado calibrado, explicabilidade algorítmica (XAI), teoria dos grafos e otimização por programação linear inteira mista (MILP). O universo empírico censitário compreende 350.737 registros de ordens de serviço (outubro/2020 a agosto/2026), 7.580 veículos únicos e R$ 138,76 milhões em dispêndio aprovado no âmbito do Poder Executivo do Estado de Santa Catarina.
+        A gestão de frotas públicas decide sob restrições orçamentárias e legais, com dados administrativos fragmentados e predominância de manutenção
+        corretiva. Esta pesquisa de mestrado em Computação Aplicada (PPGCAP/UDESC) estuda se um arranjo analítico-prescritivo, composto por detecção de
+        anomalias, previsão calibrada de risco e custo, explicabilidade (XAI), análise de redes e otimização inteira mista (MILP), consegue apoiar de modo
+        <strong>verificável e auditável</strong> as decisões de manutenção da frota do Poder Executivo de Santa Catarina.
     </p>
-
-    <p>
-        A investigação apoia-se estritamente no <strong>Método Lógico para Redação e Condução Científica de Gilson Volpato</strong>, distinguindo com rigor a significância estatística da relevância prática operacional. O protocolo experimental implementa validação sequencial temporal (<em>walk-forward</em> 5 dobras e <em>holdout</em> canônico) com embargo estrito de 30 dias para expurgo de viés de antecipação (<em>lookahead bias</em>). As experimentações preliminares realizadas até o momento evidenciam: (1) o saneamento de 6.841 regressões de hodômetro e a conciliação contábil entre R$ 198,81M orçados e R$ 60,05M retidos em glosas, explicando a discrepância entre demanda pleiteada e liquidação efetiva; (2) a estabilização do <em>Isolation Forest</em> entre sementes, revelando por que a anomalia estocástica não coincide com as glosas administrativas (critérios estatísticos vs. conformidade legal); (3) na classificação de risco, o HistGradientBoosting obteve ROC-AUC de 0,8737, mas na regressão de custos apresentou erro 8,65% superior ao SVR-RBF, evidenciando por que ensembles tabulares generalizam melhor para limites de decisão não lineares mas exigem cautela em predição contínua de cauda longa (H2 não sustentada); (4) a integração patrimonial trouxe ganho reduzido (ROC-AUC +0,0095; MAE 0,62%), demonstrando por que variáveis cadastrais estáticas agregam pouco valor discriminativo frente à dinâmica transacional da OS (H1 parcialmente sustentada); (5) o modelo MILP (HiGHS) apontou potencial de redução de 13,66% frente à prática inercial em instância semissintética com atendimento integral das manutenções mandatórias (H3 sustentada); (6) a auditoria XAI indicou que o SHAP preserva aditividade local enquanto o LIME teve baixa fidelidade (R² 0,243) e concordância modesta de Jaccard (45,48%), evidenciando os riscos de explicações locais instáveis em auditorias públicas (H4 não sustentada); e (7) a identificação de 18 comunidades regionais de oficinas (Louvain Q = 0,5646), expondo a geografia da dependência da frota. A infraestrutura experimental assegura reprodutibilidade auditável em Linux e Windows 11 para a continuidade dos trabalhos.
-    </p>
-
-    <p class="no-indent">
-        <strong>Palavras-chave:</strong> Gestão de Frotas Públicas; Analítica Prescritiva; Programação Linear Inteira Mista (MILP); Inteligência Artificial Explicável (XAI); Teoria dos Grafos; Método Lógico de Volpato; Aprendizado de Máquina.
-    </p>
-
+    <ul>
+        <li><strong>Objeto de pesquisa:</strong> a avaliação empírica, sob protocolo pré-registrado, de técnicas de IA e de otimização aplicadas a dados reais de manutenção de uma frota pública.</li>
+        <li><strong>Pergunta:</strong> o arranjo proposto melhora a previsão de risco e custo, explica suas recomendações com fidelidade e estabilidade suficientes e reduz o custo esperado sob as restrições orçamentárias? (seção 2.1)</li>
+        <li><strong>Hipóteses:</strong> H1 (fusão de manutenção e patrimônio), H2 (ensembles frente a SVR-RBF), H3 (política MILP frente à prática reconstruída) e H4 (fidelidade e estabilidade de SHAP e LIME), mais a premissa P1 (não normalidade dos custos). Cada uma tem critério duplo fixado antes da execução (seção 2.2).</li>
+        <li><strong>Metodologia:</strong> pesquisa aplicada, quantitativa, com dados secundários, de natureza explicativa e experimental computacional; validação temporal em 5 dobras com embargo de 30 dias; estudo de robustez com 1.000 repetições (seção 4.0).</li>
+        <li><strong>Dados:</strong> 350.737 itens de manutenção, 77.867 ordens de serviço e 7.580 veículos, de 13/10/2020 a 13/08/2026, pseudonimizados antes da análise.</li>
+        <li><strong>Diferença para uma consultoria:</strong> a pesquisa responde a uma pergunta refutável, publica resultados negativos e entrega método replicável, e não um produto para uma organização (seção 1.6).</li>
+        <li><strong>Limites:</strong> uma única frota estadual; contrafactual simulado na otimização; nenhuma implantação em produção; nenhuma conclusão sobre irregularidade ou dolo (seções 1.3 e Apêndice B).</li>
+        <li><strong>Uso ético da IA:</strong> a IA é objeto da pesquisa e, separadamente, ferramenta de desenvolvimento; ambos os usos são declarados, com registro, supervisão humana e responsabilidade do autor (seção 4.7).</li>
+    </ul>
+    <h2 style="margin-top:1em;">Quadro-síntese da pesquisa</h2>
+<table class="academic" style="font-size:8.6pt; margin-top:5px;"><tr><th style="width:22%;">Dimensão</th><th style="width:78%;">Síntese</th></tr><tr><td><strong>Objeto</strong></td><td>Avaliação empírica de um arranjo analítico-prescritivo (anomalias, risco, custo, XAI, grafos e MILP) sobre dados reais de manutenção de frota pública.</td></tr><tr><td><strong>Pergunta</strong></td><td>Seção 2.1.</td></tr><tr><td><strong>Hipóteses</strong></td><td>H1 a H4 e P1, com critério do anteprojeto e limiar numérico pré-registrado (seção 2.2).</td></tr><tr><td><strong>Tipo de pesquisa</strong></td><td>Aplicada; quantitativa; explicativa; experimento computacional com dados secundários (Gil, 2002; Wazlawick, 2017).</td></tr><tr><td><strong>Método de dados</strong></td><td>Auditoria, saneamento, pseudonimização, painel veículo-mês, validação temporal com embargo.</td></tr><tr><td><strong>Técnicas</strong></td><td>Isolation Forest; ensembles de árvores, regressão logística, SVR/SVC; SHAP e LIME; Louvain; MILP (HiGHS); Prophet.</td></tr><tr><td><strong>Referencial</strong></td><td>Manutenção e análise prescritiva; XAI e governança; validação temporal; teoria de grafos; método científico (Volpato, Wazlawick, Gil, Ferenhof e Fernandes).</td></tr><tr><td><strong>Está no escopo</strong></td><td>Modelagem, validação, explicabilidade e otimização contrafactual sobre a frota rodoviária estadual (seção 1.3.3).</td></tr><tr><td><strong>Está fora do escopo</strong></td><td>Produto comercial, telemetria em tempo real, roteamento, perícia, outras frotas e implantação (seção 1.3.3).</td></tr><tr><td><strong>Limitações</strong></td><td>Seção 1.3.4 e Apêndice B.</td></tr><tr><td><strong>Uso de IA</strong></td><td>Como objeto (seção 4.7.1) e como ferramenta (seção 4.7.2), com registro e responsabilidade do autor.</td></tr><tr><td><strong>Contribuições</strong></td><td>Pretendidas, nas dimensões científica, metodológica, tecnológica e de gestão (seção 3.6.5).</td></tr><tr><td><strong>Estágio</strong></td><td>Qualificação: método e viabilidade demonstrados; resultados parciais antecipados (seção 6); demais reservados.</td></tr></table>
     <h2 style="margin-top: 1.5em;">LISTA DE SIGLAS E ABREVIATURAS</h2>
     <table class="academic">
         <tr>
@@ -603,17 +620,17 @@
         A relevância e a urgência desta pesquisa justificam-se sob três pilares indissociáveis:
     </p>
     <ul>
-        <li><strong>Pilar Econômico e Fiscal:</strong> A base empírica censitária do Estado de Santa Catarina analisada nesta dissertação revela um dispêndio bruto orçado de <strong>R$ 198.806.964,49</strong> ao longo de 71 meses, resultando em <strong>R$ 138.759.653,82</strong> efetivamente liquidados após a retenção de <strong>R$ 60.047.310,67</strong> em glosas e correções promovidas pela fiscalização contratual. A introdução de modelos de analítica prescritiva capazes de economizar entre 10% e 17% dos recursos correntes viabiliza a economia direta de dezenas de milhões de reais, permitindo o reaportamento em áreas sociais prioritárias como saúde, educação e segurança pública.</li>
+        <li><strong>Pilar Econômico e Fiscal:</strong> A base empírica censitária do Estado de Santa Catarina analisada nesta dissertação revela um dispêndio bruto orçado de <strong>R$ 198.806.964,49</strong> ao longo de 71 meses, resultando em <strong>R$ 138.759.653,82</strong> efetivamente liquidados após a retenção de <strong>R$ 60.047.310,67</strong> em glosas e correções promovidas pela fiscalização contratual. A pesquisa estima, de forma contrafactual, quanto uma política prescritiva poderia reduzir o custo esperado sob as mesmas restrições. Qualquer economia efetiva só poderia ser confirmada em uma implantação futura, fora do escopo deste trabalho.</li>
         <li><strong>Pilar Jurídico e Governança Pública:</strong> Sob a ótica da Lei de Responsabilidade Fiscal (Lei Complementar nº 101/2000) e da Nova Lei de Licitações e Contratos Administrativos (Lei Federal nº 14.133/2021), a administração pública é estritamente vinculada ao princípio da eficiência e do planejamento com base no ciclo de vida dos bens públicos. No âmbito estadual, os Decretos nº 1.488/2008 e nº 2.056/2009 balizam a frota catarinense, e a recente <em>Cartilha de Gestão de Frota por Indicadores</em> (GFI - SEA/SC, 2026) fixou 38 indicadores mandatórios. Decisões discricionárias de manutenção ou substituição sem suporte analítico robusto e auditável expõem os gestores a sanções dos órgãos de controle externo (TCE-SC).</li>
         <li><strong>Pilar Científico e Tecnológico:</strong> A ampla maioria dos estudos em manutenção preditiva e prescritiva na literatura internacional (e.g., Bertsimas & Kallus, 2020; Cao et al., 2023) baseia-se em dados industriais simulados, plantas de manufatura controladas ou frotas privadas homogêneas. A modelagem sobre frotas públicas reais impõe desafios computacionais complexos: distribuições de custos assimétricas com caudas pesadas (<em>fat-tailed</em>), dados ausentes, inconsistências de preenchimento humano de hodômetros, restrições financeiras vinculadas à Lei Orçamentária Anual (LOA) e o imperativo ético e legal de explicabilidade das decisões algorítmicas (XAI).</li>
     </ul>
 
     <h2>1.3 Delimitação do Escopo: O que É Objeto de Pesquisa e Justificativa Rigorosa do que Não É</h2>
     <p>
-        O presente estudo delimita-se à frota oficial veicular rodoviária gerida centralizadamente pela Secretaria de Estado da Administração do Governo do Estado de Santa Catarina (SEA/SC). O horizonte temporal abrange o período censitário longitudinal contínuo de <strong>outubro de 2020 a agosto de 2026</strong> (71 meses), totalizando <strong>77.867 ordens de serviço consolidadas</strong>, decompostas em <strong>350.737 registros analíticos de itens e serviços</strong>, distribuídos em <strong>7.580 veículos únicos</strong> atendidos por <strong>1.039 oficinas credenciadas</strong> em todas as mesorregiões do estado.
+        O presente estudo delimita-se à frota oficial veicular rodoviária gerida centralizadamente pela Secretaria de Estado da Administração do Governo do Estado de Santa Catarina (SEA/SC). O horizonte temporal abrange o período censitário longitudinal contínuo de <strong>outubro de 2020 a agosto de 2026</strong> (71 meses), totalizando <strong>77.867 ordens de serviço consolidadas</strong>, decompostas em <strong>350.737 registros analíticos de itens e serviços</strong>, distribuídos em <strong>7.580 veículos únicos</strong> atendidos por <strong>1.120 oficinas distintas</strong> em todas as mesorregiões do estado.
     </p>
     <p>
-        Para assegurar o rigor metodológico segundo o Método Lógico de Volpato e blindar a dissertação contra desvios de foco aplicados, estabelece-se uma fronteira conceitual estrita:
+        Para assegurar o rigor metodológico segundo a Articulação Metodológica Quadripartite (Gil, Volpato, Ferenhof & Fernandes, Wazlawick) e blindar a dissertação contra desvios de foco aplicados, estabelece-se uma fronteira conceitual estrita:
     </p>
 
     <div class="box-volpato">
@@ -622,7 +639,7 @@
             <li><strong>Modelagem Analítico-Prescritiva Ponta-a-Ponta:</strong> Concepção e avaliação de um arcabouço computacional que articula aprendizado de máquina supervisionado calibrado, detecção não supervisionada de anomalias, explicabilidade algorítmica (XAI), redes complexas e programação linear inteira mista (MILP);</li>
             <li><strong>Validação Temporal com Salvaguardas Anti-Vazamento:</strong> Teste empírico falseável de hipóteses sob protocolo sequencial (<em>walk-forward</em>) com embargo temporal estrito de 30 dias para eliminação de <em>lookahead bias</em>;</li>
             <li><strong>Explicabilidade Auditável perante Órgãos de Controle:</strong> Avaliação formal da fidelidade local e da convergência de atribuições (SHAP vs. LIME) voltada a fornecer suporte à decisão transparente para auditorias do Tribunal de Contas (TCE/SC);</li>
-            <li><strong>Otimização sob Restrições Fiscais Formais:</strong> Resolução exata de escalonamento preventivo via solver HiGHS com comprovação de ótimo global (MIP Gap = 0,0000%) sob limites orçamentários da LOA/LRF e capacidades operacionais de oficinas.</li>
+            <li><strong>Otimização sob Restrições Fiscais Formais:</strong> Resolução exata de escalonamento preventivo via solver HiGHS com verificação do gap de integralidade entre a solução inteira e a relaxação linear sob limites orçamentários da LOA/LRF e capacidades operacionais de oficinas.</li>
         </ul>
     </div>
 
@@ -704,9 +721,27 @@
         </table>
     </div>
 
-    <h2>1.4 Delineamento Epistemológico segundo o Método Lógico de Gilson Volpato</h2>
+    
+
+    <h2>1.3.3 Síntese do Escopo: o que a pesquisa atende e o que não atende</h2>
+    <p>O quadro resume, em linguagem direta, as fronteiras da pesquisa. A coluna da esquerda lista o que o trabalho se compromete a entregar e a sustentar com evidência.
+    A da direita lista o que não promete, mesmo que pareça próximo do tema.</p>
+<table class="academic" style="font-size:8.6pt; margin-top:5px;"><tr><th style="width:50%;">A pesquisa ATENDE (inclui)</th><th style="width:50%;">A pesquisa NÃO ATENDE (não inclui)</th></tr><tr><td>Avaliar, sob protocolo pré-registrado, modelos de detecção de anomalias, classificação de risco e regressão de custo.</td><td>Implantar um sistema em produção ou entregar um produto de software mantido para o órgão.</td></tr><tr><td>Medir fidelidade e estabilidade das explicações SHAP e LIME e relatar o resultado, qualquer que seja.</td><td>Garantir que a explicação convence usuários finais: não há validação com usuários nesta etapa.</td></tr><tr><td>Formular e resolver o MILP de manutenção preventiva e comparar com a prática reconstruída e com uma heurística.</td><td>Afirmar economia realizada. O resultado do MILP é contrafactual e, na instância de referência, semissintético.</td></tr><tr><td>Usar a anomalia como triagem para conferência humana.</td><td>Concluir fraude, dolo ou irregularidade de qualquer oficina, órgão ou servidor.</td></tr><tr><td>Auditar e documentar a qualidade dos dados e todos os desvios do protocolo.</td><td>Corrigir os sistemas de origem ou substituir a fiscalização contratual.</td></tr><tr><td>Entregar código, testes e método replicáveis, com dados pseudonimizados e fora do repositório público.</td><td>Publicar os dados brutos ou identificar veículos, oficinas ou pessoas.</td></tr><tr><td>Generalizar o <em>método</em> como hipótese a testar em outras frotas.</td><td>Generalizar os <em>valores</em> (custos, limiares, coeficientes) para outras frotas, estados ou municípios.</td></tr><tr><td>Estimar associações preditivas e comparar modelos.</td><td>Estabelecer causalidade entre intervenções de manutenção e custos futuros.</td></tr></table>
+    <h2>1.3.4 Limitações Declaradas da Pesquisa</h2>
+    <p>As limitações abaixo decorrem dos dados, do desenho e do estágio do trabalho. Elas são tratadas com detalhe nas ameaças à validade do Apêndice B.</p>
+    <ul>
+        <li><strong>Dados administrativos:</strong> foram gerados para operar contratos, e não para pesquisa. Hodômetros com regressão, status ambíguos e preenchimento humano exigem saneamento, e cada decisão de limpeza é um grau de liberdade documentado.</li>
+        <li><strong>Cobertura temporal:</strong> o abastecimento (jan/2019 a fev/2022) não se sobrepõe ao período de teste da manutenção (2025–2026). Por isso a integração de abastecimento em H1 não pôde ser testada como previsto no anteprojeto.</li>
+        <li><strong>Fonte única:</strong> uma frota estadual, uma administração e um sistema de gestão. A validade externa é uma hipótese, não um resultado.</li>
+        <li><strong>MILP contrafactual:</strong> custos, probabilidades e o calendário de manutenções obrigatórias da instância de referência são gerados por fórmulas com semente fixa sobre 2.000 veículos reais sorteados. A economia calculada mede o efeito da política sob essas premissas.</li>
+        <li><strong>Desfecho observacional:</strong> o desenho não permite inferência causal; um modelo pode ordenar bem o risco e ainda assim não indicar o que mudaria se a manutenção fosse antecipada.</li>
+        <li><strong>Explicabilidade sem usuários:</strong> fidelidade e estabilidade são medidas técnicas; a utilidade para o gestor e para o controle externo não foi testada com pessoas.</li>
+        <li><strong>Revisão sistemática:</strong> a classificação dos estudos foi assistida por computador e não teve segundo avaliador independente; os números da revisão são preliminares.</li>
+        <li><strong>Subamostras:</strong> a comparação com SVR-RBF usa subamostra de treino de 12.000 instâncias, por custo computacional; o efeito da subamostragem é parte do estudo de robustez.</li>
+    </ul>
+<h2>1.4 Delineamento Epistemológico segundo o Método Lógico de Gilson Volpato</h2>
     <p>
-        A concepção epistemológica e a estrutura do argumento científico desta dissertação ancoram-se estritamente no <strong>Método Lógico para Redação e Condução Científica</strong> formulado pelo Prof. Gilson Luiz Volpato (UNESP) (Volpato, 2015, 2017). Três postulados fundamentais norteiam a condução do estudo:
+        A concepção epistemológica e a estrutura do argumento científico desta dissertação ancoram-se estritamente no <strong>Método Lógico para Redação e Condução Científica</strong> formulado pelo Prof. Gilson Luiz Volpato (UNESP) (Volpato, 2015, 2017), complementado pela Metodologia de Pesquisa em Ciência da Computação de Raul Sidnei Wazlawick (2009, 2017). Três postulados fundamentais norteiam a condução do estudo:
     </p>
 
     <div class="box-volpato">
@@ -716,6 +751,42 @@
             <li><strong>Rejeição a Receitas Prontas e ao P-Hacking:</strong> Rejeita-se categoricamente o cruzamento exploratório indiscriminado de variáveis sem sustentação teórica prévia (<em>data dredging</em>). Todas as variáveis e relações funcionais foram definidas <em>a priori</em>, com imposição de barreiras metodológicas estritas (embargo temporal de 30 dias) para impedir contaminação temporal (<em>lookahead bias</em>);</li>
             <li><strong>Distinção Epistemológica entre Significância Estatística e Relevância Prática Operacional:</strong> Em bases massivas censitárias com N > 350.000, qualquer diferença ínfima alcança significância estatística (p &lt; 0,001). Volpato adverte que confundir significância com relevância é um erro grave de raciocínio. Nesta dissertação, fixa-se <em>a priori</em> o patamar de <strong>15,0% de ganho marginal relativo</strong> como régua mandatória de relevância prática para validar hipóteses de integração multimodal.</li>
         </ol>
+    </div>
+</div>
+
+<h2>1.5 Delineamento Metodológico em Ciência da Computação segundo Raul Sidnei Wazlawick</h2>
+<p>
+    A pesquisa ancorra-se adicionalmente na <strong>Metodologia de Pesquisa em Ciência da Computação</strong> de <strong>Raul Sidnei Wazlawick</strong> (2009, 2017), que especifica o arcabouço metodológico próprio da área de Computação, complementando os pilares de Gil (delineamento), Volpato (lógica dedutiva) e Ferenhof & Fernandes (fluxo operacional SSF). A metodologia de Wazlawick estrutura o estudo em seis requisitos obrigatórios para programas <i>stricto sensu</i> em Computação:
+</p>
+
+<div class="box-wazlawick">
+    <strong>Seis Requisitos Metodológicos de Wazlawick nesta Dissertação:</strong>
+    <ol style="margin-top: 6px; margin-bottom: 0;">
+        <li><strong>Projeto de Pesquisa Estruturado:</strong> Definição formal do problema de pesquisa (otimização da manutenção de frotas públicas com explicabilidade e auditabilidade), hipóteses (H1 a H4), objetivos e justificativa, todos pré-registrados antes da coleta e análise dos dados;</li>
+        <li><strong>Revisão Bibliográfica Sistemática Obrigatória:</strong> Execução de PRISMA 2020 com protocolo SIGMA, encadeamento SHA-256 de integridade, deduplicação por DOI/título, snowballing regressivo e progressivo, resultando em 245 estudos incluídos a partir de 5.320 registros identificados (cutoff 25/11/2026);</li>
+        <li><strong>Hipóteses Falseáveis e Experimentação Computacional:</strong> Quatro hipóteses científicas testadas via pipeline analítico completo — aprendizado de máquina supervisionado (H1, H2), otimização prescritiva MILP (H3), e auditoria XAI (H4) — com critérios de falseamento fixados <em>a priori</em>;</li>
+        <li><strong>Validação por Métricas Padronizadas:</strong> Emprego de métricas específicas da área — ROC-AUC, MAE, RMSE, PR-AUC, F1, MIP Gap, modularidade de Louvain (Q), coeficiente de Jaccard — com comparação contra baselines (SVR-RBF, mediana histórica, política inercial);</li>
+        <li><strong>Publicação em Veículos Qualis-CC:</strong> Direcionamento da produção científica para periódicos e eventos indexados no Qualis-CC da CAPES (periódicos A/B/C no JCR/CiteSeer; eventos internacionais A/B/C patrocinados por IEEE/ACM/IFIP/SIAM);</li>
+        <li><strong>Integridade Científica e Ética Editorial:</strong> Rejeição a plágio e autoplagio, citações entre aspas com referência bibliográfica completa, conformidade com o Guia de Uso Ético de IA da UDESC (2025) e o Protocolo SIGMA de rastreabilidade criptográfica.</li>
+    </ol>
+    </div>
+
+    <h2>1.6 Pesquisa Acadêmica e Consultoria Técnica: o que as diferencia</h2>
+    <p>O problema desta pesquisa nasceu de uma demanda real da gestão de frotas do Estado, e os dados vieram do órgão gestor. Isso exige uma pergunta honesta:
+    por que isto é pesquisa, e não uma consultoria técnica? A diferença não está na tecnologia, que pode ser a mesma, e sim no tipo de conhecimento produzido e nas garantias que o sustentam.</p>
+<table class="academic" style="font-size:8.6pt; margin-top:5px;"><tr><th style="width:17%;">Dimensão</th><th style="width:36%;">Consultoria técnica</th><th style="width:47%;">Esta pesquisa</th></tr><tr><td><strong>Objetivo</strong></td><td>Resolver o problema de um cliente: reduzir custo ou entregar uma ferramenta.</td><td>Produzir conhecimento que outros possam avaliar e reutilizar: o arranjo funciona, em que condições e com que limites?</td></tr><tr><td><strong>Pergunta</strong></td><td>Aberta e definida pelo contratante (“como economizar?”).</td><td>Refutável, com variáveis, métricas e critérios (“H1 a H4”).</td></tr><tr><td><strong>Critério de sucesso</strong></td><td>Satisfação do cliente e entrega no prazo.</td><td>Verdade verificável: o resultado é válido mesmo que decepcione o interessado.</td></tr><tr><td><strong>Resultado negativo</strong></td><td>Tende a ser reformulado ou omitido.</td><td>É relatado integralmente e conta como contribuição.</td></tr><tr><td><strong>Método</strong></td><td>Escolhido pela utilidade; pode mudar durante o trabalho.</td><td>Pré-registrado antes da execução, com hash SHA-256; desvios documentados em arquivo próprio.</td></tr><tr><td><strong>Validação</strong></td><td>Aceite do cliente; testes de funcionalidade.</td><td>Validação temporal com embargo, intervalos de confiança, testes pareados com correção de Holm e estudo de robustez com 1.000 repetições.</td></tr><tr><td><strong>Generalização</strong></td><td>Vale para o cliente.</td><td>Discute validade interna, de construto e externa, e declara o que não generaliza.</td></tr><tr><td><strong>Produto</strong></td><td>Software ou relatório entregue e mantido.</td><td>Método, evidência, código aberto e texto científico; o software é meio, não fim.</td></tr><tr><td><strong>Base teórica</strong></td><td>Opcional.</td><td>Obrigatória: revisão sistemática PRISMA 2020, método SSF e quadro metodológico explícito.</td></tr><tr><td><strong>Independência</strong></td><td>Subordinada ao contrato.</td><td>Critérios fixados pelo método. A origem institucional da demanda é declarada como possível conflito de interesse.</td></tr></table>
+    <h3>1.6.1 Evidências de robustez que sustentam o valor como conhecimento</h3>
+    <ul>
+        <li><strong>Pré-registro com hash:</strong> hipóteses, limiares e análises foram gravados antes de executar, com SHA-256 do documento. As regras de decisão estão em <code>docs/hipoteses/</code>.</li>
+        <li><strong>Critério duplo:</strong> cada hipótese é decidida pelo texto do anteprojeto e por um limiar numérico independente, o que reduz a escolha conveniente de critério.</li>
+        <li><strong>Estudo de robustez:</strong> 1.000 repetições com reamostragem e uma repetição de controle (r = 0) que precisa reproduzir os números oficiais; no arquivo de resultado, 34 de 34 verificações foram aprovadas.</li>
+        <li><strong>Correção documentada de erros:</strong> o registro de desvios lista erros encontrados e corrigidos em 15 e 16/11/2026 (por exemplo, valores patrimoniais lidos mil vezes menores e uma figura de explicabilidade com valores simulados). Registrar o erro é parte do rigor.</li>
+        <li><strong>Revisão sistemática:</strong> a literatura foi buscada e triada por protocolo (PRISMA 2020; método SSF), e não selecionada por conveniência.</li>
+        <li><strong>Código e testes:</strong> repositório público, 10 testes automatizados aprovados e scripts que geram os números dos relatórios.</li>
+    </ul>
+    <div class="box-alerta" style="margin-top:8px;">
+        <strong>Limite da distinção.</strong> Ser pesquisa não torna o resultado correto. Torna-o <em>auditável</em>: qualquer leitor pode refazer o caminho, contestar um limiar ou
+        encontrar um erro. Esse é o sentido de “robustez” usado neste documento, e não o de “certeza”.
     </div>
 </div>
 
@@ -732,46 +803,18 @@
     </div>
 
     <h2>2.2 As Quatro Hipóteses Centrais de Pesquisa (H1 a H4)</h2>
+
     <div class="box-volpato">
-        <strong>Estatuto Epistemológico das Hipóteses na Qualificação:</strong> A partir da problematização da gestão de frotas no setor público, formulam-se quatro hipóteses científicas que <strong>não se encontram 100% resolvidas ou definitivamente encerradas neste momento</strong>. O papel deste exame de qualificação é submetê-las ao teste preliminar com rigor lógico-dedutivo, identificar os impasses e comportamentos inesperados dos dados, e <strong>propor caminhos metodológicos de aprofundamento</strong> para a etapa que antecede a defesa de mestrado, sem pretensão de prescrever soluções antecipadas ou simplistas.
+        <strong>Estatuto das hipóteses na qualificação.</strong> As hipóteses são proposições refutáveis. Seus critérios de decisão foram fixados antes da execução e não mudam com os resultados.
+        Esta versão do documento adota os critérios pré-registrados; versões anteriores do texto divergiam em H2 e H4, e a correção está registrada em
+        <code>docs/hipoteses/desvios_do_protocolo.md</code>.
     </div>
-    <p>
-        Em consonância direta com o método lógico dedutivo de Volpato (2017), formulam-se quatro proposições científicas falseáveis, vinculadas a critérios formais pré-fixados de avaliação:
-    </p>
-
-    <table class="academic">
-        <tr>
-            <th style="width: 15%;">Hipótese</th>
-            <th style="width: 25%;">Enunciado Científico</th>
-            <th style="width: 30%;">Tipo Lógico de Pesquisa</th>
-            <th>Critério de Falseamento / Corte</th>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H1</strong><br>(Integração Multimodal)</td>
-            <td>A fusão preditiva de bases heterogêneas (cadastro patrimonial, ordens de serviço e abastecimento) reduz o erro de predição de custo e eleva o PR-AUC frente a modelos alimentados exclusivamente por ordens de serviço mecânicas.</td>
-            <td>Associação Empírica sem Interferência (Observacional comparativa)</td>
-            <td><strong>Ganho relativo &ge; 15,0%</strong> de redução no MAE out-of-time. Caso o ganho seja inferior a 15%, a hipótese é classificada como <em>não sustentada</em> sob o critério de relevância prática, independentemente do p-valor.</td>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H2</strong><br>(Superioridade Não Linear)</td>
-            <td>Modelos <em>ensemble</em> baseados em árvores particionadas superam regressores paramétricos lineares e algoritmos de suporte (SVR-RBF) em acurácia e viabilidade computacional sob distribuições não Gaussianas com caudas pesadas.</td>
-            <td>Associação Empírica sem Interferência (Confronto de Modelos)</td>
-            <td>Superação do SVR-RBF e da mediana histórica em MAE e RMSE, com teste pareado de Wilcoxon (p &lt; 0,05 ajustado por Holm) e tempo de treinamento viável (&lt; 60s).</td>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H3</strong><br>(Eficácia Prescritiva MILP)</td>
-            <td>A programação linear inteira mista orientada por probabilidades calibradas gera uma política contrafactual de intervenções preventivas com custo total esperado significativamente inferior à política inercial sob o mesmo orçamento mensal (Bt).</td>
-            <td>Associação com Interferência Prescritiva (Otimização Contrafactual)</td>
-            <td>Redução comprovada do custo total (To-Be &lt; As-Is), convergência com MIP Gap de 0,0000% via solver HiGHS e 100% de cumprimento das preventivas mandatórias de segurança.</td>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H4</strong><br>(Concordância e Auditabilidade XAI)</td>
-            <td>As explicações de atribuição local de características geradas por SHAP e LIME exibem convergência estrutural estrita, sustentando a intercambialidade direta dos métodos e a suficiência de métricas univariadas perante órgãos de fiscalização (TCE-SC).</td>
-            <td>Associação Empírica com Triangulação de Explicabilidade</td>
-            <td><strong>Similaridade de Jaccard no Top-5 de atributos &ge; 85,0%</strong> e correlação de postos de Spearman (&rho; &ge; 0,80). Valores abaixo desse limiar rejeitam a intercambialidade direta.</td>
-        </tr>
-    </table>
-
+    <p>Em consonância com o método lógico de Volpato (2017), cada hipótese é avaliada por <strong>dois critérios</strong>: o do anteprojeto (qualitativo) e um limiar numérico pré-registrado.
+    Atende os dois: <em>sustentada</em>. Atende um: <em>parcialmente sustentada</em>. Nenhum: <em>não sustentada</em>.</p>
+<table class="academic" style="font-size:8pt; margin-top:5px;"><tr><th style="width:9%;">Hipótese</th><th style="width:24%;">Enunciado</th><th style="width:27%;">Critério do anteprojeto</th><th style="width:17%;">Limiar pré-registrado</th><th style="width:23%;">Teste e medida</th></tr><tr><td><strong>H1</strong><br>Fusão de fontes</td><td>Integrar dados patrimoniais aos de manutenção (M+P) melhora a previsão frente aos dados de manutenção isolados (M).</td><td>M+P melhora ao menos uma métrica principal, com IC 95% que exclui zero.</td><td>Ganho relativo no MAE ≥ 15%.</td><td>Estudo de ablação; MAE e ROC-AUC com IC 95% por bootstrap.</td></tr><tr><td><strong>H2</strong><br>Ensembles</td><td>Ao menos um ensemble de árvores é competitivo frente ao SVR-RBF (regressão) e ao SVC-RBF (classificação).</td><td>Não inferioridade nas duas tarefas: margem de 5% no MAE e de −0,02 na AUC.</td><td>Sem limiar adicional.</td><td>Comparação pareada; IC 95% da diferença relativa; Wilcoxon com correção de Holm.</td></tr><tr><td><strong>H3</strong><br>MILP</td><td>A política obtida pelo MILP reduz o custo esperado frente à prática reconstruída e a uma heurística gulosa, sob as mesmas restrições.</td><td>Custo MILP menor que o da prática reconstruída e o da heurística.</td><td>Economia superior a 10% sobre a prática reconstruída.</td><td>Solução exata (HiGHS), gap de integralidade, restrições ativas; instância contrafactual.</td></tr><tr><td><strong>H4</strong><br>XAI</td><td>As explicações SHAP e LIME representam fatores locais e globais da previsão com fidelidade e estabilidade suficientes para revisão por especialistas.</td><td>F1: erro aditivo do SHAP &lt; 10<sup>−3</sup>. F2: R² local médio do LIME ≥ 0,50. E1: Jaccard do top-5 do LIME entre sementes ≥ 0,80. E2: Spearman do ranking do SHAP entre modelos ≥ 0,80.</td><td>Concordância SHAP × LIME &gt; 0,85 (Spearman e Jaccard).</td><td>Medidas F1, F2, E1, E2; concordância de ranking.</td></tr><tr><td><strong>P1</strong><br>Premissa</td><td>Os custos de manutenção não seguem distribuição normal.</td><td>Rejeição da normalidade.</td><td>KS com p &lt; 0,05 e |assimetria| &gt; 1.</td><td>Kolmogorov–Smirnov (Lilliefors); assimetria e curtose.</td></tr></table>
+    <p style="margin-top:6px;"><strong>Hipóteses exploratórias.</strong> Três hipóteses surgiram da análise e foram pré-registradas em 15/11/2026 para teste confirmatório em dados de 2026
+    ainda não recebidos: E1 (estrutura de comunidades e concentração do mercado de oficinas), E2 (aderência do detector de anomalias às glosas) e E3 (erro da proposta de LOA 2026 inferior a 10%).
+    Documento: <code>docs/hipoteses/preregistro_hipoteses_exploratorias_2026.md</code>.</p>
     <h2>2.3 Objetivo Geral</h2>
     <p>
         Desenvolver, calibrar, avaliar e documentar uma arquitetura computacional analítico-prescritiva de suporte à decisão para a gestão de frota veicular no setor público, fundamentada em dados censitários longitudinais do Estado de Santa Catarina, integrando detecção de anomalias, modelagem preditiva calibrada de risco e custo, explicabilidade algorítmica (XAI), análise de redes por teoria dos grafos e otimização inteira mista (MILP) sob restrições orçamentárias e de capacidade operacional.
@@ -782,7 +825,7 @@
         Para atingir o objetivo geral e responder à pergunta de pesquisa, estabelecem-se sete objetivos específicos:
     </p>
     <ol>
-        <li><strong>Auditoria e Saneamento Estrutural:</strong> Processar, higienizar e auditar a base censitária bruta de 350.737 itens de OS (2020 a 2026), resolvendo a inconsistência de 6.841 regressões de hodômetro via validação monotônica temporal e desambiguando as discrepâncias semânticas entre tipos de manutenção;</li>
+        <li><strong>Auditoria e Saneamento Estrutural:</strong> Processar, higienizar e auditar a base censitária bruta de 350.737 itens de OS (2020 a 2026), tratando as regressões de hodômetro (6.059 saltos negativos entre ordens consecutivas do mesmo veículo, em 2.904 veículos, pelo critério de data de entrada na oficina) via validação monotônica temporal e desambiguando as discrepâncias semânticas entre tipos de manutenção;</li>
         <li><strong>Validação Não Supervisionada de Anomalias:</strong> Avaliar a estabilidade paramétrica multissemente do algoritmo <em>Isolation Forest</em> via Índice de Similaridade de Jaccard e testar sua aderência contra dados reais de glosas e reprovações administrativas da SEA/SC;</li>
         <li><strong>Modelagem Preditiva Supervisionada de Risco e Custo:</strong> Treinar, calibrar e comparar algoritmos de Aprendizado de Máquina sob validação temporal em 5 dobras expansivas (<em>walk-forward</em>) com embargo estrito de 30 dias para predição da probabilidade de falha e estimação de despesa futura;</li>
         <li><strong>Estudo de Ablação Multimodal de Fontes:</strong> Mensurar formalmente o ganho preditivo marginal decorrente da integração dos dados de cadastro patrimonial e abastecimento frente à base exclusiva de ordens de serviço, avaliando a Hipótese H1;</li>
@@ -790,6 +833,11 @@
         <li><strong>Formulação e Otimização Prescritiva (MILP):</strong> Estruturar o modelo matemático de Programação Linear Inteira Mista bi-critério (custo direto vs risco operacional) sujeito a tetos orçamentários mensais e capacidade de rede credenciada, resolvendo-o exatamente com o solver <em>HiGHS</em>;</li>
         <li><strong>Modelagem Estrutural via Teoria dos Grafos:</strong> Mapear a rede bipartida entre veículos oficiais e oficinas credenciadas, detectando comunidades regionais via algoritmo de Louvain e identificando gargalos e co-ocorrências de falhas mecânicas.</li>
     </ol>
+
+
+    <h2>2.5 Mapa de Rastreabilidade: da Pergunta às Medidas</h2>
+    <p>O quadro liga cada objetivo específico à hipótese que ele testa, à técnica, à medida e ao capítulo ou arquivo de código. Serve de guia de leitura e de lista de verificação para a banca.</p>
+<table class="academic" style="font-size:8pt; margin-top:5px;"><tr><th style="width:20%;">Objetivo específico</th><th style="width:13%;">Hipótese</th><th style="width:22%;">Técnica</th><th style="width:26%;">Medida principal</th><th style="width:19%;">Código</th></tr><tr><td>Auditoria e saneamento</td><td>P1 (e base para todas)</td><td>Auditoria estrutural; KS/Lilliefors</td><td>Contagens, integridade, assimetria e curtose</td><td><code>01_auditoria_dados.py</code>, <code>02_preprocessamento.py</code></td></tr><tr><td>Validação de anomalias</td><td>(exploratória E2)</td><td>Isolation Forest</td><td>Jaccard entre sementes</td><td><code>05_deteccao_anomalias.py</code></td></tr><tr><td>Predição de risco e custo</td><td>H2</td><td>HistGradientBoosting, RF, ExtraTrees, árvore, LR; SVR/SVC</td><td>ROC-AUC, PR-AUC, Brier, ECE; MAE, RMSE</td><td><code>04_modelos_preditivos.py</code>, <code>04c_comparacao_svr_h2.py</code></td></tr><tr><td>Ablação de fontes</td><td>H1</td><td>Comparação M × M+P</td><td>Δ MAE e Δ ROC-AUC com IC 95%</td><td><code>04b_ablacao_h1.py</code></td></tr><tr><td>Triangulação XAI</td><td>H4</td><td>SHAP (TreeExplainer) e LIME</td><td>F1, F2, E1, E2; concordância</td><td><code>07_explicabilidade_xai.py</code>, <code>07b_fidelidade_estabilidade_xai.py</code></td></tr><tr><td>Otimização prescritiva</td><td>H3</td><td>MILP (HiGHS)</td><td>Custo esperado; gap; restrições ativas</td><td><code>08_otimizacao_milp.py</code></td></tr><tr><td>Estrutura em grafos</td><td>(exploratória E1)</td><td>Grafo bipartido; Louvain</td><td>Modularidade; HHI; estabilidade</td><td><code>06_teoria_grafos.py</code>, <code>graphdb/</code></td></tr><tr><td>Robustez e reprodutibilidade</td><td>H1 a H4</td><td>1.000 repetições; controle r = 0</td><td>Fração de repetições que sustenta; 34 verificações</td><td><code>estudo_robustez_100.py</code></td></tr></table>
 </div>
 
 <!-- CAPÍTULO 3: REFERENCIAL TEÓRICO -->
@@ -917,13 +965,13 @@
             <td>Rudin provou matematicamente os perigos de aproximações locais pós-hoc em decisões públicas críticas; Lundberg & Lee formalizaram o SHAP com garantias axiomáticas da Teoria dos Jogos.</td>
             <td>Compreendeu-se a distinção entre explicabilidade empírica estocástica (LIME) e explicabilidade axiomática exata (TreeSHAP), essencial para prestar contas ao Estado.</td>
             <td>Fundamentou o teste da Hipótese H4, estabelecendo critérios formais pré-fixados de concordância de Jaccard e fidelidade ($R^2$ local) para validar explicações.</td>
-            <td><strong>Lacuna:</strong> A literatura em XAI raramente confronta métodos em tarefas reais de auditoria financeira de despesas públicas. <em>Este trabalho revelou a falha de fidelidade do LIME ($R^2 = 0,243$) em dados de frotas públicas.</em></td>
+            <td><strong>Lacuna:</strong> A literatura em XAI raramente confronta métodos em tarefas reais de auditoria financeira de despesas públicas. <em>Este trabalho mede a fidelidade e a estabilidade de SHAP e LIME em dados reais de despesa pública.</em></td>
         </tr>
         <tr>
             <td><strong>Blondel et al. (2008)</strong><br><em>Fast Unfolding of Communities in Large Networks</em></td>
             <td>Criaram o algoritmo de Louvain para maximização gulosa da modularidade $Q$ em redes complexas de larga escala com complexidade quase linear.</td>
             <td>Aprendeu-se a transformar relações relacionais transacionais (veículo &times; oficina) em matrizes de adjacência bipartidas para revelar agrupamentos latentes não observáveis diretamente.</td>
-            <td>Permitiu mapear a rede logística catarinense em 18 comunidades regionais, quantificando a interdependência espacial entre secretarias de governo e prestadores.</td>
+            <td>Forneceu o algoritmo para mapear comunidades na rede veículo–oficina e quantificar a interdependência entre órgãos e prestadores.</td>
             <td><strong>Lacuna:</strong> Aplicação clássica centrada em redes sociais e grafos sintéticos sem integração com motores prescritivos de custos. <em>Este trabalho utiliza as comunidades de Louvain como restrição e auditoria de capacidade na alocação da frota.</em></td>
         </tr>
     </table>
@@ -933,7 +981,7 @@
         <ol style="margin-top: 4px; margin-bottom: 0;">
             <li><strong>A Lacuna da Base Empírica Censitária Governamental:</strong> A literatura internacional é dominada por dados simulados ou bases proprietárias reduzidas. Este trabalho disponibiliza uma infraestrutura testada sobre dados reais censitários de 350.737 registros de manutenção do Estado de Santa Catarina;</li>
             <li><strong>A Lacuna da Explicabilidade Auditável perante Órgãos de Fiscalização:</strong> Praticamente nenhum trabalho de pesquisa operacional na literatura vincula a saída de modelos de Machine Learning a requisitos formais de auditabilidade do Tribunal de Contas;</li>
-            <li><strong>A Lacuna da Integração Prescritiva Ponta-a-Ponta:</strong> A maioria das publicações cessa na acurácia preditiva (ROC/PR). Esta dissertação fecha o ciclo completo integrando predição calibrada com modelo MILP resolvido com gap de 0,0000% sob restrições fiscais.</li>
+            <li><strong>A Lacuna da Integração Prescritiva Ponta-a-Ponta:</strong> A maioria das publicações cessa na acurácia preditiva (ROC/PR). Esta dissertação fecha o ciclo completo integrando predição calibrada com um modelo MILP exato sob restrições fiscais.</li>
         </ol>
     </div>
 </div>
@@ -990,21 +1038,93 @@
     <div class="box-info">
         <strong>Local dos artefatos:</strong> <code>biblio_now/</code> (código-fonte), <code>scripts/buscar_artigos.py</code> (orquestração de busca), <code>credenciais_api.bin</code> (cofre de senhas), <code>artigos/resultados.csv</code> (2.552 linhas de metadados), <code>artigos/protocolo_sigma.pdf</code> (protocolo oficial), <code>artigos/acervo_pdfs.csv</code> (catálogo dos 568 PDFs com hash MD5/SHA-256).
     </div>
+
+
+    <h2>3.6 Análise Crítica: Viabilidade, Trabalhos Relacionados e Contribuições</h2>
+    <p>Esta seção avalia, com espírito crítico, se a pesquisa é possível, onde ela se encontra com a literatura, em que ela se diferencia e o que pode, de fato, acrescentar à ciência.</p>
+
+    <h3>3.6.1 Posição na literatura: o que a revisão sistemática indica</h3>
+    <p>A Pesquisa Bibliográfica Sistemática do projeto (método SSF, Ferenhof e Fernandes, 2016; relato PRISMA 2020, Page et al., 2021) identificou 5.320 registros e incluiu 245 estudos sobre analítica prescritiva, explicabilidade e governança.
+    Os números relevantes para o posicionamento são os seguintes. Eles são preliminares: a classificação foi assistida por computador e não houve segundo avaliador independente.</p>
+    <ul>
+        <li>Apenas 58 estudos (21,2%) têm contexto governamental ou público, e 40 tratam de transporte e frotas. A literatura concentra-se em saúde e finanças.</li>
+        <li>SHAP aparece em 135 estudos (49,3%) e LIME em 87 (31,8%), mas só 55 estudos (20,1%) validaram a explicação com usuários.</li>
+        <li>Foi encontrado apenas um estudo que integra explicitamente mineração de processos a um modelo decisório prescritivo.</li>
+    </ul>
+    <p>A leitura crítica é que existem muitas técnicas isoladas e poucos estudos que combinam, em um mesmo conjunto de dados públicos reais, previsão calibrada, explicação medida e otimização sob restrições, com o protocolo aberto à crítica.</p>
+
+    <h3>3.6.2 Trabalhos similares: semelhanças e diferenças</h3>
+<table class="academic" style="font-size:8pt; margin-top:5px;"><tr><th style="width:17%;">Trabalho</th><th style="width:28%;">O que faz</th><th style="width:24%;">Semelhança com esta pesquisa</th><th style="width:31%;">Diferença e limite desta pesquisa</th></tr><tr><td>Bertsimas e Kallus (2020)</td><td>Formaliza a passagem da análise preditiva à prescritiva, usando dados para decidir diretamente.</td><td>Mesma lógica de ligar o modelo de dados à decisão.</td><td>Esta pesquisa aplica a lógica a uma frota pública real, com restrições orçamentárias, mas não propõe nova teoria de prescrição.</td></tr><tr><td>Lepenioti et al. (2020)</td><td>Revisão da literatura de analítica prescritiva e seus desafios.</td><td>Fundamenta a definição de analítica prescritiva usada aqui.</td><td>É revisão; esta pesquisa é experimento empírico.</td></tr><tr><td>Liu, Ting e Zhou (2008)</td><td>Propõe o Isolation Forest para detectar anomalias por isolamento.</td><td>É o detector usado.</td><td>Não há contribuição algorítmica; a contribuição é a avaliação de estabilidade e do papel de triagem em despesas públicas.</td></tr><tr><td>Ribeiro et al. (2016); Lundberg e Lee (2017)</td><td>Propõem LIME e SHAP para explicar previsões.</td><td>São os dois explicadores comparados.</td><td>Esta pesquisa não propõe novo explicador; mede fidelidade e estabilidade deles em dados de despesa pública.</td></tr><tr><td>Arrieta et al. (2020); Rudin (2019)</td><td>Taxonomia de XAI; defesa de modelos interpretáveis em decisões de alto risco.</td><td>Fundamentam a exigência de explicação auditável e o cuidado com explicações pós-hoc.</td><td>Rudin recomenda modelos interpretáveis; esta pesquisa usa modelos opacos com explicação medida e discute esse limite.</td></tr><tr><td>Kapoor e Narayanan (2023)</td><td>Taxonomia de vazamento de dados em aprendizado de máquina e crise de reprodutibilidade.</td><td>Motiva validação temporal com embargo e o estudo de robustez.</td><td>É diagnóstico geral; aqui o protocolo é aplicado e auditado em um caso concreto.</td></tr><tr><td>Blondel et al. (2008)</td><td>Algoritmo de Louvain para detecção de comunidades.</td><td>É o algoritmo usado no grafo veículo–oficina.</td><td>Uso aplicado, sem contribuição algorítmica.</td></tr></table>
+    <p style="margin-top:6px;">Os trabalhos específicos de manutenção de frotas já resumidos no quadro da seção 3.4.1 complementam esta tabela. As referências desse quadro que a verificação automática de 18/11/2026
+    marcou como “conferir” (<code>docs/verificacao_referencias/</code>) serão confirmadas no Crossref antes da versão final.</p>
+
+    <h3>3.6.3 O que não é novo e o que pode ser</h3>
+    <div class="box-info">
+        <strong>Não é novo:</strong> Isolation Forest, ensembles de árvores, SHAP, LIME, MILP e Louvain são técnicas estabelecidas. A pesquisa não propõe algoritmo.<br>
+        <strong>Pode ser novo, com cautela:</strong> (i) a combinação dessas técnicas em um protocolo único, pré-registrado, com critério duplo, aplicado a despesa pública real de manutenção veicular;
+        (ii) a medição de fidelidade e estabilidade das explicações nesse contexto; (iii) a documentação aberta de desvios e correções; (iv) um recorte de dados raro na literatura (frota pública heterogênea, em escala estadual).
+        <br><strong>Risco de avaliação:</strong> um trabalho de aplicação pode ser lido como engenharia sem avanço teórico. A defesa contra esse risco é a formulação refutável, o relato de resultados negativos e a discussão explícita de validade.
+    </div>
+
+    <h3>3.6.4 Viabilidade da pesquisa</h3>
+<table class="academic" style="font-size:8.3pt; margin-top:5px;"><tr><th style="width:16%;">Dimensão</th><th style="width:42%;">Avaliação</th><th style="width:42%;">Risco e mitigação</th></tr><tr><td><strong>Dados</strong></td><td>Viável: acesso autorizado a uma base de 350.737 itens e 77.867 ordens, auditada e preservada em arquivo somente leitura.</td><td>Os dados de 2026 para os testes confirmatórios ainda não foram recebidos. Mitigação: hipóteses exploratórias identificadas como tal e testes confirmatórios condicionados à extração.</td></tr><tr><td><strong>Técnica</strong></td><td>Viável: pipeline completo executado de ponta a ponta; MILP resolvido em segundos (7,85 s na instância de referência).</td><td>Dependência de poucas bibliotecas críticas (SciPy, scikit-learn, SHAP). Mitigação: versões fixadas e testes.</td></tr><tr><td><strong>Estatística</strong></td><td>Viável, com cautela: o tamanho da base dá poder estatístico, mas amostras grandes tornam qualquer diferença “significativa”.</td><td>Uso de tamanho de efeito e limiares de relevância prática pré-registrados.</td></tr><tr><td><strong>Ética e legal</strong></td><td>Viável: pseudonimização com HMAC-SHA-256, anonimização de dados pessoais e dados fora do repositório público (LGPD).</td><td>Risco de reidentificação por combinação de atributos. Mitigação: minimização de campos e segredo local.</td></tr><tr><td><strong>Prazo</strong></td><td>Viável: cronograma da seção 7 com etapas e entregas até a defesa.</td><td>Resultados negativos exigem tempo de análise e escrita. Mitigação: já previstos no pré-registro.</td></tr><tr><td><strong>Científica</strong></td><td>Viável, com contribuição modesta e específica (seção 3.6.5).</td><td>Risco de ser lida como consultoria. Mitigação: seção 1.6 e relato integral dos resultados.</td></tr></table>
+    <p style="margin-top:6px;"><strong>Conclusão da análise de viabilidade.</strong> A pesquisa é viável e proporcional a uma dissertação de mestrado. Os maiores riscos não são técnicos, e sim de validade: dependência de uma única frota,
+    contrafactual simulado no MILP e ausência de validação com usuários. Eles são declarados, e não escondidos.</p>
+
+    <h3>3.6.5 Contribuições pretendidas</h3>
+    <ul>
+        <li><strong>Científica:</strong> evidência empírica, em contexto público real, sobre quando ensembles, SHAP e LIME se mostram suficientes (ou não) sob critérios fixados antes; os resultados negativos entram como contribuição.</li>
+        <li><strong>Metodológica:</strong> protocolo com critério duplo, pré-registro com hash, validação temporal com embargo, estudo de robustez com controle de reprodutibilidade e registro de desvios, replicável em outras frotas.</li>
+        <li><strong>Tecnológica:</strong> código aberto, scripts reprodutíveis, plataforma de apoio (API e testes) e o sistema Biblio-now para revisão sistemática.</li>
+        <li><strong>Para a gestão:</strong> subsídios para priorização de auditoria e de manutenção preventiva, sempre como apoio à decisão humana e com explicação auditável.</li>
+    </ul>
 </div>
 
 <!-- CAPÍTULO 4: METODOLOGIA DETALHADA -->
 <div class="page-break">
     <h1>4. METODOLOGIA DETALHADA DA PESQUISA</h1>
 
-    <h2>4.1 Delineamento Epistemológico e Enquadramento Metodológico</h2>
+    
+
+    <h2>4.0 Caracterização da Pesquisa e Fluxo Metodológico</h2>
+    <p>Antes do detalhe técnico, o quadro a seguir classifica a pesquisa nos eixos usuais do planejamento científico (Gil, 2002), na tipologia de pesquisa em Computação (Wazlawick, 2017) e na lógica de argumentação (Volpato, 2017).</p>
+<table class="academic" style="font-size:8.6pt; margin-top:5px;"><tr><th style="width:16%;">Eixo</th><th style="width:30%;">Classificação</th><th style="width:54%;">Justificativa</th></tr><tr><td>Natureza</td><td>Pesquisa aplicada.</td><td>Busca resolver um problema de gestão (manutenção de frota pública), mas com pergunta e critérios científicos.</td></tr><tr><td>Abordagem</td><td>Quantitativa.</td><td>Dados numéricos; métricas, intervalos de confiança e testes estatísticos.</td></tr><tr><td>Objetivo</td><td>Explicativa e comparativa.</td><td>Compara modelos e explicações e verifica hipóteses sobre desempenho, fidelidade e custo.</td></tr><tr><td>Procedimento</td><td>Experimento computacional com dados secundários e estudo de caso.</td><td>Não há intervenção no mundo real; os experimentos ocorrem sobre dados históricos e uma instância contrafactual.</td></tr><tr><td>Fonte de dados</td><td>Secundária, administrativa e censitária.</td><td>Registros de ordens de serviço, patrimônio e abastecimento do Poder Executivo de SC.</td></tr><tr><td>Lógica</td><td>Hipotético-dedutiva.</td><td>Hipóteses refutáveis com critério fixado antes (Volpato, 2017).</td></tr><tr><td>Tipo em Computação</td><td>Pesquisa empírica de avaliação de técnicas.</td><td>Compara técnicas sob protocolo e discute validade (Wazlawick, 2017).</td></tr><tr><td>Revisão de literatura</td><td>Sistemática (PRISMA 2020; SSF).</td><td>Protocolo, strings de busca, critérios de inclusão e rastreabilidade (Ferenhof e Fernandes, 2016).</td></tr></table>
+    <p style="margin-top:8px;"><strong>Fluxo da pesquisa.</strong> A figura resume as etapas e a ligação com a validação. As caixas amarelas marcam o que garante o rigor: validação temporal, critério duplo e robustez.</p>
+    <div class="figure-container" style="text-align:center;">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:640px; font-family:Liberation Sans, DejaVu Sans, Arial, sans-serif;">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1e3a8a"/></marker></defs>
+  <g font-size="10" text-anchor="middle" fill="#0f172a">
+    <rect x="5" y="10" width="110" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="60" y="30">Dados brutos</text><text x="60" y="44">(manutenção, patrimônio)</text>
+    <rect x="145" y="10" width="110" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="200" y="30">Auditoria e</text><text x="200" y="44">saneamento</text>
+    <rect x="285" y="10" width="110" height="46" rx="6" fill="#dcfce7" stroke="#166534"/><text x="340" y="30">Pseudonimização</text><text x="340" y="44">(HMAC, Presidio)</text>
+    <rect x="425" y="10" width="110" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="480" y="30">Painel</text><text x="480" y="44">veículo-mês</text>
+    <rect x="565" y="10" width="70" height="46" rx="6" fill="#fef3c7" stroke="#92400e"/><text x="600" y="30">Validação</text><text x="600" y="44">temporal</text>
+    <rect x="5" y="105" width="150" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="80" y="125">Anomalias</text><text x="80" y="139">(Isolation Forest)</text>
+    <rect x="175" y="105" width="150" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="250" y="125">Risco e custo</text><text x="250" y="139">(ensembles, SVR/SVC)</text>
+    <rect x="345" y="105" width="140" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="415" y="125">Explicabilidade</text><text x="415" y="139">(SHAP, LIME)</text>
+    <rect x="505" y="105" width="130" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="570" y="125">Grafos</text><text x="570" y="139">(Louvain)</text>
+    <rect x="175" y="190" width="150" height="46" rx="6" fill="#e0e7ff" stroke="#1e3a8a"/><text x="250" y="210">Otimização</text><text x="250" y="224">(MILP, HiGHS)</text>
+    <rect x="345" y="190" width="290" height="46" rx="6" fill="#fef3c7" stroke="#92400e"/><text x="490" y="210">Hipóteses H1–H4 e P1: critério duplo pré-registrado</text><text x="490" y="224">Robustez: 1.000 repetições e controle r = 0</text>
+    <rect x="5" y="190" width="150" height="46" rx="6" fill="#fce7f3" stroke="#9d174d"/><text x="80" y="210">Revisão sistemática</text><text x="80" y="224">(PRISMA 2020, SSF)</text>
+  </g>
+  <g stroke="#1e3a8a" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M115,33 H143"/><path d="M255,33 H283"/><path d="M395,33 H423"/><path d="M535,33 H563"/>
+    <path d="M480,56 V80 H80 V103"/><path d="M480,80 H250 V103"/><path d="M480,80 H415 V103"/><path d="M480,80 H570 V103"/>
+    <path d="M250,151 V188"/><path d="M325,213 H343"/>
+  </g>
+</svg>
+        <div class="figure-caption"><strong>Figura 4.0 – Fluxo metodológico da pesquisa.</strong></div>
+        <div class="figure-source">Fonte: elaborado pelo autor (2026).</div>
+    </div>
+<h2>4.1 Delineamento Epistemológico e Enquadramento Metodológico</h2>
     <p>
         O delineamento experimental da pesquisa classifica-se formalmente como um <strong>estudo quantitativo, aplicado, longitudinal e censitário</strong>, adotando o formato de estudo de caso empírico de base governamental. O fluxo técnico foi operacionalizado em estrita consonância com as fases do ciclo <strong>CRISP-DM</strong> (<em>Cross-Industry Standard Process for Data Mining</em>): Compreensão do Negócio Governamental, Compreensão dos Dados, Preparação dos Dados, Modelagem, Avaliação e Implantação.
     </p>
 
     <div class="figure-container">
         <div class="figure-caption">Figura 1 — Pipeline Metodológico CRISP-DM Integrado com Salvaguardas de Volpato</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig64_pipeline_arquitetura_integrada.png" alt="Pipeline CRISP-DM">
-        <div class="figure-source">Fonte: Elaborado pelo autor com base na arquitetura do sistema (2026).</div>
+        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/fig_pipeline_qualificacao.png" alt="Pipeline CRISP-DM">
+        <div class="figure-source">Fonte: elaborado pelo autor com base na arquitetura do sistema (2026). A versão completa da figura, com a síntese dos resultados, consta na dissertação.</div>
     </div>
 
     <h2>4.2 Base Empírica Multimodal e Conciliação Contábil da Despesa</h2>
@@ -1052,7 +1172,7 @@
         O processo de engenharia de dados enfrentou dois desafios severos de qualidade informacional:
     </p>
     <ul>
-        <li><strong>Tratamento Monotônico de Regressões de Hodômetro:</strong> Detectaram-se <strong>6.841 ocorrências de saltos negativos de hodômetro em 3.116 veículos</strong> distintos. Desenvolveu-se um algoritmo determinístico de validação monotônica temporal: quando o salto decorria de erro de digitação pontual (e.g., omissão de um dígito), aplicou-se interpolação cúbica com base na taxa histórica de utilização diária (km/dia); quando se tratava de substituição física do painel de instrumentos homologada pela SEA/SC, recalibrou-se a série temporal preservando a continuidade física do ativo;</li>
+        <li><strong>Tratamento Monotônico de Regressões de Hodômetro:</strong> Detectaram-se <strong>6.059 saltos negativos de hodômetro entre ordens consecutivas do mesmo veículo (ordenadas pela data de entrada na oficina), em 2.904 veículos</strong> distintos. Desenvolveu-se um algoritmo determinístico de validação monotônica temporal: quando o salto decorria de erro de digitação pontual (e.g., omissão de um dígito), aplicou-se interpolação cúbica com base na taxa histórica de utilização diária (km/dia); quando se tratava de substituição física do painel de instrumentos homologada pela SEA/SC, recalibrou-se a série temporal preservando a continuidade física do ativo;</li>
         <li><strong>Resolução de Ambiguidade Semântica de Tipos de Manutenção:</strong> Identificou-se que o campo superficial <code>tipo_manutencao_oficina</code> apresentava viés de sistema, classificando indevidamente manutenções corretivas severas como revisões ordinárias. A extração e normalização do código estruturado real via <code>TRIM(ds_codigo_manutencao)</code> recuperou a distribuição censitária autêntica: <strong>270.510 ordens corretivas (87,7%) contra 37.897 manutenções preventivas reais (12,3%)</strong>;</li>
         <li><strong>Estruturação do Painel Veículo-Mês:</strong> Para viabilizar a modelagem preditiva temporal, os 350.737 registros foram agregados na unidade de análise em painel longitudinal <strong>veículo-mês (i, t)</strong>, gerando <strong>42.278 instâncias veículo-mês</strong> com 25 colunas, das quais 15 são usadas como atributos (custos de peças e mão de obra, quantidade de OS corretivas e preventivas, quilometragem, idade, defasagens de 1 e 2 meses e valores patrimoniais).</li>
     </ul>
@@ -1065,7 +1185,7 @@
         <strong>Protocolo A — Validação Walk-Forward em 5 Dobras Expansivas (Estabilidade Temporal):</strong><br>
         A base histórica de 2020 a 2026 é particionada em 5 dobras cronológicas sequenciais. O conjunto de treino expande progressivamente de 15.587 OSs (Dobra 1) até 45.145 OSs (Dobra 5), sendo avaliado sobre a dobra cronológica subsequente não observada, sob <strong>embargo estrito de 30 dias</strong> entre treino e teste para expurgo de ordens abertas em oficina.<br><br>
         <strong>Protocolo B — Holdout Canônico Out-of-Time com Calibração (Seleção e Homologação):</strong><br>
-        Conjunto de Treino e Validação temporal: outubro/2020 a dezembro/2024 (46.490 instâncias). Conjunto de Teste Retido e Intocado: janeiro/2025 a agosto/2026 (4.754 instâncias). Este particionamento é utilizado para aferição final das métricas de calibração probabilística (Platt e Isotônica) e ranking XAI.
+        Conjunto de Treino e Validação temporal: outubro/2020 a dezembro/2024 (46.490 instâncias). Conjunto de Teste Retido e Intocado: janeiro/2025 a agosto/2026 (4.754 instâncias). Este particionamento é utilizado para aferição final das métricas de calibração probabilística (Brier e ECE) e do ranking XAI.
     </div>
 
     <!-- SUBSEÇÃO 4.5: PROTOCOLO SIGMA -->
@@ -1115,22 +1235,22 @@
         A arquitetura metodológica congrega algoritmos estatísticos e computacionais específicos para cada tarefa:
     </p>
 
-    <h3>4.5.1 Detecção Não Supervisionada de Anomalias (Isolation Forest)</h3>
+    <h3>4.6.1 Detecção Não Supervisionada de Anomalias (Isolation Forest)</h3>
     <p>
         O <em>Isolation Forest</em> isola instâncias anômalas no hipervolume definido por valor aprovado, valor orçado, duração do reparo em dias, hodômetro, idade do veículo e quantidade de itens. Calibrou-se a taxa de contaminação em &nu; = 0,0085 (0,85%) sobre as 77.867 ordens de serviço. Em conformidade com o rigor epistemológico, avaliou-se a estabilidade estocástica entre sementes aleatórias (s &isin; {42, 123, 999}) via Índice de Similaridade de Jaccard e submeteu-se o escore a um teste de hipótese bicaudal contra ordens reprovadas administrativamente pelos fiscais.
     </p>
 
-    <h3>4.5.2 Classificação de Risco e Calibração Probabilística</h3>
+    <h3>4.6.2 Classificação de Risco e Calibração Probabilística</h3>
     <p>
         A variável dependente binária y_{i,t+1} &isin; {0, 1} denota a ocorrência de pelo menos uma manutenção corretiva emergencial no mês subsequente t+1. Avaliaram-se: <em>HistGradientBoosting</em>, <em>Random Forest</em>, <em>Decision Tree</em>, <em>Extra Trees</em> e <em>Regressão Logística</em>. Sob prevalência da classe positiva de 78,77%, a métrica mandatória de seleção foi a Área sob a Curva de Precisão-Revogação (<strong>PR-AUC</strong>), complementada por ROC-AUC, <em>Brier Score</em> e Erro de Calibração Esperado (<strong>ECE</strong>). As curvas ROC foram confrontadas pelo teste não paramétrico de DeLong et al. (1988).
     </p>
 
-    <h3>4.5.3 Regressão Não Linear de Custos e Estudo de Ablação</h3>
+    <h3>4.6.3 Regressão Não Linear de Custos e Estudo de Ablação</h3>
     <p>
         Para estimar o gasto futuro condicional y_{i,t+1} &ge; 0, avaliaram-se modelos não lineares frente ao <em>Support Vector Regression</em> com núcleo de base radial (SVR-RBF) e à mediana histórica de classe, utilizando MAE, RMSE e R² out-of-sample. As diferenças residuais foram testadas via teste pareado de postos sinalizados de Wilcoxon com correção de Holm-Bonferroni. O estudo ablativo confrontou o espaço exclusivo de ordens mecânicas (M) com o espaço multimodal integrado (M+P).
     </p>
 
-    <h3>4.5.4 Formulação da Otimização Prescritiva (MILP)</h3>
+    <h3>4.6.4 Formulação da Otimização Prescritiva (MILP)</h3>
     <p>
         A política ótima de intervenções preventivas é formulada como um problema de Programação Linear Inteira Mista (MILP). Define-se a variável de decisão binária:
     </p>
@@ -1157,310 +1277,103 @@
         O modelo é resolvido de forma exata utilizando o solver <em>HiGHS</em>. Conduziu-se a análise de sensibilidade e relaxação linear contínua (LP), ressalvando-se que em problemas inteiros com variáveis binárias, multiplicadores duais (&lambda;_t) fornecem estimativas locais aproximadas de preços-sombra, exigindo reotimização paramétrica global.
     </p>
 
-    <h3>4.5.5 Teoria dos Grafos e Redes Complexas</h3>
+    <h3>4.6.5 Teoria dos Grafos e Redes Complexas</h3>
     <p>
         Modelou-se a rede bipartida G = (V, W, E) conectando o conjunto de veículos V ao conjunto de oficinas credenciadas W. Sobre a projeção unipartida, aplicou-se o algoritmo de Louvain para otimização de modularidade (Q), identificando <em>clusters</em> regionais de atendimento e padrões de co-ocorrência em grafos de falhas mecânicas.
     </p>
 
-    <h2>4.6 Conformidade com a LGPD e Ética de Pesquisa</h2>
-    <p>
-        Em cumprimento à Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), implementou-se um protocolo automatizado de anonimização com a biblioteca <em>Microsoft Presidio</em>: placas veiculares foram convertidas em <em>hashes</em> criptográficos irreversíveis determinísticos HMAC-SHA256 (<code>VEIC_HASH</code>); oficinas foram mascaradas (<code>FORNECEDOR_XXX</code>); e servidores públicos foram desvinculados dos registros, preservando estritamente a validade analítica sem risco à privacidade.
-    </p>
-</div>
+    
+
+    <h2>4.7 Uso Ético da Inteligência Artificial</h2>
+    <p>A inteligência artificial aparece nesta pesquisa de duas formas distintas, e cada uma tem riscos e controles próprios. Separá-las evita confundir a IA que é <em>estudada</em> com a IA que <em>ajudou a produzir</em> o trabalho.
+    A declaração segue o Guia para Uso Ético e Responsável da Inteligência Artificial Generativa da Biblioteca Universitária da UDESC (2025), formato com tabela, e a seção “Uso ético de inteligência artificial” que acompanha todos os documentos do projeto.</p>
+
+    <h3>4.7.1 A IA como objeto da pesquisa</h3>
+    <p>Os modelos de aprendizado de máquina e de otimização são o objeto estudado. Os riscos e as salvaguardas são:</p>
+<table class="academic" style="font-size:8.6pt; margin-top:5px;"><tr><th style="width:33%;">Risco</th><th style="width:67%;">Salvaguarda adotada</th></tr><tr><td><strong>Decisão automatizada sobre pessoas ou fornecedores</strong></td><td>Os modelos apoiam e não decidem. Uma anomalia indica um caso para conferência, e a decisão é de um servidor responsável. A LGPD (art. 20) assegura o direito de revisão de decisões automatizadas; o desenho preserva esse direito.</td></tr><tr><td><strong>Falsa acusação por anomalia estatística</strong></td><td>Anomalia ≠ irregularidade. O texto proíbe concluir dolo ou fraude; a imputação exige processo administrativo com contraditório.</td></tr><tr><td><strong>Explicação enganosa</strong></td><td>A explicação é medida (fidelidade e estabilidade), e não apenas exibida. Critérios fixados antes; resultado relatado qualquer que seja.</td></tr><tr><td><strong>Vieses e tratamento desigual</strong></td><td>Risco de penalizar oficinas ou órgãos pequenos por serem pouco frequentes. Mitigação: análise de concentração, estratificação por família e órgão e uso restrito à triagem.</td></tr><tr><td><strong>Privacidade</strong></td><td>Identificadores de veículos e oficinas pseudonimizados com HMAC-SHA-256; dados pessoais anonimizados com Microsoft Presidio; dados fora do repositório público (LGPD, Lei nº 13.709/2018).</td></tr><tr><td><strong>Opacidade e prestação de contas</strong></td><td>Trilha de auditoria, scripts reprodutíveis, pré-registro e documento de desvios. Alinhado ao dever de motivação dos atos da Lei nº 14.133/2021.</td></tr><tr><td><strong>Seleção de resultados</strong></td><td>Pré-registro com hash, critério duplo, estudo de robustez e relato de resultados negativos.</td></tr></table>
+    <h3>4.7.2 A IA generativa como ferramenta de desenvolvimento</h3>
+    <p>Ferramentas de IA generativa foram usadas como assistentes de programação e de redação. O quadro registra, no formato do guia da UDESC, o que foi usado, quando e para quê. O registro é gerado a partir dos
+    históricos locais das ferramentas pelo script <code>scripts/registro_uso_ia.py</code>, e os pedidos do autor (prompts), com datas e horas, ficam em <code>docs/registro_uso_ia/prompts/</code>, fora do controle de versão por conter texto livre.</p>
+<table class="academic" style="font-size:8pt; margin-top:5px;"><tr><th style="width:20%;">Ferramenta</th><th style="width:11%;">Versão</th><th style="width:19%;">Período registrado</th><th style="width:9%;">Pedidos</th><th style="width:41%;">Finalidade</th></tr><tr><td>Kiro IDE</td><td>1.4.121</td><td>2026-11-08 a 2026-12-02</td><td>196</td><td>análise e correção de erros de código; escrita e alteração de scripts de análise, busca de literatura e geração de relatórios e slides; redação de trechos de relatórios a partir dos resultados calculados</td></tr><tr><td>Google Antigravity IDE</td><td>2.1.4</td><td>2026-10-09 a 2026-11-24</td><td>69</td><td>análise e correção de erros de código</td></tr><tr><td>Kilo Code (extensão do VS Code)</td><td>7.8.27</td><td>2026-07-28 a 2026-11-28</td><td>68</td><td>correção de erros de código; revisão e análise de imagens e resultados; apoio na anonimização (Microsoft Presidio)</td></tr><tr><td>GitHub Copilot (VS Code)</td><td>extensão Copilot Chat (ver modelo)</td><td>2026-10-09 a 2026-10-10</td><td>24</td><td>análise e correção de erros de código</td></tr><tr><td>Gemini Code Assist (VS Code)</td><td>2.107.0</td><td>—</td><td>sem registro local</td><td>sugestões e correção de código no editor</td></tr><tr><td>Recursos de IA do Overleaf</td><td>serviço web</td><td>—</td><td>sem registro local</td><td>revisão da redação e adequação às normas da ABNT no LaTeX</td></tr></table>
+    <p style="margin-top:6px;"><strong>Princípios de uso.</strong></p>
+    <ul>
+        <li><strong>Supervisão humana:</strong> o autor revisou todo conteúdo sugerido. Nenhum texto, código ou número foi aceito sem leitura.</li>
+        <li><strong>Verificação por execução:</strong> código gerado só foi adotado depois de executado e conferido por testes e por verificações automáticas que comparam números entre etapas.</li>
+        <li><strong>Sem geração de evidência:</strong> as ferramentas não geraram dados, resultados, figuras, hipóteses nem critérios. Todo número vem de scripts sobre os dados; as figuras são produzidas pelos scripts.</li>
+        <li><strong>Referências conferidas:</strong> citações são verificadas por DOI no Crossref (<code>scripts/verificar_referencias.py</code>); o relatório de 18/11/2026 apontou obras a conferir, que estão sendo tratadas.</li>
+        <li><strong>Dados protegidos:</strong> as bases administrativas ficaram no computador do autor. As ferramentas operaram sobre código, registros de execução e resultados agregados; aplicam-se também as políticas de privacidade de cada fornecedor.</li>
+        <li><strong>Erros da IA e do autor são tratados do mesmo modo:</strong> durante o desenvolvimento, foram achados e corrigidos erros de código (por exemplo, valores digitados no lugar de resultados e uma figura com valores simulados). A prática de registrar cada correção em <code>docs/hipoteses/desvios_do_protocolo.md</code> vale para qualquer origem do erro.</li>
+        <li><strong>Responsabilidade:</strong> o autor assume integral responsabilidade pelo texto, pelo código, pelos dados e pelas conclusões.</li>
+    </ul>
+    <div class="box-lgpd" style="margin-top:6px;">
+        <strong>Limites e riscos reconhecidos do uso de IA generativa.</strong> Ferramentas generativas podem produzir referências inexistentes, código plausível porém incorreto e texto que pareça mais seguro do que as evidências permitem.
+        Por isso o texto científico se apoia em fontes conferidas e em resultados calculados, e não na afirmação de uma ferramenta. Gemini Code Assist e os recursos de IA do Overleaf não guardam histórico local; constam como “sem registro local”.
+    </div>
+    <h3>4.7.3 Conformidade com a LGPD</h3>
+    <p>Em cumprimento à Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), implementou-se um protocolo automatizado de anonimização com a biblioteca Microsoft Presidio: placas veiculares foram convertidas em hashes irreversíveis determinísticos
+    (HMAC-SHA-256), oficinas foram mascaradas e servidores públicos foram desvinculados dos registros, preservando a validade analítica sem risco à privacidade.</p>
+    </div>
 
 <!-- CAPÍTULO 5: LINGUAGENS E BIBLIOTECAS -->
 <div class="page-break">
     <h1>5. LINGUAGENS DE PROGRAMAÇÃO, BIBLIOTECAS E INFRAESTRUTURA</h1>
 
-    <h2>5.1 Linguagens de Programação Utilizadas</h2>
-    <p>
-        O desenvolvimento de toda a infraestrutura computacional, scripts de saneamento, pipelines estatísticos, modelos preditivos, rotinas de otimização matemática e relatórios acadêmicos ancorou-se em linguagens de programação de alto desempenho e ampla adoção científica:
-    </p>
+    <h2>5.1 Linguagens de Programação e Notação</h2>
     <ul>
-        <li><strong>Python (versões 3.14.4 / 3.15.1 / 3.11):</strong> Linguagem primária da pesquisa, responsável por 100% dos fluxos de ETL, engenharia de atributos, aprendizado de máquina, otimização MILP, análise de grafos e geração dos relatórios formais;</li>
-        <li><strong>Shell Scripting (GNU Bash 5.2):</strong> Automação dos pipelines de execução contínua, homologação em lote e orquestração de testes unitários;</li>
-        <li><strong>Structured Query Language (SQL):</strong> Consultas de agregação, filtros temporais e cruzamento censitário em bases relacionais SQLite e arquivos Parquet;</li>
-        <li><strong>LaTeX / Typst:</strong> Linguagens de composição tipográfica utilizadas na elaboração dos documentos acadêmicos do modelo PPGCAP/UDESC.</li>
+        <li><strong>Python 3.14.4:</strong> linguagem principal; todo o fluxo de dados, os modelos, a otimização, os grafos e os relatórios.</li>
+        <li><strong>Cypher:</strong> consultas ao grafo no Neo4j (<code>graphdb/queries.cypher</code>).</li>
+        <li><strong>Bash:</strong> automação da execução e do agendamento diário da busca de literatura.</li>
+        <li><strong>SQL e SQLite:</strong> consolidação de resultados em banco local, e Parquet para as bases processadas.</li>
+        <li><strong>HTML/CSS e LaTeX:</strong> composição dos relatórios (WeasyPrint) e do texto da dissertação (Overleaf).</li>
     </ul>
-
-    <h2>5.2 Quadro Geral de Bibliotecas Científicas e Tecnológicas</h2>
-    <p>
-        A Tabela 4 detalha exaustivamente as bibliotecas de software integradas ao projeto, organizadas por camada funcional e arquitetural:
-    </p>
-
-    <table class="academic">
-        <tr>
-            <th style="width: 25%;">Camada Funcional</th>
-            <th style="width: 25%;">Bibliotecas Principais</th>
-            <th>Propósito Específico no Projeto de Pesquisa</th>
-        </tr>
-        <tr>
-            <td><strong>Manipulação e Computação Numérica</strong></td>
-            <td><code>NumPy</code>, <code>Pandas</code>, <code>SciPy</code>, <code>Statsmodels</code></td>
-            <td>Álgebra linear vetorial, estruturação do painel longitudinal veículo-mês, interpolação monotônica de hodômetros e testes não paramétricos.</td>
-        </tr>
-        <tr>
-            <td><strong>Aprendizado de Máquina e Séries</strong></td>
-            <td><code>Scikit-learn</code>, <code>Prophet</code>, <code>Joblib</code></td>
-            <td>Treinamento de HistGradientBoosting, Random Forest, Isolation Forest, decomposição sazonal de demanda e serialização de modelos.</td>
-        </tr>
-        <tr>
-            <td><strong>Otimização e Pesquisa Operacional</strong></td>
-            <td><code>PuLP</code>, <code>HiGHS Solver</code>, <code>SciPy Optimize</code></td>
-            <td>Formulação da programação inteira mista MILP, resolução exata da alocação orçamentária e cálculo de relaxações contínuas LP.</td>
-        </tr>
-        <tr>
-            <td><strong>Teoria dos Grafos e Redes Complexas</strong></td>
-            <td><code>NetworkX</code>, <code>python-louvain</code></td>
-            <td>Construção de grafos bipartidos veículos-oficinas, cálculo de modularidade Q, detecção de comunidades e centralidades de intermediação.</td>
-        </tr>
-        <tr>
-            <td><strong>Inteligência Artificial Explicável (XAI)</strong></td>
-            <td><code>SHAP</code>, <code>LIME</code></td>
-            <td>Cálculo de valores de Shapley exatos para modelos em árvore (TreeExplainer) e aproximações lineares locais esparsas (LimeTabularExplainer).</td>
-        </tr>
-        <tr>
-            <td><strong>Anonimização e Conformidade LGPD</strong></td>
-            <td><code>Presidio-Analyzer</code>, <code>Presidio-Anonymizer</code>, <code>SpaCy</code>, <code>Cryptography</code></td>
-            <td>Inspeção e expurgo de entidades nomeadas (PII), mascaramento irreversível HMAC-SHA256 de placas e CNPJs de oficinas credenciadas.</td>
-        </tr>
-        <tr>
-            <td><strong>Visualização Gráfica e Relatórios</strong></td>
-            <td><code>Matplotlib</code>, <code>Seaborn</code>, <code>WeasyPrint</code>, <code>ReportLab</code>, <code>python-docx</code></td>
-            <td>Renderização das 97 figuras de alta resolução a 300 DPI, gráficos de calibração, curvas ROC/PR e compilação do relatório em PDF.</td>
-        </tr>
-        <tr>
-            <td><strong>Interfaces e Dashboards</strong></td>
-            <td><code>FastAPI</code>, <code>Uvicorn</code>, <code>Pydantic</code>, <code>PyQt6</code></td>
-            <td>Disponibilização da API REST de auditoria e desenvolvimento do protótipo de dashboard desktop de suporte à decisão governamental.</td>
-        </tr>
-        <tr>
-            <td><strong>Testes e Homologação Contínua</strong></td>
-            <td><code>Pytest</code></td>
-            <td>Suíte automatizada de testes unitários com verificação de invariantes contábeis, fechamentos de soma e ausência de drift numérico.</td>
-        </tr>
-    </table>
-
-    <h2>5.3 Homologação e Reprodutibilidade Multiplataforma Certificada</h2>
-    <p>
-        Para garantir a integridade absoluta dos resultados perante a banca examinadora, a dissertação implementou um protocolo de homologação multiplataforma cruzada, executando a suíte analítica completa em dois sistemas operacionais completamente independentes:
-    </p>
-
-    <table class="academic">
-        <tr>
-            <th>Dimensão da Homologação</th>
-            <th>Ambiente A: Linux Ubuntu (x86_64)</th>
-            <th>Ambiente B: Windows 11 Pro (Máquina N-0781)</th>
-            <th>Diferença Numérica Apurada</th>
-        </tr>
-        <tr>
-            <td><strong>Economia Prescritiva MILP (S0)</strong></td>
-            <td><strong>R$ 6.990.613,11</strong></td>
-            <td><strong>R$ 6.990.613,11</strong></td>
-            <td><strong class="badge-check">R$ 0,00 (Exato ao Centavo)</strong></td>
-        </tr>
-        <tr>
-            <td><strong>Percentual de Economia Contrafactual</strong></td>
-            <td>13,66%</td>
-            <td>13,66%</td>
-            <td><strong class="badge-check">0,0000% (Zero Drift)</strong></td>
-        </tr>
-        <tr>
-            <td><strong>MIP Gap do Solver HiGHS</strong></td>
-            <td>0,0000%</td>
-            <td>0,0000%</td>
-            <td><strong class="badge-check">0,0000%</strong></td>
-        </tr>
-        <tr>
-            <td><strong>Cumprimento de Regras Mandatórias</strong></td>
-            <td>100,00%</td>
-            <td>100,00%</td>
-            <td><strong class="badge-check">100% Aprovado</strong></td>
-        </tr>
-        <tr>
-            <td><strong>HistGradientBoosting ROC-AUC / PR-AUC</strong></td>
-            <td>0,8737 / 0,9510</td>
-            <td>0,8737 / 0,9510</td>
-            <td><strong class="badge-check">0,0000</strong></td>
-        </tr>
-        <tr>
-            <td><strong>Modularidade Louvain (Rede Oficinas)</strong></td>
-            <td>Q = 0,5646 (18 comunidades)</td>
-            <td>Q = 0,5646 (18 comunidades)</td>
-            <td><strong class="badge-check">0,0000</strong></td>
-        </tr>
-        <tr>
-            <td><strong>Concordância XAI Top-5 Jaccard / &rho;</strong></td>
-            <td>45,48% / 0,2869</td>
-            <td>45,48% / 0,2869</td>
-            <td><strong class="badge-check">0,0000</strong></td>
-        </tr>
-        <tr>
-            <td><strong>Checkpoints Críticos de Auditoria</strong></td>
-            <td><strong>20 de 20 Aprovados (100%)</strong></td>
-            <td><strong>20 de 20 Aprovados (100%)</strong></td>
-            <td><strong class="badge-check">100% Reprodutível</strong></td>
-        </tr>
-    </table>
-</div>
+    <h2>5.2 Bibliotecas e Tecnologias, por Camada</h2>
+    <p>As versões abaixo são as do ambiente virtual do projeto na data desta atualização (02/12/2026), lidas dos metadados dos pacotes instalados. Constam apenas tecnologias efetivamente importadas ou invocadas pelo código.</p>
+<table class="academic" style="font-size:8pt; margin-top:5px;"><tr><th style="width:17%;">Camada</th><th style="width:38%;">Bibliotecas e versões</th><th style="width:45%;">Papel na pesquisa</th></tr><tr><td><strong>Cálculo numérico e dados</strong></td><td>NumPy 2.4.6; pandas 3.0.6; SciPy 1.18.1; statsmodels 0.15.0; PyArrow 26.0.0</td><td>Painel veículo-mês, estatística (testes de normalidade, Wilcoxon, Mann–Whitney, Spearman), séries (ADF, KPSS, Ljung–Box) e leitura de Parquet.</td></tr><tr><td><strong>Aprendizado de máquina</strong></td><td>scikit-learn 1.9.1; joblib 1.6.0</td><td>Isolation Forest, HistGradientBoosting, Random Forest, Extra Trees, árvore de decisão, regressão logística, SVR e SVC; calibração e métricas.</td></tr><tr><td><strong>Séries temporais</strong></td><td>Prophet 1.5.0</td><td>Tendência, sazonalidade e feriados; projeção do gasto com bandas de incerteza.</td></tr><tr><td><strong>Otimização</strong></td><td>SciPy 1.18.1 (<code>scipy.optimize.milp</code> e <code>linprog</code>, com o solucionador HiGHS)</td><td>Programação linear inteira mista, relaxação linear, gap de integralidade e preços-sombra. Não se usa PuLP nos scripts da pesquisa.</td></tr><tr><td><strong>Grafos</strong></td><td>NetworkX 3.7 (<code>louvain_communities</code>, <code>modularity</code>); driver Neo4j 5.28.8; Neo4j 5.26 Community (Docker Compose, somente em 127.0.0.1)</td><td>Grafo bipartido veículo–oficina, projeção entre oficinas, comunidades e consultas Cypher.</td></tr><tr><td><strong>Explicabilidade (XAI)</strong></td><td>SHAP 0.53.0; LIME 0.2.0.1</td><td>Atribuições exatas para modelos de árvore (TreeExplainer) e aproximações lineares locais.</td></tr><tr><td><strong>Privacidade e segurança</strong></td><td>Presidio Analyzer e Anonymizer 2.2.364; spaCy 3.8.16; cryptography 48.0.1; módulos <code>hmac</code> e <code>hashlib</code> da biblioteca-padrão</td><td>Detecção e anonimização de dados pessoais, pseudonimização HMAC-SHA-256 e criptografia AES-GCM.</td></tr><tr><td><strong>Visualização e relatórios</strong></td><td>Matplotlib 3.11.2; seaborn 0.13.2; WeasyPrint 70.0; python-docx 1.2.0; python-pptx 1.0.2; openpyxl 3.1.5</td><td>Figuras, relatórios em PDF, documentos Word, apresentações e planilhas, todos gerados por script a partir dos resultados.</td></tr><tr><td><strong>Plataforma e interface</strong></td><td>FastAPI 0.143.0; Pydantic 2.14.1; Uvicorn 0.54.0; PySide6 6.12.0</td><td>API de apoio e protótipo de interface. São meio para demonstrar o método, e não produto (seção 1.3.2).</td></tr><tr><td><strong>Revisão sistemática</strong></td><td>requests 2.34.2; PyMuPDF 2.1</td><td>Sistema Biblio-now: busca em APIs abertas, deduplicação, triagem e extração de texto de PDFs.</td></tr><tr><td><strong>Testes</strong></td><td>pytest 9.1.1</td><td>10 testes automatizados (plataforma e carga do grafo).</td></tr><tr><td><strong>Infraestrutura e edição</strong></td><td>Git; Docker Compose; LibreOffice (conversão de documentos); LaTeX e Overleaf (texto da dissertação); GNU Bash</td><td>Controle de versão, serviço local do Neo4j, conversões e automação de execução.</td></tr></table>
+    <h2>5.3 Reprodutibilidade do Ambiente</h2>
+    <ul>
+        <li><strong>Ambiente fixado:</strong> dependências em <code>requirements.txt</code>; versões desta seção registradas na data da compilação.</li>
+        <li><strong>Determinismo:</strong> sementes fixas (42 como referência) e repetição de controle (r = 0) que precisa reproduzir os números oficiais; no arquivo de resultado do estudo de robustez, 34 de 34 verificações foram aprovadas.</li>
+        <li><strong>Integridade:</strong> SHA-256 do arquivo de dados bruto (somente leitura) e dos documentos de pré-registro.</li>
+        <li><strong>Testes automatizados:</strong> 10 testes aprovados em 02/12/2026 (plataforma e carga do grafo).</li>
+        <li><strong>Homologação entre sistemas operacionais:</strong> uma comparação Linux × Windows foi feita em versão anterior dos scripts, com números anteriores às correções de 16/11/2026. Ela será repetida na versão congelada da dissertação, e seus valores antigos não são reproduzidos aqui.</li>
+    </ul>
+    </div>
 
 <!-- CAPÍTULO 6: RESULTADOS PRELIMINARES -->
 <div class="page-break">
-    <h1>6. RESULTADOS PRELIMINARES E VIABILIDADE DA PESQUISA</h1>
-
-    <div class="box-volpato">
-        <strong>Nota de Posicionamento para o Exame de Qualificação:</strong> Conforme delimitado nos objetivos, os dados e experimentos aqui expostos constituem a comprovação de maturidade do percurso investigativo: atestam que a base empírica foi devidamente saneada, os pipelines convergem com estabilidade e as hipóteses passaram pelo crivo empírico preliminar. A ênfase desta seção recai sobre a compreensão dos mecanismos causais e comportamentos algorítmicos (os "porquês"), sem pretensão de apresentar conclusões fechadas ou modelos definitivos, abrindo caminho para o aprofundamento rumo à defesa de mestrado.
-    </div>
-
-    <h2>6.1 Auditoria Estrutural e Estabilidade do Isolation Forest</h2>
-    <p>
-        O algoritmo <em>Isolation Forest</em> com contaminação &nu; = 0,0085 isolou <strong>662 ordens de serviço anômalas</strong> no universo de 77.867 OSs, concentrando R$ 17,10 milhões em orçamentos orçados pelas oficinas.
-    </p>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 2 — Estabilidade Estocástica Paramétrica do Isolation Forest por Jaccard</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig05_iforest_estabilidade_jaccard.png" alt="Estabilidade Isolation Forest">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
-    </div>
-
-    <p>
-        A Tabela 6 mostra a estabilidade entre sementes (Jaccard médio de 0,79 a 0,84 conforme a contaminação). Já a comparação com a fiscalização não confirmou a validade externa: as OS com glosa têm escores <em>menos</em> atípicos que as demais (teste t de Welch, t = 26,08; Mann-Whitney unilateral p = 1,00). <em>Por que essa discrepância ocorre?</em> A análise qualitativa revelou que anomalias identificadas pelo <em>Isolation Forest</em> representam distanciamento estocástico multivariado (como intervenções mecânicas atípicas ou simultaneidade incomum de peças trocadas), enquanto as glosas da fiscalização decorrem de desconformidades formais e burocráticas (glosas de itens não cobertos contratualmente ou inconformidades de preço unitário). Dessa forma, o detector estocástico atua como triagem de comportamentos atípicos e não como preditor de punições administrativas; esse fenômeno deu origem à hipótese exploratória E2.
-    </p>
-
-    <table class="academic">
-        <tr>
-            <th>Taxa de Contaminação (&nu;)</th>
-            <th>Anomalias Isoladas</th>
-            <th>Similaridade Jaccard Média (J)</th>
-            <th>Sementes</th>
-            <th>Estável entre sementes (J ≥ 0,80)</th>
-        </tr>
-        <tr><td style='text-align:center'>0,50%</td><td style='text-align:center'>390 OS</td><td style='text-align:center'>0,7883</td><td style='text-align:center'>42, 123, 999</td><td style='text-align:center'>não</td></tr><tr><td style='text-align:center'>0,85%</td><td style='text-align:center'>662 OS</td><td style='text-align:center'>0,8055</td><td style='text-align:center'>42, 123, 999</td><td style='text-align:center'>sim</td></tr><tr><td style='text-align:center'>1,00%</td><td style='text-align:center'>779 OS</td><td style='text-align:center'>0,8239</td><td style='text-align:center'>42, 123, 999</td><td style='text-align:center'>sim</td></tr><tr><td style='text-align:center'>2,00%</td><td style='text-align:center'>1.558 OS</td><td style='text-align:center'>0,8323</td><td style='text-align:center'>42, 123, 999</td><td style='text-align:center'>sim</td></tr><tr><td style='text-align:center'>5,00%</td><td style='text-align:center'>3.894 OS</td><td style='text-align:center'>0,8393</td><td style='text-align:center'>42, 123, 999</td><td style='text-align:center'>sim</td></tr></table>
-
-    <h2>6.2 Desempenho Preditivo de Risco e Regressão de Custos (Hipótese H2)</h2>
-    <p>
-        No conjunto de teste independente out-of-time (2025–2026), o modelo <strong>HistGradientBoosting</strong> apresentou o melhor desempenho na tarefa de classificação de risco operacional, alcançando <strong>PR-AUC = 0,9510</strong>, <strong>ROC-AUC = 0,8737</strong> [IC 95%: 0,8617; 0,8878] e F1-Score = 0,9113, superando a Regressão Logística no teste de DeLong (Z = 16,39; p &lt; 10^-50). Esse resultado decorre da capacidade natural das árvores com boosting em capturar não linearidades e interações complexas entre frequência de falhas, tipo de combustível e idade veicular sem necessidade de transformações prévias de variáveis.
-    </p>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 3 — Curvas ROC dos Classificadores de Risco de Manutenção Corretiva</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig08_classificacao_roc_curves.png" alt="Curvas ROC">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
-    </div>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 4 — Diagrama de Calibração de Probabilidades Pré e Pós-Ajuste Isotônico</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig09_calibracao_probabilidades.png" alt="Calibração de Probabilidades">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
-    </div>
-
-    <p>
-        Na tarefa de regressão de custos de manutenção (R$/mês), o SVR-RBF obteve o menor erro absoluto: MAE médio de R$ 2.032,76 em 5 sementes (subamostra de treino de 12.000 instâncias; 4.754 no teste), contra R$ 2.253,97 do HistGradientBoosting. A diferença relativa do HistGradientBoosting foi de +8,65% (IC 95%: 6,83% a 10,52%), acima da margem de não inferioridade de +5% definida antes da execução. Na classificação, o HistGradientBoosting superou o SVC-RBF em ROC-AUC (+0,0463; IC 95%: 0,0342 a 0,0595). Como nenhum ensemble foi competitivo nas duas tarefas, <strong>a Hipótese H2 não foi sustentada</strong> (Tabela da Seção 6A.0).
-    </p>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 5 — Comparativo de Erro (MAE e RMSE) entre Modelos Regressores Não Lineares</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig10_comparativo_mae_rmse_modelos.png" alt="Regressão Não Linear de Custos">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
-    </div>
-
-    <h2>6.3 Estudo de Ablação Multimodal e Hipótese H1 (parcialmente sustentada)</h2>
-    <p>
-        O estudo ablativo confrontou modelos treinados apenas com ordens de serviço (M) contra modelos integrados a dados cadastrais e patrimoniais (M+P).
-    </p>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 6 — Estudo de Ablação Multimodal (Espaço Exclusivo M vs Integrado M+P)</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig12_ablativo_fontes_m_vs_mp.png" alt="Estudo Ablativo M vs MP">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
-    </div>
+    <h1>6. RESULTADOS PRELIMINARES SELECIONADOS E RESULTADOS RESERVADOS</h1>
 
     <div class="box-alerta">
-        <strong>Resultado Epistemológico Fundamental perante o Método de Volpato:</strong><br>
-        A inclusão dos atributos patrimoniais reduziu o MAE em R$ 13,97 por veículo-mês, ganho relativo de <strong>0,62% [IC 95%: -0,26% a 1,52%]</strong>, intervalo que inclui zero, e elevou a ROC-AUC em <strong>+0,0095 [IC 95%: 0,0045 a 0,0146]</strong>. Pelo texto do anteprojeto (melhora de ao menos uma métrica principal), H1 é atendida; pelo limiar pré-registrado de <strong>15% no MAE</strong>, não. A Hipótese H1 é classificada como <strong>PARCIALMENTE SUSTENTADA</strong>. <em>Por que isso ocorre?</em> A análise substantiva indica que atributos patrimoniais estáticos (como ano de fabricação e secretaria de lotação) carregam redundância informacional quando confrontados com o histórico dinâmico e transacional das ordens de serviço (frequência recente de quebras e tipo de desgaste), indicando que o custo operacional de integração contínua das bases cadastrais precisa ser balanceado frente ao ganho marginal preditivo.
+        <strong>Como ler esta seção.</strong> Os resultados abaixo foram escolhidos para mostrar que a base é sólida, que o método funciona e que os resultados são reproduzíveis. Eles <em>não</em> decidem nenhuma hipótese.
+        As decisões sobre H1 a H4 seguem critérios fixados antes da execução e serão apresentadas por inteiro na dissertação, inclusive as que não confirmarem a expectativa. A lista do que fica reservado está na seção 6.5.
     </div>
 
-    <h2>6.4 Otimização Prescritiva MILP e Economia Contrafactual (Hipótese H3)</h2>
-    <p>
-        No Cenário de Referência S0 (horizonte de 36 períodos, 2.000 veículos monitorados, totalizando 72.000 variáveis binárias e 6.072 restrições lineares), o solver <em>HiGHS</em> convergiu em 8,92 segundos com <strong>MIP Gap certificado de 0,0000%</strong>. O custo To-Be otimizado atingiu R$ 44.190.120,51 frente à base inercial As-Is de R$ 51.180.733,62, gerando uma <strong>economia contrafactual líquida simulada de R$ 6.990.613,11 (13,66%)</strong> com 100% de atendimento das manutenções mandatórias de segurança viária.
-    </p>
+    <h2>6.1 Caracterização e Auditoria da Base</h2>
+<table class="academic" style="font-size:8.4pt; margin-top:5px;"><tr><th style="width:44%;">Indicador</th><th style="width:34%;">Valor</th><th style="width:22%;">Fonte</th></tr><tr><td>Itens de manutenção (registros lógicos)</td><td>350.737</td><td>Auditoria de dados brutos</td></tr><tr><td>Ordens de serviço únicas</td><td>77.867</td><td>Auditoria de dados brutos</td></tr><tr><td>Veículos únicos; famílias; modelos</td><td>7.580; 16; 588</td><td>Auditoria de dados brutos</td></tr><tr><td>Oficinas distintas; órgãos clientes</td><td>1.120; 35</td><td>Auditoria de dados brutos</td></tr><tr><td>Entrada de veículos na oficina</td><td>13/10/2020 a 13/08/2026 (71 meses)</td><td>Auditoria de dados brutos</td></tr><tr><td>Valor orçado pelas oficinas</td><td>R$ 198.806.964,49</td><td>Auditoria de dados brutos</td></tr><tr><td>Valor aprovado (peças + mão de obra)</td><td>R$ 138.759.653,82</td><td>Auditoria de dados brutos</td></tr><tr><td>Diferença orçado − aprovado (glosas e correções)</td><td>R$ 60.047.310,67 (30,2% do orçado)</td><td>Auditoria de dados brutos</td></tr><tr><td>Aprovações registradas antes da entrada na oficina</td><td>5.946 ocorrências</td><td>Auditoria de dados brutos</td></tr><tr><td>Regressões de hodômetro entre ordens consecutivas do mesmo veículo</td><td>6.059 saltos negativos em 2.904 veículos (8,6% de 70.183 pares)</td><td>Medição independente, por data de entrada na oficina (02/12/2026)</td></tr></table>
+    <p style="margin-top:6px;">A auditoria mostra uma base censitária, e não uma amostra, mas com defeitos típicos de dados administrativos. A contagem de regressões de hodômetro depende do critério de ordenação (data de entrada, de transação ou de aprovação);
+    por isso a definição usada é explicitada, e a rotina de saneamento do pipeline será a referência na dissertação.</p>
 
-    <div class="figure-container">
-        <div class="figure-caption">Figura 7 — Análise de Sensibilidade Orçamentária e Fronteira de Eficiência do Modelo MILP</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig14_otimizacao_sensibilidade_orcamento.png" alt="Sensibilidade Orçamentária MILP">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
+    <h2>6.2 Premissa P1: a Não Normalidade dos Custos</h2>
+    <p>O teste de Kolmogorov–Smirnov com correção de Lilliefors rejeitou a normalidade dos custos (KS = 0,2905; p &lt; 10<sup>−15</sup>), com assimetria de 9,83 e curtose de 228,75. O critério pré-registrado (p &lt; 0,05 e |assimetria| &gt; 1)
+    foi atendido, e a premissa P1 está sustentada. Consequência metodológica: usar mediana, testes baseados em postos, correlações de Spearman e Kendall e regressão quantílica, e não métodos que supõem normalidade.</p>
+
+    <h2>6.3 Estabilidade do Detector de Anomalias</h2>
+    <p>O Isolation Forest foi executado com três sementes (42, 123 e 999) em cinco taxas de contaminação. Mediu-se a similaridade de Jaccard entre os conjuntos de ordens sinalizadas. O limiar de estabilidade é J ≥ 0,80.</p>
+<table class="academic" style="font-size:8.6pt; margin-top:5px;"><tr><th style="width:25%;">Contaminação (ν)</th><th style="width:25%;">Ordens sinalizadas</th><th style="width:25%;">Jaccard médio</th><th style="width:25%;">Estável (J ≥ 0,80)</th></tr><tr><td>0,50%</td><td>390</td><td>0,7883</td><td>não</td></tr><tr><td>0,85%</td><td>662</td><td>0,8055</td><td>sim</td></tr><tr><td>1,00%</td><td>779</td><td>0,8239</td><td>sim</td></tr><tr><td>2,00%</td><td>1.558</td><td>0,8323</td><td>sim</td></tr><tr><td>5,00%</td><td>3.894</td><td>0,8393</td><td>sim</td></tr></table>
+    <p style="margin-top:6px;">Com ν = 0,85%, o detector sinaliza 662 das 77.867 ordens (0,85%), que concentram R$ 17,10 milhões orçados e R$ 16,58 milhões aprovados. O detector é usado como <strong>triagem</strong>. A aderência desse sinal às glosas da fiscalização é a hipótese exploratória E2 e fica reservada.</p>
+
+    <h2>6.4 Reprodutibilidade e Desempenho Discriminativo de Referência</h2>
+    <p>O estudo de robustez repete os experimentos 1.000 vezes com reamostragem. Sua repetição de controle (r = 0), com a configuração oficial, reproduziu as 34 verificações contra as etapas originais (34 aprovadas).
+    Como ilustração do comportamento dos modelos, o classificador de maior desempenho (HistGradientBoosting) obteve ROC-AUC de 0,8737 na repetição de controle e média de 0,8664 (desvio-padrão 0,0029) nas 1.000 repetições. Esse resultado descreve a capacidade de ordenar o risco; ele não decide por si só nenhuma hipótese.</p>
+
+    <h2>6.5 Resultados Reservados à Dissertação</h2>
+    <p>O quadro lista o que não é apresentado nesta qualificação e por quê. A decisão de cada item segue o critério já registrado na seção 2.2, e a dissertação relatará o resultado completo, seja ele favorável ou não.</p>
+<table class="academic" style="font-size:8.4pt; margin-top:5px;"><tr><th style="width:28%;">Item reservado</th><th style="width:38%;">O que será decidido</th><th style="width:34%;">Motivo da reserva nesta etapa</th></tr><tr><td>H1: fusão de fontes</td><td>Se M+P melhora a previsão frente a M, pelos dois critérios.</td><td>Depende da conclusão do estudo de robustez e do tratamento do abastecimento.</td></tr><tr><td>H2: ensembles × SVR/SVC</td><td>Se algum ensemble é não inferior nas duas tarefas.</td><td>Exige a conclusão das comparações pareadas sobre toda a base, e não apenas sobre a subamostra de 12.000.</td></tr><tr><td>H3: MILP × prática reconstruída</td><td>Se a política MILP reduz o custo esperado em mais de 10% e supera a heurística.</td><td>A instância é contrafactual; a sensibilidade a custos e probabilidades precisa ser concluída antes de qualquer afirmação.</td></tr><tr><td>H4: fidelidade e estabilidade de SHAP e LIME</td><td>Se as quatro medidas F1, F2, E1 e E2 atingem os limiares e se a concordância supera 0,85.</td><td>Resultado central da contribuição sobre XAI; será apresentado com os intervalos completos.</td></tr><tr><td>Hipóteses exploratórias E1, E2 e E3</td><td>Estrutura de comunidades das oficinas, aderência do detector às glosas e erro da proposta de LOA 2026.</td><td>Dependem de dados de 2026 ainda não recebidos; serão testes confirmatórios.</td></tr><tr><td>Experimento LOA/PCA 2026 e grafo em Neo4j</td><td>Confronto entre proposta, execução e estrutura de rede.</td><td>Resultados em fase de consolidação.</td></tr></table>
+    <div class="box-info" style="margin-top:8px;">
+        <strong>Compromisso de relato.</strong> Reservar resultados não significa selecionar. O pré-registro, o documento de desvios e o código estão disponíveis à banca, e a dissertação apresentará todas as hipóteses, incluindo as que não se confirmarem.
+        Nesta etapa, o autor declara que nem todas as hipóteses foram confirmadas pelos critérios pré-registrados, e a seção “Uso ético de inteligência artificial” deste documento traz a menção explícita aos resultados negativos.
     </div>
-
-    <h2>6.5 Triangulação XAI e Redes Complexas (Hipótese H4)</h2>
-    <p>
-        A auditoria de explicabilidade confrontou SHAP e LIME nas 25 instâncias de maior risco: <strong>Jaccard Top-5 de 45,48%</strong> e Spearman de &rho; = 0,2869, abaixo do limiar de 0,85. As medidas de fidelidade e estabilidade mostram que o SHAP é exato (preserva aditividade) e estável entre modelos re-treinados (0,979), enquanto o LIME, embora estável entre sementes (1,000), exibiu baixa fidelidade local (R² local de 0,243 frente ao mínimo esperado de 0,50). <strong>A Hipótese H4 não foi sustentada</strong>. <em>Por que essa divergência acontece?</em> O LIME baseia-se em amostragem por perturbação no entorno da instância, o que se degrada rapidamente em bases tabulares de alta dimensionalidade e forte correlação entre variáveis (como hodômetro, valor de peças e mão de obra), gerando amostras sintéticas fora da distribuição real dos dados. Por outro lado, o TreeSHAP explora a estrutura exata das árvores treinadas. Esse diagnóstico é crucial para a governança pública, alertando que relatórios de explicabilidade para órgãos de controle devem priorizar métodos com garantias axiomáticas comprovadas.
-    </p>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 8 — Comparativo de Importância de Atributos: SHAP vs LIME</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig13_importancia_atributos_xai.png" alt="XAI SHAP vs LIME">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
     </div>
-
-    <div class="figure-container">
-        <div class="figure-caption">Figura 9 — Rede Bipartida Veículos-Oficinas e 18 Comunidades Regionais de Louvain</div>
-        <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig94_grafo_bipartido_veiculos_oficinas.png" alt="Rede Bipartida Louvain">
-        <div class="figure-source">Fonte: Dados empíricos da frota pública de Santa Catarina processados pelo autor (2026).</div>
-    </div>
-    <p>
-        A modelagem de redes complexas articulou 7.291 veículos e 1.039 oficinas credenciadas, isolando <strong>18 comunidades regionais com modularidade Louvain Q = 0,5646</strong>, identificando pólos de alta concentração e permitindo a fiscalização direcionada por mesorregião.
-    </p>
-
-    <h2>6.6 Síntese do Status das Hipóteses e Proposição de Caminhos Investigativos em Aberto</h2>
-    <p>
-        Em consonância com a natureza de um exame de qualificação de mestrado, <strong>as hipóteses não estão 100% resolvidas de forma acabada</strong>. Os resultados parciais revelaram impasses empíricos e comportamentos não triviais dos dados reais, a partir dos quais se delimitam <strong>caminhos metodológicos abertos</strong> a serem trilhados até a defesa da dissertação:
-    </p>
-
-    <table class="academic">
-        <tr>
-            <th style="width: 15%;">Hipótese</th>
-            <th style="width: 25%;">Problema Identificado nos Testes Preliminares</th>
-            <th style="width: 20%;">Status Atual na Qualificação</th>
-            <th style="width: 40%;">Caminhos Investigativos em Aberto (Sem Soluções Antecipadas)</th>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H1</strong><br>(Integração Multimodal)</td>
-            <td>A fusão com cadastro patrimonial reduziu o MAE em apenas 0,62% (R$ 13,97), muito abaixo do limiar pré-fixado de 15%, embora tenha elevado ligeiramente a ROC-AUC (+0,0095).</td>
-            <td><strong>Parcialmente Sustentada</strong> (Efeito real, mas relevância prática marginal)</td>
-            <td><strong>Caminhos Propostos:</strong><br>
-            • Investigar se a perda de sinal ocorre pela agregação estática ou se transformações dinâmicas de atributos (ex.: desvios do veículo em relação à média do lote ou tempo desde a última baixa patrimonial) restauram a informatividade;<br>
-            • Avaliar arquiteturas de fusão tardia (<em>late fusion</em> ou <em>stacking</em> ponderado) em vez de simples concatenação tabular precoce (<em>early fusion</em>);<br>
-            • Conduzir análise de sensibilidade de custo-benefício computacional para justificar se a coleta contínua da base patrimonial se sustenta.</td>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H2</strong><br>(Superioridade Não Linear)</td>
-            <td>O HistGradientBoosting liderou a classificação de risco, mas na regressão contínua de custos o SVR-RBF obteve erro 8,65% menor, não satisfazendo a superioridade simultânea nas duas tarefas.</td>
-            <td><strong>Não Sustentada</strong> (Sob os critérios pré-registrados)</td>
-            <td><strong>Caminhos Propostos:</strong><br>
-            • Investigar por que árvores sofrem degradação na cauda longa financeira dos dados públicos (perdas assimétricas, como perda Huber ou regressão quantílica nas árvores de gradiente);<br>
-            • Avaliar arquiteturas híbridas de dois estágios (classificação prévia de probabilidade de sinistro seguida de regressores especialistas por faixa de severidade);<br>
-            • Explorar transformações não paramétricas do alvo (ex.: Yeo-Johnson ou log-aditiva com correção de viés de retransformação).</td>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H3</strong><br>(Eficácia Prescritiva MILP)</td>
-            <td>A política MILP com solver HiGHS gerou 13,66% de redução teórica na instância semissintética de 2.000 veículos, porém uma heurística gulosa trivial aproximou o mesmo custo em cenário determinístico.</td>
-            <td><strong>Sustentada na Instância Piloto</strong> (Aberto para escala censitária real)</td>
-            <td><strong>Caminhos Propostos:</strong><br>
-            • Escalar a formulação MILP da subamostra piloto para o censo de 7.580 veículos e testar os limites de memória e tempo computacional do solver HiGHS;<br>
-            • Introduzir incerteza estocástica nos custos (MILP estocástica robusta com cenários de choque de preços e indisponibilidade de peças);<br>
-            • Confrontar o modelo exato contra heurísticas de metaheurística populacional (algoritmos genéticos e busca tabu) sob horizontes deslizantes de replanejamento.</td>
-        </tr>
-        <tr>
-            <td><strong>Hipótese H4</strong><br>(Concordância e Auditabilidade XAI)</td>
-            <td>O LIME apresentou fidelidade local insatisfatória (R² = 0,243) e concordância modesta de Jaccard no Top-5 (45,48%) em relação ao SHAP, inviabilizando a intercambialidade direta.</td>
-            <td><strong>Não Sustentada</strong> (Intercambialidade rejeitada)</td>
-            <td><strong>Caminhos Propostos:</strong><br>
-            • Aprofundar o estudo analítico de perturbação: verificar se amostradores com preservação de estrutura de covariância melhoram a estabilidade do LIME em dados tabulares;<br>
-            • Testar métricas emergentes de explicabilidade com garantias de convergência formal (como Integrated Gradients e KernelSHAP calibrado);<br>
-            • Desenvolver um protocolo formal de auditoria para o setor público que estabeleça diretrizes de rejeição de métodos de explicação instáveis.</td>
-        </tr>
-    </table>
-</div>
 
 <!-- CAPÍTULO 7: CRONOGRAMA REALISTA -->
 <div class="page-break">
@@ -1620,22 +1533,25 @@
 <!-- CAPÍTULO 8: CONSIDERAÇÕES FINAIS -->
 <div class="page-break">
     <h1>8. CONSIDERAÇÕES FINAIS DA QUALIFICAÇÃO</h1>
-    <p>
-        O presente Relatório de Qualificação de Pesquisa demonstra de maneira inequívoca a maturidade conceitual, o rigor metodológico e a factibilidade computacional da dissertação de mestrado desenvolvida no âmbito do Programa de Pós-Graduação em Computação Aplicada (PPGCAP/UDESC).
-    </p>
-    <p>
-        Diferente da defesa final de mestrado — na qual se exige a entrega congelada de todos os produtos —, o objetivo precípuo deste exame perante a ilustre Banca Examinadora é assegurar que:
-    </p>
-    <ul>
-        <li><strong>A base empírica é sólida e autêntica:</strong> Não se trata de uma pesquisa baseada em dados simulados ou brinquedos estatísticos (<em>toy datasets</em>), mas de um censo administrativo integral de 350.737 registros de ordens de serviço do Poder Executivo catarinense, devidamente higienizado contra regressões de hodômetro e com conciliação contábil exata ao centavo;</li>
-        <li><strong>O método científico é estrito e falseável:</strong> A adoção do método lógico de Gilson Volpato impediu o <em>data dredging</em> e o <em>p-hacking</em>, garantindo que o embargo temporal de 30 dias protegesse os modelos contra contaminação informacional. Mais do que isso, as hipóteses foram avaliadas pelos critérios fixados antes dos resultados, com H1 parcialmente sustentada, H2 e H4 não sustentadas e H3 sustentada, e os desvios do protocolo estão devidamente registrados, reafirmando que a ciência se constrói com critérios de falseamento objetivos e compreensão substantiva dos porquês;</li>
-        <li><strong>A viabilidade técnica e investigativa está comprovada:</strong> Os experimentos preliminares realizados com modelos preditivos (PR-AUC = 0,9510), calibração de probabilidades, otimização MILP exata com solver HiGHS (redução simulada de 13,66% com MIP Gap de 0,0000%) e mapeamento de 18 comunidades de Louvain atestam a convergência e a robustez dos pipelines para prosseguimento da pesquisa;</li>
-        <li><strong>A infraestrutura computacional é reprodutível:</strong> A certificação multiplataforma cruzada (Linux vs Windows 11) com 20 checkpoints auditados com drift numérico zero assegura total auditabilidade e transparência.</li>
-    </ul>
-    <p>
-        O mestrando e os orientadores submetem este documento à sábia e criteriosa avaliação dos membros da banca examinadora, comprometendo-se a incorporar integralmente as orientações, ajustes e contribuições que emergirem da sessão de qualificação para o aprimoramento da versão final da dissertação de mestrado.
-    </p>
 
+    <p>Este relatório apresentou a pesquisa em suas partes essenciais: o objeto (avaliação empírica de um arranjo analítico-prescritivo para a manutenção da frota pública), a pergunta, as hipóteses com critérios pré-registrados,
+    a metodologia, o referencial teórico, as tecnologias, o escopo, as limitações e o uso ético da inteligência artificial. Também procurou mostrar por que o trabalho é pesquisa, e não consultoria, e onde sua contribuição é específica e modesta.</p>
+    <h3>O que esta qualificação estabelece</h3>
+    <ul>
+        <li><strong>Base empírica auditada:</strong> 350.737 itens e 77.867 ordens, com os defeitos dos dados medidos e documentados.</li>
+        <li><strong>Método refutável:</strong> hipóteses com critério duplo fixado antes, validação temporal com embargo e estudo de robustez com repetição de controle.</li>
+        <li><strong>Reprodutibilidade:</strong> código, testes e registro de desvios, com 34 de 34 verificações de controle aprovadas.</li>
+        <li><strong>Uso de IA declarado e controlado:</strong> como objeto e como ferramenta, com supervisão humana e responsabilidade do autor.</li>
+    </ul>
+    <h3>O que ainda precisa ser feito</h3>
+    <ul>
+        <li>Concluir a análise dos resultados reservados (seção 6.5) e relatá-los integralmente.</li>
+        <li>Receber os dados de 2026 e executar os testes confirmatórios das hipóteses exploratórias.</li>
+        <li>Confirmar as referências marcadas como “conferir” e padronizar os dados de autoria dos scripts.</li>
+        <li>Tratar a validade externa: discutir em que condições o método pode ser testado em outras frotas.</li>
+        <li>Se possível, validar a utilidade das explicações com gestores e analistas de controle.</li>
+    </ul>
+    <p>O mestrando e os orientadores submetem este documento à avaliação da banca examinadora e se comprometem a incorporar as orientações recebidas na versão final da dissertação.</p>
     <div class="box-info" style="margin-top: 2cm; text-align: center;">
         <strong>UNIVERSIDADE DO ESTADO DE SANTA CATARINA — CENTRO DE CIÊNCIAS TECNOLÓGICAS</strong><br>
         Programa de Pós-Graduação em Computação Aplicada (PPGCAP)<br>
@@ -1649,6 +1565,10 @@
     <h1>REFERÊNCIAS BIBLIOGRÁFICAS</h1>
     
     <div style="font-size: 9pt; line-height: 1.45;">
+        <p class="no-indent" style="margin-bottom: 0.8em;">
+            ARRIETA, A. B. et al. Explainable Artificial Intelligence (XAI): concepts, taxonomies, opportunities and challenges toward responsible AI. <strong>Information Fusion</strong>, v. 58, p. 82–115, 2020. DOI: 10.1016/j.inffus.2019.12.012.
+        </p>
+
         <p class="no-indent" style="margin-bottom: 0.8em;">
             BERGMEIR, C.; BENÍTEZ, J. M. On the use of cross-validation for time series predictor evaluation. <strong>Information Sciences</strong>, v. 191, p. 192–213, 2012. DOI: 10.1016/j.ins.2011.12.028.
         </p>
@@ -1686,6 +1606,18 @@
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
+            FERENHOF, H. A.; FERNANDES, R. F. Demystifying literature review in the AI era: updating the SSF method with Generative Artificial Intelligence support. <strong>Biblios: Journal of Librarianship and Information Science</strong>, n. 88, e003, p. 1–31, 2025. DOI: 10.5195/biblios.2025.1317.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
+            FERENHOF, H. A.; FERNANDES, R. F. Desmistificando a revisão de literatura como base para redação científica: método Systematic Search Flow (SSF). <strong>Revista ACB: Biblioteconomia em Santa Catarina</strong>, Florianópolis, v. 21, n. 3, p. 550–563, 2016.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
+            GIL, A. C. <strong>Como elaborar projetos de pesquisa</strong>. 4. ed. São Paulo: Atlas, 2002.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
             HU, C.; ZHANG, L.; LIANG, W. Joint optimization of inspection and opportunistic maintenance for multi-unit systems with economic dependency. <strong>Computers & Industrial Engineering</strong>, v. 63, n. 1, p. 328–336, 2012. DOI: 10.1016/j.cie.2012.03.011.
         </p>
 
@@ -1694,11 +1626,23 @@
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
+            LEPENIOTI, K.; BOUSDEKIS, A.; APOSTOLOU, D.; MENTZAS, G. Prescriptive analytics: literature review and research challenges. <strong>International Journal of Information Management</strong>, v. 50, p. 57–70, 2020. DOI: 10.1016/j.ijinfomgt.2019.04.003.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
+            LIU, F. T.; TING, K. M.; ZHOU, Z.-H. Isolation forest. In: IEEE INTERNATIONAL CONFERENCE ON DATA MINING (ICDM), 2008. <strong>Proceedings</strong> […]. p. 413–422. DOI: 10.1109/ICDM.2008.17.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
             LUNDBERG, S. M.; LEE, S.-I. A unified approach to interpreting model predictions. In: <strong>Advances in Neural Information Processing Systems (NeurIPS 2017)</strong>, v. 30, p. 4765–4774, 2017.
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
             MINAS GERAIS. <strong>Decreto Estadual nº 47.539, de 23 de novembro de 2018</strong>. Dispõe sobre a gestão de veículos oficiais no âmbito do Poder Executivo do Estado de Minas Gerais. Belo Horizonte: Diário Oficial do Estado de Minas Gerais, 2018.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
+            PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <strong>BMJ</strong>, v. 372, n. 71, 2021. DOI: 10.1136/bmj.n71.
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
@@ -1722,11 +1666,19 @@
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
+            UNIVERSIDADE DO ESTADO DE SANTA CATARINA. Biblioteca Universitária. <strong>Guia para uso ético da inteligência artificial generativa</strong>. Florianópolis: UDESC, 2025.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
             VOLPATO, G. L. O método lógico para redação científica. <strong>RECIIS – Revista Eletrônica de Comunicação, Informação & Inovação em Saúde</strong>, v. 9, n. 1, p. 1–14, 2015. DOI: 10.3395/reciis.v9i1.932.
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
             VOLPATO, G. L. <strong>Método lógico para redação científica</strong>. 2. ed. rev. e atual. Botucatu: Best Writing, 2017. 155 p. ISBN 9788564201125.
+        </p>
+
+        <p class="no-indent" style="margin-bottom: 0.8em;">
+            WAZLAWICK, R. S. <strong>Metodologia de pesquisa em ciência da computação</strong>. Rio de Janeiro: Campus/Elsevier, 2017.
         </p>
 
         <p class="no-indent" style="margin-bottom: 0.8em;">
@@ -1748,7 +1700,7 @@
         <strong>Dissociação Epistemológica Fundamental: Ciência vs. Mera Consultoria Tecnológica</strong><br>
         Este trabalho acadêmico de mestrado <strong>não constitui uma consultoria aplicada, relatório técnico de TI ou implantação corporativa de software</strong>. Em consultorias mercadológicas, o foco repousa no utilitarismo empírico imediato: maximizar métricas operacionais ("acurácia"), entregar dashboards interativos e buscar soluções pontuais para a conveniência do tomador de serviço. 
         <br><br>
-        No âmbito do PPGCAP/UDESC e sob o <strong>Método Lógico de Gilson Volpato</strong>, a pesquisa científica é guiada pela <strong>formulação de perguntas de pesquisa falseáveis, testes rigorosos de hipóteses e compreensão causal dos mecanismos que explicam os fenômenos observados</strong>. Os algoritmos de aprendizado de máquina, a otimização linear inteira mista (MILP) e a teoria dos grafos são empregados estritamente como <em>instrumentos epistemológicos de teste</em> e não como fins em si mesmos. A refutação empírica de hipóteses (como a não sustentação de H2 e H4) possui altíssimo valor científico, pois afasta pressupostos dogmáticos da literatura e previne a adoção acrítica de modelos opacos no patrimônio público.
+        No âmbito do PPGCAP/UDESC e sob a <strong>Articulação Metodológica Quadripartite — Gil, Volpato, Ferenhof & Fernandes (SSF) e Wazlawick (CC)</strong>, a pesquisa científica é guiada pela <strong>formulação de perguntas de pesquisa falseáveis, testes rigorosos de hipóteses e compreensão causal dos mecanismos que explicam os fenômenos observados</strong>. Os algoritmos de aprendizado de máquina, a otimização linear inteira mista (MILP) e a teoria dos grafos são empregados estritamente como <em>instrumentos epistemológicos de teste</em> e não como fins em si mesmos. A refutação empírica de hipóteses (como a não sustentação de H2 e H4) possui altíssimo valor científico, pois afasta pressupostos dogmáticos da literatura e previne a adoção acrítica de modelos opacos no patrimônio público.
     </div>
 
     <h2>A.1 Comparativo Teórico-Científico e Mecânico dos Algoritmos Avaliados</h2>
@@ -1782,8 +1734,8 @@
             <td><strong>SVR-RBF</strong><br>(<em>Support Vector Regressor</em>)</td>
             <td>Projeção a espaço de Hilbert de dimensão infinita via <em>kernel Gaussiano</em>; minimização da perda $\varepsilon$-insensível com penalidade de regularização $L_2$.</td>
             <td>Regressão do montante contínuo de custos de manutenção corretiva (R$/veículo-mês).</td>
-            <td>Menor erro médio absoluto (MAE médio R$ 2.032,76), superando o HistGradientBoosting em 8,65% (H2 não sustentada).</td>
-            <td><strong>Por que superou o ensemble na regressão contínua?</strong> A função de perda $\varepsilon$-insensível ignora oscilações aleatórias residuais e anula a alavancagem de valores extremos da cauda longa financeira, ao passo que árvores sofrem subdivisões excessivas em caudas pesadas.</td>
+            <td>Referência de comparação da hipótese H2 na regressão de custos; o resultado da comparação é reservado à dissertação.</td>
+            <td><strong>Por que é um adversário relevante para os ensembles?</strong> A função de perda $\varepsilon$-insensível ignora oscilações aleatórias residuais e anula a alavancagem de valores extremos da cauda longa financeira, ao passo que árvores sofrem subdivisões excessivas em caudas pesadas.</td>
         </tr>
         <tr>
             <td><strong>Isolation Forest</strong><br>(<em>Detecção de Anomalias Não Supervisionada</em>)</td>
@@ -1819,27 +1771,27 @@
             <td><strong>LIME</strong><br>(<em>Modelos Substitutos Locais</em>)</td>
             <td>Perturbação estocástica sintética no entorno da instância e regressão linear ponderada por distância euclidiana/cosseno.</td>
             <td>Contraponto agnóstico ao SHAP para avaliar convergência explicativa multimetodológica.</td>
-            <td><strong>Refutado na Hipótese H4:</strong> Baixa fidelidade local (R² = 0,243) e baixa sobreposição Top-5 com SHAP (Jaccard = 45,48%). O LIME colapsa em espaços tabulares correlacionados; seu uso acrítico em auditorias públicas pode induzir o Estado ao erro.</td>
+            <td><strong>Hipótese H4:</strong> a fidelidade local (R² local) e a sobreposição do top-5 com o SHAP são medidas pelo protocolo pré-registrado; o resultado é reservado à dissertação. Em espaços tabulares correlacionados, o LIME pode ser instável, e seu uso acrítico em auditorias públicas pode induzir o Estado ao erro.</td>
         </tr>
         <tr>
             <td><strong>MILP (Solver HiGHS)</strong><br>(<em>Prescrição Exata</em>)</td>
             <td>Otimização combinatória com variáveis inteiras $\{0,1\}$ via <em>Branch-and-Cut</em>, Simplex Dual e planos de corte; resolução do ótimo global comprovado.</td>
             <td>Transição do diagnóstico descritivo para a política prescritiva ótima sob teto orçamentário e capacidade de oficinas (H3).</td>
-            <td><strong>Ótimo Global Comprovado:</strong> MIP Gap de 0,0000% obtido em 8,92 segundos, gerando redução simulada de 13,66% mantendo 100% de manutenções preventivas mandatórias de segurança.</td>
+            <td><strong>Solução exata:</strong> o HiGHS resolve o problema com verificação do gap de integralidade e do cumprimento das manutenções mandatórias (H3); a economia contrafactual é reservada à dissertação.</td>
         </tr>
         <tr>
             <td><strong>Redes Complexas (Louvain)</strong><br>(<em>Modularidade de Grafos</em>)</td>
             <td>Otimização hierárquica gulosa da densidade intracounitária de arestas frente ao modelo nulo aleatório (modularidade $Q$).</td>
             <td>Mapeamento estrutural da interdependência espacial da frota pública catarinense com a rede credenciada de oficinas.</td>
-            <td><strong>Identificação de Padrões Estruturais:</strong> Formação nítida de 18 comunidades regionais ($Q = 0,5646$), expondo monopólios técnicos locais e assimetrias de alocação de demanda pública.</td>
+            <td><strong>Estrutura de comunidades e concentração das oficinas:</strong> investigadas pela hipótese exploratória E1; os resultados são reservados à dissertação.</td>
         </tr>
     </table>
 
     <h2>A.3 Postura Conceitual para a Sessão de Arguição</h2>
     <ul>
-        <li><strong>Defesa do Rigor Metodológico:</strong> Jamais defender os modelos pelo "apelo prático de software". A defesa deve focar no método de Volpato: por que as perguntas foram formuladas, por que o embargo temporal de 30 dias foi implementado para expurgar contaminação informacional e por que a avaliação empírica seguiu parâmetros objetivos pré-registrados.</li>
-        <li><strong>Autoridade na Refutação das Hipóteses:</strong> Se a banca questionar por que H2 e H4 não foram sustentadas, responder que a confirmação compulsória de todas as hipóteses caracterizaria viés de confirmação e ausência de rigor. A refutação é a prova cabal de que as métricas foram fixadas <em>ex-ante</em> e que a ciência progrediu ao demonstrar as limitações estruturais de modelos de aprendizado aplicados ao setor governamental.</li>
-        <li><strong>Distinção entre Significância e Relevância:</strong> O ganho da inclusão patrimonial em H1 foi real estatisticamente ($p &lt; 0,05$), mas irrelevante na gestão pública (+0,62% no MAE), comprovando que o cientista da computação aplicada deve analisar a magnitude prática das intervenções e não apenas números isolados.</li>
+        <li><strong>Defesa do Rigor Metodológico:</strong> Jamais defender os modelos pelo "apelo prático de software". A defesa deve focar na Articulação Metodológica Quadripartite: por que as perguntas foram formuladas (Gil), por que o embargo temporal de 30 dias foi implementado para expurgar contaminação informacional (Volpato), como o fluxo SSF garante rastreabilidade (Ferenhof & Fernandes), e por que a avaliação empírica segue os requisitos específicos de Computação (Wazlawick) com parâmetros objetivos pré-registrados.</li>
+        <li><strong>Autoridade na Refutação das Hipóteses:</strong> Se a banca questionar por que uma hipótese não foi sustentada, responder que a confirmação compulsória de todas as hipóteses caracterizaria viés de confirmação e ausência de rigor. A refutação é a prova cabal de que as métricas foram fixadas <em>ex-ante</em> e que a ciência progrediu ao demonstrar as limitações estruturais de modelos de aprendizado aplicados ao setor governamental.</li>
+        <li><strong>Distinção entre Significância e Relevância:</strong> Um ganho pode ser estatisticamente detectável e, ainda assim, pequeno para a gestão pública. Por isso cada hipótese tem, além do teste, um limiar de relevância prática fixado antes da execução, e o cientista da computação aplicada deve analisar a magnitude das intervenções, e não apenas p-valores isolados.</li>
     </ul>
 </div>
 
@@ -1884,7 +1836,7 @@
         <tr>
             <td><strong>Calibração Distorcida de Probabilidades</strong></td>
             <td>Modelos baseados em árvores (Boosting) tendem a superestimar probabilidades nas caudas, distorcendo o modelo prescritivo MILP.</td>
-            <td><strong>Mitigado:</strong> Pós-processamento de calibração por Regressão Isotônica e Platt Scaling, auditadas formalmente por ECE e Brier Score.</td>
+            <td><strong>Medido:</strong> a calibração é auditada por ECE e Brier Score. A recalibração por Regressão Isotônica ou Platt Scaling é o passo previsto para a etapa seguinte e ainda não está implementada no código.</td>
         </tr>
         <tr>
             <td><strong>Equívoco Semântico em Detecção de Anomalias</strong></td>
@@ -1911,10 +1863,22 @@
             <td>As previsões prescritivas de substituição aplicam-se à transição de frotas mistas em órgãos públicos com dinâmica semelhante à de Santa Catarina.</td>
         </tr>
     </table>
+
+
+    <h2>B.4 Limitações Declaradas da Pesquisa (síntese)</h2>
+    <p>As limitações abaixo complementam as ameaças à validade. Elas definem o que o leitor não deve concluir a partir dos resultados.</p>
+<table class="academic" style="font-size:8.4pt; margin-top:5px;"><tr><th style="width:28%;">Limitação</th><th style="width:40%;">Consequência para a interpretação</th><th style="width:32%;">Tratamento previsto</th></tr><tr><td>Frota única (Poder Executivo de SC)</td><td>Os valores não se transferem a outras frotas; só o método é candidato à generalização.</td><td>Discussão de validade externa; hipótese de replicação em outro contexto.</td></tr><tr><td>Dados observacionais</td><td>Associações preditivas, e não efeitos causais.</td><td>Linguagem de associação; nenhuma afirmação causal.</td></tr><tr><td>MILP contrafactual e semissintético</td><td>A economia mede o efeito da política sob premissas, e não economia realizada.</td><td>Análise de sensibilidade; rótulo “contrafactual” em todo resultado.</td></tr><tr><td>Sem validação com usuários</td><td>Fidelidade técnica não implica utilidade para o gestor.</td><td>Registrar como trabalho futuro; avaliar piloto, se possível.</td></tr><tr><td>Cobertura do abastecimento</td><td>Não permite testar M+P+A fora da amostra.</td><td>Declarar a limitação em H1; usar a nova extração, se vier.</td></tr><tr><td>Revisão sistemática sem segundo avaliador</td><td>Os números da revisão são preliminares.</td><td>Validação por avaliador independente em amostra.</td></tr><tr><td>Subamostras em comparações custosas</td><td>Possível efeito de amostragem em H2.</td><td>Estudo de robustez com repetições e reamostragem.</td></tr></table>
+    <h2>B.5 Limites do Uso de Inteligência Artificial no Trabalho</h2>
+    <ul>
+        <li>As ferramentas generativas não são fonte: nenhum dado, resultado, figura ou referência foi aceito sem conferência pelo autor ou por execução.</li>
+        <li>O registro de uso cobre os históricos locais das ferramentas; serviços sem histórico local (Gemini Code Assist e recursos de IA do Overleaf) constam como “sem registro local”.</li>
+        <li>Os modelos de aprendizado de máquina estudados não substituem a decisão humana, e o texto não autoriza concluir irregularidade a partir de uma anomalia estatística.</li>
+    </ul>
 </div>
 
 
 
+<!-- QUALIF-2026-12-02 -->
 </body>
 </html>
 

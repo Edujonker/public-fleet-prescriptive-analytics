@@ -1,0 +1,197 @@
+<section class="eixo-resumo" data-eixo="04">
+<h3>Panorama</h3>
+<p>O eixo reúne 27 artigos, dos quais 14 são de 2026, 5 de 2025, 6 de 2024 e apenas 2 de 2022 e 2023. A parte aderente ao tema (manutenção preditiva e prescritiva, prognóstico de vida útil, gêmeos digitais, gestão de ativos) concentra-se em contextos industriais: máquinas rotativas [04.5], manufatura autônoma [04.3], automação sustentável [04.2], equipamentos industriais [04.1], manutenção aeronáutica [04.6] e infraestrutura [04.4]. Frotas de veículos aparecem de forma explícita somente em [04.7]. O problema recorrente é o conflito entre desempenho de modelos opacos e prestação de contas, o que explica o uso constante de SHAP e LIME.</p>
+<p>A maturidade empírica é baixa. Entre os cerca de 14 trabalhos efetivamente sobre manutenção, apenas três descrevem experimentos com dados reais ou de referência: comparação de XGBoost, Random Forest e TabNet em telemática de frota [04.7], interpretação com LIME de uma rede GRU para vida útil remanescente na base C-MAPSS [04.8] e experimentos com dados industriais reais para explicar modelos de manutenção [04.9]. Os demais são propostas conceituais ou revisões [04.1, 04.2, 04.3, 04.4, 04.5, 04.12, 04.17], cerca de um experimento para cada três propostas.</p>
+<p>Os resumos de [04.1], [04.3] e [04.5] repetem a mesma estrutura de tópicos (trade-offs, deriva de dados, equidade, regulação) com ilustrações genéricas, o que sugere baixa especificidade. [04.11] e [04.12] são monografias conceituais. Treze artigos tratam de contabilidade, finanças, bancos de dados, biometria, software e cadeia de suprimentos, o que mostra que a atribuição por palavras-chave inflou o eixo. A base utilizável é pequena.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Manutenção preditiva</dt>
+<dd>Estratégia que usa dados históricos ou de sensores para estimar a probabilidade ou o momento de uma falha, de modo a intervir antes dela. Distingue-se da preventiva, que segue calendário ou quilometragem fixos, e da prescritiva, que também recomenda qual ação tomar.</dd>
+<dt>Vida útil remanescente (RUL)</dt>
+<dd>Estimativa do tempo até um equipamento deixar de cumprir sua função, dada sua condição atual e passada. É o alvo típico de prognóstico em [04.8] e pressupõe séries de sensores, que a base de ordens de serviço da pesquisa não possui.</dd>
+<dt>Gêmeo digital</dt>
+<dd>Representação virtual de um ativo físico alimentada por dados operacionais em tempo quase real, usada para simular cenários e apoiar decisões de manutenção [04.3, 04.5, 04.12].</dd>
+<dt>IA explicável como propriedade de sistema</dt>
+<dd>Visão segundo a qual a explicabilidade depende de infraestrutura de dados, rotinas organizacionais e auditabilidade, e não apenas de um algoritmo pós-hoc [04.1, 04.5].</dd>
+<dt>Explicações global e local (SHAP e LIME)</dt>
+<dd>SHAP atribui a cada variável uma contribuição para a previsão com base em valores de Shapley, e LIME ajusta um modelo simples em torno de uma previsão individual. Ambos permitem responder por que um veículo ou equipamento foi classificado como de risco [04.7, 04.8, 04.9].</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>IA explicável aplicada à manutenção preditiva com modelos de caixa-preta, em geral com SHAP, LIME e importância de variáveis, incluindo o único caso de frota veicular com telemática (ver [04.7], [04.8], [04.9]).</li>
+<li>Arquiteturas de gêmeo digital para manutenção, com fusão de sensores, detecção de anomalias e simulação, quase sempre em nível conceitual (ver [04.3], [04.5], [04.12]).</li>
+<li>Explicabilidade como capacidade sociotécnica, com foco em governança de dados, supervisão humana e regulação (ver [04.1], [04.2], [04.6]).</li>
+<li>Revisões de IA em infraestrutura, gestão de ativos e qualidade industrial, que mapeiam tecnologias e barreiras de adoção, como sistemas legados, custo e dados fragmentados (ver [04.4], [04.13], [04.17]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[04.7] Parate et al. (2025). IA explicável em manutenção preditiva de frotas.</strong> Propõe inserir uma camada de explicabilidade no pipeline de aprendizado de máquina de frotas e compara XGBoost, Random Forest e TabNet com SHAP e LIME em dados reais de telemática. Interpreta as explicações sob a ótica regulatória. É o trabalho mais próximo da pesquisa, mas o resumo não informa métricas nem o tipo de validação temporal.</li>
+<li><strong>[04.8] Baptista et al. (2024). LIME para interpretar vida útil remanescente com GRU.</strong> Aplica LIME a uma rede recorrente treinada na base C-MAPSS para explicar estimativas de RUL. Mostra que a interpretabilidade pode apoiar certificação em setores regulados. A ressalva é que a base é de referência e a estabilidade das explicações locais não é o foco do resumo.</li>
+<li><strong>[04.9] Soni (2024). Transparência e responsabilização em manutenção preditiva.</strong> Combina modelos como Random Forest e SVM com LIME, SHAP e importância de variáveis em dados industriais reais. O resumo não quantifica o ganho de confiança.</li>
+<li><strong>[04.1] Biaz e Riley (2026). IA explicável para risco em equipamentos industriais.</strong> Argumenta que a explicabilidade deve ser projetada como capacidade de sistema, com trade-offs entre complexidade e interpretabilidade e entre automação e supervisão humana. É um texto de análise, sem experimento declarado, e com ilustrações de energia eólica, ferrovias e indústria.</li>
+<li><strong>[04.6] Azyus et al. (2025). Dimensões regulatórias, éticas e de segurança da IA em manutenção aeronáutica.</strong> Classifica danos reais e potenciais com o CSET AI Harm Framework e propõe um modelo de governança. O contexto aeronáutico é mais regulado que o de frotas públicas.</li>
+<li><strong>[04.12] Pasupuleti (2026). Gêmeo digital industrial para manutenção preditiva.</strong> Monografia que organiza camadas ontológica, estatística, de aprendizado de máquina e de engenharia, incluindo avaliação econômica e efeitos causais. Declara que seus diagramas e equações são instrumentos conceituais ainda sem especificação empírica.</li>
+<li><strong>[04.17] Kashif e Chowdhury (2024). Revisão de gestão de ativos.</strong> Revisão narrativa de mais de 65 fontes sobre IoT, IA, nuvem e blockchain, com barreiras como sistemas legados e custo. Não é específica para frotas.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>Os trabalhos de [04.7] a [04.9] sustentam a prática de acompanhar o classificador de risco de corretiva (HistGradientBoosting, ROC-AUC 0,8737) com explicações globais e locais. Isso atende à revisão de decisões automatizadas do art. 20 da LGPD, e a pesquisa deveria documentar explicações por veículo, não só métricas agregadas.</li>
+<li>A literatura de RUL e de gêmeos digitais [04.3, 04.5, 04.8, 04.12] parte de sinais de sensores. A pesquisa dispõe de 350.737 itens de manutenção em 77.867 OS, sem telemetria, e prevê o risco de corretiva no mês seguinte. Os resultados não são comparáveis, e a pesquisa deve declarar a diferença de alvo.</li>
+<li>Os resumos do eixo não descrevem validação temporal nem calibração. A pesquisa adota validação temporal com embargo de 30 dias, 1.000 repetições e medição de calibração (Brier e ECE de 0,0189), o que é um ponto de rigor acima do que os resumos relatam. Como não há recalibração aplicada, convém tratá-la como etapa futura antes de usar probabilidades na otimização.</li>
+<li>A distinção entre discriminação preditiva e valor econômico da decisão, presente em [04.12] e em [04.1], conversa com o achado de que o melhor modelo de custo mensal tem MAE pior que a mediana histórica (R$ 2.223,84 contra R$ 2.133,49) e RMSE melhor. A decisão de manutenção deve ser avaliada por custo contrafactual, não só por erro de previsão.</li>
+<li>Os quadros de dano [04.6] e de auditabilidade [04.1] apoiam a triagem de 242 veículos com revisão humana, a pseudonimização por HMAC-SHA-256 e a anonimização com Presidio.</li>
+<li>A revisão de gestão de ativos [04.17] dá vocabulário para ligar o ciclo de vida do veículo ao art. 11, I da Lei 14.133/2021, sem substituir a fundamentação normativa.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Há um único estudo com dados de frota veicular [04.7] e nenhum sobre frotas públicas ou sobre dados de ordens de serviço administrativas. A pesquisa ocupa uma lacuna, mas não pode apoiar comparações numéricas nesta amostra.</li>
+<li>Maturidade baixa e linguagem repetitiva em vários artigos de 2026 [04.1, 04.3, 04.5, 04.11, 04.12] recomendam usá-los para conceitos e não como evidência de eficácia. A redução de paradas em [04.3] é ilustrativa e sem tamanho de efeito informado.</li>
+<li>Os experimentos de explicabilidade [04.7, 04.8, 04.9] não esclarecem, nos resumos, a estabilidade das explicações nem a validação temporal. Atribuições de SHAP e LIME não são explicações causais e não devem ser lidas como causas de falha.</li>
+<li>O eixo contém muitos documentos que não tratam de manutenção. O corpus citável deve ser definido pela leitura dos textos completos.</li>
+<li>Os critérios regulatórios discutidos são de aviação e indústria e não se transferem automaticamente às frotas de Santa Catarina.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[04.10] (saúde; eixo 02), [04.16] (alucinações de IA generativa; eixo 02 ou 05), [04.23] (confiança em sistemas ciberfísicos; eixo 02), [04.26] (biometria; eixo 07), [04.27] (cadeia de suprimentos; eixo 03). Sem eixo equivalente: [04.15] (AIOps em nuvem), [04.18], [04.19], [04.20], [04.21] (contabilidade e finanças), [04.22] (RH com blockchain), [04.24] (bancos de dados) e [04.25] (engenharia de software).</p>
+</section>
+
+<section class="eixo-resumo" data-eixo="03">
+<h3>Panorama</h3>
+<p>O eixo lista 55 artigos, 30 deles de 2026 e 10 de 2025. Apesar do nome, quase não há trabalhos de programação matemática: o conteúdo dominante é de sistemas de apoio à decisão (DSS) com IA, em saúde (19 artigos pela classificação automática), finanças, agricultura, manufatura e gestão pública. Programação inteira mista, escalonamento e otimização sob restrições não aparecem de forma explícita nos resumos. Os mais próximos de uma abordagem prescritiva são [03.50], que formula o custo de atender como problema de otimização com governança de dados, [03.25], que integra pesquisa operacional e modelagem estatística, e [03.30], que trata de controle decisório sob incerteza.</p>
+<p>A maturidade é, em geral, conceitual. Predominam arquiteturas, roteiros de implementação e revisões [03.2, 03.15, 03.17, 03.18, 03.43, 03.46]. Entre os poucos com avaliação quantitativa estão [03.1], com dados sintéticos e reais de benefícios sociais, [03.7], com quatro modelos (regressão logística, árvore, floresta aleatória e rede neural) em funções públicas, e [03.24], com quatro métodos de otimização de carteiras em finanças. O exemplo de alocação de leitos de [03.25] é ilustrativo. Poucos artigos trazem experimento com dados, e quase nenhum trata de manutenção ou frota.</p>
+<p>Sobre a qualidade, vários resumos têm texto de abertura genérico, cabeçalhos de periódico ou metadados no lugar do resumo ([03.9], [03.12], [03.18], [03.19], [03.52]) e algumas monografias de Pasupuleti [03.8, 03.30] declaram-se arquiteturas de pesquisa. O eixo é útil para conceitos de apoio à decisão e supervisão humana, mas não como base da modelagem MILP.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Analítica prescritiva</dt>
+<dd>Etapa que, depois da descrição e da previsão, recomenda a melhor ação sob objetivos e restrições, em geral por otimização. [03.50] a apresenta como alternativa a abordagens apenas descritivas ou preditivas.</dd>
+<dt>Sistema de apoio à decisão (DSS)</dt>
+<dd>Sistema que combina dados, modelos e interface para auxiliar decisores, sem necessariamente automatizar a escolha. É o conceito dominante do eixo [03.18, 03.35, 03.51].</dd>
+<dt>Pesquisa operacional integrada à estatística</dt>
+<dd>Combinação em que a pesquisa operacional fornece a estrutura prescritiva, a estatística quantifica a incerteza e técnicas inteligentes dão flexibilidade [03.25].</dd>
+<dt>Controlador decisório sensível à incerteza</dt>
+<dd>Arranjo que converte previsões probabilísticas imperfeitas em ações admissíveis, medindo a qualidade pelas decisões viáveis e pelo cumprimento de restrições, e não apenas pela acurácia [03.30].</dd>
+<dt>Humano no circuito (HITL)</dt>
+<dd>Desenho em que pessoas supervisionam, corrigem e complementam componentes automáticos, com alocação explícita de autoridade entre humano e máquina [03.3].</dd>
+<dt>Pipeline prescritivo com governança</dt>
+<dd>Arquitetura de dados que incorpora proveniência, rastreabilidade e explicabilidade ao fluxo que alimenta a otimização [03.50].</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Otimização e prescrição integradas à previsão, em geral conceituais ou ilustrativas (ver [03.25], [03.30], [03.50]).</li>
+<li>DSS com IA explicável em decisão pública ou gerencial, com ênfase em equidade, conformidade e supervisão (ver [03.1], [03.7], [03.17], [03.29]).</li>
+<li>Humano no circuito, calibração de confiança e adoção de DSS, incluindo escalas de percepção no setor público (ver [03.3], [03.31], [03.39], [03.42]).</li>
+<li>Gêmeos digitais e otimização de processos industriais e logísticos (ver [03.2], [03.4]).</li>
+<li>Inteligência de negócios e análise preditiva em organizações, majoritariamente revisões (ver [03.15], [03.23], [03.43], [03.46], [03.53]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[03.50] Taiwo (2024). Pipeline de dados prescritivo para variabilidade de custo de atender.</strong> Reformula a variabilidade de custo como problema de decisão guiado por otimização, combinando modelagem financeira, aprendizado de máquina e otimização com proveniência e IA explicável. É um estudo de pesquisa construtiva em bens de consumo, sem resultado numérico informado no resumo, mas é o que mais se aproxima da combinação previsão, prescrição e governança.</li>
+<li><strong>[03.25] Dawood (2026). Modelagem estatística avançada para apoio à decisão com pesquisa operacional.</strong> Defende que pesquisa operacional, estatística e técnicas inteligentes formam uma pilha integrada. No exemplo de alocação de leitos, o sistema preditivo-prescritivo reduz em 84% a demanda não atendida frente à alocação estática. É um exemplo ilustrativo, o que limita a generalização.</li>
+<li><strong>[03.30] Pasupuleti (2026). Controlador decisório preditivo sensível à incerteza.</strong> Propõe medir um controlador por decisões alcançáveis, satisfação de restrições e resiliência à mudança de distribuição. Reúne inferência causal e otimização sensível a risco. É monografia conceitual, sem validação empírica.</li>
+<li><strong>[03.1] Garg e Verma (2026). DSS explicável para otimização de benefícios sociais.</strong> Une previsão interpretável, ajustes de equidade, estimativa de incerteza e supervisão humana. Relata redução de 22,7% do viés demográfico e aumento de 31,2% na fidelidade das explicações em dados sintéticos e reais. As melhorias são relativas a linhas de base não detalhadas no resumo.</li>
+<li><strong>[03.3] Ashore (2026). Sistemas de decisão com humano no circuito.</strong> Revisão que situa o conceito no espectro de automação e organiza interação, confiança calibrada, alocação de tarefas e aplicações em serviços públicos digitais. Fornece taxonomia útil, sem teste empírico próprio.</li>
+<li><strong>[03.11] Vargas e Canedo (2026). Compromissos entre explicabilidade e privacidade sob a ótica de requisitos.</strong> Combina análise estruturada da literatura com grupo focal de oito participantes. Conclui que explicações globais e agregadas são mais adequadas quando há restrição de privacidade. A amostra é pequena e qualitativa.</li>
+<li><strong>[03.17] Paul et al. (2024). DSS com IA para projetos de infraestrutura pública.</strong> Estrutura conceitual com metanálise de 178 estudos empíricos e casos de programas estaduais e federais dos Estados Unidos, com gestão do ciclo de vida de ativos e monitoramento de conformidade. O contexto é norte-americano e o resumo não traz desempenho mensurado.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>O MILP da pesquisa (scipy.optimize.milp com HiGHS; 2.000 veículos reais sorteados por 36 meses) não encontra base direta neste eixo, que não traz trabalhos de programação inteira mista. A fundamentação formal deve vir da literatura de pesquisa operacional, e o eixo serve de referência de apoio à decisão e governança.</li>
+<li>[03.30] sugere avaliar uma prescrição por decisões viáveis e restrições cumpridas. A pesquisa já faz isso ao tratar orçamento, capacidade de oficina e manutenções obrigatórias como restrições e ao relatar um gap de integralidade de 0,00044%.</li>
+<li>O resultado de 13,66% de economia contrafactual (R$ 44.190.036,47 contra R$ 51.180.733,62 da prática reconstruída) é comparável em espírito aos ganhos de [03.25] e [03.1], que também derivam de simulação ou ilustração. Por isso H3 deve continuar apresentada como sustentada sob premissas simuladas. O fato de a heurística gulosa ficar a R$ 848,32 do ótimo é um achado que o eixo não discute e merece destaque próprio.</li>
+<li>O elo previsão-prescrição, ainda não implementado (as probabilidades de falha da instância de referência vêm de fórmula, e não do classificador), tem descrições conceituais em [03.25], [03.30] e [03.50]. Esses artigos servem de roteiro para o trabalho futuro, mas não como evidência de que o acoplamento funciona.</li>
+<li>[03.30] afirma que acurácia preditiva isolada é insuficiente. Isso apoia a leitura crítica da regressão de custo, cujo melhor modelo tem MAE pior que a mediana histórica (R$ 2.223,84 contra R$ 2.133,49) e RMSE melhor, e a ideia de que a prescrição depende da calibração (ECE 0,0189), ainda sem recalibração aplicada.</li>
+<li>[03.3], [03.1] e [03.11] respaldam a revisão humana dos 242 veículos marcados, o art. 20 da LGPD e a escolha de explicações agregadas quando a privacidade (HMAC-SHA-256, Presidio) restringe o detalhe individual.</li>
+<li>[03.17] e [03.50] aproximam ciclo de vida de ativos, conformidade e custo, o que dialoga com o art. 5º e o art. 11, I da Lei 14.133/2021.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Nenhum resumo descreve MILP, escalonamento de manutenção ou otimização de frotas. A pesquisa não pode alegar apoio direto deste eixo para a escolha do modelo de otimização.</li>
+<li>As melhorias relatadas (84% em [03.25], 22,7% em [03.1]) vêm de exemplos ilustrativos ou dados em parte sintéticos e não devem ser tomadas como referência de ganho esperado em frotas.</li>
+<li>Vários artigos têm resumo ausente ou substituído por metadados ([03.33], [03.34], [03.36], [03.40], [03.54], [03.55]), o que impede julgar o conteúdo sem leitura do texto completo.</li>
+<li>A classificação automática do domínio misturou áreas (19 artigos em saúde), de modo que a contagem por setor não representa a literatura prescritiva.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[03.6], [03.10], [03.33], [03.36], [03.55] (IA explicável, clínica ou educacional; eixo 02), [03.27] (preços agrícolas; eixo 09), [03.8] (monografia de aviação; eixo 04). Sem eixo equivalente: [03.5], [03.22], [03.32], [03.47], [03.49] (saúde), [03.16], [03.28], [03.37], [03.52] (TI corporativa), [03.21] (arquitetura de software), [03.26] (contabilidade) e [03.38] (negociação algorítmica).</p>
+</section>
+
+<section class="eixo-resumo" data-eixo="06">
+<h3>Panorama</h3>
+<p>O eixo tem 32 artigos, 20 deles de 2026, e cobre uso de IA e dados na administração pública: tomada de decisão, orçamento, compras, governança, confiança do cidadão e cibersegurança. Os contextos são muito diversos (Indonésia, Arábia Saudita, Turquia, Estados Unidos, Marrocos, Moldávia, Tailândia, Paquistão, Índia). Apenas [06.7] e [06.19] tratam do setor público brasileiro, e nenhum resumo menciona Santa Catarina ou gestão de frotas. Os temas recorrentes são transparência, responsabilização, supervisão humana e proteção de dados.</p>
+<p>A maturidade é majoritariamente conceitual e interpretativa. Predominam revisões sistemáticas e narrativas ([06.5], [06.10], [06.11], [06.12], [06.14], [06.19]), estudos de caso qualitativos [06.8], frameworks e arquiteturas ([06.4], [06.9], [06.15], [06.17]) e análises jurídicas ([06.23], [06.25]). Os trabalhos com dados primários são poucos: um sistema com floresta aleatória para pessoal [06.1], um experimento com decisores [06.31], uma simulação preditiva de inclusão financeira [06.13] e um estudo de métodos mistos sobre licitações no Paquistão [06.20]. A proporção estimada é de um estudo empírico para quatro ou cinco propostas conceituais ou revisões.</p>
+<p>Quanto à qualidade, há resumos ausentes ([06.26], [06.27], [06.30], [06.32]), textos em outros alfabetos e idiomas com metadados ruidosos e [06.29], que é um guia prático, e não artigo científico. Vários exibem linguagem de promessa sem evidência quantitativa. O trabalho de [06.31] é o mais sólido do ponto de vista metodológico, por ser experimental com grupo de comparação, e [06.29] é a referência normativa mais utilizável.</p>
+
+<h3>Conceitos-chave</h3>
+<dl>
+<dt>Governança algorítmica</dt>
+<dd>Deslocamento de uma administração burocrática tradicional para decisões apoiadas por dados e algoritmos, com implicações para responsabilidade administrativa e controle [06.3, 06.8].</dd>
+<dt>Explicabilidade na administração pública</dt>
+<dd>Construto multidimensional que vai além da transparência do algoritmo e inclui avaliação de risco contextual, entrega adaptada da explicação, auditabilidade e supervisão humana [06.15]. O guia do ICO e do Alan Turing Institute detalha como explicar decisões tomadas com IA [06.29].</dd>
+<dt>Orçamento base zero (ZBB) assistido por IA</dt>
+<dd>Método que exige justificar cada despesa a partir de uma base zero, para o qual a IA oferece infraestrutura analítica de apoio à escrutínio [06.7].</dd>
+<dt>Ciclo de vida de adoção de IA no governo</dt>
+<dd>Protocolos de pré-adoção, projeto ou aquisição, teste, implantação e monitoramento, com auditoria e proteção de dados em cada etapa [06.17].</dd>
+<dt>Arquitetura lakehouse com governança</dt>
+<dd>Organização de dados em camadas (bronze, prata e ouro) com metadados, linhagem e controle de acesso por políticas, de modo a viabilizar IA explicável em órgãos públicos [06.9].</dd>
+<dt>Decisão revisável e contestável</dt>
+<dd>Propriedade de um laço auditável em que a decisão automatizada permite explicação, supervisão humana, notificação e recurso [06.6]. É a base conceitual da revisão prevista no art. 20 da LGPD.</dd>
+<dt>Confiança do cidadão em IA governamental</dt>
+<dd>Percepção afetada por opacidade algorítmica, vulnerabilidades de privacidade, viés e fraca prestação de contas [06.4].</dd>
+<dt>Parcerias público-privadas em IA</dt>
+<dd>Arranjos em que fornecedores privados passam a compor a arquitetura da autoridade pública, o que exige equilibrar valor público e interesse comercial [06.22].</dd>
+</dl>
+
+<h3>Linhas de trabalho na literatura</h3>
+<ul>
+<li>Panoramas e revisões sobre IA na gestão pública, benefícios, riscos e políticas (ver [06.3], [06.12], [06.14], [06.19], [06.26]).</li>
+<li>Explicabilidade, confiança e supervisão humana em decisões governamentais, incluindo o único experimento com decisores (ver [06.6], [06.15], [06.29], [06.30], [06.31]).</li>
+<li>Governança, privacidade e arquitetura de dados para IA no governo (ver [06.4], [06.9], [06.17], [06.22]).</li>
+<li>Orçamento, finanças e contabilidade públicas com apoio de dados e IA (ver [06.5], [06.7], [06.10], [06.28]).</li>
+<li>Compras públicas, licitações e integridade (ver [06.16], [06.20], [06.21]).</li>
+<li>Aspectos constitucionais e jurídicos da administração digital (ver [06.23], [06.25]).</li>
+</ul>
+
+<h3>Obras de destaque</h3>
+<ul>
+<li><strong>[06.31] Janssen et al. (2020). Algoritmos podem cegar pessoas? Efeito da IA explicável e da experiência.</strong> Experimento que compara decisões humanas sem apoio, com regras de negócio e com aprendizado de máquina. Mostra que algoritmos aumentam acertos, mas que mesmo decisores experientes não detectam todos os erros. A ressalva é que explicação e rastreabilidade não bastam para evitar decisões erradas.</li>
+<li><strong>[06.29] Leslie (2021). Explicando decisões tomadas com IA.</strong> Caderno de trabalho coproduzido pelo ICO e pelo Alan Turing Institute com um caso de aprendizado de máquina. É um guia aplicável a instituições, e não um estudo empírico, e segue o direito britânico.</li>
+<li><strong>[06.7] Mourão, Araújo e Bliacheriene (2026). Orçamento base zero e IA no setor público brasileiro.</strong> Analisa a articulação entre ZBB e IA, com ênfase em eficiência, transparência e racionalidade na alocação de recursos, no contexto institucional brasileiro. É análise conceitual, sem teste de modelo, mas é o trabalho mais próximo da economicidade tratada pela pesquisa.</li>
+<li><strong>[06.19] Florentino et al. (2026). Inteligência artificial na gestão pública.</strong> Revisão narrativa em português, organizada em automação, decisão, transparência e governança e capacitação de servidores. Fornece contexto nacional. O caráter exploratório limita a profundidade.</li>
+<li><strong>[06.17] Al (2026). Governança da adoção de IA na administração pública.</strong> Revisão integrativa com análise comparativa de políticas, que propõe um framework (IF-RGA) com protocolos para pré-adoção, aquisição, teste, implantação e auditoria. O foco principal é a Arábia Saudita, o que exige adaptação ao quadro jurídico brasileiro.</li>
+<li><strong>[06.15] Sihotang e Simbolon (2024). Quadro teórico-prático de aprendizado de máquina explicável no setor público.</strong> Operacionaliza a explicabilidade ao longo do ciclo de vida do modelo com validação por avaliação de especialistas e casos. A validação é qualitativa e de escopo limitado.</li>
+<li><strong>[06.6] Mohammed (2026). IA explicável e decisão em tempo real na gestão de casos governamentais.</strong> Sintetiza 30 estudos verificados por DOI e propõe um laço auditável de decisão com explicação, supervisão, notificação e recurso. É revisão, sem avaliação empírica do laço proposto.</li>
+<li><strong>[06.9] Sahani (2026). Lakehouse centrado em governança para decisão pública.</strong> Propõe camadas de dados com linhagem, metadados e controle de acesso para IA explicável em órgãos públicos. É arquitetura, e o resumo não relata implementação avaliada.</li>
+</ul>
+
+<h3>Agregação ao trabalho</h3>
+<ul>
+<li>[06.7] e [06.19] permitem situar a pesquisa no debate brasileiro sobre economicidade, planejamento e racionalização de recursos, em linha com o art. 70 da Constituição e os arts. 5º e 12, VII (plano de contratações anual) da Lei 14.133/2021. A pesquisa deveria citar esses dois trabalhos como contexto, não como validação de método.</li>
+<li>[06.29] e [06.15] fornecem critérios operacionais para as explicações do classificador (ROC-AUC 0,8737) e para a triagem dos 242 veículos. Servem para documentar o direito de revisão do art. 20 da LGPD com explicações adaptadas ao público (gestor, controle interno, cidadão).</li>
+<li>[06.31] mostra que a explicação não elimina erros mesmo de decisores experientes. Isso sustenta que a triagem seja tratada como apoio à decisão, com revisão humana registrada, e que a pesquisa relate as limitações do classificador, inclusive o fato de a calibração ser medida (Brier, ECE 0,0189) mas sem recalibração.</li>
+<li>[06.9] e [06.17] respaldam os controles de dados adotados (pseudonimização por HMAC-SHA-256, anonimização com Presidio) e a organização do ciclo de vida da solução em etapas de teste, implantação e monitoramento, que a pesquisa deveria descrever como roteiro de adoção.</li>
+<li>[06.10] indica que a otimização orçamentária com IA exige qualidade de dados e governança. O resultado contrafactual do MILP (economia de 13,66%) deve ser apresentado como estimativa sob premissas simuladas, com a ressalva de que as probabilidades de falha vêm de fórmula.</li>
+<li>O critério de antieconomicidade de 40% do valor do veículo é referência comparativa de Minas Gerais (Decreto MG 47.539/2018 e guia GFI da Seplag-MG), não norma de Santa Catarina. Nenhum artigo do eixo oferece critério equivalente, e a pesquisa deve manter essa distinção explícita.</li>
+</ul>
+
+<h3>Lacunas e cautelas</h3>
+<ul>
+<li>Não há trabalhos sobre frotas públicas, manutenção veicular ou Santa Catarina, e só dois sobre o Brasil. A transferência de achados de outros países exige cautela jurídica.</li>
+<li>Não há resumos que tratem da LGPD ou da Lei 14.133/2021. As referências normativas da pesquisa dependem de fontes legais primárias, e não da literatura deste eixo.</li>
+<li>A maioria dos estudos é conceitual ou revisão. Os poucos empíricos ([06.1], [06.13], [06.20], [06.31]) são de domínios distintos da manutenção, e [06.31] data de 2020.</li>
+<li>Resumos ausentes ou ruidosos ([06.26], [06.27], [06.30], [06.32]) impedem classificação segura. [06.28], sobre controle de custos em projetos de investimento governamental, trata de gestão de custos, mas é de contexto distinto.</li>
+<li>Promessas de eficiência e transparência em vários artigos de 2026 não vêm acompanhadas de medidas, de modo que servem para contextualizar e não como evidência.</li>
+</ul>
+
+<h3>Artigos fora do tema</h3>
+<p>[06.2] (detecção de ameaças cibernéticas; eixo 07 ou 05), [06.11] (IA em cibersegurança de governo eletrônico; eixo 07 ou 05), [06.18] (agricultura de precisão e governança agrícola digital; sem eixo equivalente), [06.24] (despesa pública em saúde e emissões, econometria; sem eixo equivalente).</p>
+</section>

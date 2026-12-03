@@ -511,13 +511,13 @@ def gerar_relatorio():
         <strong>4. Protocolo Sigma:</strong> Registro encadeado imutável com hashes SHA-256 acumulados de cada requisição.
     </div>
 
-    <!-- 8. EPISTEMOLOGIA TRIPARTITE: GIL, VOLPATO E FERENHOF -->
-    <div class="section-title">8. ANÁLISE METODOLÓGICA E EPISTEMOLÓGICA TRIPARTITE: GIL, VOLPATO E FERENHOF (SSF)</div>
+    <!-- 8. EPISTEMOLOGIA QUADRIPARTITE: GIL, VOLPATO, FERENHOF E WAZLAWICK -->
+    <div class="section-title">8. ANÁLISE METODOLÓGICA E EPISTEMOLÓGICA QUADRIPARTITE: GIL, VOLPATO, FERENHOF (SSF) E WAZLAWICK</div>
     <p>
-        A sustentação científica e o rigor do <strong>BiblioNow</strong> e da Pesquisa Bibliográfica Sistemática (PBS) na dissertação de mestrado no PPGCAP/UDESC não decorrem de escolhas operacionais ad-hoc ou conveniência tecnológica, mas de uma <strong>Articulação Metodológica Tripartite formal</strong> que harmoniza três grandes escolas metodológicas: a taxonomia clássica de <strong>Antônio Carlos Gil</strong>, a lógica dedutiva e falseabilidade de <strong>Gilson Luiz Volpato</strong> e o fluxo processual de engenharia de busca do <em>SystematicSearchFlow</em> (SSF) formulado por <strong>Hélio Aisenberg Ferenhof e Roberto Fabiano Fernandes</strong> (atualizado com IA em 2025).
+        A sustentação científica e o rigor do <strong>BiblioNow</strong> e da Pesquisa Bibliográfica Sistemática (PBS) na dissertação de mestrado no PPGCAP/UDESC não decorrem de escolhas operacionais ad-hoc ou conveniência tecnológica, mas de uma <strong>Articulação Metodológica Quadripartite formal</strong> que harmoniza quatro grandes escolas metodológicas: a taxonomia clássica de <strong>Antônio Carlos Gil</strong>, a lógica dedutiva e falseabilidade de <strong>Gilson Luiz Volpato</strong>, o fluxo processual de engenharia de busca do <em>SystematicSearchFlow</em> (SSF) formulado por <strong>Hélio Aisenberg Ferenhof e Roberto Fabiano Fernandes</strong> (atualizado com IA em 2025), e a <strong>metodologia específica de Ciência da Computação de Raul Sidnei Wazlawick</strong> (2009, 2017) que estrutura projeto de pesquisa, revisão bibliográfica sistemática, formulação e teste de hipóteses falseáveis, experimentação computacional, validação por métricas padronizadas e publicação em veículos Qualis-CC.
     </p>
 
-    <div class="subsection-title">8.1 Detalhamento Teórico e Epistemológico dos Três Pilares</div>
+    <div class="subsection-title">8.1 Detalhamento Teórico e Epistemológico dos Quatro Pilares</div>
     <p>
         <strong>1. Antônio Carlos Gil — A Estrutura do Delineamento e Classificação da Pesquisa:</strong><br>
         A abordagem de Gil (2002) fornece a base canônica para a classificação formal do estudo perante a comunidade acadêmica. O projeto classifica-se rigorosamente:
@@ -544,15 +544,20 @@ def gerar_relatorio():
         • <em>Fase 4 (Síntese e Escrita):</em> Mapeamento conceitual, síntese narrativa e redação assistida sob controle humano estrito.
         O BiblioNow é a concretização em código do método SSF, automatizando a execução técnica das 4 fases enquanto preserva a soberania intelectual do pesquisador.
     </p>
+    <p>
+        <strong>4. Raul Sidnei Wazlawick — Metodologia de Pesquisa em Ciência da Computação:</strong><br>
+        A metodologia de Wazlawick (2009, 2017) especifica o arcabouço metodológico para a área de Computação, complementando os três pilares anteriores com requisitos específicos da área: (a) projeto de pesquisa estruturado com problema, hipóteses, objetivos e justificativa; (b) revisão bibliográfica sistemática como etapa obrigatória de fundamentação teórica; (c) formulação de hipóteses falseáveis e seu teste empírico via experimentação computacional; (d) validação de resultados por comparação com baseline e métricas padronizadas; (e) publicação em veículos Qualis-CC (periódicos A/B/C indexados no JCR/CiteSeer, eventos internacionais A/B/C patrocinados por IEEE/ACM/IFIP/SIAM); (f) integridade científica com rejeição a plágio e autoplagio, citações entre aspas e referência bibliográfica completa. A metodologia Wazlawick alinha a pesquisa às exigências da CAPES/CNPq para programas <i>stricto sensu</i> em Computação, garantindo que a contribuição seja original, relevante, útil e correta.
+    </p>
 
-    <div class="subsection-title">8.2 Matriz Comparativa e Articulação Tripartite</div>
+    <div class="subsection-title">8.2 Matriz Comparativa e Articulação Quadripartite</div>
     <table class="academic">
         <thead>
             <tr>
-                <th style="width: 16%;">Dimensão Epistêmica</th>
-                <th style="width: 28%;">Antônio Carlos Gil</th>
-                <th style="width: 28%;">Gilson Luiz Volpato</th>
-                <th style="width: 28%;">Ferenhof & Fernandes (SSF)</th>
+                <th style="width: 14%;">Dimensão Epistêmica</th>
+                <th style="width: 21.5%;">Antônio Carlos Gil</th>
+                <th style="width: 21.5%;">Gilson Luiz Volpato</th>
+                <th style="width: 21.5%;">Ferenhof & Fernandes (SSF)</th>
+                <th style="width: 21.5%;">Raul Sidnei Wazlawick</th>
             </tr>
         </thead>
         <tbody>
@@ -561,46 +566,53 @@ def gerar_relatorio():
                 <td>Classificação formal, taxonomia e planejamento estrutural da pesquisa científica.</td>
                 <td>Coerência lógica do argumento, método dedutivo e falseabilidade de hipóteses.</td>
                 <td>Fluxo operacional de busca, seleção, consolidação e escrita da revisão sistemática.</td>
+                <td>Metodologia específica CC: projeto, hipóteses, experimentação, validação, Qualis-CC, integridade.</td>
             </tr>
             <tr>
                 <td><strong>Pergunta Guia</strong></td>
                 <td><em>"Que tipo de pesquisa será realizada e quais os procedimentos formais?"</em></td>
                 <td><em>"A conclusão decorre das premissas e resiste ao falseamento popperiano?"</em></td>
                 <td><em>"Como localizar, organizar e sintetizar o corpus bibliográfico com rastreabilidade?"</em></td>
+                <td><em>"A contribuição é original, relevante, útil, correta e publicável em veículos Qualis-CC?"</em></td>
             </tr>
             <tr>
                 <td><strong>Unidade de Análise</strong></td>
                 <td>Objetivos (exploratória/descritiva) e procedimentos bibliográficos.</td>
                 <td>Problema, hipótese, teste empírico e critérios fixados antes da coleta.</td>
                 <td>Protocolo 5W2H, string booleana multibase, critérios CO/CI e portfólio bibliográfico.</td>
+                <td>Hipóteses H1–H4, experimentação computacional, métricas, baseline, veículos Qualis-CC.</td>
             </tr>
             <tr>
                 <td><strong>Papel na Dissertação</strong></td>
                 <td>Classifica a dissertação como empírica, bibliográfica e explicativa mista.</td>
                 <td>Exige embargo temporal de 30 dias e critérios estritos pré-registrados.</td>
                 <td>Rege as 4 fases do BiblioNow: Protocolo ➔ Busca ➔ Seleção ➔ Síntese/Escrita.</td>
+                <td>Estrutura validação experimental, publicação SBC/IEEE/ACM, conformidade CAPES/CNPq CC.</td>
             </tr>
             <tr>
                 <td><strong>Limitação Estrutural</strong></td>
                 <td>Pouco detalhamento para automação digital e protocolos de revisão sistemática.</td>
                 <td>Não prescreve o passo a passo computacional de coleta em APIs e bancos relacionais.</td>
                 <td>Risco de degradação científica caso o pesquisador delegue julgamento crítico à IA.</td>
+                <td>Foco em CC; requer complemento para delineamento geral (Gil) e lógica (Volpato).</td>
             </tr>
             <tr>
                 <td><strong>Resultado Almejado</strong></td>
                 <td><strong>Delineamento Claro</strong> e enquadramento institucional irretocável.</td>
                 <td><strong>Rigor Epistêmico</strong>, honestidade intelectual e falseabilidade popperiana.</td>
                 <td><strong>Portfólio Rastreável</strong>, auditável e reprodutível segundo PRISMA 2020.</td>
+                <td><strong>Contribuição CC Publicável</strong> original, relevante, útil, correta (Qualis-CC A/B/C).</td>
             </tr>
         </tbody>
     </table>
 
     <div class="box-destaque">
         <strong>Síntese da Convivência Epistemológica:</strong><br>
-        As três abordagens não são concorrentes, mas estratos complementares de maturidade científica:
+        As quatro abordagens não são concorrentes, mas estratos complementares de maturidade científica:
         <strong>Gil</strong> confere a <em>legitimidade formal e o enquadramento</em> da pesquisa;
         <strong>Volpato</strong> assegura a <em>blindagem lógica, a dedução prudente e a refutabilidade</em>;
-        <strong>Ferenhof & Fernandes</strong> fornecem a <em>maquinaria processual (SSF)</em> que o BiblioNow traduz em código seguro, gerando conformidade com as diretrizes internacionais do PRISMA 2020.
+        <strong>Ferenhof & Fernandes</strong> fornecem a <em>maquinaria processual (SSF)</em> que o BiblioNow traduz em código seguro, gerando conformidade com as diretrizes internacionais do PRISMA 2020;
+        <strong>Wazlawick</strong> assegura a <em>conformidade específica da área de Computação</em> (experimentação, métricas, Qualis-CC, integridade editorial), alinhando a dissertação às exigências CAPES/CNPq para programas <i>stricto sensu</i> em CC.
     </div>
 
     <!-- 9. MÉTRICAS DE EXECUÇÃO -->

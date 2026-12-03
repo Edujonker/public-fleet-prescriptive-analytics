@@ -369,8 +369,8 @@ def gerar_docx():
         cor_fundo="F0FDF4"
     )
 
-    # 7. EPISTEMOLOGIA TRIPARTITE: GIL, VOLPATO E FERENHOF
-    h7 = doc.add_heading("7. ANÁLISE METODOLÓGICA E EPISTEMOLÓGICA TRIPARTITE: GIL, VOLPATO E FERENHOF (SSF)", level=1)
+    # 7. EPISTEMOLOGIA QUADRIPARTITE: GIL, VOLPATO, FERENHOF E WAZLAWICK
+    h7 = doc.add_heading("7. ANÁLISE METODOLÓGICA E EPISTEMOLÓGICA QUADRIPARTITE: GIL, VOLPATO, FERENHOF (SSF) E WAZLAWICK", level=1)
     h7.paragraph_format.space_before = Pt(8)
     h7.paragraph_format.space_after = Pt(4)
     for r in h7.runs:
@@ -380,10 +380,13 @@ def gerar_docx():
 
     p_epi_intro = doc.add_paragraph(
         "A sustentação científica e o rigor do BiblioNow e da Pesquisa Bibliográfica Sistemática (PBS) na dissertação "
-        "não decorrem de escolhas operacionais ad-hoc ou conveniência tecnológica, mas de uma Articulação Metodológica Tripartite formal "
-        "que harmoniza três grandes escolas metodológicas: a taxonomia clássica de Antônio Carlos Gil, a lógica dedutiva e "
-        "falseabilidade de Gilson Luiz Volpato e o fluxo processual de engenharia de busca do SystematicSearchFlow (SSF) "
-        "formulado por Hélio Aisenberg Ferenhof e Roberto Fabiano Fernandes (atualizado com IA em 2025)."
+        "não decorrem de escolhas operacionais ad-hoc ou conveniência tecnológica, mas de uma Articulação Metodológica Quadripartite formal "
+        "que harmoniza quatro grandes escolas metodológicas: a taxonomia clássica de Antônio Carlos Gil, a lógica dedutiva e "
+        "falseabilidade de Gilson Luiz Volpato, o fluxo processual de engenharia de busca do SystematicSearchFlow (SSF) "
+        "formulado por Hélio Aisenberg Ferenhof e Roberto Fabiano Fernandes (atualizado com IA em 2025), e a "
+        "metodologia específica de Ciência da Computação de Raul Sidnei Wazlawick (2009, 2017) que estrutura projeto de pesquisa, "
+        "revisão bibliográfica sistemática, formulação e teste de hipóteses falseáveis, experimentação computacional, "
+        "validação por métricas padronizadas e publicação em veículos Qualis-CC."
     )
     p_epi_intro.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     p_epi_intro.paragraph_format.space_after = Pt(4)
@@ -421,24 +424,37 @@ def gerar_docx():
         cor_fundo="F0FDF4"
     )
 
-    t_epi = doc.add_table(rows=7, cols=4)
-    headers_epi = ["Dimensão Epistêmica", "Antônio Carlos Gil", "Gilson Luiz Volpato", "Ferenhof & Fernandes (SSF)"]
+    adicionar_caixa_destaque(
+        doc,
+        "4. Raul Sidnei Wazlawick — Metodologia de Pesquisa em Ciência da Computação:",
+        "• Projeto de Pesquisa Estruturado: Problema, hipóteses, objetivos, justificativa e contribuição esperada;\n"
+        "• Revisão Bibliográfica Sistemática Obrigatória: Fundamentação teórica rigorosa via protocolo de busca;\n"
+        "• Hipóteses Falseáveis e Experimentação Computacional: H1–H4 testadas via pipeline científico com baseline e métricas padronizadas;\n"
+        "• Validação e Publicação Qualis-CC: Comparação com baselines, métricas padrão (R², F1, modularidade), submissão a veículos A/B/C (JCR/CiteSeer, IEEE/ACM/IFIP/SIAM);\n"
+        "• Integridade Científica: Rejeição a plágio/autoplágio, citações entre aspas, referências completas, conformidade CAPES/CNPq para programas stricto sensu em CC.\n"
+        "Papel: Assegura conformidade específica da área de Computação, alinhando a dissertação às exigências CAPES/CNPq.",
+        cor_borda="7C2D12",
+        cor_fundo="FDF8F3"
+    )
+
+    t_epi = doc.add_table(rows=7, cols=5)
+    headers_epi = ["Dimensão Epistêmica", "Antônio Carlos Gil", "Gilson Luiz Volpato", "Ferenhof & Fernandes (SSF)", "Raul Sidnei Wazlawick"]
     for idx, text in enumerate(headers_epi):
         t_epi.cell(0, idx).paragraphs[0].text = text
 
     dados_epi = [
-        ("Objeto Central", "Classificação formal, taxonomia e planejamento estrutural da pesquisa científica.", "Coerência lógica do argumento, método dedutivo e falseabilidade de hipóteses.", "Fluxo operacional de busca, seleção, consolidação e escrita da revisão sistemática."),
-        ("Pergunta Guia", "Que tipo de pesquisa será realizada e quais os procedimentos formais?", "A conclusão decorre das premissas e resiste ao falseamento popperiano?", "Como localizar, organizar e sintetizar o corpus bibliográfico com rastreabilidade?"),
-        ("Unidade de Análise", "Objetivos (exploratória/descritiva) e procedimentos bibliográficos.", "Problema, hipótese, teste empírico e critérios fixados antes da coleta.", "Protocolo 5W2H, string booleana multibase, critérios CO/CI e portfólio."),
-        ("Papel na Dissertação", "Classifica a dissertação como empírica, bibliográfica e explicativa mista.", "Exige embargo temporal de 30 dias e critérios estritos pré-registrados.", "Rege as 4 fases do BiblioNow: Protocolo ➔ Busca ➔ Seleção ➔ Síntese/Escrita."),
-        ("Limitação Estrutural", "Pouco detalhamento para automação digital e protocolos de revisão sistemática.", "Não prescreve o passo a passo computacional de coleta em APIs e bancos relacionais.", "Risco de degradação científica caso o pesquisador delegue julgamento crítico à IA."),
-        ("Resultado Almejado", "Delineamento Claro e enquadramento institucional irretocável.", "Rigor Epistêmico, honestidade intelectual e falseabilidade popperiana.", "Portfólio Rastreável, auditável e reprodutível segundo PRISMA 2020.")
+        ("Objeto Central", "Classificação formal, taxonomia e planejamento estrutural da pesquisa científica.", "Coerência lógica do argumento, método dedutivo e falseabilidade de hipóteses.", "Fluxo operacional de busca, seleção, consolidação e escrita da revisão sistemática.", "Metodologia específica CC: projeto, hipóteses, experimentação, validação, Qualis-CC, integridade."),
+        ("Pergunta Guia", "Que tipo de pesquisa será realizada e quais os procedimentos formais?", "A conclusão decorre das premissas e resiste ao falseamento popperiano?", "Como localizar, organizar e sintetizar o corpus bibliográfico com rastreabilidade?", "A contribuição é original, relevante, útil, correta e publicável em veículos Qualis-CC?"),
+        ("Unidade de Análise", "Objetivos (exploratória/descritiva) e procedimentos bibliográficos.", "Problema, hipótese, teste empírico e critérios fixados antes da coleta.", "Protocolo 5W2H, string booleana multibase, critérios CO/CI e portfólio bibliográfico.", "Hipóteses H1–H4, experimentação computacional, métricas, baseline, veículos Qualis-CC."),
+        ("Papel na Dissertação", "Classifica a dissertação como empírica, bibliográfica e explicativa mista.", "Exige embargo temporal de 30 dias e critérios estritos pré-registrados.", "Rege as 4 fases do BiblioNow: Protocolo ➔ Busca ➔ Seleção ➔ Síntese/Escrita.", "Estrutura validação experimental, publicação SBC/IEEE/ACM, conformidade CAPES/CNPq CC."),
+        ("Limitação Estrutural", "Pouco detalhamento para automação digital e protocolos de revisão sistemática.", "Não prescreve o passo a passo computacional de coleta em APIs e bancos relacionais.", "Risco de degradação científica caso o pesquisador delegue julgamento crítico à IA.", "Foco em CC; requer complemento para delineamento geral (Gil) e lógica (Volpato)."),
+        ("Resultado Almejado", "Delineamento Claro e enquadramento institucional irretocável.", "Rigor Epistêmico, honestidade intelectual e falseabilidade popperiana.", "Portfólio Rastreável, auditável e reprodutível segundo PRISMA 2020.", "Contribuição CC Publicável original, relevante, útil, correta (Qualis-CC A/B/C).")
     ]
     for row_idx, row_data in enumerate(dados_epi, start=1):
         for col_idx, val in enumerate(row_data):
             t_epi.cell(row_idx, col_idx).paragraphs[0].text = val
 
-    formatar_tabela_academica(t_epi, [Inches(1.5), Inches(1.7), Inches(1.8), Inches(1.8)])
+    formatar_tabela_academica(t_epi, [Inches(1.2), Inches(1.3), Inches(1.3), Inches(1.4), Inches(1.4)])
     doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
     # 8. MÉTRICAS DE EXECUÇÃO E CONCLUSÕES

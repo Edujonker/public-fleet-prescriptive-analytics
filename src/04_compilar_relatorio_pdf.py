@@ -671,7 +671,7 @@ def main():
 
     <div class="box-formula">
         <strong>Atribuição Aditiva Local via Valores de Shapley (SHAP):</strong><br>
-        &phi;_i(x) = &sum;_[S &sube; F \ &#123;i&#125;] [ |S|!(|F| - |S| - 1)! / |F|! ] &middot; [f(S &cup; &#123;i&#125;) - f(S)], assegurando as propriedades de Eficiência, Simetria, Dummy e Aditividade.
+        &phi;_i(x) = &sum;_[S &sube; F \\ &#123;i&#125;] [ |S|!(|F| - |S| - 1)! / |F|! ] &middot; [f(S &cup; &#123;i&#125;) - f(S)], assegurando as propriedades de Eficiência, Simetria, Dummy e Aditividade.
     </div>
 
     <div class="grid-2fig-acad">

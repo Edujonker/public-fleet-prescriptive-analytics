@@ -645,7 +645,7 @@
             <td><strong>Órgãos Setoriais (PMSC, CBMSC, SAMU, Polícia Civil)</strong></td>
             <td>Unidades Finalísticas do Estado</td>
             <td>Operação diária de veículos de emergência, policiamento ostensivo e fiscalização pública.</td>
-            <td>Garantia de **95,26% de disponibilidade física média** e 100% de cumprimento compulsório de manutenções de segurança.</td>
+            <td>100% de cumprimento das manutenções obrigatórias no cenário S0 (instância semissintética).</td>
         </tr>
         <tr>
             <td><strong>Sociedade Catarinense / Cidadãos</strong></td>
@@ -1003,83 +1003,18 @@
         <strong>O Postulado da Teoria Prescritiva e Manutenção Oportunística (Bertsimas & Kallus, 2020; Chien et al., 2012; Cao et al., 2023; Zheng et al., 2022):</strong> A separação tradicional em duas etapas desconectadas (primeiro estimar riscos e custos com aprendizado de máquina, depois aplicar heurísticas de decisão manuais) resulta em alocações subótimas e sobrecustos fiscais. O acoplamento estrito entre modelos de Aprendizado de Máquina calibrados e solvers exatos de Programação Linear Inteira Mista (MILP) garante otimalidade global assintótica sob restrições orçamentárias rígidas impostas pela Lei de Responsabilidade Fiscal (Brasil, 2000).
     </div>
 
-    <h2>4.1 O Confronto Rigoroso das Sete Políticas Operacionais no Cenário S0</h2>
-    <p>
-        Para comprovar experimentalmente o teorema de Bertsimas & Kallus (2020) e confrontar as teorias clássicas de manutenção oportunística (Chien, Sheu & Zhang, 2012; Hu, Zhang & Liang, 2020; Zheng, Wang & Zhang, 2022), simulou-se a operação contínua de <strong>2.000 veículos monitorados durante 36 meses</strong> (72.000 variáveis binárias e 6.072 restrições lineares) no cenário nominal S0, sob o solver de classe mundial <em>HiGHS</em>:
-    </p>
-
+    <h2>4.1 Confronto das Políticas no Cenário S0</h2>
+    <p>As três políticas foram avaliadas na mesma instância (2.000 veículos reais sorteados, 36 meses, custos e probabilidades de falha gerados por fórmula) e sob as mesmas restrições de orçamento e capacidade. Todos os custos são calculados pelo script <code>08_otimizacao_milp.py</code>.</p>
     <table class="academic">
-        <tr>
-            <th style="width: 25%;">Política Operacional Testada</th>
-            <th style="width: 15%;">Custo Total (R$)</th>
-            <th style="width: 14%;">Economia (R$)</th>
-            <th style="width: 12%;">Economia (%)</th>
-            <th style="width: 14%;">Atendimento Obrigatório (%)</th>
-            <th>Veredito e Conformidade Legal</th>
-        </tr>
-        <tr>
-            <td><strong>BL0 — As-Is (Histórica Nominal)</strong></td>
-            <td>R$ 51.180.733,62</td>
-            <td>R$ 0,00</td>
-            <td>0,00%</td>
-            <td>44,72%</td>
-            <td>Inercial (Linha de base com alta quebra corretiva e baixa cobertura).</td>
-        </tr>
-        <tr>
-            <td><strong>BL1 — Reativa (Falhas Críticas)</strong></td>
-            <td>R$ 53.763.664,42</td>
-            <td>-R$ 623.883,85</td>
-            <td>-1,17%</td>
-            <td>18,38%</td>
-            <td>Pior que o As-Is; sobrecusto de socorro emergencial e guincho.</td>
-        </tr>
-        <tr>
-            <td><strong>BL2 — Preventiva Rígida (km/ano)</strong></td>
-            <td>R$ 57.327.131,08</td>
-            <td>-R$ 4.187.350,51</td>
-            <td>-7,88%</td>
-            <td>100,00%</td>
-            <td>Pior política testada; sobrecusto por trocas prematuras de componentes funcionais.</td>
-        </tr>
-        <tr>
-            <td><strong>BL3 — Maior Risco Previsto (Greedy)</strong></td>
-            <td>R$ 54.089.966,13</td>
-            <td>-R$ 950.185,56</td>
-            <td>-1,79%</td>
-            <td>18,48%</td>
-            <td>Heurística gulosa cega a custos relativos de intervenção.</td>
-        </tr>
-        <tr>
-            <td><strong>BL4 — Benefício/Custo (Greedy)*</strong></td>
-            <td>R$ 42.979.813,52</td>
-            <td>R$ 10.159.967,05</td>
-            <td>19,12%</td>
-            <td>65,47%</td>
-            <td><strong class="badge-cross">ILEGAL:</strong> Viola 34,53% das revisões mandatórias de segurança viária.</td>
-        </tr>
-        <tr>
-            <td><strong>MILP-0 — Otimização Sem ML</strong></td>
-            <td>R$ 48.719.011,68</td>
-            <td>R$ 4.420.768,89</td>
-            <td>8,32%</td>
-            <td>100,00%</td>
-            <td>Otimização linear baseada unicamente em médias históricas globais de custo.</td>
-        </tr>
-        <tr>
-            <td><strong>MILP-1 — Prescritiva com ML (To-Be)</strong></td>
-            <td><strong>R$ 44.190.120,51</strong></td>
-            <td><strong>R$ 6.990.613,11</strong></td>
-            <td><strong>13,66%</strong></td>
-            <td><strong>100,00%</strong></td>
-            <td><strong class="badge-check">CAMPEÃ LEGAL:</strong> Ótimo global certificado com MIP Gap de 0,0000% no HiGHS.</td>
-        </tr>
+        <tr><th>Política</th><th>Custo esperado (36 meses)</th><th>Economia frente à prática reconstruída</th><th>Manutenções obrigatórias cumpridas</th></tr>
+        <tr><td><strong>Prática reconstruída (só obrigatórias)</strong></td><td>R$ 51.180.733,62</td><td>—</td><td>100,00%</td></tr>
+        <tr><td><strong>Heurística gulosa benefício/custo</strong></td><td>R$ 44.190.884,80</td><td>6.989.848,82 reais</td><td>100,00%</td></tr>
+        <tr><td><strong>MILP (HiGHS)</strong></td><td><strong>R$ 44.190.120,51</strong></td><td><strong>R$ 6.990.613,11 (13,66%)</strong></td><td><strong>100,00%</strong></td></tr>
     </table>
-
     <div class="box-conciliacao">
-        <strong>O Isolamento Empírico do Valor Incremental do Aprendizado de Máquina:</strong><br>
-        O confronto rigoroso entre <strong>MILP-0</strong> (otimização pura sem ML: R$ 4,42M economizados) e <strong>MILP-1</strong> (otimização prescritiva integrada com previsões calibradas de risco: R$ 6,99 mi economizados) isola matematicamente que <strong>R$ 4.881.378,37 (exatos 52,48% de todo o ganho financeiro obtido)</strong> decorre unicamente da introdução das estimativas preditivas do modelo de Machine Learning. Isso valida experimentalmente o teorema de Bertsimas & Kallus (2020) e as formulações de Cao, Luo & Dong (2023) para frotas pesadas, demonstrando que o benefício máximo de eficiência pública somente é destravado pela fusão entre modelos probabilísticos preditivos e pesquisa operacional exata.
+        <strong>O que o confronto mostra:</strong><br>
+        A política otimizada custa 13,66% menos que a prática reconstruída, o que sustenta a H3 no cenário S0. A heurística gulosa, porém, chega a apenas R$ 764,29 do ótimo: o ganho vem de antecipar manutenções preventivas dentro do orçamento, e não da otimização exata em si. Versões anteriores deste relatório apresentavam um "MILP sem aprendizado de máquina" e um "valor incremental do ML"; esses números eram digitados no script e foram retirados.
     </div>
-
     <div class="figure-container">
         <div class="figure-caption">Figura 6 — Fronteira de Eficiência e Sensibilidade Orçamentária Prescritiva MILP sob Limites da LRF e LOA</div>
         <img src="file:///home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/overleaf_dissertacao_udesc/figuras/fig14_otimizacao_sensibilidade_orcamento.png" alt="Sensibilidade Orçamentária MILP">
@@ -1088,10 +1023,10 @@
 
     <h2>4.2 A Epistemologia de Volpato frente à Hipótese H1 (Recusa ao P-Hacking)</h2>
     <div class="box-pratica">
-        <strong>A Evidência dos Dados Censitários:</strong> A incorporação dos atributos patrimoniais aos dados de manutenção mecânica reduziu o Erro Médio Absoluto (MAE) de R$ 2.237,81 para R$ 2.223,84 por veículo-mês, o que representa um ganho marginal relativo de apenas <strong>+0,62% [IC 95%: -0,26%; 1,52%]</strong>. Dado o volume massivo de 350.737 registros, o teste de hipótese acusou significância estatística extrema ($p < 10^{-15}$).
+        <strong>A evidência dos dados:</strong> incluir os atributos patrimoniais reduziu o MAE de R$ 2.237,81 para R$ 2.223,84 por veículo-mês, ganho de <strong>0,62% [IC 95%: -0,26% a 1,52%]</strong>, intervalo que inclui zero, e elevou a ROC-AUC em <strong>+0,0095 [IC 95%: 0,0045 a 0,0146]</strong>.
     </div>
     <div class="box-conciliacao">
-        <strong>A Conciliação com Gilson Volpato:</strong> A maioria das pesquisas empíricas aceitaria a hipótese com base no p-valor diminuto. O autor desta dissertação, todavia, seguiu estritamente o método lógico dedutivo de Gilson Volpato (2015, 2017): como o critério pré-registrado de relevância prática exigia um ganho mínimo de 15,0%, <strong>a Hipótese H1 foi classificada formalmente como NÃO SUSTENTADA</strong>. Mostra-se ao gestor público que a complexidade de manter integrações legadas entre patrimônio e oficina não se justifica operacionalmente para obter 0,62% de precisão.
+        <strong>A conciliação com Gilson Volpato:</strong> os dois critérios foram fixados antes dos resultados. Pelo texto do anteprojeto (melhora de ao menos uma métrica principal), H1 é atendida na classificação; pelo limiar de 15% no MAE, não. A Hipótese H1 é, portanto, <strong>PARCIALMENTE SUSTENTADA</strong>: a melhora existe, mas é pequena demais para justificar, sozinha, o custo de manter a integração contínua das bases.
     </div>
 
     <div class="figure-container">
@@ -1105,8 +1040,7 @@
         <strong>A Tese de Cynthia Rudin (2019):</strong> Modelos intrinsecamente interpretáveis devem ser preferidos em ambientes regulados, visto que aproximações pós-hoc locais como LIME (Ribeiro et al., 2016) e atribuições aditivas como SHAP (Lundberg & Lee, 2017) geram explicações discordantes e suscetíveis a manipulações em disputas contábeis e judiciais.
     </div>
     <div class="box-pratica">
-        <strong>O Resultado da Triangulação Prática:</strong> Confrontando os rankings locais de relevância de atributos entre SHAP e LIME sobre instâncias auditadas da frota catarinense, a <strong>Similaridade de Jaccard no Top-5 atingiu apenas 45,48% (45,5%)</strong> e a correlação de Spearman limitou-se a $
-ho = 0,2869$, ficando muito aquém do limiar de 85% postulado em $H_4$.
+        <strong>O Resultado da Triangulação Prática:</strong> Confrontando os rankings locais de relevância de atributos entre SHAP e LIME sobre instâncias auditadas da frota catarinense, a <strong>Similaridade de Jaccard no Top-5 atingiu apenas 45,48% (45,5%)</strong> e a correlação de Spearman limitou-se a $ho = 0,2869$, ficando muito aquém do limiar de 85% postulado em $H_4$.
     </div>
     <div class="box-conciliacao">
         <strong>A Conciliação com o Controle Externo (TCE-SC):</strong> Ao **rejeitar categoricamente a Hipótese H4**, a dissertação comprova experimentalmente o alerta de Cynthia Rudin (2019). Recomenda-se formalmente aos auditores do TCE-SC que explicações locais geradas por LIME ou SHAP não sejam utilizadas como evidência jurídica isolada em processos punitivos contra mecânicas, mantendo-se a primazia de métricas univariadas e regras transparentes de fiscalização.
@@ -1152,8 +1086,7 @@ ho = 0,2869$, ficando muito aquém do limiar de 85% postulado em $H_4$.
         <tr>
             <td><strong>Hipótese H4</strong></td>
             <td>Atribuições locais de SHAP e LIME exibem concordância estrutural estrita ($>85\%$).</td>
-            <td>Similaridade de Jaccard no Top-5 de apenas 45,48% e correlação de Spearman $
-ho = 0,2869$.</td>
+            <td>Similaridade de Jaccard no Top-5 de apenas 45,48% e correlação de Spearman $ho = 0,2869$.</td>
             <td><strong class="badge-cross">REJEITADA</strong> (Confirmação empírica da crítica de Cynthia Rudin, 2019 sobre divergência XAI).</td>
         </tr>
     </table>

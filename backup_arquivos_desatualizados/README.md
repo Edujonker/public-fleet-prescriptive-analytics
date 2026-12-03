@@ -36,3 +36,20 @@ Ignorada no `.gitignore` por conter dados e resultados antigos (cerca de 1,6 GB)
 | `Antigravity_IDE_20261011_1918.tar.gz` | Pacote de IDE; não parece ser do projeto. |
 
 O backup de comparação desta rodada continua em `archives/backup_resultados_20261115_1519`.
+
+## arquivados_20261203/ (arquivados em 03/12/2026)
+Cópias idênticas (mesmo conteúdo, conferido byte a byte) e cópias de segurança feitas antes de edições. A subpasta repete o caminho original. Nenhum script ou texto do projeto referencia esses nomes (busca em `scripts/`, `src/`, `dissertacao_frotas/src/`, `overleaf_dissertacao_udesc/` e `docs/`).
+
+| Arquivo guardado | Motivo | Arquivo que vale |
+|---|---|---|
+| `Projeto de TCC Eduardo Jonker (1).pdf` | cópia idêntica | `Projeto de TCC Eduardo Jonker.pdf` |
+| `declaraçãode uso de ia (1).pdf` | cópia idêntica | `declaracao_de_uso_de_ia.pdf` |
+| `Trabalho revisado (1).pdf` | cópia idêntica | `Trabalho revisado.pdf` |
+| `3 Atividade - Instrumento de Coleta de Dados (1) (1).docx` e `(1) (2).docx` | cópias idênticas | `3 Atividade - Instrumento de Coleta de Dados (1).docx` |
+| `docs/Metodologia De Pesquisa CienciaDaComputacao _ TCC1 (Cópia).pdf` | cópia idêntica | `docs/Metodologia De Pesquisa CienciaDaComputacao _ TCC1.pdf` |
+| `referencias/*.bib.bak` (3) | cópias de segurança de bibliografias | os `.bib` correspondentes |
+| `Metodologia de Pesquisa/artigo_pbs_..._backup*.docx` (3) | cópias anteriores às edições de 28/11 e 02/12/2026 | `artigo_pbs_prescritiva_xai_governanca.docx` |
+| `Metodologia de Pesquisa/apresentacao_pbs_...pptx.bak` e `_backup_ordem.pptx` | versões anteriores da apresentação | `apresentacao_pbs_prescritiva_xai_governanca.pptx` |
+| `relatorios/qualificacao_pesquisa_backup_20261202_1031.html` | texto da qualificação antes da atualização de 02/12/2026 | `relatorios/qualificacao_pesquisa.html` |
+
+Ficaram fora: `declaraçãode uso de ia.pdf` e `declaração de uso de ia.pdf`, porque `scripts/gerar_declaracao_uso_ia_pdf.py` grava esses nomes.

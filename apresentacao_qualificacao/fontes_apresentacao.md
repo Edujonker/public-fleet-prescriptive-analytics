@@ -1,6 +1,6 @@
 # Fontes da apresentação de qualificação
 
-Gerado em 24/11/2026 08:21 por `scripts/gerar_apresentacao_qualificacao.py`. 12 verificações cruzadas aprovadas antes de salvar.
+Gerado em 28/11/2026 07:49 por `scripts/gerar_apresentacao_qualificacao.py`. 12 verificações cruzadas aprovadas antes de salvar.
 
 
 ## Slide 1 — Capa

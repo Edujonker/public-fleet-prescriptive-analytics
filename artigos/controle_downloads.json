@@ -68,8 +68,8 @@
 "doi:10.15680/irjie.2024.0804003": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.54660/ijmbhr.2026.7.3.77-87": {
 "arquivo": "",
@@ -878,8 +878,8 @@
 "doi:10.15662/ijfist.2025.0803004": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.14445/22315381/ijett-v73i10p106": {
 "arquivo": "2025_orji_Ensemble_Machine_Learning_Based_Real_Estate_Price_Prediction_with_Expl.pdf",
@@ -1220,8 +1220,8 @@
 "doi:10.65605/a-jmrhs.2026.v04.i03.pp13-23": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "tit:ethicalriskmitigationinartificialintelligenceenabledhealthcare": {
 "arquivo": "2026_hameed_Ethical_Risk_Mitigation_in_Artificial_Intelligence_Enabled_Healthcare.pdf",
@@ -1448,8 +1448,8 @@
 "doi:10.62311/nesx/rb9jy-978-81-689097-1-7": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.3390/ijms27156755": {
 "arquivo": "2026_blaga_Artificial_Intelligence_and_Genomic_Data_Analysis_New_Frontiers_in_Pre.pdf",
@@ -1730,8 +1730,8 @@
 "doi:10.53756/jjkn.v6i1.447": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "tit:accountabilityandequityinmachineassisteddistributionstrategiesadvancingsustainableoperationalpractices": {
 "arquivo": "2026_carter_Accountability_and_Equity_in_Machine_Assisted_Distribution_Strategies.pdf",
@@ -1820,8 +1820,8 @@
 "doi:10.1093/humrep/deag102": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.67644/pandr.v2i1.1865": {
 "arquivo": "2026_bingham_Autonomous_AI_Agents_as_Co_Program_Managers_A_Conceptual_Framework_for.pdf",
@@ -1850,8 +1850,8 @@
 "doi:10.66472/cybernet.v1i2.440": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.1109/icici68773.2026.11581286": {
 "arquivo": "",
@@ -2245,9 +2245,9 @@
 },
 "doi:10.71317/jgst.2.4.2026.722": {
 "arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"status": "falhou (HTTP 404)",
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.12688/openreseurope.23124.2": {
 "arquivo": "",
@@ -2306,8 +2306,8 @@
 "doi:10.55529/jhtd.61.32.43": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.1038/s41598-026-44167-3": {
 "arquivo": "",
@@ -2498,8 +2498,8 @@
 "doi:10.55606/jaemb.v6i1.8357": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.9790/5933-1703016776": {
 "arquivo": "2026_bharathwaj_AI_in_Credit_Scoring.pdf",
@@ -2654,8 +2654,8 @@
 "tit:aienhanceddevopsforintelligentmulticloudsoftwaredeploymentandmaintenanceacomprehensiveanalysis": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.22399/ijcesen.4832": {
 "arquivo": "2026_rangasamy_Contextual_Computing_and_AI_Integration_Adaptive_Decision_Systems_for.pdf",
@@ -3530,8 +3530,8 @@
 "doi:10.62311/nesx/rpj6": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.64252/9240es77": {
 "arquivo": "2025_abubakar_Artificial_Intelligence_In_Financial_Decision_Systems_Transforming_Ris.pdf",
@@ -3583,9 +3583,9 @@
 },
 "doi:10.58496/bjml/2025/007": {
 "arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"status": "falhou (HTTP 404)",
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.70864/joae.2025.v13.i6.pp169-180": {
 "arquivo": "",
@@ -3650,8 +3650,8 @@
 "doi:10.33557/cw2tyd15": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.20944/preprints202506.0845.v1": {
 "arquivo": "",
@@ -3692,8 +3692,8 @@
 "doi:10.62311/nesx/rphcr18": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "tit:lintelligenceartificielleauseindeladministrationfiscalerevuedelalittrature": {
 "arquivo": "2025_bendaoud_L_intelligence_artificielle_au_sein_de_ladministration_fiscale_Revue_d.pdf",
@@ -3728,8 +3728,8 @@
 "doi:10.15662/ijrpetm.2025.0802005": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.71068/ss000054": {
 "arquivo": "2025_aguirre_Inteligencia_artificial_responsable_en_decisiones_organizacionales_imp.pdf",
@@ -3788,8 +3788,8 @@
 "doi:10.70177/jete.v3i1.2127": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.36948/ijfmr.2025.v07i02.41005": {
 "arquivo": "2025_ravishankar_THE_ROLE_OF_ARTIFICIAL_INTELLIGENCE_IN_ARBITRATION_PROSPECTS_FOR_INDIA.pdf",
@@ -3890,8 +3890,8 @@
 "doi:10.37745/ijmt.2013/vol12n25868": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.55813/gaea/jessr/v5/n1/175": {
 "arquivo": "2025_coello_zavala_Analisis_de_la_incidencia_de_la_IA_aplicada_en_el_asesoramiento_financ.pdf",
@@ -3913,9 +3913,9 @@
 },
 "doi:10.70470/edraak/2025/001": {
 "arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"status": "falhou (HTTP 404)",
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.58445/rars.2143": {
 "arquivo": "2025_vasanthageethan_Making_Sense_of_Explainable_AI_in_Healthcare_and_Exploring_Its_Current.pdf",
@@ -3968,8 +3968,8 @@
 "doi:10.63665/eijmr.v01i01.2": {
 "arquivo": "",
 "status": "falhou (erro de rede (TooManyRedirects))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.54660/.ijfmr.2021.2.2.135-147": {
 "arquivo": "2025_akomolafe_AI_in_Diagnostics_and_the_Law_Regulating_Machine_Learning_Tools_in_Cli.pdf",
@@ -4022,8 +4022,8 @@
 "tit:constraintpreservationincounterfactualexplanationsforcreditscoring": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 10
+"tentado_em": "2026-11-25",
+"tentativas": 11
 },
 "doi:10.70650/rpimj.2025v1i200002": {
 "arquivo": "2025_prakash_The_Role_of_Artificial_Intelligence_in_News_Curation_and_Production_A.pdf",
@@ -5144,8 +5144,8 @@
 "tit:explainableartificialintelligencexaibridgingthegapbetweenaccuracyandinterpretability": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 3
+"tentado_em": "2026-11-25",
+"tentativas": 4
 },
 "doi:10.3390/app15147984": {
 "arquivo": "",
@@ -5161,9 +5161,9 @@
 },
 "doi:10.70470/shifra/2025/004": {
 "arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 3
+"status": "falhou (HTTP 404)",
+"tentado_em": "2026-11-25",
+"tentativas": 4
 },
 "doi:10.1007/s10922-026-10084-z": {
 "arquivo": "",
@@ -5198,14 +5198,14 @@
 "doi:10.5281/zenodo.14925968": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 3
+"tentado_em": "2026-11-25",
+"tentativas": 4
 },
 "doi:10.37547/feaiml/volume02issue08-02": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 3
+"arquivo": "2025_shankheshwaria_Explainable_AI_in_Machine_Learning_Building_Transparent_Models_for_Bus.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 4
 },
 "doi:10.1016/j.techfore.2026.124710": {
 "arquivo": "2026_camilleri_Opening_the_black_box_Operational_principles_tools_and_frameworks_that.pdf",
@@ -5510,8 +5510,8 @@
 "tit:anovelexplainableartificialintelligenceframeworkwithimprovedlearningmechanisms": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 3
+"tentado_em": "2026-11-25",
+"tentativas": 4
 },
 "doi:10.48550/arxiv.2112.14466": {
 "arquivo": "2021_sokol_Explainability_Is_in_the_Mind_of_the_Beholder_Establishing_the_Foundat.pdf",
@@ -5648,8 +5648,8 @@
 "doi:10.62311/nesx/rb-978-81-998923-2-3": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 3
+"tentado_em": "2026-11-25",
+"tentativas": 4
 },
 "tit:iotnetworkintrusiondetectionandclassificationusingexplainablexaimachinelearningalgorithms": {
 "arquivo": "2024_ranjana_IoT_Network_Intrusion_Detection_and_Classification_using_Explainable_X.pdf",
@@ -5792,8 +5792,8 @@
 "doi:10.66592/gjtntt51": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.5445/ir/1000198825": {
 "arquivo": "2026_ondraszek_Modeling_interpretation_in_the_age_of_GenAI_semantic_technologies_for.pdf",
@@ -5840,14 +5840,14 @@
 "tit:teachermotivationandinstructionaleffectivenessingovernmentschools": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "tit:teacherburnoutandinstructionalperformanceinsecondaryeducationalinstitutions": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.68526/aijcs.2026.03": {
 "arquivo": "2026_kangara_Advancements_in_Semantic_Resume_Parsing_for_Autonomous_Talent_Acquisit.pdf",
@@ -5906,8 +5906,8 @@
 "doi:10.33102/43dvwn47": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1007/s43762-026-00305-1": {
 "arquivo": "2026_nuraliev_Metropolitan_crime_in_London_20102026_a_reproducible_LSOA_level_analyt.pdf",
@@ -5930,8 +5930,8 @@
 "doi:10.65713/jeev2i401": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.61368/r.s.d.h.v7i3.1154": {
 "arquivo": "2026_ovalle_Machine_Learning_Explicable_XAI_en_Sistemas_de_Software_Inteligentes_U.pdf",
@@ -5954,8 +5954,8 @@
 "tit:intelligentthreatdetectionusingexplainableaiandautonomousincidentresponseincloudenterprisesecuritysystems": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.59537/saupress.2577": {
 "arquivo": "2026_demirkol_Artificial_Intelligence_Tools_in_Qualitative_Research_II.pdf",
@@ -6126,10 +6126,10 @@
 "tentativas": 1
 },
 "doi:10.71317/kjard.2.9(s).2026.658": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2026_mumtaz_Digital_Constitutionalism_and_Artificial_Intelligence_Governance_A_Com.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.3390/make8090292": {
 "arquivo": "",
@@ -6378,10 +6378,10 @@
 "tentativas": 1
 },
 "doi:10.63544/w0r2bt07": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2026_anwar_Federated_Learning_Based_Battery_Management_System_for_Privacy_Preserv.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1007/s44163-026-01919-4": {
 "arquivo": "",
@@ -6404,8 +6404,8 @@
 "doi:10.65579/sijri.2026.v2i8.07": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.3390/app16157704": {
 "arquivo": "",
@@ -6420,16 +6420,16 @@
 "tentativas": 1
 },
 "doi:10.54314/jssr.v9i4.6867": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2026_boesday_EXPLAINABLE_RULE_BASED_FALL_DETECTION_FOR_EDGE_DEVICES_USING_MEDIAPIPE.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.37547/ijasr-06-08-12": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1016/j.dib.2026.113366": {
 "arquivo": "",
@@ -6492,10 +6492,10 @@
 "tentativas": 1
 },
 "doi:10.71143/5nn89082": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2026_mittal_Explainable_Machine_Learning_Models_for_Trustworthy_Decision_Making_in.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.67564/irassjms.v3.i7.0180": {
 "arquivo": "2026_opong_Artificial_Intelligence_and_People_Analytics_in_Human_Resource_Decisio.pdf",
@@ -6626,8 +6626,8 @@
 "doi:10.31673/2412-9070.2026.318102": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.65237/2336-3630-2026-6(3)-8": {
 "arquivo": "2026_sem_titulo_BIG_DATA.pdf",
@@ -6674,14 +6674,14 @@
 "doi:10.66472/ismat.v1i2.442": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.61336/rzyz9n11": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2026_taluja_The_Gambler_as_Consumer_Protection_of_Rights_Within_the_Indian_Digital.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.25295/fsecon.1802778": {
 "arquivo": "2026_koc_Artificial_Intelligence_Applications_in_Public_Administration_From_Glo.pdf",
@@ -6746,8 +6746,8 @@
 "doi:10.3390/systems14060620": {
 "arquivo": "",
 "status": "falhou (HTTP 500)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.70088/8kq6kr21": {
 "arquivo": "2026_yu_Necessity_and_Institutional_Design_of_Introducing_a_Qualified_Right_to.pdf",
@@ -6788,8 +6788,8 @@
 "doi:10.62311/nesx/rb2m-978-81-687299-8-8": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.22236/jei.v17i1.22548": {
 "arquivo": "2026_alfiani_INDONESIA_MALAYSIA_DIGITAL_TAX_TRANSPARENCY_MAQASID_SHARIA_APPROACH_TO.pdf",
@@ -6866,8 +6866,8 @@
 "tit:biasandfairnessinaisystemschallengesandmitigationstrategies": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1007/978-3-032-18109-1_9": {
 "arquivo": "",
@@ -6956,8 +6956,8 @@
 "doi:10.65923/4nm2g031": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.64771/ijesat.2026.v26.i5.2900": {
 "arquivo": "2026_madhumitha_Road_Safety_Measures_For_Limited_Mobility_Users_Using_XAI.pdf",
@@ -6974,8 +6974,8 @@
 "tit:neuralintelligenceframeworkforefficientstructureddatasetinterpretationthroughrelationalfocusarchitectures": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.14710/dilrev.11.1.2026.68-93": {
 "arquivo": "2026_satya_HUMAN_RIGHTS_PROTECTION_IN_ARTIFICIAL_INTELLIGENCE_GOVERNANCE_COMPARAT.pdf",
@@ -7220,8 +7220,8 @@
 "doi:10.30574/wjarr.2026.29.2.0243": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1016/j.iswa.2026.200647": {
 "arquivo": "",
@@ -7292,8 +7292,8 @@
 "tit:embeddinglegalnormsintoaiworkflowsaframeworkforalgorithmiccomplianceinfinance": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1186/s12984-026-01892-0": {
 "arquivo": "2026_schopp_Explainability_in_AI_enabled_medical_neurotechnology_a_scoping_review.pdf",
@@ -7328,8 +7328,8 @@
 "doi:10.62311/nesx/rp-j32026": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.3389/fmed.2026.1687773": {
 "arquivo": "2026_younas_Prediction_of_thalassemia_carrier_using_federated_learning_and_explain.pdf",
@@ -7381,9 +7381,9 @@
 },
 "doi:10.5281/zenodo.22542630": {
 "arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"status": "falhou (HTTP 500)",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.21203/rs.3.rs-8467738/v1": {
 "arquivo": "2026_singh_Mapping_the_Intellectual_Landscape_of_Psychometric_Behaviour_in_Algori.pdf",
@@ -7394,8 +7394,8 @@
 "doi:10.32996/jcsts.2025.8.1.6": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1140/epjds/s13688-026-00619-4": {
 "arquivo": "",
@@ -7494,10 +7494,10 @@
 "tentativas": 1
 },
 "doi:10.63665/ijaice.0201.04": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2026_anita_Explainable_AI_For_Loan_Approval.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.56975/ijrar.v13i2.333737": {
 "arquivo": "2026_mahima_Cybersecurity_Threats_And_Attacks_From_Modern_Prospects_Using_AI_To_De.pdf",
@@ -7652,8 +7652,8 @@
 "tit:artificialintelligenceandthestakeholdergovernanceparadigmacomparativeanalysisofcorporateaccountabilityframeworksintheera": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.56778/jdlde.v4i7.594": {
 "arquivo": "2025_oise_Predicting_and_Preventing_Academic_Misconduct_Using_Behavioral_Analyti.pdf",
@@ -7820,14 +7820,14 @@
 "doi:10.30574/wjaets.2025.17.2.1493": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "tit:explainableartificialintelligenceinhealthcaredecisionmakingethicaljusticeclinicaltrustandhumancenteredinterpretability": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "tit:digitallendingtransformationthroughrealtimeartificialintelligencebasedcreditanalytics": {
 "arquivo": "2025_blackmoor_Digital_Lending_Transformation_Through_Real_Time_Artificial_Intelligen.pdf",
@@ -7868,8 +7868,8 @@
 "doi:10.32996/jcsts.2025.7.12.13": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.9734/jerr/2025/v27i121728": {
 "arquivo": "",
@@ -8132,8 +8132,8 @@
 "doi:10.65923/8p81tb13": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.26855/jamc.2025.09.001": {
 "arquivo": "2025_sun_Interpretability_Bottleneck_Breakthrough_Method_for_Deep_Learning_Algo.pdf",
@@ -8144,8 +8144,8 @@
 "doi:10.37547/tajet/volume07issue08-16": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.3390/bioengineering12080879": {
 "arquivo": "",
@@ -8210,8 +8210,8 @@
 "doi:10.30574/wjbphs.2025.23.1.0664": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.30574/gjeta.2025.24.1.0212": {
 "arquivo": "2025_raveendran_Technical_review_How_HIPAA_GDPR_and_DMA_apply_to_information_retrieval.pdf",
@@ -8228,8 +8228,8 @@
 "doi:10.30574/ijsra.2025.16.1.1980": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.64823/ijter.2503015": {
 "arquivo": "2025_joshika_Captcha_Solving_using_AI_with_LIME_Explainability.pdf",
@@ -8334,10 +8334,10 @@
 "tentativas": 1
 },
 "doi:10.58496/bjai/2025/008": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2025_moamin_Artificial_Intelligence_in_Malware_and_Network_Intrusion_Detection_A_C.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.58812/esiscs.v3i01.594": {
 "arquivo": "2025_roy_Artificial_Intelligence_in_Precision_Medicine_Enhancing_Chronic_Diseas.pdf",
@@ -8396,14 +8396,14 @@
 "doi:10.32996/jcsts.2025.7.5.19": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.60026/ijpamed.v9i2.203": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.20944/preprints202505.2339.v1": {
 "arquivo": "",
@@ -8444,8 +8444,8 @@
 "doi:10.64235/dphq6r10": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.55041/ijsrem48266": {
 "arquivo": "2025_gawali_Bias_Checker_AI_Web_Application_A_Framework_for_Identifying_Bias_in_AI.pdf",
@@ -8468,8 +8468,8 @@
 "doi:10.32996/jcsts.2025.7.3.33": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1080/13600869.2025.2497633": {
 "arquivo": "",
@@ -8534,8 +8534,8 @@
 "doi:10.71443/9789349552517-14": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.31224/4496": {
 "arquivo": "2025_jung_From_Images_to_Reports_The_Future_of_Deep_Learning_in_Radiology_Report.pdf",
@@ -8570,8 +8570,8 @@
 "doi:10.1007/s10207-025-01016-0": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.62527/comien.2.1.22": {
 "arquivo": "2025_magaji_An_Intensive_Review_on_Opinion_Mining_Techniques_State_of_The_Art_Open.pdf",
@@ -8606,8 +8606,8 @@
 "doi:10.62311/nesx/97891": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.48550/arxiv.2503.07914": {
 "arquivo": "2025_pranjal_Demystifying_the_Accuracy_Interpretability_Trade_Off_A_Case_Study_of_I.pdf",
@@ -8708,8 +8708,8 @@
 "doi:10.30574/wjarr.2025.25.1.0011": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.59865/abacj.2024.70": {
 "arquivo": "2025_noonpakdee_Leveraging_Machine_Learning_to_Enhance_Road_Safety_A_Social_Marketing.pdf",
@@ -8918,8 +8918,8 @@
 "tit:signalsofviolencepatternsofflightpredictingandexplainingconflictrelatedmobility": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.62982/seti07.boje.14": {
 "arquivo": "2025_boskovic_THE_EQUILIBRIUM_OF_THE_SYMBIOSIS_OF_HUMAN_COMPLEXITY_AND_ARTIFICIAL_IN.pdf",
@@ -9014,14 +9014,14 @@
 "doi:10.62311/nesx/rb978-81-983775-7-9": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.21590/ijhit.06.4.314": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1371/journal.pone.0312395": {
 "arquivo": "2024_kularathne_Analyzing_the_impact_of_socioeconomic_indicators_on_gender_inequality.pdf",
@@ -9096,10 +9096,10 @@
 "tentativas": 1
 },
 "doi:10.63345/jqst.v1i4.165": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"arquivo": "2024_mallela_The_Use_of_Interpretability_in_Machine_Learning_for_Regulatory_Complia.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.17148/iarjset.2024.111026": {
 "arquivo": "2024_upadhyaya_Unlocking_the_Black_Box_Advancements_in_Explainable_AI_and_Model_Inter.pdf",
@@ -9248,8 +9248,8 @@
 "tit:enhancingcreditdecisiontransparencyforsmallbusinessownersanexplainableaiapproachtomitigatealgorithmicbiasinmicrolending": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.32628/ijsrst24115123": {
 "arquivo": "2024_fagbore_Conceptual_Design_of_Ethical_Investment_Assessment_Models_Using_AI_Enh.pdf",
@@ -9302,8 +9302,8 @@
 "doi:10.1145/3655693.3655714": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1371/journal.pone.0300670": {
 "arquivo": "2024_akter_Analysis_and_interpretability_of_machine_learning_models_to_classify_t.pdf",
@@ -9344,8 +9344,8 @@
 "tit:aidriveninnovationsinfinancialtechnologyareviewofalgorithmictradingandriskmanagement": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.54097/bz5w2p29": {
 "arquivo": "2024_zhu_Navigating_the_Path_to_Responsible_AI_Interpretable_Models_and_Ethical.pdf",
@@ -9404,14 +9404,14 @@
 "doi:10.1038/s41598-024-51867-1": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1109/access.2024.3478739": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.32604/cmes.2024.051363": {
 "arquivo": "2024_singhal_Explainable_Artificial_Intelligence_XAI_Model_for_Cancer_Image_Classif.pdf",
@@ -9452,8 +9452,8 @@
 "tit:explainabilityindeeplearningsegmentationmodelsforbreastcancerbyanalogywithtextureanalysis": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.68159/g989274613": {
 "arquivo": "2024_huy_Human_in_the_Loop_without_the_Hype_A_Conceptual_Taxonomy_of_Human_Role.pdf",
@@ -9752,8 +9752,8 @@
 "tit:explainableartificialintelligenceinautomatedessayscoringasystematicreviewoftransparencyinaibasededucationalassessment": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.1111/exsy.13118": {
 "arquivo": "2022_pimentel_Subgroup_mining_for_performance_analysis_of_regression_models.pdf",
@@ -9806,8 +9806,8 @@
 "doi:10.70153/ijcmi/2022.14301": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 2
+"tentado_em": "2026-11-25",
+"tentativas": 3
 },
 "doi:10.17760/d20439220": {
 "arquivo": "",
@@ -10056,10 +10056,10 @@
 "tentativas": 1
 },
 "doi:10.1016/j.obhdp.2020.03.011": {
-"arquivo": "",
-"status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 1
+"arquivo": "2020_yeomans_Conversational_receptiveness_Improving_engagement_with_opposing_views.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 2
 },
 "doi:10.3389/fsufs.2026.1972826": {
 "arquivo": "2026_cai_Socioeconomic_determinants_of_suburban_cropland_vitality_an_interpreta.pdf",
@@ -10070,8 +10070,8 @@
 "doi:10.55681/economina.v5i10.4818": {
 "arquivo": "",
 "status": "falhou (HTTP 429)",
-"tentado_em": "2026-11-24",
-"tentativas": 1
+"tentado_em": "2026-11-25",
+"tentativas": 2
 },
 "doi:10.3390/app16199965": {
 "arquivo": "",
@@ -10292,14 +10292,14 @@
 "doi:10.1007/978-3-030-57321-8_9": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectTimeout))",
-"tentado_em": "2026-11-24",
-"tentativas": 1
+"tentado_em": "2026-11-25",
+"tentativas": 2
 },
 "doi:10.2471/blt.19.237230": {
 "arquivo": "",
 "status": "falhou (erro de rede (ConnectionError))",
-"tentado_em": "2026-11-24",
-"tentativas": 1
+"tentado_em": "2026-11-25",
+"tentativas": 2
 },
 "doi:10.2139/ssrn.6683721": {
 "arquivo": "",
@@ -10341,6 +10341,246 @@
 "arquivo": "",
 "status": "falhou (HTTP 403)",
 "tentado_em": "2026-11-24",
+"tentativas": 1
+},
+"tit:explainableartificialintelligenceforriskassessmentanddecisionsupportinindustrialequipmentmanagement": {
+"arquivo": "2026_biaz_Explainable_Artificial_Intelligence_for_Risk_Assessment_and_Decision_S.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainableartificialintelligenceforclinicaldecisionsupportsystems": {
+"arquivo": "2025_hravastava_Explainable_Artificial_Intelligence_for_Clinical_Decision_Support_Syst.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.5281/zenodo.21789876": {
+"arquivo": "2026_archive_Explainable_Artificial_Intelligence_for_Fraud_Detection_and_Risk_Analy.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainableaibaseddecisionsupportsystemsforsustainableindustrialautomation": {
+"arquivo": "2026_hussain_Explainable_AI_Based_Decision_Support_Systems_for_Sustainable_Industri.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainableaiassistedclinicaldecisionsupportusingelectronichealthrecordtimeseriesdata": {
+"arquivo": "2026_venkataraman_Explainable_AI_Assisted_Clinical_Decision_Support_Using_Electronic_Hea.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.46281/ijibfr-2026-14-01-01": {
+"arquivo": "2026_hassan_Explainable_artificial_intelligence_digital_maturity_and_shari_a_compl.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.33774/coe-2026-t7p8c": {
+"arquivo": "2026_khare_Responsible_AI_in_Recruitment_Balancing_Predictive_Accuracy_Algorithmi.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.3390/books978-3-7258-8976-1": {
+"arquivo": "",
+"status": "falhou (HTTP 403)",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.63546/3005-2246.2026.16.4.004": {
+"arquivo": "2026_sem_titulo_DIGITAL_TRANSFORMATION_OF_PUBLIC_ADMINISTRATION_IN_THE_REPUBLIC_OF_AZE.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:towardageometricperspectiveontrustworthyaidiagnosticsignaturesforhighstakesnlu": {
+"arquivo": "2026_karhunen_Toward_a_Geometric_Perspective_on_Trustworthy_AI_Diagnostic_Signatures.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:positionmultiagentexplainabilityneedscontractsbeforemethods": {
+"arquivo": "2026_kim_Position_Multi_Agent_Explainability_Needs_Contracts_Before_Methods.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.66527/q02m2016": {
+"arquivo": "2026_uzoaru_DESIGN_AND_EVALUATION_OF_AN_AI_DRIVEN_RESPONSIBLE_COMPUTING_FRAMEWORK.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.71222/ybgr5j14": {
+"arquivo": "2026_lin_Research_on_Trust_Mechanism_Construction_and_Risk_Governance_in_Public.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:digitaltwindrivenpredictivemaintenanceforrotatingmachineryusingmultimodalsensorfusionandexplainableai": {
+"arquivo": "2026_washington_Digital_Twin_Driven_Predictive_Maintenance_for_Rotating_Machinery_Usin.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:childreninconflictwithlawreformingjuvenilejusticelegislation": {
+"arquivo": "",
+"status": "falhou (HTTP 429)",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:buildingbridgesaidrivencollaborativemodelsforresearchpracticepartnerships": {
+"arquivo": "2026_udo_BUILDING_BRIDGES_AI_DRIVEN_COLLABORATIVE_MODELS_FOR_RESEARCH_PRACTICE.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainableaiforearlywarningofcorporatefinancialdistressusingunstructureddisclosuredata": {
+"arquivo": "2026_richards_Explainable_AI_for_Early_Warning_of_Corporate_Financial_Distress_Using.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.5281/zenodo.21059611": {
+"arquivo": "2026_archive_AI_Driven_Risk_Assessment_Models_for_Islamic_Banking_Systems_Using_Sha.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.1145/3856520.3856539": {
+"arquivo": "",
+"status": "falhou (HTTP 403)",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainabledigitaltwinandexplainableartificialintelligenceframeworkforpredictivehealthcareandprecisionmedicineapplicatio": {
+"arquivo": "2026_desai_Explainable_Digital_Twin_and_Explainable_ArtificialIntelligence_Framew.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainableaibaseddecisionframeworkfortransparentnetworksliceresourcemanagement": {
+"arquivo": "2026_nalhotra_Explainable_AI_Based_Decision_Framework_for_Transparent_Network_Slice.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:adaptiverewardmodelingforlargelanguagemodelreasoningusingresponsequalitypredictionandexplainablemachinelearningtechnique": {
+"arquivo": "2026_beck_Adaptive_Reward_Modeling_for_Large_Language_Model_Reasoning_Using_Resp.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:aienableddigitaltwinframeworkforpredictivemaintenanceinautonomousmanufacturing": {
+"arquivo": "2026_bose_AI_Enabled_Digital_Twin_Framework_for_Predictive_Maintenance_in_Autono.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:explainableaiagentsforautonomoussystemevaluationintegratingshapbaseddecisionattributionwithhierarchicalplanninginlargela": {
+"arquivo": "2026_wilson_Explainable_AI_Agents_for_Autonomous_System_Evaluation_Integrating_SHA.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:nextgenerationneuralintelligencearchitecturewithindistributedbookkeepingecosystemsimmediatescamdetectioneconomicexposure": {
+"arquivo": "2026_chol_Next_Generation_Neural_Intelligence_Architecture_within_Distributed_Bo.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:developmentandevaluationofhumancenteredintelligentsystemsforrealworlddecisionsupportincomplexappliedenvironments": {
+"arquivo": "2026_thakur_Development_and_Evaluation_of_Human_Centered_Intelligent_Systems_for_R.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.1109/ojemb.2026.3756421": {
+"arquivo": "",
+"status": "falhou (bloqueado por proteção anti-robô do site (ieeexplore.ieee.org))",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:beyondtheblackboxtowardanexplainablemachinelearningframeworkforzerodayattackdetection": {
+"arquivo": "",
+"status": "falhou (HTTP 429)",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:aienabledintelligentdataplatformsforpredictivebusinessanalyticsinsecurecloudbasedintelligencesystems": {
+"arquivo": "",
+"status": "falhou (HTTP 429)",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:theroleofartificialintelligenceinenhancingtheaccuracyofaccountingestimatesevidencefromtheiraqitelecommunicationssector": {
+"arquivo": "2025_alhalawi_The_Role_of_Artificial_Intelligence_in_Enhancing_the_Accuracy_of_Accou.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:aliteraturereviewontheadoptionofartificialintelligenceinexternalauditinginnovationsforsustainabledevelopmentinthedigital": {
+"arquivo": "2025_mahfuzh_A_LITERATURE_REVIEW_ON_THE_ADOPTION_OF_ARTIFICIAL_INTELLIGENCE_IN_EXTE.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:thesocialconstructionofalgorithmsandthelimitsofalgorithmictransparency": {
+"arquivo": "2025_heiland_The_social_construction_of_algorithms_and_the_limits_of_algorithmic_tr.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:artificialintelligenceintaxcollectionoptimization": {
+"arquivo": "2025_zafar_Artificial_Intelligence_in_Tax_Collection_Optimization.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.63075/1kkef087": {
+"arquivo": "2025_firdous_BLACK_BOX_LAW_THE_CRISIS_OF_TRANSPARENCY_AND_LEGAL_ACCOUNTABILITY_IN_A.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:federatedlearningdrivenintelligenceforautonomousandmedicalcyberphysicalsystemsintegrativearchitecturesprivacypreservatio": {
+"arquivo": "2025_rios_Federated_LearningDriven_Intelligence_for_Autonomous_and_Medical_Cyber.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:algorithmicpolicingandcriminaljusticelegislativesafeguardsforaidrivenlawenforcement": {
+"arquivo": "2025_popescu_Algorithmic_Policing_and_Criminal_Justice_Legislative_Safeguards_for_A.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:optimizingshapexplanationsacosteffectivedatasamplingmethodforenhancedinterpretability": {
+"arquivo": "2024_wei_OPTIMIZING_SHAP_EXPLANATIONS_A_COST_EFFECTIVE_DATA_SAMPLING_METHOD_FOR.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"doi:10.22541/au.172560988.80084396/v2": {
+"arquivo": "",
+"status": "falhou (HTTP 403)",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:theethicalchallengesofartificialintelligenceinhealthcareacomprehensiveanalysisofdecisionmakingsystemsandpatientrights": {
+"arquivo": "2024_ahsan_THE_ETHICAL_CHALLENGES_OF_ARTIFICIAL_INTELLIGENCE_IN_HEALTHCARE_A_COMP.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
+"tentativas": 1
+},
+"tit:causalmachinelearningforidentifyinghiddendriversofcustomerbehaviorindigitalplatforms": {
+"arquivo": "2024_lowe_Causal_Machine_Learning_for_Identifying_Hidden_Drivers_of_Customer_Beh.pdf",
+"status": "baixado",
+"tentado_em": "2026-11-25",
 "tentativas": 1
 }
 }

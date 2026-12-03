@@ -1,6 +1,6 @@
 {
-  "data_execucao": "2026-11-15",
-  "data_limite_protocolo": "2026-11-14",
+  "data_execucao": "2026-11-25",
+  "data_limite_protocolo": "2026-11-25",
   "max_textos": 10000,
   "inventario": [
     {
@@ -167,10 +167,10 @@
       "fonte": "Referências da dissertação (Overleaf)",
       "grupo": "outros",
       "arquivo": "overleaf_dissertacao_udesc/referencias.bib",
-      "registros": 83,
+      "registros": 85,
       "observacao": "Referências do texto da dissertação",
-      "data_arquivo": "2026-11-14 21:59",
-      "md5": "1953b40e8820",
+      "data_arquivo": "2026-11-20 08:23",
+      "md5": "6bf90beae563",
       "data_hora_busca": "",
       "consulta_submetida": "",
       "campos": "",
@@ -183,10 +183,10 @@
       "fonte": "Busca OpenAlex + Semantic Scholar",
       "grupo": "outros",
       "arquivo": "artigos/resultados.csv",
-      "registros": 880,
+      "registros": 1000,
       "observacao": "Busca complementar por API, 14/11/2026 (consulta diferente da do protocolo)",
-      "data_arquivo": "2026-11-14 15:57",
-      "md5": "ed0239516ced",
+      "data_arquivo": "2026-11-25 06:38",
+      "md5": "fbff0883fc12",
       "data_hora_busca": "",
       "consulta_submetida": "",
       "campos": "",
@@ -359,19 +359,19 @@
     "outros|Biblioteca exportada (export.ris)": 1334,
     "outros|Periódicos CAPES (RIS)": 220,
     "outros|Base de Dados Mestrado (BibTeX)": 60,
-    "outros|Referências da dissertação (Overleaf)": 83,
-    "outros|Busca OpenAlex + Semantic Scholar": 880,
+    "outros|Referências da dissertação (Overleaf)": 85,
+    "outros|Busca OpenAlex + Semantic Scholar": 1000,
     "outros|Periódicos CAPES (BibTeX)": 308
   },
   "duplicatas": {
     "bases": 15,
-    "outros": 2351
+    "outros": 2295
   },
-  "duplicatas_entre_grupos": 828,
+  "duplicatas_entre_grupos": 771,
   "sem_titulo": 0,
   "unicos": {
     "bases": 676,
-    "outros": 2156
+    "outros": 2334
   },
   "co": {
     "bases": {
@@ -383,13 +383,13 @@
       "CO3 fora do período": 5
     },
     "outros": {
-      "CO4 estudo secundário": 82,
-      "aprovado": 1625,
-      "CO3 fora do período": 174,
-      "CO4 sem avaliação por pares": 91,
-      "CO3 ano não informado": 17,
-      "CO2 idioma": 14,
-      "CO4 capítulo ou livro": 145,
+      "CO4 estudo secundário": 65,
+      "aprovado": 1726,
+      "CO3 fora do período": 168,
+      "CO4 sem avaliação por pares": 71,
+      "CO3 ano não informado": 6,
+      "CO2 idioma": 10,
+      "CO4 capítulo ou livro": 280,
       "CO4 editorial, nota, carta ou anais": 8
     }
   },
@@ -401,51 +401,51 @@
       "excluído: CI1 (sem analítica para decisão)": 1
     },
     "outros": {
-      "segue para texto completo": 522,
-      "excluído: CI2 (sem explicabilidade)": 575,
+      "segue para texto completo": 338,
+      "excluído: CI2 (sem explicabilidade)": 912,
       "segue para texto completo (sem resumo; XAI no título)": 169,
-      "excluído: estudo secundário (contexto/snowballing)": 171,
-      "excluído: CI1 (sem analítica para decisão)": 74,
-      "excluído: CI3/CI4 (sem governança nem contexto público)": 114
+      "excluído: estudo secundário (contexto/snowballing)": 154,
+      "excluído: CI1 (sem analítica para decisão)": 89,
+      "excluído: CI3/CI4 (sem governança nem contexto público)": 64
     }
   },
   "recuperacao": {
     "bases": {
-      "nao_recuperado": 287,
-      "recuperado": 61
+      "nao_recuperado": 283,
+      "recuperado": 65
     },
     "outros": {
-      "nao_recuperado": 482,
-      "recuperado": 209
+      "nao_recuperado": 342,
+      "recuperado": 165
     }
   },
   "elegibilidade": {
     "bases": {
-      "texto completo não recuperado": 287,
-      "incluído": 54,
+      "texto completo não recuperado": 283,
+      "incluído": 56,
       "excluído: XAI incidental (menos de 5 menções)": 2,
-      "excluído: sem governança nem contexto público": 4,
+      "excluído: sem governança nem contexto público": 6,
       "excluído: texto curto (resumo estendido ou extração falhou)": 1
     },
     "outros": {
-      "texto completo não recuperado": 482,
-      "incluído": 164,
-      "excluído: estudo secundário": 2,
-      "excluído: sem governança nem contexto público": 20,
-      "excluído: sem analítica para decisão": 1,
-      "excluído: XAI incidental (menos de 5 menções)": 16,
-      "excluído: texto curto (resumo estendido ou extração falhou)": 6
+      "texto completo não recuperado": 342,
+      "incluído": 134,
+      "excluído: XAI incidental (menos de 5 menções)": 4,
+      "excluído: estudo secundário": 4,
+      "excluído: sem governança nem contexto público": 18,
+      "excluído: sem analítica para decisão": 2,
+      "excluído: texto curto (resumo estendido ou extração falhou)": 3
     }
   },
   "snowball_identificados": {
-    "Snowballing regressivo": 3859,
-    "Snowballing progressivo": 1593
+    "Snowballing regressivo": 3849,
+    "Snowballing progressivo": 1602
   },
   "snowball_co": {
-    "aprovado": 3403,
-    "CO4 estudo secundário": 431,
-    "CO3 fora do período": 1156,
-    "CO4 sem avaliação por pares": 190,
+    "aprovado": 3404,
+    "CO4 estudo secundário": 434,
+    "CO3 fora do período": 1153,
+    "CO4 sem avaliação por pares": 188,
     "CO4 capítulo ou livro": 179,
     "CO4 editorial, nota, carta ou anais": 32,
     "CO2 idioma": 59,
@@ -453,29 +453,29 @@
   },
   "snowball_triagem": {
     "excluído: CI2 (sem explicabilidade)": 2060,
-    "excluído: estudo secundário (contexto/snowballing)": 444,
-    "excluído: CI3/CI4 (sem governança nem contexto público)": 435,
-    "excluído: CI1 (sem analítica para decisão)": 170,
-    "segue para texto completo (sem resumo; XAI no título)": 164,
-    "segue para texto completo": 130
+    "excluído: estudo secundário (contexto/snowballing)": 440,
+    "excluído: CI3/CI4 (sem governança nem contexto público)": 439,
+    "excluído: CI1 (sem analítica para decisão)": 168,
+    "segue para texto completo (sem resumo; XAI no título)": 163,
+    "segue para texto completo": 134
   },
   "snowball_recuperacao": {
-    "nao_recuperado": 207,
-    "recuperado": 87
+    "nao_recuperado": 211,
+    "recuperado": 86
   },
   "snowball_elegibilidade": {
-    "texto completo não recuperado": 207,
+    "texto completo não recuperado": 211,
     "excluído: sem governança nem contexto público": 19,
-    "incluído": 56,
+    "incluído": 55,
     "excluído: XAI incidental (menos de 5 menções)": 8,
     "excluído: estudo secundário": 3,
     "excluído: texto curto (resumo estendido ou extração falhou)": 1
   },
   "incluidos": {
-    "bases": 54,
-    "outros": 164,
-    "snowballing": 56
+    "bases": 56,
+    "outros": 134,
+    "snowballing": 55
   },
-  "n_incluidos": 274,
-  "textos_buscados": 1333
+  "n_incluidos": 245,
+  "textos_buscados": 1152
 }

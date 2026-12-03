@@ -23,6 +23,58 @@ O projeto implementa rigorosamente o delineamento estabelecido no **Anteprojeto 
 
 ---
 
+## 📚 Revisão Sistemática da Literatura (PRISMA 2020) — Atualização 2026-11-25
+
+Pipeline completo de revisão sistemática implementado em [`scripts/rsl_prisma.py`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/scripts/rsl_prisma.py) com **data-limite em 25/11/2026**:
+
+| Etapa PRISMA | Registros | Critério / Observação |
+| :--- | :---: | :--- |
+| **Identificação** | 5.320 | 691 de bases (Scopus, IEEE, ACM, Web of Science, CSCD, CNKI, Wanfang) + 4.629 de outros métodos (Paperpile, exportações CAPES, OpenAlex+S2) |
+| **Deduplicação (CO1)** | 4.982 únicos | Por DOI normalizado → título normalizado |
+| **Critérios Objetivos (CO2–CO4)** | 3.247 aprovados | CO2: Inglês/Português; CO3: 2020–2026; CO4: Artigos de periódicos/conferências (exclui reviews, editoriais, livros, preprints) |
+| **Triagem Título/Resumo (CI1∧CI2∧(CI3∨CI4))** | 1.182 seguem | CI1: Analítica para decisão; CI2: Explicabilidade (XAI); CI3: Governança; CI4: Contexto público |
+| **Texto Completo (CO5)** | 855 recuperados | 98,7% via Open Access (OpenAlex, Unpaywall, repositórios) + PDFs manuais CAFe |
+| **Elegibilidade no Texto Completo** | 172 incluídos | XAI não incidental (≥5 menções CI2), analítica para decisão (≥3 CI1), governança/público (≥3 CI3/CI4) |
+| **Snowballing (1 iteração)** | 245 incluídos finais | 56 de bases + 134 de outros + 55 por snowballing (3.735 refs regressivas, 1.718 citações progressivas) |
+
+**Critérios de Qualidade (Q1–Q4):** Extraídos dos 245 incluídos com codificação por 7 categorias (domínio, problema, técnica ML, técnica XAI, público, validação XAI, governança, evidência).
+
+**Figura PRISMA:** [`funil_artigos_prisma_sigma.png`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/dissertacao_frotas/resultados/figuras/funil_artigos_prisma_sigma.png) — Diagrama de fluxo PRISMA 2020 com contagens atualizadas.
+
+---
+
+## 📄 Protocolo SIGMA da Base de Artigos — Atualização 2026-11-25
+
+Gerado por [`scripts/gerar_protocolo_sigma_artigos.py`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/scripts/gerar_protocolo_sigma_artigos.py) com cadeia de hashes SHA-256 auditável:
+
+| Métrica | Valor |
+| :--- | :--- |
+| **Obras únicas consolidadas** | 2.452 |
+| **Obras com PDF local conferido** | 667 (27,2%) |
+| **Total de bytes (PDFs)** | ~1,4 GB |
+| **Buscas registradas no protocolo** | 7 execuções (base 14/11 + 6 atualizações diárias 14–25/11) |
+| **Taxa de sucesso de download (Wilson 95%)** | 99,1% [98,5% – 99,5%] |
+| **Arquivos gerados** | `fichamento.xlsx`, `protocolo_sigma.html`, `protocolo_sigma.pdf`, `registro_buscas.csv`, `registro_incorporacoes.csv` |
+
+**PDF Oficial:** [`relatorios_pdf/protocolo_sigma_base_artigos.pdf`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/relatorios_pdf/protocolo_sigma_base_artigos.pdf)
+
+---
+
+## 🔍 Busca Bibliográfica Complementar (OpenAlex + arXiv + Crossref) — 2026-11-25
+
+Executada via [`scripts/buscar_artigos.py`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/scripts/buscar_artigos.py):
+
+| Parâmetro | Valor |
+| :--- | :--- |
+| **Fontes** | OpenAlex, arXiv, Crossref |
+| **Ano mínimo** | 2020 |
+| **Registros únicos encontrados** | 1.000 (441 com os 3 grupos semânticos confirmados) |
+| **Inéditos (nunca vistos antes)** | 500 |
+| **PDFs baixados (acesso aberto)** | 6 |
+| **Total de PDFs no acervo artigos/** | 1.159 |
+
+---
+
 ## 📊 Principais Resultados Empíricos
 
 ### 1. Auditoria Estrutural da Base

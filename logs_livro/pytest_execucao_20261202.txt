@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.7.0 -- /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python
+rootdir: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.43.0
+collecting ... collected 10 items
+
+tests/test_enterprise_platform.py::test_iam_authentication_and_rbac PASSED [ 10%]
+tests/test_enterprise_platform.py::test_api_gateway_rate_limiting_and_waf PASSED [ 20%]
+tests/test_enterprise_platform.py::test_immutable_audit_trail_hash_chain PASSED [ 30%]
+tests/test_enterprise_platform.py::test_fleet_engine_operations PASSED   [ 40%]
+tests/test_enterprise_platform.py::test_storage_cache_and_disaster_recovery PASSED [ 50%]
+tests/test_enterprise_platform.py::test_compliance_and_lgpd PASSED       [ 60%]
+tests/test_enterprise_platform.py::test_i18n_translations PASSED         [ 70%]
+tests/test_neo4j_graph_loader.py::GraphLoaderTests::test_builds_pseudonymous_bipartite_edges_and_shared_workshop_projection PASSED [ 80%]
+tests/test_neo4j_graph_loader.py::GraphLoaderTests::test_projection_requires_two_shared_vehicles PASSED [ 90%]
+tests/test_neo4j_graph_loader.py::GraphLoaderTests::test_pseudonyms_are_stable_salted_and_namespaced PASSED [100%]
+
+============================== 10 passed in 2.84s ==============================

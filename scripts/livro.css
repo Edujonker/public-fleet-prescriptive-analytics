@@ -1,0 +1,71 @@
+@page { size: 16cm 23cm; margin: 2cm 1.8cm 2.2cm 1.8cm;
+  @bottom-center { content: counter(page); font: 8.5pt "Liberation Serif","DejaVu Serif",serif; color:#555; }
+  @top-center { content: string(cap); font: italic 8pt "Liberation Serif","DejaVu Serif",serif; color:#777; } }
+@page capa { margin: 0; @bottom-center { content: none; } @top-center { content: none; } }
+@page rosto { @bottom-center { content: none; } @top-center { content: none; } }
+html { font-family: "Liberation Serif","Noto Serif","DejaVu Serif",serif; font-size: 10.5pt; line-height: 1.42; color:#111; }
+body { margin:0; }
+p { margin: 0 0 .55em 0; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+a { color:#0b4a8f; text-decoration:none; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background:#f1f1f1; padding: 0 2px; }
+pre.code { font-family: "DejaVu Sans Mono", monospace; font-size: 6.9pt; line-height:1.28; background:#f6f6f6; border:1px solid #ddd; padding:6px; white-space: pre-wrap; word-break: break-all; margin:.4em 0 .8em; }
+h1.cap { string-set: cap attr(data-h); page-break-before: always; font-size: 19pt; line-height:1.15; margin: 1.2cm 0 .9cm; color:#0b3a6e; border-bottom:2px solid #0b3a6e; padding-bottom:.25cm; }
+h1.cap.nonum { string-set: cap content(); }
+h2 { font-size: 13.5pt; color:#0b3a6e; margin: 1em 0 .4em; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color:#17406f; margin: .9em 0 .3em; page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: .6em 0 .25em; page-break-after: avoid; }
+ul, ol { margin: .2em 0 .7em 1.1em; padding-left: .6em; } li { margin-bottom:.2em; text-align: justify; } li p { margin:0; }
+.capa { page: capa; background:#0b3a6e; color:#fff; height:23cm; width:16cm; page-break-after: always; }
+.capa-in { padding: 4.5cm 2cm 0 2cm; }
+.capa .inst { font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; color:#cfe0f3; }
+.capa .titulo { font-size: 30pt; margin: 1.6cm 0 .4cm; line-height:1.08; }
+.capa .sub { color:#fff; border:none; font-size: 16pt; font-weight: normal; margin:0 0 .3cm; }
+.capa .sub2 { font-size: 12pt; color:#cfe0f3; }
+.capa .autor { margin-top: 5cm; font-size: 14pt; } .capa .data { font-size: 10pt; color:#cfe0f3; }
+.rosto { page: rosto; page-break-after: always; text-align:center; padding-top: 5cm; }
+.rosto h1 { font-size: 26pt; margin-bottom:.3cm; } .rosto h2 { font-size: 13pt; font-weight: normal; } .rosto .autor { margin: 2cm 0; font-size: 14pt; }
+.rosto p { text-align:center; }
+.divparte { page-break-before: always; page-break-after: always; text-align:center; padding-top: 7cm; }
+h1.part { string-set: cap content(); font-size: 24pt; color:#0b3a6e; }
+.divparte p { text-align:center; font-size: 12pt; color:#444; }
+.caso { background:#eef5fc; border-left:4px solid #0b4a8f; padding: .3em .7em .1em; margin: .8em 0; page-break-inside: avoid-page; }
+.caso h4 { margin-top:.2em; color:#0b3a6e; }
+.alerta { background:#fff3e0; border-left:4px solid #e08600; padding:.3em .7em .1em; margin:.8em 0; }
+.roteiro { background:#f4f4f4; border:1px solid #ccc; padding:.3em .8em; margin-top:1em; font-size:9.6pt; page-break-inside: avoid; }
+.eq { text-align:center; margin: .6em 0; font-style: italic; font-size: 10.5pt; }
+.metodo { margin: .3em 0 .5em; } .metodo h4 { color:#0b3a6e; margin-bottom:.1em; }
+.teste { border-top: 1px solid #bbb; padding-top: .3em; margin-top: 1em; } .teste .mod { font-size:9pt; color:#555; }
+.ok { color:#0a7a2f; font-weight:bold; } .falha { color:#b00020; font-weight:bold; }
+.tabwrap { margin: .7em 0; page-break-inside: avoid; }
+table.tab { border-collapse: collapse; width: 100%; font-size: 8.8pt; }
+table.tab.pequena { font-size: 7.4pt; } table.tab.estreita { width: 50%; margin: 0 auto; }
+table.tab th { background:#0b3a6e; color:#fff; padding: 2px 4px; text-align:left; } table.tab td { border-bottom:1px solid #ddd; padding: 2px 4px; vertical-align: top; }
+.cap { } p.cap { font-weight: bold; font-size: 9pt; margin-bottom:.2em; text-align:left; } .fonte { font-size: 8pt; color:#555; text-align:left; margin-top:.2em; }
+figure.tex { margin: .8em 0; text-align:center; page-break-inside: avoid; } figure.tex img { max-width:100%; max-height: 9cm; } figure.tex figcaption { font-size: 8.5pt; color:#333; }
+section.fig { page-break-before: always; font-size: 9.4pt; line-height:1.35; }
+section.fig h3.figt { font-size: 11.5pt; margin:0 0 .3em; color:#0b3a6e; string-set: cap "Galeria de figuras"; }
+section.fig img { display:block; max-width:100%; max-height: 7.4cm; margin: 0 auto .4em; border:1px solid #ddd; }
+section.fig p.blk { margin-bottom:.35em; } section.fig p.ficha { font-size: 8pt; color:#444; border-top:1px solid #ccc; padding-top:.25em; text-align:left; }
+.toc ul { list-style:none; margin:0; padding:0; } .toc li { margin: 0; text-align: left; font-size: 9.6pt; }
+.toc li.parte { font-weight:bold; margin-top:.6em; color:#0b3a6e; }
+.toc a::after { content: leader('.') target-counter(attr(href), page); }
+.lof li { font-size: 8.4pt; line-height:1.25; }
+a.ref { font-weight: bold; }
+dt { font-weight:bold; margin-top:.4em; } dd { margin:0 0 .2em 1em; text-align:justify; }
+.refs ol.refl, .refs ul { font-size: 8.6pt; } .refs li { margin-bottom:.25em; text-align:left; word-break: break-word; }
+.artigo { border-top:1px solid #ccc; margin-top:.6em; padding-top:.2em; }
+
+.politica { background:#eef7ee; border-left:4px solid #2e7d32; padding:.3em .7em .1em; margin:.8em 0; page-break-inside: avoid; }
+.politica h4 { margin-top:.2em; color:#1b5e20; }
+.politica li { margin-bottom:.15em; }
+
+table.tab code { font-size: 6.4pt; word-break: break-all; overflow-wrap: anywhere; background: none; padding: 0; }
+table.tab td.nw, table.tab th.nw { white-space: nowrap; }
+.caso, .alerta { page-break-inside: avoid; }
+
+section.algo { margin: 1.1em 0 1.4em; border-top: 1px solid #ccd; padding-top: .3em; }
+.uma { background:#fffbea; border-left:4px solid #d9a400; padding:.25em .6em; margin:.3em 0 .5em; }
+.exemplo { background:#f3f7ee; border-left:4px solid #5b8c2a; padding:.25em .7em .1em; margin:.6em 0; }
+.exemplo h4 { margin-top:.2em; color:#3b5e16; }
+.projeto { background:#eef5fc; border-left:4px solid #0b4a8f; padding:.25em .7em .1em; margin:.6em 0; }
+.projeto h4 { margin-top:.2em; color:#0b3a6e; }
