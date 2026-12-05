@@ -1,0 +1,4 @@
+# Dependências da tradução local (além das do projeto: pymupdf, weasyprint, Pillow, requests, lxml)
+ctranslate2>=4.0,<5
+sentencepiece>=0.2,<0.3
+langdetect==1.0.9

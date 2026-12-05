@@ -1,0 +1,33 @@
+padrao;substituicao;observacao
+# Correções aplicadas ao texto já traduzido (expressão regular, sem diferenciar maiúsculas). Inclua o artigo quando o gênero mudar.
+\bum recordatório\b;uma revocação;recall (métrica)
+\bo recordatório\b;a revocação;recall (métrica)
+\brecordatório\b;revocação;recall (métrica)
+\bordens de trabalho\b;ordens de serviço;work orders (manutenção)
+\bordem de trabalho\b;ordem de serviço;work order (manutenção)
+\bprogramação linear mista\b;programação linear inteira mista;mixed-integer linear programming
+\bprogramação linear inteira mista inteira\b;programação linear inteira mista;evita duplicação após a regra anterior
+\bquadro explicativo\b;framework explicável;explainable framework
+\bIA explicativa\b;IA explicável;explainable AI
+\binteligência artificial explicativa\b;inteligência artificial explicável;explainable artificial intelligence
+\baprendizagem de máquina\b;aprendizado de máquina;preferência pt-BR
+\baprendizagem profunda\b;aprendizado profundo;preferência pt-BR
+\bconjunto de teste hold-out\b;conjunto de teste reservado;held-out test set
+\bescore F1\b;F1-score;métrica
+\bfloresta aleatória\b;Random Forest;nome do algoritmo
+\bárvores impulsionadas\b;árvores com gradient boosting;boosted trees
+\bmanutenção baseada em condição\b;manutenção baseada na condição;condition-based maintenance
+\bvida útil restante\b;vida útil remanescente;remaining useful life (RUL)
+\butilizador(es)?\b;usuário\1;pt-PT → pt-BR
+\bficheiro(s)?\b;arquivo\1;pt-PT → pt-BR
+\bequipa(s)?\b;equipe\1;pt-PT → pt-BR
+\bregisto(s)?\b;registro\1;pt-PT → pt-BR
+\bfiabilidade\b;confiabilidade;pt-PT → pt-BR
+\bmonitorização\b;monitoramento;pt-PT → pt-BR
+\boptimização\b;otimização;pt-PT → pt-BR
+\btécnicas de AI \(XAI\) explicativas;técnicas de IA explicável (XAI);explainable AI (XAI) techniques
+\bAI \(XAI\) explicativa;IA explicável (XAI);explainable AI (XAI)
+\bcamião\b;caminhão;pt-PT → pt-BR
+\bcamiões\b;caminhões;pt-PT → pt-BR
+\bsusceptível\b;suscetível;pt-PT → pt-BR
+\bsusceptíveis\b;suscetíveis;pt-PT → pt-BR

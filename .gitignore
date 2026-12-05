@@ -95,3 +95,9 @@ logs_livro/img_cache/
 logs_livro/artigos/analise.json
 logs_livro/artigos/dossies/
 logs_livro/artigos/leitura_dirigida.json
+# Tradução local: modelos (cerca de 80 MB cada), cache de frases e cópias traduzidas de artigos de terceiros
+traducao/modelos/
+traducao/cache/
+arquivos_traduzidos/**/*.pdf
+arquivos_traduzidos/**/*.epub
+arquivos_traduzidos/manifesto.json
