@@ -292,7 +292,7 @@ def _jpeg(dados: bytes, largura: int = 1200) -> bytes:
     return b.getvalue()
 
 
-def extrair_pdf(caminho: Path) -> tuple[list[El], dict]:
+def extrair_pdf(caminho: Path, tabelas: bool = True) -> tuple[list[El], dict]:
     import pymupdf
     doc = pymupdf.open(caminho)
     n = doc.page_count
@@ -315,18 +315,19 @@ def extrair_pdf(caminho: Path) -> tuple[list[El], dict]:
     for ip, pg in enumerate(doc, 1):
         els.append(El("pagina", str(ip), traduzir=False))
         W = pg.rect.width
-        tabelas = []
-        try:
-            for t in pg.find_tables().tables:
-                ls = t.extract()
-                if ls and len(ls) >= 2 and max(len(r) for r in ls) >= 2:
-                    tabelas.append((pymupdf.Rect(t.bbox), ls))
-        except Exception:
-            pass
-        itens = [(r, El("tabela", linhas=[[normalizar(c or "") for c in linha] for linha in ls])) for r, ls in tabelas]
+        achadas = []
+        if tabelas:
+            try:
+                for t in pg.find_tables().tables:
+                    ls = t.extract()
+                    if ls and len(ls) >= 2 and max(len(r) for r in ls) >= 2:
+                        achadas.append((pymupdf.Rect(t.bbox), ls))
+            except Exception:
+                pass
+        itens = [(r, El("tabela", linhas=[[normalizar(c or "") for c in linha] for linha in ls])) for r, ls in achadas]
         for b in pg.get_text("dict")["blocks"]:
             r = pymupdf.Rect(b["bbox"])
-            if any(r.intersects(tr) and (r & tr).get_area() > 0.5 * max(r.get_area(), 1) for tr, _ in tabelas):
+            if any(r.intersects(tr) and (r & tr).get_area() > 0.5 * max(r.get_area(), 1) for tr, _ in achadas):
                 continue
             if b["type"] == 1:
                 if b["width"] >= 60 and b["height"] >= 40:
@@ -378,6 +379,42 @@ def extrair_pdf(caminho: Path) -> tuple[list[El], dict]:
     els = _juntar_paragrafos(els)
     _marcar_referencias(els)
     return els, dict(paginas=n, titulo=(doc.metadata or {}).get("title") or "")
+
+
+class ErroLeitura(Exception):
+    pass
+
+
+def _extrair_em_dicts(caminho: str, tabelas: bool):
+    els, meta = extrair_pdf(Path(caminho), tabelas)
+    return [vars(el) for el in els], meta
+
+
+def extrair_isolado(caminho: Path, limite_s: int = 600) -> tuple[list[El], dict, str]:
+    """Lê o PDF num processo separado: uma falha da biblioteca de PDF (por exemplo, segfault em find_tables)
+    derruba só esse processo. Se falhar, tenta de novo sem a detecção de tabelas."""
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+    from concurrent.futures.process import BrokenProcessPool
+    erros = []
+    for tabelas in (True, False):
+        ex = ProcessPoolExecutor(max_workers=1, mp_context=mp.get_context("spawn"))
+        try:
+            dicts, meta = ex.submit(_extrair_em_dicts, str(caminho), tabelas).result(timeout=limite_s)
+            ex.shutdown()
+            return [El(**d) for d in dicts], meta, ("" if tabelas else "tabelas não extraídas (falha do leitor de PDF)")
+        except BrokenProcessPool:
+            erros.append("leitor de PDF encerrou com falha" + (" ao detectar tabelas" if tabelas else ""))
+        except TimeoutError:
+            erros.append(f"leitura passou de {limite_s} s")
+            for proc in list(getattr(ex, "_processes", {}).values()):
+                proc.kill()
+        except Exception as e:
+            erros.append(f"{type(e).__name__}: {e}")
+            if not tabelas:
+                break
+        ex.shutdown(wait=False, cancel_futures=True)
+    raise ErroLeitura("; ".join(erros))
 
 
 def _juntar_paragrafos(els: list[El]) -> list[El]:
@@ -615,7 +652,7 @@ def situacao(chave: str, reg: dict, glos: Glossario) -> str:
     origem = Path(chave) if Path(chave).is_absolute() else RAIZ / chave
     if not origem.exists():
         return "original ausente"
-    if reg.get("status") in ("português", "sem texto", "idioma sem modelo"):
+    if reg.get("status") in ("português", "sem texto", "idioma sem modelo", "falha na leitura"):
         return "atualizado" if reg.get("sha256") == _sha(origem) else "original alterado"
     if not (RAIZ / reg["saida"]).exists() or (reg.get("saida_epub") and not (RAIZ / reg["saida_epub"]).exists()):
         return "cópia ausente"
@@ -636,11 +673,16 @@ def traduzir_arquivo(origem: Path, motor: Motor, glos: Glossario, manifesto: dic
     if not forcar and chave in manifesto and situacao(chave, manifesto[chave], glos) == "atualizado":
         st = manifesto[chave].get("status", "traduzido")
         return f"já feito      {chave}" + ("" if st == "traduzido" else f" ({st})")
-    els, meta = extrair_pdf(origem)
+    base0 = dict(sha256=_sha(origem), ferramenta=FERRAMENTA_VERSAO, registrado_em=datetime.now().isoformat(timespec="seconds"), saida="")
+    try:
+        els, meta, aviso_leitura = extrair_isolado(origem)
+    except ErroLeitura as ex:
+        manifesto[chave] = dict(base0, status="falha na leitura", idioma=None, erro=str(ex)); salvar_manifesto(manifesto)
+        return f"falha leitura {chave} ({ex})"
     amostra = " ".join(el.texto for el in els if el.tipo in ("p", "li") and el.traduzir)[:8000]
     lang = idioma if idioma != "auto" else detectar_idioma(amostra)
     base = dict(sha256=_sha(origem), ferramenta=FERRAMENTA_VERSAO, paginas_origem=meta.get("paginas"),
-                registrado_em=datetime.now().isoformat(timespec="seconds"), saida="")
+                registrado_em=datetime.now().isoformat(timespec="seconds"), saida="", aviso_leitura=aviso_leitura)
     if lang is None:
         manifesto[chave] = dict(base, status="sem texto", idioma=None); salvar_manifesto(manifesto)
         return f"sem texto     {chave} (texto insuficiente ou PDF de imagem; precisaria de OCR)"
@@ -663,7 +705,7 @@ def traduzir_arquivo(origem: Path, motor: Motor, glos: Glossario, manifesto: dic
     manifesto[chave] = dict(base, status="traduzido", idioma=lang, motor=motor_id, glossario=glos.sha, saida=_rel(alvo), saida_epub=_rel(alvo_epub),
                             blocos=est["blocos"], blocos_ja_em_portugues=est["ja_em_portugues"])
     salvar_manifesto(manifesto)
-    return (f"traduzido     {chave} → {_rel(alvo)} + .epub ({nome_idioma(lang)}; {motor.chamadas - antes_c} frases pelo modelo, "
+    return (f"traduzido     {chave} → {_rel(alvo)} + .epub ({nome_idioma(lang)}; {aviso_leitura + '; ' if aviso_leitura else ''}{motor.chamadas - antes_c} frases pelo modelo, "
             f"{motor.acertos - antes_a} do cache)")
 
 
