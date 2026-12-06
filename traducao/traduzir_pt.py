@@ -7,8 +7,9 @@ A tradução roda no computador, sem enviar texto a serviços externos: usa os m
 (OpenNMT) executados com ctranslate2 e sentencepiece. Inglês e espanhol têm modelo direto para o português;
 os demais idiomas disponíveis passam pelo inglês (por exemplo, chinês → inglês → português).
 
-Saída: arquivos_traduzidos/<eixo temático>/<nome>_pt.pdf e <nome>_pt.epub (mesmos eixos de artigos_por_eixo/) e arquivos_traduzidos/manifesto.json.
-Exemplo: artigos/2025_parate_EXPLAINABLE_AI....pdf → arquivos_traduzidos/04_Manutencao_Confiabilidade_e_Frotas/2025_parate_..._pt.pdf
+Saída: arquivos_traduzidos/pdf/<eixo temático>/<nome>_pt.pdf e arquivos_traduzidos/epub/<eixo temático>/<nome>_pt.epub
+(mesmos eixos de artigos_por_eixo/), mais o manifesto arquivos_traduzidos/manifesto.json.
+Exemplo: artigos/2025_parate_EXPLAINABLE_AI....pdf → arquivos_traduzidos/pdf/04_Manutencao_Confiabilidade_e_Frotas/2025_parate_..._pt.pdf
 
 Manutenção
   - Cada frase traduzida fica em cache (traducao/cache/segmentos.sqlite3); refazer um PDF já visto reaproveita o cache.
@@ -622,19 +623,23 @@ def _mapa_eixos() -> dict[str, str]:
     return _EIXOS
 
 
-def destino(origem: Path) -> Path:
-    """arquivos_traduzidos/<eixo>[/<domínio>]/<nome>_pt.pdf; fora do índice de eixos, repete o caminho de origem em _sem_eixo/."""
-    nome = f"{origem.stem}_pt.pdf"
+def _subpasta(origem: Path) -> Path:
+    """<eixo>[/<domínio>]; fora do índice de eixos, repete o caminho de origem em _sem_eixo/."""
     eixo = _mapa_eixos().get(origem.name)
     if eixo:
-        return SAIDA / eixo / nome
+        return Path(eixo)
     try:
         rel = origem.resolve().relative_to(RAIZ)
         if rel.parts and rel.parts[0] == "artigos_por_eixo":
-            return SAIDA / Path(*rel.parts[1:]).parent / nome
-        return SAIDA / "_sem_eixo" / rel.parent / nome
+            return Path(*rel.parts[1:]).parent
+        return Path("_sem_eixo") / rel.parent
     except ValueError:
-        return SAIDA / "_sem_eixo" / "externos" / nome
+        return Path("_sem_eixo") / "externos"
+
+
+def destino(origem: Path, formato: str = "pdf") -> Path:
+    """arquivos_traduzidos/pdf/<eixo>/<nome>_pt.pdf ou arquivos_traduzidos/epub/<eixo>/<nome>_pt.epub."""
+    return SAIDA / formato / _subpasta(origem) / f"{origem.stem}_pt.{formato}"
 
 
 def carregar_manifesto() -> dict:
@@ -700,12 +705,12 @@ def traduzir_arquivo(origem: Path, motor: Motor, glos: Glossario, manifesto: dic
     alvo.parent.mkdir(parents=True, exist_ok=True)
     import weasyprint
     weasyprint.HTML(string=montar_html(els, meta, chave, lang, motor_id, glos.sha), base_url=str(RAIZ)).write_pdf(alvo)
-    alvo_epub = alvo.with_suffix(".epub")
+    alvo_epub = destino(origem, "epub")
     gravar_epub(els, meta, chave, lang, motor_id, glos.sha, alvo_epub)
     manifesto[chave] = dict(base, status="traduzido", idioma=lang, motor=motor_id, glossario=glos.sha, saida=_rel(alvo), saida_epub=_rel(alvo_epub),
                             blocos=est["blocos"], blocos_ja_em_portugues=est["ja_em_portugues"])
     salvar_manifesto(manifesto)
-    return (f"traduzido     {chave} → {_rel(alvo)} + .epub ({nome_idioma(lang)}; {aviso_leitura + '; ' if aviso_leitura else ''}{motor.chamadas - antes_c} frases pelo modelo, "
+    return (f"traduzido     {chave} → {_rel(alvo)} e epub/ ({nome_idioma(lang)}; {aviso_leitura + '; ' if aviso_leitura else ''}{motor.chamadas - antes_c} frases pelo modelo, "
             f"{motor.acertos - antes_a} do cache)")
 
 
@@ -818,7 +823,7 @@ def cmd_modelos(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Tradução local dos artigos em PDF para o português (pt-BR) e manutenção das cópias.")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    t = sub.add_parser("traduzir", help="traduz PDFs ou pastas e grava em arquivos_traduzidos/<eixo>/")
+    t = sub.add_parser("traduzir", help="traduz PDFs ou pastas e grava em arquivos_traduzidos/pdf/ e epub/")
     t.add_argument("entradas", nargs="*")
     t.add_argument("--acervo", action="store_true", help="inclui todos os PDFs de artigos/")
     t.add_argument("--limite", type=int, help="para depois de N traduções novas (o restante continua na próxima execução)")

@@ -1,6 +1,13 @@
 # Tradução local dos artigos para o português
 
-`traduzir_pt.py` traduz os artigos em PDF do projeto para o português (pt-BR) e grava, para cada um, uma cópia em **PDF** e outra em **EPUB** em `arquivos_traduzidos/`, nas mesmas pastas de eixo temático de `artigos_por_eixo/` (o eixo vem de `artigos_por_eixo/INDICE.csv`).
+`traduzir_pt.py` traduz os artigos em PDF do projeto para o português (pt-BR) e grava, para cada um, uma cópia em **PDF** em `arquivos_traduzidos/pdf/` e outra em **EPUB** em `arquivos_traduzidos/epub/`. As duas pastas repetem as pastas de eixo temático de `artigos_por_eixo/` (o eixo vem de `artigos_por_eixo/INDICE.csv`).
+
+```
+arquivos_traduzidos/
+├── pdf/<eixo>/[<domínio>/]<nome>_pt.pdf
+├── epub/<eixo>/[<domínio>/]<nome>_pt.epub
+└── manifesto.json
+```
 
 A tradução roda no computador. Nenhum texto é enviado a serviços externos. A ferramenta usa os modelos abertos do [Argos Translate](https://github.com/argosopentech/argos-translate) (OpenNMT), executados com `ctranslate2` e `sentencepiece`, sem PyTorch. Inglês e espanhol têm modelo direto para o português. Francês, alemão, italiano, chinês, japonês, russo e outros passam pelo inglês. Cada modelo tem cerca de 80 MB, é baixado uma vez e fica em `traducao/modelos/`.
 
@@ -22,7 +29,7 @@ A tradução roda no computador. Nenhum texto é enviado a serviços externos. A
 | Refazer só o desatualizado | `.venv/bin/python traducao/traduzir_pt.py atualizar` |
 | Traduzir um trecho | `.venv/bin/python traducao/traduzir_pt.py texto "Predictive maintenance reduces downtime."` |
 
-Desempenho medido: um artigo de 19 páginas (310 frases) levou cerca de 25 s em CPU.
+Desempenho medido: um artigo de 19 páginas (310 frases) levou cerca de 25 s em CPU. A primeira tradução do acervo (1.312 PDFs) terminou em 05/12/2026 com 1.275 artigos traduzidos, 13 já em português e 9 sem texto extraível.
 
 ## Manutenção das cópias
 
