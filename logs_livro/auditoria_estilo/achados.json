@@ -1,0 +1,1920 @@
+[
+ {
+  "documento": "TCC (PDF gerado por compilar_dissertacao_mestrado_completa.py)",
+  "idioma": "pt",
+  "palavras": 17789,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 18.2,
+  "parenteses_tipos": {
+   "sigla": 85,
+   "curto": 235,
+   "lista": 66,
+   "explicação longa": 18,
+   "exemplo": 5
+  },
+  "negrito_trechos_por_mil": 13.8,
+  "contagens": {
+   "resumo_numeros": 2,
+   "resumo_parenteses": 7,
+   "par_lista": 66,
+   "par_explicação longa": 18,
+   "par_exemplo": 5,
+   "ital_ingles_sem": 106,
+   "ital_portugues": 41,
+   "neg_inicio_paragrafo": 80,
+   "neg_rotulo_meio": 13
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "10 números: 77.867, R$ 138,76, R$ 60,05, R$ 198,81, 13,66%, R$ 6,99, 100%, 0,62%",
+    "6 números: 77,867, 66%, 100%, 41%, 0%, 29%"
+   ],
+   "resumo_parenteses": [
+    "(R$ 6,99 milhões)",
+    "(+0,62% no erro absoluto)",
+    "(15,0%)",
+    "(Jaccard Top-5 de 45,48%)",
+    "(BRL 9.30 million)",
+    "(+0.41% absolute error reduction)",
+    "(Top-5 Jaccard agreement of 39.29%)"
+   ],
+   "par_lista": [
+    "(Error, Trend, Seasonal)",
+    "(R$ 138,76 milhões aprovados e R$ 60,05 milhões em glosas técnicas)",
+    "(R$ 153,49 milhões e 34,31 milhões de litros fornecidos em 832 postos credenciados de 295 municípios catarinenses)",
+    "(integração entre modelos preditivos probabilísticos e programação matemática para determinar não apenas quando uma falha poderá ocorrer, mas qual ação ótima deve ser executada sob …)",
+    "(que regulamentam a gestão patrimonial, desfazimento, desincorporação e leilão público de bens móveis inservíveis e antieconômicos no Poder Executivo Estadual sob coordenação da SEA/SC, mediante …)",
+    "(Fundamentais, 13 obras, 32,5%)",
+    "(Complementares Relevantes, 17 obras, 42,5%)",
+    "(Contextuais, 10 obras, 25,0%)"
+   ],
+   "par_explicação longa": [
+    "(adotando-se na discussão o patamar referencial de 15,0% de ganho como critério analítico de corte para justificar os custos operacionais de integração contínua de dados …)",
+    "(intervenção emergencial pós-falha, caracterizada por indisponibilidade prolongada do veículo e custos elevados de guincho e reparo)",
+    "(intervenções baseadas em cronogramas rígidos de tempo transcorrido ou quilometragem acumulada, incorrendo frequentemente em intervenções desnecessárias ou substituição prematura de componentes íntegros)",
+    "(monitoramento contínuo de sinais e diagnóstico precoce para estimar a probabilidade condicional de falha em horizontes futuros)",
+    "(identificadas de R001 a R040 na Tabela 2.1 e no repositório)",
+    "(dados administrativos reais de OS vs. bases sintéticas/laboratoriais/C-MAPSS ou N < 500)",
+    "(\"prescriptive analytics\" OR \"predictive analytics\" OR \"decision support\" OR \"decision support system*\" OR \"process mining\" OR \"process optimization\" OR \"business process*\")",
+    "(\"explainable artificial intelligence\" OR \"explainable AI\" OR XAI OR \"interpretable machine learning\" OR \"algorithmic transparency\")"
+   ],
+   "par_exemplo": [
+    "(como estabelecido pelos protocolos PRISMA)",
+    "(por exemplo, 274 inclusões em vez de 245)",
+    "(ex: retífica pesada ou blindagem)",
+    "(ex.: sensores IoT via CAN bus em alta frequência)",
+    "(como Sintec e Audatex)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "solver",
+     12
+    ],
+    [
+     "benchmark",
+     11
+    ],
+    [
+     "isolation forest",
+     10
+    ],
+    [
+     "score",
+     8
+    ],
+    [
+     "ensemble",
+     7
+    ],
+    [
+     "baseline",
+     5
+    ],
+    [
+     "framework",
+     5
+    ],
+    [
+     "explainable",
+     4
+    ],
+    [
+     "scores",
+     4
+    ],
+    [
+     "pipeline",
+     4
+    ],
+    [
+     "snowballing",
+     3
+    ],
+    [
+     "fleet management",
+     2
+    ]
+   ],
+   "ital_portugues": [
+    "qual ação ótima",
+    "estritamente como parâmetro comparativo de simulação analítica e benchmarking in",
+    "revisão sistemática",
+    "Fechamento Contábil:",
+    "Distinção Conceitual entre PR-AUC e Precisão Operacional:",
+    "Diferenciação dos Protocolos Experimentais e Coexistência de Métricas (PR-AUC 0,",
+    "Regras de Disponibilidade Temporal das Variáveis e Embargo de 30 Dias:",
+    "Diferenciação Metodológica e Governança:"
+   ],
+   "neg_inicio_paragrafo": [
+    "Linha de Pesquisa:",
+    "Palavras-chave:",
+    "Keywords:",
+    "Hipótese H1 (Integração Multimodal):",
+    "Hipótese H2 (Superioridade dos Modelos Não Lineares):",
+    "Hipótese H3 (Eficácia Prescritiva do MILP):",
+    "Hipótese H4 (Concordância e Auditabilidade da XAI):",
+    "Marco Regulatório Catarinense e Parâmetro Comparativo de Antieconomicidade:"
+   ],
+   "neg_rotulo_meio": [
+    "Hipótese H1 (Integração Multimodal):",
+    "Hipótese H2 (Superioridade dos Modelos Não Lineares):",
+    "Hipótese H3 (Eficácia Prescritiva do MILP):",
+    "Hipótese H4 (Concordância e Auditabilidade da XAI):",
+    "Hipótese H4 NÃO FOI SUSTENTADA sob o limiar a priori …",
+    "Hipótese H-M1 (Eficiência Econômica): SUSTENTADA (no Cenário S0).",
+    "Hipótese H-M2 (Desempenho Operacional): SUSTENTADA (no Cenário S0).",
+    "Hipótese H-M3 (Valor Incremental da Predição por ML): SUSTENTADA (no …"
+   ]
+  }
+ },
+ {
+  "documento": "TCC Overleaf (LaTeX)",
+  "idioma": "pt",
+  "palavras": 7114,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 19.5,
+  "parenteses_tipos": {
+   "sigla": 28,
+   "lista": 26,
+   "curto": 101,
+   "explicação longa": 10,
+   "exemplo": 2
+  },
+  "negrito_trechos_por_mil": 12.1,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 8,
+   "par_lista": 26,
+   "par_explicação longa": 10,
+   "par_exemplo": 2,
+   "ital_ingles_sem": 37,
+   "ital_portugues": 6,
+   "neg_inicio_paragrafo": 40,
+   "neg_rotulo_meio": 5
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "11 números: 77.867, 34.280, 2.000, 13,66%, 95%, 0,62%, 15%, 8,65%"
+   ],
+   "resumo_parenteses": [
+    "(2.000 veículos, 36 meses, instância semissintética)",
+    "(R 6,99 milhões)",
+    "(H3 sustentada)",
+    "(IC 95% 0,0045 a 0,0146)",
+    "(parcialmente sustentada)",
+    "(H2 não sustentada)",
+    "(R2 = 0,243)",
+    "(H4 não sustentada)"
+   ],
+   "par_lista": [
+    "(2.000 veículos, 36 meses, instância semissintética)",
+    "(IC 95% 0,0045 a 0,0146)",
+    "(IC 95% 6,83% a 10,52%)",
+    "(IC 95% 0,0045 a 0,0146)",
+    "(IC 95% -0,26% a 1,52%)",
+    "(integração entre modelos preditivos probabilísticos e programação matemática para determinar não apenas quando uma falha poderá ocorrer, mas qual ação ótima deve ser executada sob …)",
+    "(Fundamentais -- 13 obras, 32,5%)",
+    "(Complementares Relevantes -- 17 obras, 42,5%)"
+   ],
+   "par_explicação longa": [
+    "(intervenção emergencial pós-falha, caracterizada por indisponibilidade prolongada do veículo e custos elevados de guincho e reparo)",
+    "(intervenções baseadas em cronogramas rígidos de tempo transcorrido ou quilometragem acumulada, incorrendo frequentemente em intervenções desnecessárias ou substituição prematura de componentes íntegros)",
+    "(monitoramento contínuo de sinais e diagnóstico precoce para estimar a probabilidade condicional de falha em horizontes futuros)",
+    "(prevenção de viés de antecipação com embargo temporal de 30 dias)",
+    "(2.000 veículos sorteados da base real e 36 meses, com 72.000 variáveis binárias)",
+    "(gasto acumulado de oficina superior a 40% do valor venal contábil)",
+    "(\"prescriptive analytics\" OR \"predictive analytics\" OR \"decision support\" OR \"decision support system*\" OR \"process mining\" OR \"process optimization\" OR \"business process*\")",
+    "(\"explainable artificial intelligence\" OR \"explainable AI\" OR XAI OR \"interpretable machine learning\" OR \"algorithmic transparency\")"
+   ],
+   "par_exemplo": [
+    "(como Sintec e Audatex)",
+    "(por exemplo, 274 inclusões em vez de 245)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "pipeline",
+     6
+    ],
+    [
+     "ensembles",
+     5
+    ],
+    [
+     "score",
+     3
+    ],
+    [
+     "snowballing",
+     3
+    ],
+    [
+     "benchmark",
+     2
+    ],
+    [
+     "explainable",
+     2
+    ],
+    [
+     "trade-offs",
+     1
+    ],
+    [
+     "black-box",
+     1
+    ],
+    [
+     "holdout",
+     1
+    ],
+    [
+     "ranking",
+     1
+    ],
+    [
+     "ensemble",
+     1
+    ],
+    [
+     "rankings",
+     1
+    ]
+   ],
+   "ital_portugues": [
+    "significância estatística",
+    "relevância prática operacional",
+    "não sustentada sob a ótica de relevância prática",
+    "qual ação ótima",
+    "não devem ser interpretados como derivadas estritas no problema MILP",
+    "sob os parâmetros agregados de capacidade de horas adotados no cenário S0"
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:",
+    "O Conteúdo Precede a Forma:",
+    "Rejeição a Receitas Prontas e Cruzamentos Arbitrários:",
+    "Tipos Lógicos de Pesquisa e Distinção entre Significância e Relevância:",
+    "Hipótese H1 (Integração Multimodal -- Associação sem Interferência):",
+    "Hipótese H2 (Superioridade dos Modelos Não Lineares -- Associação sem Interferência):",
+    "Hipótese H3 (Eficácia Prescritiva do MILP -- Associação com Interferência):",
+    "Hipótese H4 (Concordância e Auditabilidade da XAI -- Associação com Interferência):"
+   ],
+   "neg_rotulo_meio": [
+    "Hipótese H1 (Integração Multimodal -- Associação sem Interferência):",
+    "Hipótese H2 (Superioridade dos Modelos Não Lineares -- Associação sem …",
+    "Hipótese H3 (Eficácia Prescritiva do MILP -- Associação com Interferência):",
+    "Hipótese H4 (Concordância e Auditabilidade da XAI -- Associação com …",
+    "Hipótese H4 NÃO FOI SUSTENTADA"
+   ]
+  }
+ },
+ {
+  "documento": "Qualificação (relatorios/qualificacao_pesquisa.html)",
+  "idioma": "pt",
+  "palavras": 7427,
+  "resumo_encontrado": false,
+  "parenteses_por_mil": 18.7,
+  "parenteses_tipos": {
+   "sigla": 45,
+   "curto": 119,
+   "lista": 16,
+   "exemplo": 3,
+   "explicação longa": 1
+  },
+  "negrito_trechos_por_mil": 23.0,
+  "contagens": {
+   "par_lista": 16,
+   "par_exemplo": 3,
+   "par_explicação longa": 1,
+   "ital_portugues": 9,
+   "ital_ingles_sem": 22,
+   "neg_inicio_paragrafo": 111,
+   "neg_rotulo_meio": 7
+  },
+  "exemplos": {
+   "par_lista": [
+    "(ano, marca, modelo, tombamento contábil e depreciação)",
+    "(e.g., Bertsimas & Kallus, 2020; Cao et al., 2023)",
+    "(Gil, Volpato, Ferenhof & Fernandes, Wazlawick)",
+    "(SVR-RBF, mediana histórica, política inercial)",
+    "(6.059 saltos negativos entre ordens consecutivas do mesmo veículo, em 2.904 veículos, pelo critério de data de entrada na oficina)",
+    "(Fundamentais — 13 obras, 32,5%)",
+    "(e.g., Chien et al., 2012; Cao et al., 2023; Zheng et al., 2022; Hu et al., 2012; Bertsimas & Kallus, 2020)",
+    "(Complementares Relevantes — 17 obras, 42,5%)"
+   ],
+   "par_exemplo": [
+    "(como otimizar a manutenção pública com garantias formais de explicabilidade e auditabilidade sob restrições legais?)",
+    "(por exemplo, valores patrimoniais lidos mil vezes menores e uma figura de explicabilidade com valores simulados)",
+    "(por exemplo, valores digitados no lugar de resultados e uma figura com valores simulados)"
+   ],
+   "par_explicação longa": [
+    "(avaliação empírica de um arranjo analítico-prescritivo para a manutenção da frota pública)"
+   ],
+   "ital_portugues": [
+    "o que",
+    "com base em quê",
+    "com quais ferramentas",
+    "Cartilha de Gestão de Frota por Indicadores",
+    "auditável",
+    "não sustentada",
+    "Ressalva-se enfaticamente nesta dissertação que tal dispositivo advém do art. 44",
+    "Regressão Logística"
+   ],
+   "ital_ingles_sem": [
+    [
+     "download",
+     4
+    ],
+    [
+     "ensembles",
+     3
+    ],
+    [
+     "solver",
+     3
+    ],
+    [
+     "pipeline",
+     3
+    ],
+    [
+     "isolation forest",
+     2
+    ],
+    [
+     "snowballing",
+     1
+    ],
+    [
+     "baselines",
+     1
+    ],
+    [
+     "machine",
+     1
+    ],
+    [
+     "machine learning",
+     1
+    ],
+    [
+     "holdout",
+     1
+    ],
+    [
+     "ranking",
+     1
+    ],
+    [
+     "prompts",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Linha de Pesquisa:",
+    "Finalidade deste documento.",
+    "Objeto de pesquisa:",
+    "Pergunta:",
+    "Hipóteses:",
+    "Metodologia:",
+    "Dados:",
+    "Diferença para uma consultoria:"
+   ],
+   "neg_rotulo_meio": [
+    "Hipóteses:",
+    "Metodologia:",
+    "limitações intrínsecas da pesquisa",
+    "Metodologia de Pesquisa em Ciência da Computação",
+    "Hipóteses Falseáveis e Experimentação Computacional:",
+    "Hipóteses exploratórias.",
+    "metodologias utilizadas"
+   ]
+  }
+ },
+ {
+  "documento": "Artigo da PBS (docx)",
+  "idioma": "pt",
+  "palavras": 7163,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 11.4,
+  "parenteses_tipos": {
+   "sigla": 17,
+   "lista": 16,
+   "explicação longa": 5,
+   "curto": 59,
+   "exemplo": 2
+  },
+  "negrito_trechos_por_mil": 0.1,
+  "contagens": {
+   "resumo_parenteses": 0,
+   "par_lista": 16,
+   "par_explicação longa": 5,
+   "par_exemplo": 2,
+   "ital_ingles_sem": 48,
+   "ital_portugues": 2,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_parenteses": [],
+   "par_lista": [
+    "(problema, hipóteses, objetivos e justificativa)",
+    "(experimentação, métricas, Qualis-CC e integridade editorial)",
+    "(51; 18,6%)",
+    "(39; 14,2%)",
+    "(36; 13,1%)",
+    "(32; 11,7%)",
+    "(164 estudos; 59,9%)",
+    "(143; 52,2%)"
+   ],
+   "par_explicação longa": [
+    "(periódicos e eventos A/B/C indexados no JCR/CiteSeer e patrocinados por IEEE/ACM/IFIP/SIAM)",
+    "(\"prescriptive analytics\" OR \"predictive analytics\" OR \"decision support\" OR \"decision support system*\" OR \"process mining\" OR \"process optimization\" OR \"business process*\")",
+    "(\"explainable artificial intelligence\" OR \"explainable AI\" OR XAI OR \"interpretable machine learning\" OR \"algorithmic transparency\")",
+    "(\"data governance\" OR \"privacy by design\" OR \"data protection\" OR privacy OR accountability OR auditability OR \"public sector\" OR government OR \"public administration\")",
+    "((chave_para[k] for k in ks if k and k in chave_para), None)"
+   ],
+   "par_exemplo": [
+    "(por exemplo, OPENALEX_API_KEY)",
+    "(ex.: exportações da CNKI)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "snowballing",
+     7
+    ],
+    [
+     "log",
+     7
+    ],
+    [
+     "design",
+     4
+    ],
+    [
+     "download",
+     4
+    ],
+    [
+     "big data",
+     3
+    ],
+    [
+     "explainable",
+     3
+    ],
+    [
+     "preprint",
+     3
+    ],
+    [
+     "ensembles",
+     2
+    ],
+    [
+     "string",
+     2
+    ],
+    [
+     "machine learning",
+     2
+    ],
+    [
+     "frameworks",
+     1
+    ],
+    [
+     "accountability",
+     1
+    ]
+   ],
+   "ital_portugues": [
+    "Figura 1 – Articulação Metodológica Quadripartite na Dissertação: Delineamento (",
+    "Figura 3 – Funil Metodológico de Seleção e Exclusão de Artigos: Rastreabilidade "
+   ],
+   "neg_inicio_paragrafo": [
+    "Eduardo Lopes Jonker"
+   ]
+  }
+ },
+ {
+  "documento": "Livro (logs_livro/livro.html)",
+  "idioma": "pt",
+  "palavras": 37469,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 16.2,
+  "parenteses_tipos": {
+   "sigla": 112,
+   "curto": 474,
+   "lista": 102,
+   "exemplo": 19,
+   "explicação longa": 12
+  },
+  "negrito_trechos_por_mil": 26.9,
+  "contagens": {
+   "resumo_numeros": 2,
+   "resumo_parenteses": 1,
+   "par_lista": 102,
+   "par_exemplo": 19,
+   "par_explicação longa": 12,
+   "ital_ingles_sem": 145,
+   "ital_portugues": 44,
+   "neg_inicio_paragrafo": 849,
+   "neg_rotulo_meio": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "3 números: 350.737, 77.867, R$ 138,76",
+    "1 números: 60.000"
+   ],
+   "resumo_parenteses": [
+    "(R$ 138,76 milhões liquidados)"
+   ],
+   "par_lista": [
+    "(Error, Trend, Seasonal)",
+    "(custo total de propriedade, estratégias de manutenção, governança de dados)",
+    "(estatística, aprendizado de máquina, otimização, grafos)",
+    "(motoristas, mecânicos, gestores)",
+    "(oficinas, postos, concessionárias, locadoras)",
+    "(orçamento, contratos, normas)",
+    "(combustível, manutenção, seguro, depreciação)",
+    "(idade, quilometragem, custo acumulado de manutenção)"
+   ],
+   "par_exemplo": [
+    "(por exemplo, caracterização policial)",
+    "(por exemplo, cinco anos)",
+    "(por exemplo, pesquisa semanal de preços de combustíveis)",
+    "(por exemplo, abastecimento até 2022 e manutenção até 2026)",
+    "(por exemplo, percentis 10, 50 e 90)",
+    "(por exemplo, por prazo)",
+    "(por exemplo, grau ou intermediação)",
+    "(por exemplo, URL-encode duplo)"
+   ],
+   "par_explicação longa": [
+    "(padrão que se repete, como semana de trabalho ou fim de ano)",
+    "(peças e mão de obra costumam subir mais que o IPCA)",
+    "(1 se o veículo i entra em preventiva no mês t)",
+    "(o segredo funciona como sal; sem ele não se inverte por dicionário)",
+    "(quanto as arestas se concentram dentro dos grupos, comparado ao acaso)",
+    "(proximidade geográfica de batalhões, especialização mecânica de marcas ou credenciamento único regional)",
+    "(abastecimentos excedendo a capacidade física do tanque em até 1.000 litros e autonomia anômala < 0,9 km/L)",
+    "(técnicas estatísticas ou de agrupamento que as fontes tratam como aprendizado de máquina em alguns usos)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "isolation forest",
+     17
+    ],
+    [
+     "pipeline",
+     15
+    ],
+    [
+     "score",
+     9
+    ],
+    [
+     "solver",
+     9
+    ],
+    [
+     "outliers",
+     8
+    ],
+    [
+     "gradient boosting",
+     8
+    ],
+    [
+     "random forest",
+     7
+    ],
+    [
+     "scores",
+     6
+    ],
+    [
+     "ensembles",
+     5
+    ],
+    [
+     "ensemble",
+     5
+    ],
+    [
+     "framework",
+     5
+    ],
+    [
+     "ranking",
+     4
+    ]
+   ],
+   "ital_portugues": [
+    "o que fazer, em que ordem e com que justificativa",
+    "por qual mecanismo",
+    "que evidência",
+    "Quem não é da área pode ler o Capítulo 1 e seguir direto para os Capítulos 22 a ",
+    "vínculo com a política pública e a economicidade",
+    "roteiro de estudo",
+    "curva da banheira",
+    "(Capítulos 20 e 21.)"
+   ],
+   "neg_inicio_paragrafo": [
+    "Reduzir custo.",
+    "Aumentar a governança.",
+    "Parte I – Fundamentos",
+    "Parte II – Dados e método",
+    "Parte III – Métodos analíticos",
+    "Parte IV – Validação e testes",
+    "Parte V – Galeria",
+    "Parte VI – Literatura"
+   ],
+   "neg_rotulo_meio": [
+    "Resultados antigos em resultados_modelagem/."
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo1_milp_prescritivo_completo_sbc.tex",
+  "idioma": "pt",
+  "palavras": 6323,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 12.8,
+  "parenteses_tipos": {
+   "sigla": 36,
+   "curto": 71,
+   "lista": 9,
+   "explicação longa": 1
+  },
+  "negrito_trechos_por_mil": 1.4,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 3,
+   "par_lista": 9,
+   "par_explicação longa": 1,
+   "ital_ingles_sem": 29,
+   "neg_inicio_paragrafo": 3
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "8 números: 14.133, 350.737, 77.867, 17.252, 11,28%, 1,84%, 44,5%, 89,2%"
+   ],
+   "resumo_parenteses": [
+    "(Lei Federal nº 14.133/2021)",
+    "(LightGBM, CatBoost e HistGradientBoosting)",
+    "(totalizando R 60,05M em glosas auditadas)"
+   ],
+   "par_lista": [
+    "(t = 1, ..., T)",
+    "(DeLong, DeLong, & Clarke-Pearson, 1988)",
+    "(Z = 16,39; p < 10⁻⁵⁰)",
+    "(skewness = 4,82; kurtosis = 31,4)",
+    "(1,8 s contra 184,6 s)",
+    "(&beta; / &eta;)",
+    "(- (t / &eta;)<sup>&beta;</sup>)",
+    "(- [ ((t + 1) / &eta;)<sup>&beta;</sup> - (t / &eta;)<sup>&beta;</sup> ])"
+   ],
+   "par_explicação longa": [
+    "(OBD-II/CAN-Bus com leitura de segundo a segundo de pressão de óleo, temperatura de escapamento e rotações do motor)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "framework",
+     7
+    ],
+    [
+     "solver",
+     4
+    ],
+    [
+     "score",
+     3
+    ],
+    [
+     "ensemble",
+     2
+    ],
+    [
+     "isolation forest",
+     2
+    ],
+    [
+     "ensembles",
+     1
+    ],
+    [
+     "gradient boosting",
+     1
+    ],
+    [
+     "boosting",
+     1
+    ],
+    [
+     "outliers",
+     1
+    ],
+    [
+     "baseline",
+     1
+    ],
+    [
+     "pipelines",
+     1
+    ],
+    [
+     "performance",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:",
+    "Dados.",
+    "Responsabilidade."
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo1_milp_prescritivo_sbc.tex",
+  "idioma": "pt",
+  "palavras": 813,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 7.4,
+  "parenteses_tipos": {
+   "sigla": 8,
+   "curto": 4,
+   "lista": 2
+  },
+  "negrito_trechos_por_mil": 1.2,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 1,
+   "par_lista": 2,
+   "ital_ingles_sem": 7,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "6 números: 14.133, 350.737, 77.867, 17.252, 44,5%, 89,2%"
+   ],
+   "resumo_parenteses": [
+    "(R 60,05M em glosas auditadas)"
+   ],
+   "par_lista": [
+    "(Isolation Forest, ensembles, SVR/SVC, SHAP, LIME, Louvain, SARIMA)",
+    "(Gemini Code Assist, GitHub Copilot, Kiro IDE e Google Antigravity IDE, no Overleaf e no Visual Studio Code)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "framework",
+     3
+    ],
+    [
+     "score",
+     1
+    ],
+    [
+     "solver",
+     1
+    ],
+    [
+     "isolation forest",
+     1
+    ],
+    [
+     "ensembles",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:"
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo2_xai_redes_complexas_completo_sbc.tex",
+  "idioma": "pt",
+  "palavras": 6067,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 16.3,
+  "parenteses_tipos": {
+   "sigla": 23,
+   "curto": 75,
+   "explicação longa": 5,
+   "lista": 14,
+   "exemplo": 5
+  },
+  "negrito_trechos_por_mil": 1.5,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 3,
+   "par_explicação longa": 5,
+   "par_lista": 14,
+   "par_exemplo": 5,
+   "ital_ingles_sem": 15,
+   "neg_inicio_paragrafo": 3
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "7 números: 350.737, 77.867, 45,48%, 95%, 37,95%, 40,63%, 60,71%"
+   ],
+   "resumo_parenteses": [
+    "(SHAP e LIME)",
+    "(Louvain Q = 0,5646)",
+    "(ROC-AUC = 0,8842)"
+   ],
+   "par_explicação longa": [
+    "(Art. 37 da Constituição da República Federativa do Brasil de 1988)",
+    "(igual a 1 se os nós pertencem à mesma comunidade e 0 caso contrário)",
+    "(substancialmente superior ao limiar canônico de 0,40 que atesta segregação estrutural não aleatória)",
+    "(3.508 itens de ordens de serviço e 6.006 abastecimentos flagrados com inconsistências)",
+    "(kernel width sigma = 0,75 * sqrt(M) e 5.000 amostras sintéticas)"
+   ],
+   "par_lista": [
+    "(Ribeiro, Singh, & Guestrin, 2016)",
+    "(Steurtewagen & Van den Poel, 2021; Cummins et al., 2024; Sharma, Mittal, & Soni, 2022)",
+    "(f, g, &pi;<sub>x</sub>)",
+    "(- D(x, z)<sup>2</sup> / &sigma;<sup>2</sup>)",
+    "(Ribeiro, Singh, & Guestrin, 2016, p. 1136)",
+    "(sedans policiais, SUVs táticos, ambulâncias de suporte avançado e caminhões auto-bomba)",
+    "(V, W, E, w)",
+    "(Liu, Ting, & Zhou, 2008)"
+   ],
+   "par_exemplo": [
+    "(como o número de variáveis ativas não nulas)",
+    "(por exemplo, veículos com 1 ano de uso e 700.000 km, ou veículos com 15 anos de uso com apenas 500 km)",
+    "(como o Art. 5º do Decreto Estadual nº 47.539/2018)",
+    "(por exemplo, SHAP apontando impacto desfavorável e LIME apontando redução de risco)",
+    "(como o Isolation Forest)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "isolation forest",
+     7
+    ],
+    [
+     "ensemble",
+     2
+    ],
+    [
+     "pipelines",
+     1
+    ],
+    [
+     "clusters",
+     1
+    ],
+    [
+     "scores",
+     1
+    ],
+    [
+     "pipeline",
+     1
+    ],
+    [
+     "framework",
+     1
+    ],
+    [
+     "random forest",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:",
+    "Dados.",
+    "Responsabilidade."
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo2_xai_redes_complexas_sbc.tex",
+  "idioma": "pt",
+  "palavras": 726,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 17.9,
+  "parenteses_tipos": {
+   "sigla": 5,
+   "curto": 10,
+   "lista": 3
+  },
+  "negrito_trechos_por_mil": 1.4,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 4,
+   "par_lista": 3,
+   "ital_ingles_sem": 3,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "3 números: 350.737, 77.867, 45,48%"
+   ],
+   "resumo_parenteses": [
+    "(SHAP vs LIME)",
+    "(Jaccard Top-5 de apenas 45,48% e correlação de Spearman de rho = 0,2869)",
+    "(veículos-oficinas)",
+    "(modularidade de Louvain Q = 0,5646)"
+   ],
+   "par_lista": [
+    "(Jaccard Top-5 de apenas 45,48% e correlação de Spearman de rho = 0,2869)",
+    "(Isolation Forest, ensembles, SVR/SVC, SHAP, LIME, Louvain, SARIMA)",
+    "(Gemini Code Assist, GitHub Copilot, Kiro IDE e Google Antigravity IDE, no Overleaf e no Visual Studio Code)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "isolation forest",
+     2
+    ],
+    [
+     "ensembles",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:"
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo3_regressoes_robustas_completo_sbc.tex",
+  "idioma": "pt",
+  "palavras": 5247,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 20.2,
+  "parenteses_tipos": {
+   "sigla": 26,
+   "lista": 16,
+   "explicação longa": 2,
+   "curto": 88
+  },
+  "negrito_trechos_por_mil": 1.7,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 9,
+   "par_lista": 16,
+   "par_explicação longa": 2,
+   "ital_ingles_sem": 14,
+   "neg_inicio_paragrafo": 3
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "11 números: 60.000, 5.914, 14.301, 12.000, 2.301, 16,09%, 50,7%, 16,3%"
+   ],
+   "resumo_parenteses": [
+    "(curtose de 84,21 e assimetria de 7,85)",
+    "(5.914 veículos ao longo de 75 meses, estruturados em painel longitudinal desbalanceado)",
+    "(ponto de corte em 01/11/2024)",
+    "(12.000 ordens regulares de teste mais 2.301 glosas auditadas, fixando a prevalência real em 16,09%)",
+    "(-50,7%)",
+    "(-16,3%)",
+    "(tau=0,50)",
+    "(-17,0%)"
+   ],
+   "par_lista": [
+    "(curtose de 84,21 e assimetria de 7,85)",
+    "(12.000 ordens regulares de teste mais 2.301 glosas auditadas, fixando a prevalência real em 16,09%)",
+    "(óleo, filtros, pastilhas)",
+    "(perda quadrática L2, penalidade L1 de Laplace, regularização mista L1+L2, M-estimador de Huber com escala adaptativa, perda em pinball na regressão quantílica e quasi-verossimilhança na …)",
+    "(OLS, Ridge, Lasso, ElasticNet, Bayesian Ridge)",
+    "(`COBRADAS`, 77,20%)",
+    "(`REPROVADAS`, 14,78%)",
+    "(`CANCELADAS`, 2,76%)"
+   ],
+   "par_explicação longa": [
+    "(5.914 veículos ao longo de 75 meses, estruturados em painel longitudinal desbalanceado)",
+    "(a ausência de evidência de diferença não constitui evidência de equivalência)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "outliers",
+     3
+    ],
+    [
+     "benchmark",
+     2
+    ],
+    [
+     "random forest",
+     2
+    ],
+    [
+     "trade-off",
+     2
+    ],
+    [
+     "gradient boosting",
+     1
+    ],
+    [
+     "design",
+     1
+    ],
+    [
+     "recall",
+     1
+    ],
+    [
+     "solver",
+     1
+    ],
+    [
+     "isolation forest",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:",
+    "Dados.",
+    "Responsabilidade."
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo3_regressoes_robustas_sbc.tex",
+  "idioma": "pt",
+  "palavras": 754,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 15.9,
+  "parenteses_tipos": {
+   "sigla": 5,
+   "lista": 5,
+   "curto": 7
+  },
+  "negrito_trechos_por_mil": 1.3,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 7,
+   "par_lista": 5,
+   "ital_ingles_sem": 4,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "10 números: 60.000, 5.914, 80%, 20%, 12.000, 2.301, 16,09%, 50,7%"
+   ],
+   "resumo_parenteses": [
+    "(curtose de 84,21 e assimetria de 7,85)",
+    "(5.914 veículos, 75 meses)",
+    "(12.000 ordens regulares mais 2.301 glosas de auditoria, fixando a prevalência real em 16,09%)",
+    "(-50,7%)",
+    "(tau=0,50)",
+    "(-58,8%)",
+    "(tau=0,95)"
+   ],
+   "par_lista": [
+    "(curtose de 84,21 e assimetria de 7,85)",
+    "(12.000 ordens regulares mais 2.301 glosas de auditoria, fixando a prevalência real em 16,09%)",
+    "(OLS, Ridge, Lasso, ElasticNet, Huber, RANSAC, Theil-Sen e Regressão Quantílica em múltiplos decis)",
+    "(Isolation Forest, ensembles, SVR/SVC, SHAP, LIME, Louvain, SARIMA)",
+    "(Gemini Code Assist, GitHub Copilot, Kiro IDE e Google Antigravity IDE, no Overleaf e no Visual Studio Code)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "benchmark",
+     2
+    ],
+    [
+     "isolation forest",
+     1
+    ],
+    [
+     "ensembles",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:"
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo4_consad_iot_frotas_completo_sbc.tex",
+  "idioma": "pt",
+  "palavras": 5826,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 13.0,
+  "parenteses_tipos": {
+   "sigla": 34,
+   "curto": 59,
+   "explicação longa": 7,
+   "exemplo": 5,
+   "lista": 5
+  },
+  "negrito_trechos_por_mil": 1.5,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 1,
+   "par_explicação longa": 7,
+   "par_exemplo": 5,
+   "par_lista": 5,
+   "ital_ingles_sem": 20,
+   "neg_inicio_paragrafo": 3
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "4 números: 17.252, 77.867, 13.936, 235%"
+   ],
+   "resumo_parenteses": [
+    "(desvios de até 235%)"
+   ],
+   "par_explicação longa": [
+    "(despesas de manutenção acumuladas superiores a 40% do valor venal FIPE)",
+    "(exemplo: digitar 12.000 km quando o veículo já operava com 120.000 km)",
+    "(c_it^prev x_it + p_it c_it^corr (1 - x_it) + c_it^comb - r_it z_it)",
+    "(utilizando algoritmos de Simplex Dual e Branch-and-Bound / Cut em C++)",
+    "(3.508 itens de ordens de serviço e 6.006 transações de abastecimento)",
+    "(trava de segurança em sulcos < 1,6 mm e rodízio programado)",
+    "(indicando taxa crescente de falhas mecânicas com o avanço da idade das viaturas)"
+   ],
+   "par_exemplo": [
+    "(Ex: Viatura quebrou em patrulha)",
+    "(Ex: Motor fundiu por falta de óleo)",
+    "(Ex: Probabilidade de falha de 87%)",
+    "(Ex: Alocação ótima MILP, leilão compulsório)",
+    "(como o HiGHS)"
+   ],
+   "par_lista": [
+    "(Extract, Transform, Load)",
+    "(Santa Catarina, Decreto Estadual nº 47.539/2018, Art. 5º)",
+    "(discrepâncias de glosa/ágio orçamentário, mão de obra abusiva faturada em patamar superior a 2x o valor das peças, hiper-substituição simultânea de até 31 itens por …)",
+    "(fraude volumétrica com volumes até 1.000L acima do tanque homologado e autonomias anômalas de 0,01 a 0,30 km/L)",
+    "(HistGradientBoosting, Random Forest, Extra Trees, árvore de decisão, regressão logística, SVR e SVC)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "framework",
+     6
+    ],
+    [
+     "solver",
+     5
+    ],
+    [
+     "isolation forest",
+     3
+    ],
+    [
+     "pipeline",
+     1
+    ],
+    [
+     "features",
+     1
+    ],
+    [
+     "score",
+     1
+    ],
+    [
+     "scores",
+     1
+    ],
+    [
+     "checklist",
+     1
+    ],
+    [
+     "random forest",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:",
+    "Dados.",
+    "Responsabilidade."
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo4_consad_iot_frotas_sbc.tex",
+  "idioma": "pt",
+  "palavras": 714,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 12.6,
+  "parenteses_tipos": {
+   "sigla": 7,
+   "curto": 7,
+   "lista": 2
+  },
+  "negrito_trechos_por_mil": 1.4,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 1,
+   "par_lista": 2,
+   "ital_ingles_sem": 4,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "7 números: 17.252, 77.867, 13.936, 235%, 47.539, 40%, 1.840"
+   ],
+   "resumo_parenteses": [
+    "(limite de 40% do valor FIPE)"
+   ],
+   "par_lista": [
+    "(Isolation Forest, ensembles, SVR/SVC, SHAP, LIME, Louvain, SARIMA)",
+    "(Gemini Code Assist, GitHub Copilot, Kiro IDE e Google Antigravity IDE, no Overleaf e no Visual Studio Code)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "pipeline",
+     1
+    ],
+    [
+     "smart",
+     1
+    ],
+    [
+     "isolation forest",
+     1
+    ],
+    [
+     "ensembles",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:"
+   ]
+  }
+ },
+ {
+  "documento": "SBC/artigo5_grafos_gestao_frotas_sbc.tex",
+  "idioma": "pt",
+  "palavras": 1621,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 16.0,
+  "parenteses_tipos": {
+   "curto": 11,
+   "lista": 14,
+   "sigla": 2,
+   "explicação longa": 1
+  },
+  "negrito_trechos_por_mil": 0.6,
+  "contagens": {
+   "resumo_numeros": 2,
+   "resumo_parenteses": 5,
+   "par_lista": 14,
+   "par_explicação longa": 1,
+   "ital_ingles_sem": 7,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "7 números: 7.291, 1.039, 0.565, 0.392, 0.983, 10%, 7%",
+    "4 números: 60.114, 7.291, 1.039, 0,172"
+   ],
+   "resumo_parenteses": [
+    "(7.291 vehicles, 1.039 workshops)",
+    "(z = 39.9)",
+    "(mean ARI = 0.983)",
+    "(60.114 registros cobrados, 7.291 veículos e 1.039 estabelecimentos, R$ = 0,172)",
+    "(Kruskal–Wallis, p = 0,11)"
+   ],
+   "par_lista": [
+    "(60.114 registros cobrados, 7.291 veículos e 1.039 estabelecimentos, R$ = 0,172)",
+    "(Kruskal–Wallis, p = 0,11)",
+    "(Wachs, Fazekas e Kertész, 2021)",
+    "(Guimerà, Sales-Pardo e Amaral, 2004; Good, de Montjoye e Clauset, 2010)",
+    "(concentração do gasto, fidelidade do veículo à oficina, centralidade)",
+    "(Robinson, Webber e Eifrem, 2015)",
+    "(Krawczyk, Bellare e Canetti, 1997)",
+    "(X entre 0,146 e 0,186)"
+   ],
+   "par_explicação longa": [
+    "(grau ponderado, intermediação aproximada com 400 pivôs e número de veículos)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "pipeline",
+     4
+    ],
+    [
+     "isolation forest",
+     2
+    ],
+    [
+     "ensembles",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:"
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/01/artigo1_analitica_prescritiva_milp_gestao_frotas_pt.tex",
+  "idioma": "pt",
+  "palavras": 4031,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 11.4,
+  "parenteses_tipos": {
+   "sigla": 23,
+   "curto": 40,
+   "lista": 5,
+   "explicação longa": 1
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 5,
+   "par_lista": 5,
+   "par_explicação longa": 1,
+   "ital_ingles_sem": 17
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "21 números: 350.737, 77.867, 60.047.310,67, 34.280, 1.000.000, 2.236,06, 95%, 2.146,76"
+   ],
+   "resumo_parenteses": [
+    "(R 60.047.310,67 em glosas fiscais retidas)",
+    "(R 2.236,06 [IC 95% BCa: 2.146,76; 2.321,17])",
+    "(reduzindo o Brier Score para 0,1043 e o erro esperado de calibração para 0,0174)",
+    "(HiGHS / Simplex Dual)",
+    "(95,26% [IC 95%: 94,90%; 95,60%])"
+   ],
+   "par_lista": [
+    "(R 2.236,06 [IC 95% BCa: 2.146,76; 2.321,17])",
+    "(reduzindo o Brier Score para 0,1043 e o erro esperado de calibração para 0,0174)",
+    "(95,26% [IC 95%: 94,90%; 95,60%])",
+    "(DeLong, DeLong, & Clarke-Pearson, 1988)",
+    "(1,8 s contra 184,6 s)"
+   ],
+   "par_explicação longa": [
+    "(OBD-II/CAN-Bus com leitura de segundo a segundo de pressão de óleo, temperatura de escapamento e rotações do motor)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "framework",
+     4
+    ],
+    [
+     "solver",
+     4
+    ],
+    [
+     "score",
+     1
+    ],
+    [
+     "ensemble",
+     1
+    ],
+    [
+     "ensembles",
+     1
+    ],
+    [
+     "gradient boosting",
+     1
+    ],
+    [
+     "outliers",
+     1
+    ],
+    [
+     "baseline",
+     1
+    ],
+    [
+     "pipeline",
+     1
+    ],
+    [
+     "isolation forest",
+     1
+    ],
+    [
+     "learning",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/01/resumo_expandido_artigo1_milp.tex",
+  "idioma": "pt",
+  "palavras": 107,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 9.3,
+  "parenteses_tipos": {
+   "sigla": 5,
+   "curto": 1
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 1,
+   "ital_ingles_sem": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "2 números: 350.737, 77.867"
+   ],
+   "resumo_parenteses": [
+    "(R 138,76 milhões liquidados)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "framework",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/02/extended_abstract_paper1_milp.tex",
+  "idioma": "en",
+  "palavras": 83,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 0.0,
+  "parenteses_tipos": {
+   "sigla": 4
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 0
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "2 números: 350,737, 77,867"
+   ],
+   "resumo_parenteses": []
+  }
+ },
+ {
+  "documento": "artigos_internacionais/02/paper1_prescriptive_analytics_milp_fleet_management.tex",
+  "idioma": "en",
+  "palavras": 2582,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 17.0,
+  "parenteses_tipos": {
+   "curto": 38,
+   "sigla": 21,
+   "lista": 5,
+   "explicação longa": 1
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 5,
+   "par_lista": 5,
+   "par_explicação longa": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "19 números: 350,737, 77,867, 60,047,310, 34,280, 1,000,000, 2,236, 95%, 2,146"
+   ],
+   "resumo_parenteses": [
+    "(77,867 unique work orders, totaling R 60,047,310.67 in audit-glosed claims)",
+    "(R 2,236.06 [95% BCa CI: 2,146.76; 2,321.17])",
+    "(reducing Brier Score to 0.1043 and Expected Calibration Error to 0.0174)",
+    "(HiGHS / Dual Simplex)",
+    "(≥ 95.26% [95% CI: 94.90%; 95.60%])"
+   ],
+   "par_lista": [
+    "(77,867 unique work orders, totaling R 60,047,310.67 in audit-glosed claims)",
+    "(R 2,236.06 [95% BCa CI: 2,146.76; 2,321.17])",
+    "(e.g., PMSC Special Operations, Regional Police Battalions)",
+    "(Art. 5, Decree 47,539/2018)",
+    "(W = 1,482,910, p < 10⁻¹⁵)"
+   ],
+   "par_explicação longa": [
+    "(reducing Brier Score to 0.1043 and Expected Calibration Error to 0.0174)"
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/03/artigo2_auditoria_ia_xai_shap_lime_redes_complexas_pt.tex",
+  "idioma": "pt",
+  "palavras": 3549,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 12.4,
+  "parenteses_tipos": {
+   "sigla": 18,
+   "curto": 32,
+   "lista": 4,
+   "exemplo": 5,
+   "explicação longa": 3
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 1,
+   "par_lista": 4,
+   "par_exemplo": 5,
+   "par_explicação longa": 3,
+   "ital_ingles_sem": 10
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "8 números: 350.737, 77.867, 60.047.310,67, 34.280, 1.000.000, 4.180.250,00, 16.581.420,50, 13.936"
+   ],
+   "resumo_parenteses": [
+    "(R 60.047.310,67 em glosas da fiscalização técnica)"
+   ],
+   "par_lista": [
+    "(Ribeiro, Singh, & Guestrin, 2016)",
+    "(Steurtewagen & Van den Poel, 2021; Cummins et al., 2024; Sharma, Mittal, & Soni, 2022)",
+    "(Ribeiro, Singh, & Guestrin, 2016, p. 1136)",
+    "(Brasil, TCU, 2021, p. 14)"
+   ],
+   "par_exemplo": [
+    "(como o número de variáveis ativas não nulas)",
+    "(por exemplo, veículos com 1 ano de uso e 700.000 km, ou veículos com 15 anos de uso com apenas 500 km)",
+    "(como o Art. 5º do Decreto Estadual nº 47.539/2018)",
+    "(por exemplo, SHAP apontando impacto desfavorável e LIME apontando redução de risco)",
+    "(como o Isolation Forest)"
+   ],
+   "par_explicação longa": [
+    "(igual a 1 se os nós pertencem à mesma comunidade e 0 caso contrário)",
+    "(substancialmente superior ao limiar canônico de 0,40 que atesta segregação estrutural não aleatória)",
+    "(kernel width sigma = 0,75 * sqrt(M) e 5.000 amostras sintéticas)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "isolation forest",
+     4
+    ],
+    [
+     "ensemble",
+     2
+    ],
+    [
+     "framework",
+     2
+    ],
+    [
+     "pipelines",
+     1
+    ],
+    [
+     "pipeline",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/03/resumo_expandido_artigo2_xai_grafos.tex",
+  "idioma": "pt",
+  "palavras": 95,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 0.0,
+  "parenteses_tipos": {
+   "sigla": 4
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_parenteses": 0
+  },
+  "exemplos": {
+   "resumo_parenteses": []
+  }
+ },
+ {
+  "documento": "artigos_internacionais/04/extended_abstract_paper2_xai_graphs.tex",
+  "idioma": "en",
+  "palavras": 78,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 0.0,
+  "parenteses_tipos": {
+   "sigla": 3
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 0
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "2 números: 77,867, 350,737"
+   ],
+   "resumo_parenteses": []
+  }
+ },
+ {
+  "documento": "artigos_internacionais/04/paper2_xai_audit_shap_lime_network_graphs.tex",
+  "idioma": "en",
+  "palavras": 2236,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 14.3,
+  "parenteses_tipos": {
+   "curto": 24,
+   "sigla": 13,
+   "lista": 5,
+   "exemplo": 2,
+   "explicação longa": 1
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 1,
+   "par_lista": 5,
+   "par_exemplo": 2,
+   "par_explicação longa": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "8 números: 350,737, 77,867, 60,047,310, 34,280, 1,000,000, 4,180,250, 16,581,420, 13,936"
+   ],
+   "resumo_parenteses": [
+    "(R 60,047,310.67 in fiscal glosas)"
+   ],
+   "par_lista": [
+    "(R 60,047,310.67 in fiscal glosas)",
+    "(Ribeiro, Singh, & Guestrin, 2016)",
+    "(Steurtewagen & Van den Poel, 2021; Cummins et al., 2024; Sharma, Mittal, & Soni, 2022)",
+    "(Ribeiro, Singh, & Guestrin, 2016, p. 1136)",
+    "(e.g., combining a vehicle age of 1 year with an odometer reading of 800,000 km)"
+   ],
+   "par_exemplo": [
+    "(such as LIME)",
+    "(such as Isolation Forest)"
+   ],
+   "par_explicação longa": [
+    "(exponential kernel width sigma = 0.75 * sqrt(M) and 5,000 synthetic perturbation samples)"
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/05/artigo3_regressoes_lineares_frotas_comparativo_pt.tex",
+  "idioma": "pt",
+  "palavras": 677,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 32.5,
+  "parenteses_tipos": {
+   "sigla": 5,
+   "curto": 20,
+   "lista": 2
+  },
+  "negrito_trechos_por_mil": 5.9,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 12,
+   "par_lista": 2,
+   "neg_inicio_paragrafo": 2
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "10 números: 350.737, 77.867, 60.000, 5.914, 17,0%, 58,8%, 5,04%, 5,00%"
+   ],
+   "resumo_parenteses": [
+    "(penalização L2 de Tikhonov)",
+    "(penalização L1 esparsa)",
+    "(combinação L1+L2)",
+    "(M-estimador robusto)",
+    "(consenso amostral aleatório)",
+    "(mediana não paramétrica)",
+    "(inferência probabilística a posteriori)",
+    "(X e X)"
+   ],
+   "par_lista": [
+    "(X, X, X)",
+    "(média de 10,14 OSs/veículo; mediana = 7)"
+   ],
+   "neg_inicio_paragrafo": [
+    "Palavras-chave:",
+    "Teste Retido (X OSs regulares):"
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/05/resumo_expandido_artigo3_regressoes.tex",
+  "idioma": "pt",
+  "palavras": 94,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 0.0,
+  "parenteses_tipos": {
+   "sigla": 3
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 0,
+   "ital_ingles_sem": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "1 números: 60.000"
+   ],
+   "resumo_parenteses": [],
+   "ital_ingles_sem": [
+    [
+     "benchmark",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/06/artigo_consad_gestao_publica_prescritiva_iot_dados.tex",
+  "idioma": "pt",
+  "palavras": 3138,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 11.8,
+  "parenteses_tipos": {
+   "sigla": 22,
+   "curto": 32,
+   "explicação longa": 4,
+   "exemplo": 1
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_numeros": 1,
+   "resumo_parenteses": 2,
+   "par_explicação longa": 4,
+   "par_exemplo": 1,
+   "ital_ingles_sem": 8
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "7 números: 350.737, 77.867, 34.280, 1.000.000, 9.302.147,26, 40.088.374,00, 95,26%"
+   ],
+   "resumo_parenteses": [
+    "(R 60,05 milhões em glosas fiscais retidas pela fiscalização técnica)",
+    "(R 9.302.147,26 no cenário canônico S0)"
+   ],
+   "par_explicação longa": [
+    "(despesas de manutenção acumuladas superiores a 40% do valor venal FIPE)",
+    "(exemplo: digitar 12.000 km quando o veículo já operava com 120.000 km)",
+    "(utilizando algoritmos de Simplex Dual e Branch-and-Bound / Cut em C++)",
+    "(indicando taxa crescente de falhas mecânicas com o avanço da idade das viaturas)"
+   ],
+   "par_exemplo": [
+    "(como o HiGHS)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "solver",
+     5
+    ],
+    [
+     "framework",
+     2
+    ],
+    [
+     "score",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "documento": "artigos_internacionais/06/resumo_expandido_artigo_consad.tex",
+  "idioma": "pt",
+  "palavras": 97,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 0.0,
+  "parenteses_tipos": {
+   "sigla": 4
+  },
+  "negrito_trechos_por_mil": 0.0,
+  "contagens": {
+   "resumo_parenteses": 0
+  },
+  "exemplos": {
+   "resumo_parenteses": []
+  }
+ },
+ {
+  "documento": "SIC/Resumo_Expandido_34_SIC_UDESC.tex",
+  "idioma": "pt",
+  "palavras": 458,
+  "resumo_encontrado": false,
+  "parenteses_por_mil": 13.1,
+  "parenteses_tipos": {
+   "sigla": 5,
+   "curto": 5,
+   "lista": 1
+  },
+  "negrito_trechos_por_mil": 13.1,
+  "contagens": {
+   "par_lista": 1,
+   "ital_ingles_sem": 1,
+   "neg_inicio_paragrafo": 5
+  },
+  "exemplos": {
+   "par_lista": [
+    "(R = 0,5646XBrier = 0,1043XECE = 0,0174X 95,26%$)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "framework",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "1. INTRODUÇÃO E OBJETIVOS",
+    "2. METODOLOGIA E FORMULAÇÃO TÉCNICO-CIENTÍFICA",
+    "3. RESULTADOS E DISCUSSÕES",
+    "4. CONCLUSÕES",
+    "Palavras-chave:"
+   ]
+  }
+ },
+ {
+  "documento": "SIC/Resumo_Expandido_36_SIC_2026_SIGAA.tex",
+  "idioma": "pt",
+  "palavras": 923,
+  "resumo_encontrado": true,
+  "parenteses_por_mil": 20.6,
+  "parenteses_tipos": {
+   "sigla": 8,
+   "curto": 16,
+   "lista": 3
+  },
+  "negrito_trechos_por_mil": 4.3,
+  "contagens": {
+   "resumo_numeros": 2,
+   "resumo_parenteses": 7,
+   "par_lista": 3,
+   "ital_ingles_sem": 12,
+   "neg_inicio_paragrafo": 1
+  },
+  "exemplos": {
+   "resumo_numeros": [
+    "5 números: 350.737, 77.867, 34.280, 1.000.000, R$ 153,49",
+    "5 números: 350,737, 77,867, 34,280, 1,000,000, R$ 153.49"
+   ],
+   "resumo_parenteses": [
+    "(período de 2020 a 2025)",
+    "(RX 60,05M em glosas retidas)",
+    "(R$ 153,49M)",
+    "(Brier = 0,1043)",
+    "(RX 60.05M in audit glosas)",
+    "(R$ 153.49M)",
+    "(Brier = 0.1043)"
+   ],
+   "par_lista": [
+    "(Descritivo, Causal, Preditivo e Prescritivo)",
+    "(V, W, E)",
+    "(contaminação calibrada nu = 0,0085, estabilidade de Jaccard J = 0,8055)"
+   ],
+   "ital_ingles_sem": [
+    [
+     "solver",
+     3
+    ],
+    [
+     "framework",
+     2
+    ],
+    [
+     "fleet management",
+     1
+    ],
+    [
+     "procurement",
+     1
+    ],
+    [
+     "machine learning",
+     1
+    ],
+    [
+     "clusters",
+     1
+    ],
+    [
+     "ensembles",
+     1
+    ],
+    [
+     "ensemble",
+     1
+    ],
+    [
+     "isolation forest",
+     1
+    ]
+   ],
+   "neg_inicio_paragrafo": [
+    "Enquadramento ODS:"
+   ]
+  }
+ }
+]
