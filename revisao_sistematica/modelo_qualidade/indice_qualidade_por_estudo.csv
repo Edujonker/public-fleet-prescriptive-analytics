@@ -1,0 +1,246 @@
+id;titulo;ano;Q1;Q2;Q3;Q4;Q_total;palavras;I_iguais;faixa_iguais;I_Q3_dobro;faixa_Q3_dobro
+e5873d-00011;AI-Enabled Business Intelligence Systems: A Framework for Automated Analytics, Decision Support, and Organizational Innovation;2026;1;2;1;0;4;5689;0,5;média;0,5;média
+e5873d-00012;GenAI-Content Explainable Detection System;2026;2;1;2;0;5;6566;0,625;média;0,7;média
+e5873d-00015;Provider Perspectives on Sociotechnical Alignment of Intelligent Clinical Decision Support Systems;2026;2;2;2;1;7;8127;0,875;alta;0,9;alta
+e5873d-00029;A Conceptual Framework for Athlete Health Using AIoT, Wearables, and Personalized Performance Intelligence;2026;1;2;2;1;6;11816;0,75;alta;0,8;alta
+e5873d-00044;Artificial Intelligence and Consumer Protection: Legal Challenges, Liability, and Regulatory Responses;2026;0;2;2;2;6;8630;0,75;alta;0,8;alta
+e5873d-00049;AI-Powered Diabetes Prediction Using Electronic Health Records;2026;2;2;2;1;7;3988;0,875;alta;0,9;alta
+e5873d-00060;Interpretable machine learning for miscarriage risk prediction using anchor rules and counterfactual explanations on large scale data;2025;2;2;2;2;8;4695;1,0;alta;1,0;alta
+e5873d-00071;A Hybrid Explainable AI Model for Accurate and Transparent Prediction of Student Academic Performance;2026;2;2;2;2;8;7631;1,0;alta;1,0;alta
+e5873d-00081;Explainable multimodal AI and neuro-symbolic clinical decision support system for chronic eye disease management: a digital health implementation study;2026;2;2;2;2;8;13293;1,0;alta;1,0;alta
+e5873d-00084;Explainable by Design: Enhancing Trustworthiness in AI-Driven Control Systems;2025;1;2;2;2;7;7812;0,875;alta;0,9;alta
+e5873d-00087;IKEA: Intelligent Knowledge Extraction with Reasonable and Agentic AI Agents;2026;2;2;2;2;8;16231;1,0;alta;1,0;alta
+e5873d-00098;Explainable artificial intelligence models for detecting suspicious bank transactions;2026;2;2;2;2;8;14049;1,0;alta;1,0;alta
+e5873d-00113;Toward Child-Centred Artificial Intelligence in Pediatric Emergency Medicine: A Perspective on Clinical Decision Support, Stakeholder Engagement and Education;2026;2;2;2;1;7;5738;0,875;alta;0,9;alta
+e5873d-00166;Hybrid DeepXAI Fusion Network for Interpretable Big Data Analytics and Secure Cloud Decision-Making Systems;2026;2;2;2;2;8;7202;1,0;alta;1,0;alta
+e5873d-00183;AI-Driven Sharia Governance in Islamic Digital Payment Systems: Developing a Contemporary Islamic Law Framework for Ethical and Regulatory Compliance;2026;1;2;1;2;6;10385;0,75;alta;0,7;média
+e5873d-00190;A Blockchain-Governed Clinical Decision Support Framework with Federated Learning and Explainability;2026;2;2;2;2;8;10717;1,0;alta;1,0;alta
+e5873d-00194;A Governance-Centric Lakehouse Architecture For Ai-Ready Public Sector Decision Intelligence Using Medallion Data Engineering Patterns;2026;2;2;1;2;7;7529;0,875;alta;0,8;alta
+e5873d-00198;Machine Learning for Predicting Medical Error Risks in Greek Surgery Departments;2026;2;2;2;1;7;4931;0,875;alta;0,9;alta
+e5873d-00209;AI-Assisted Value Investing: A Human-in-the-Loop Framework for Prompt-Guided Financial Analysis and Decision Support;2026;1;2;2;2;7;10438;0,875;alta;0,9;alta
+e5873d-00223;ARM-AI: A HUMAN-CENTRED FRAMEWORK FOR AI-ASSISTED RISK MANAGEMENT IN AGILE SOFTWARE PRODUCT DEVELOPMENT;2026;1;2;2;2;7;5970;0,875;alta;0,9;alta
+e5873d-00229;Beyond the Leaderboard: Design Lessons for Trustworthy Multimodal Vqa;2026;1;2;2;1;6;5225;0,75;alta;0,8;alta
+e5873d-00236;Artificial intelligence for early endometrial cancer diagnosis using multimodal clinical data: integrating deep learning, explainability, and data privacy;2026;2;2;2;2;8;12183;1,0;alta;1,0;alta
+e5873d-00268;ST-CDF: A Generative AI Framework for Physics-Consistent Imputation and Simulation in Precision Agriculture;2026;2;2;2;2;8;10367;1,0;alta;1,0;alta
+e5873d-00271;Explainable AI-Driven Decision Support for Strategic Risk Management in Financial Services;2025;2;2;2;2;8;10170;1,0;alta;1,0;alta
+e5873d-00284;Integrating Model Explainability and Uncertainty Quantification for Trustworthy Fraud Detection;2026;2;2;2;2;8;8662;1,0;alta;1,0;alta
+e5873d-00312;AI Application in Anti-Money Laundering for Sustainable and Transparent Financial Systems;2026;2;2;2;2;8;7625;1,0;alta;1,0;alta
+e5873d-00348;Corporate Loan Default Prediction in the Slovak Banking Context: An Interpretable and Ensemble CRISP-DM Pipeline for Credit Risk Assessment;2026;2;2;2;1;7;13995;0,875;alta;0,9;alta
+e5873d-00358;Radiomics-driven and explainable machine learning for rapid characterization of Fusarium wilt and Black Sigatoka in banana crops;2026;2;2;2;2;8;10519;1,0;alta;1,0;alta
+e5873d-00360;Designing evidence-based explainable AI decision support systems: A means–end framework for human-centered decision-making;2027;2;2;2;2;8;13322;1,0;alta;1,0;alta
+e5873d-00374;Artificial Intelligence Applications in Educational Management: Improving Decision Quality and Organizational Performance;2026;2;2;2;2;8;5135;1,0;alta;1,0;alta
+e5873d-00398;A Fairness-Aware and Interpretable Model for Recidivism Prediction;2026;2;2;2;2;8;12224;1,0;alta;1,0;alta
+e5873d-00411;Integrating Explainable AI (XAI) and NCA-Validated Clustering for an Interpretable Multi-Layered Recruitment Model;2026;2;2;2;2;8;9408;1,0;alta;1,0;alta
+e5873d-00422;Auditing fairness in clinical AI systems using provenance-based simulation: a comparative and regulatory perspective;2026;2;2;2;2;8;12848;1,0;alta;1,0;alta
+e5873d-00423;EvoDropX: Evolutionary Optimization of Feature Corruption Sequences for Faithful Explanations of Transformer Models;2026;2;2;2;2;8;16672;1,0;alta;1,0;alta
+e5873d-00427;A Governance-Oriented Evaluation of Explainable AI in Business Analytics;2026;2;2;2;2;8;6271;1,0;alta;1,0;alta
+e5873d-00433;Trust by design in AI-augmented procurement systems: the roles of explainability, governance, and human oversight;2026;1;2;1;2;6;7475;0,75;alta;0,7;média
+e5873d-00438;A Scalable Artificial Intelligence Framework for Autonomous Decision Making and Knowledge Representation in Complex Computational Systems;2026;1;2;2;1;6;6585;0,75;alta;0,8;alta
+e5873d-00439;From “assistant” to “autonomous”: legal liability and ethical traceability frameworks for generative AI in clinical misdiagnosis scenarios, with a special focus on paediatrics;2026;2;2;2;2;8;9685;1,0;alta;1,0;alta
+e5873d-00449;Artificial Intelligence in Primary Care: Support or Additional Burden on Physicians’ Healthcare Work?—A Qualitative Study;2025;1;2;1;1;5;7676;0,625;média;0,6;média
+e5873d-00490;Interpretable Predictive Modeling for Educational Equity: A Workload-Aware Decision Support System for Early Identification of At-Risk Students;2025;2;2;2;2;8;17168;1,0;alta;1,0;alta
+e5873d-00498;Progressive role of artificial intelligence in treatment decision-making in the field of medical oncology;2025;1;2;1;1;5;2353;0,625;média;0,6;média
+e5873d-00514;Enhancing Clinical Decision-Making: Integrating Multi-Agent Systems with Ethical AI Governance;2025;1;2;2;2;7;5175;0,875;alta;0,9;alta
+e5873d-00523;A Practical Tutorial on Explainable AI Techniques;2024;2;2;1;2;7;20586;0,875;alta;0,8;alta
+e5873d-00541;Testamentary capacity assessment in dementia using artificial intelligence: prospects and challenges;2023;0;1;2;1;4;4078;0,5;média;0,6;média
+e5873d-00549;FEDERATED TREE-BASED ENSEMBLES WITH SHAP EXPLAINABILITY AND INTEGRATED FEATURE SELECTION FOR SECURE LUNG CANCER HEALTH ANALYTICS;2025;2;2;2;2;8;15331;1,0;alta;1,0;alta
+e5873d-00570;Transparency, auditability, and explainability of machine learning models in credit scoring;2022;2;2;2;2;8;7633;1,0;alta;1,0;alta
+e5873d-00584;Fuzzy Cognitive Maps: Their Role in Explainable Artificial Intelligence;2023;1;2;2;1;6;7887;0,75;alta;0,8;alta
+e5873d-00610;Responsible LLM Deployment for High-Stake Decisions by Decentralized Technologies and Human-AI Interactions;2025;1;2;2;2;7;4327;0,875;alta;0,9;alta
+e5873d-00621;An artificial intelligence-based platform for personalized predictions of Metacognitive Training effectiveness;2025;2;2;2;2;8;10544;1,0;alta;1,0;alta
+e5873d-00622;Machine Learning in Medical Triage: A Predictive Model for Emergency Department Disposition;2024;2;2;2;1;7;8050;0,875;alta;0,9;alta
+e5873d-00627;Trustworthy AI in the public sector: An empirical analysis of a Swedish labor market decision-support system;2024;0;2;2;2;6;16361;0,75;alta;0,8;alta
+e5873d-00631;Transformative Applications of Machine Learning across Healthcare, Finance, IoT, and Emerging Domains: Challenges and Future Directions;2024;2;2;1;2;7;4229;0,875;alta;0,8;alta
+e5873d-00637;Media Forensic Considerations of the Usage of Artificial Intelligence Using the Example of DeepFake Detection;2024;1;2;2;2;7;8099;0,875;alta;0,9;alta
+e5873d-00647;Blockchain-Enabled Explainable AI for Trusted Healthcare Systems;2025;2;2;1;2;7;3973;0,875;alta;0,8;alta
+e5873d-00658;An ML-based decision support system for reliable diagnosis of ovarian cancer by leveraging explainable AI;2024;2;2;2;2;8;9941;1,0;alta;1,0;alta
+620ad1-00016;Explainable Artificial Intelligence for Agile Mediation Propensity Assessment;2024;2;2;2;2;8;13502;1,0;alta;1,0;alta
+036e10-00002;CORPORATE GOVERNANCE AT THE EDGE OF THE MACHINE;2026;1;2;1;2;6;7284;0,75;alta;0,7;média
+036e10-00612;Enabling explainable artificial intelligence capabilities in supply chain;2024;2;2;1;1;6;7718;0,75;alta;0,7;média
+036e10-00863;Distributed Deep Learning Framework For Secure Medical Image Processing;2026;1;2;2;1;6;5957;0,75;alta;0,8;alta
+036e10-00867;Intelligent Medical Image Analysis Using Secure and Explainable Federated;2026;2;2;2;2;8;2656;1,0;alta;1,0;alta
+036e10-00905;FedMedSecure: federated few-shot learning with cross-attention mechanisms;2025;2;2;2;2;8;13303;1,0;alta;1,0;alta
+036e10-00985;Browser-Based Multi-Cancer Classification Framework Using Depthwise;2025;2;2;2;1;7;7905;0,875;alta;0,9;alta
+036e10-01106;Privacy-Preserving and Explainable AI in Industrial Applications;2022;2;2;1;2;7;6424;0,875;alta;0,8;alta
+036e10-01107;AI, digital equity, and social sustainability in beauty retail:;2026;2;2;2;2;8;11031;1,0;alta;1,0;alta
+036e10-01126;Measuring Students’ Satisfaction on an XAI-Based Mixed Initiative Tutoring;2025;1;2;1;2;6;7949;0,75;alta;0,7;média
+036e10-01167;Predictive Maintenance in Pharma Manufacturing: Challenges and Strategic;2026;1;2;2;1;6;4312;0,75;alta;0,8;alta
+036e10-01302;T9-FL: An Adaptive XAI-driven Federated Learning Framework for;2026;2;2;2;2;8;10463;1,0;alta;1,0;alta
+036e10-01304;Will Algorithms Blind People? The Effect of Explainable AI and;2022;0;2;1;1;4;7504;0,5;média;0,5;média
+036e10-01383;Federated Learning with Interpretable Deep Models for Diabetes Prediction;2025;2;2;1;2;7;4633;0,875;alta;0,8;alta
+036e10-01391;Toward Learning Trustworthily from Data Combining Privacy, Fairness, and;2021;2;2;2;2;8;10026;1,0;alta;1,0;alta
+036e10-01536;Federated and Interpretable AI Framework for Secure and Transparent Loan;2026;2;2;2;2;8;11424;1,0;alta;1,0;alta
+036e10-01547;A Study on Perceived Risks Associated with AGI-Enabled Neobanks;2026;2;2;2;2;8;6178;1,0;alta;1,0;alta
+036e10-01557;Privacy-Preserving Interpretability: An Explainable Federated Learning;2025;2;2;2;2;8;7896;1,0;alta;1,0;alta
+036e10-01569;An Intelligent and Explainable SaaS-Based Intrusion Detection System for;2024;2;2;2;2;8;7661;1,0;alta;1,0;alta
+036e10-01587;Fairness-Aware and Trustworthy Machine Learning Framework for Secure;2026;2;2;2;2;8;3789;1,0;alta;1,0;alta
+c7d2c2-00500;Exploring the individual adoption of human resource analytics: Behavioural beliefs and the role of machine learning characteristics;2024;2;2;2;2;8;11422;1,0;alta;1,0;alta
+c7d2c2-00928;Revolutionizing AI Governance: Addressing Bias and Ensuring Accountability Through the Holistic AI Governance Framework;2025;0;2;1;1;4;5182;0,5;média;0,5;média
+505671-00008;Integration of Big Data, RegTech, and Artificial Intelligence in Modern Architectures for Bank Fraud Prevention;2026;1;2;1;2;6;3894;0,75;alta;0,7;média
+505671-00053;Deep Learning-Powered Cardiovascular Disease Prediction: A Novel Approach to Early Diagnosis and Risk Assessment;2025;2;2;2;2;8;6426;1,0;alta;1,0;alta
+505671-00067;Ethics-Driven Transparency in Customer Analytics: A Fuzzy Cognitive Mapping Approach to Explainable Churn Prediction in E-Commerce;2026;1;2;2;2;7;8064;0,875;alta;0,9;alta
+505671-00078;THE TRANSFORMATIVE IMPACT OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING ON CONTEMPORARY NETWORK SECURITY PARADIGMS;2025;1;1;1;1;4;2502;0,5;média;0,5;média
+505671-00080;Ethical AI in Healthcare: A Comprehensive Review Addressing Privacy, Security, and Fairness;2025;2;2;2;2;8;10693;1,0;alta;1,0;alta
+505671-00083;Artificial Intelligence and Automation in the Brazilian Judicial System;2025;0;2;1;2;5;7398;0,625;média;0,6;média
+505671-00088;AI-Driven Diagnostics: Bridging Medicine, Data Science, And Clinical Decision Support;2025;2;2;2;2;8;4954;1,0;alta;1,0;alta
+fbff08-00008;Interpretable Machine Learning for Transparent Decision-Making: A Conceptual and Applied Framework for Explainable Artificial Intelligence;2025;2;2;2;2;8;4743;1,0;alta;1,0;alta
+fbff08-00014;Explainable AI And Blockchain: Interpretable Machine Learning Models With Cryptographic Security For Critical Decision-Making;2025;1;2;2;2;7;3681;0,875;alta;0,9;alta
+fbff08-00015;Implementing Explainable AI in Healthcare: Techniques for Interpretable Machine Learning Models in Clinical Decision-Making;2021;0;2;2;2;6;5990;0,75;alta;0,8;alta
+fbff08-00022;Explainable Artificial Intelligence for Risk Assessment and Decision Support in Industrial Equipment Management;2026;1;2;1;2;6;2918;0,75;alta;0,7;média
+fbff08-00024;Explainable Artificial Intelligence (xAI): Reflections on Judicial System;2024;0;2;1;2;5;5296;0,625;média;0,6;média
+fbff08-00026;EXPLAINABLE ARTIFICIAL INTELLIGENCE (XAI): BRIDGING TRANSPARENCY AND TRUST IN MACHINE LEARNING SYSTEMS;2025;0;2;1;2;5;4864;0,625;média;0,6;média
+fbff08-00032;Explainable Artificial Intelligence (XAI) for Decision Transparency;2026;2;2;2;2;8;5193;1,0;alta;1,0;alta
+fbff08-00037;Explainable Artificial Intelligence (XAI) Model for Cancer Image Classification;2024;2;2;2;2;8;14681;1,0;alta;1,0;alta
+fbff08-00041;Credit Card Fraud Detection Through Explainable Artificial Intelligence for Managerial Oversight;2025;2;2;2;1;7;6055;0,875;alta;0,9;alta
+fbff08-00046;Advanced Fraud Detection in Blockchain Transactions: An Ensemble Learning and Explainable AI Approach;2024;2;2;2;2;8;5593;1,0;alta;1,0;alta
+fbff08-00057;Explainable Artificial Intelligence (XAI) for Transparent Decision Systems;2026;1;2;1;2;6;5325;0,75;alta;0,7;média
+fbff08-00058;Explainable Artificial Intelligence for Clinical Decision Support Systems;2025;1;2;1;2;6;3692;0,75;alta;0,7;média
+fbff08-00060;Explainable AI (XAI) – Enhancing Interpretability of Deep Learning Models for Critical Applications;2025;1;2;2;2;7;2637;0,875;alta;0,9;alta
+fbff08-00064;Leveraging Machine Learning for Tax Fraud Detection and Risk Scoring in Corporate Filings;2025;2;2;2;2;8;7738;1,0;alta;1,0;alta
+fbff08-00080;Explainable AI (XAI): Methods, Tools, and Challenges in Interpreting Machine Learning Models;2021;0;1;2;2;5;3844;0,625;média;0,7;média
+fbff08-00082;Explainable AI for Enterprise Risk Assessment and Intelligent Financial Decision Support in Complex Business Environments;2024;2;2;2;2;8;4345;1,0;alta;1,0;alta
+fbff08-00087;Explainable AI Models for Real-Time Decision Support Systems;2026;1;2;2;2;7;2789;0,875;alta;0,9;alta
+fbff08-00088;Transparent Medical Diagnosis Explainable AI XAI;2026;2;2;2;2;8;5880;1,0;alta;1,0;alta
+fbff08-00089;EXPLAINABLE ARTIFICIAL INTELLIGENCE FOR TRUSTWORTHY DECISION SUPPORT SYSTEMS: CHALLENGES, TECHNIQUES, AND FUTURE DIRECTIONS;2026;0;1;1;2;4;1539;0,5;média;0,5;média
+fbff08-00092;Explainable AI and ML Models for Transparent Clinical Decision Support;2023;2;2;2;2;8;8021;1,0;alta;1,0;alta
+fbff08-00099;Federated deep learning and explainable AI for real-time credit card fraud detection in highly imbalanced transaction streams;2026;2;2;2;2;8;7411;1,0;alta;1,0;alta
+fbff08-00101;Interpretable machine learning for CMIP6 multi-model ensembles;2026;1;1;2;1;5;5865;0,625;média;0,7;média
+fbff08-00102;Explainable AI (XAI) in healthcare: Enhancing trust and transparency in critical decision-making;2024;0;2;2;2;6;6944;0,75;alta;0,8;alta
+fbff08-00106;Explainable AI (XAI): Making Artificial Intelligence Transparent;2026;1;2;2;2;7;2354;0,875;alta;0,9;alta
+fbff08-00107;Interpretable Machine Learning Models for Critical Decision Systems;2023;0;2;2;2;6;4886;0,75;alta;0,8;alta
+fbff08-00110;Integrating Explainable Artificial Intelligence (XAI) in Forensic Psychiatry: Opportunities and Challenges;2024;2;2;2;1;7;5284;0,875;alta;0,9;alta
+fbff08-00113;Explainable Artificial Intelligence and Machine Learning for Responsible Decision-Making: A Comparative Study of Model Accuracy, Transparency, and Fairness;2026;2;2;2;2;8;6162;1,0;alta;1,0;alta
+fbff08-00119;Explainable AI (XAI) for FAA Certifiable Aviation Systems;2023;2;2;2;2;8;7073;1,0;alta;1,0;alta
+fbff08-00123;Interpretable Machine Learning for Landfill Cost Estimation Using XGBoost and SHAP;2026;2;2;2;1;7;9438;0,875;alta;0,9;alta
+fbff08-00128;Explainable Artificial Intelligence for Trustworthy Machine Learning in High-Stakes Applications;2026;2;2;2;2;8;13697;1,0;alta;1,0;alta
+fbff08-00129;Predicting life satisfaction using machine learning and explainable AI;2024;2;2;2;1;7;13523;0,875;alta;0,9;alta
+fbff08-00137;Predictive Intelligence in Public Administration A Machine Learning Framework for Decision Support and Policy Optimization;2026;2;2;2;1;7;6102;0,875;alta;0,9;alta
+fbff08-00139;Transforming Fraud Detection in Banking with Explainable AI : Enhancing Transparency and Trust;2025;1;1;1;2;5;2652;0,625;média;0,6;média
+fbff08-00147;Explainable AI for Threat Modelling and Decision Support in Engineering Assets;2025;0;2;1;2;5;3408;0,625;média;0,6;média
+fbff08-00148;Federated Learning and Explainable AI for Decentralized Fraud Detection in Financial Systems;2025;1;2;1;2;6;2761;0,75;alta;0,7;média
+fbff08-00153;Explainable AI for Cyber Threat Intelligence and Risk Assessment;2020;2;2;2;2;8;8703;1,0;alta;1,0;alta
+fbff08-00159;Integrating Explainable AI into Credit Card Fraud Detection for Transparent Decision-Making;2026;2;2;2;2;8;3720;1,0;alta;1,0;alta
+fbff08-00164;A Conversational Framework for Enhancing Data Explainability Using Machine Learning and Explainable Artificial Intelligence;2026;2;2;2;2;8;7751;1,0;alta;1,0;alta
+fbff08-00173;Explainable Artificial Intelligence in Healthcare;2024;0;1;1;1;3;2330;0,375;baixa;0,4;baixa
+fbff08-00174;Leveraging explainable AI models to improve predictive accuracy and ethical accountability in healthcare diagnostic decision support systems;2020;2;2;2;2;8;8686;1,0;alta;1,0;alta
+fbff08-00175;Building a Trustworthy Credit Default Classification Model using Interpretable Machine Learning;2026;2;2;2;2;8;5013;1,0;alta;1,0;alta
+fbff08-00180;Explainable AI-Based Decision Support Systems for Sustainable Industrial Automation;2026;1;2;2;2;7;3567;0,875;alta;0,9;alta
+fbff08-00181;Explainable AI Models for Trustworthy Decision Support in Smart IoT Applications;2026;1;2;1;2;6;2424;0,75;alta;0,7;média
+fbff08-00191;Self-Verifying Anomaly Detection using Explainable AI for Cybersecurity of DER Networks;2026;2;2;2;1;7;3311;0,875;alta;0,9;alta
+fbff08-00192;Cross-Domain Explainable AI for Customer Recommendations, Fraud Detection, and Network Intelligence;2026;2;2;2;2;8;5796;1,0;alta;1,0;alta
+fbff08-00194;AI-Driven Risk Assessment Models for Financial Markets: Enhancing Predictive Accuracy and Fraud Detection;2025;2;2;2;2;8;11202;1,0;alta;1,0;alta
+fbff08-00199;Improving Clinician Performance in Classifying EEG Patterns on the Ictal–Interictal Injury Continuum Using Interpretable Machine Learning;2024;2;2;2;1;7;10404;0,875;alta;0,9;alta
+fbff08-00202;Mitigating Cyber Threats: Machine Learning and Explainable AI for Phishing Detection;2025;2;2;2;2;8;10750;1,0;alta;1,0;alta
+fbff08-00203;Explainable AI: Developing Interpretable Deep Learning Models for Medical Diagnosis;2024;1;2;2;2;7;5140;0,875;alta;0,9;alta
+fbff08-00205;Explainable Artificial Intelligence–Driven Decision Support Systems for Customer Retention, Risk Management, and Trustworthy Managerial Intelligence;2025;0;2;1;1;4;2122;0,5;média;0,5;média
+fbff08-00210;Explainable AI in Machine Learning: Building Transparent Models for Business Applications;2025;1;1;0;2;4;3942;0,5;média;0,4;baixa
+fbff08-00214;A Human-Centered Explainable AI Framework for Trustworthy Radiological Decision Support Systems;2024;0;2;2;2;6;2377;0,75;alta;0,8;alta
+fbff08-00216;Explainable AI and Automated Tax Audits: Implications for Taxpayer Trust, Legal Accountability, and Ethical Compliance;2026;1;2;1;1;5;6024;0,625;média;0,6;média
+fbff08-00217;Interpretable Predictive Analytics Approach for Robust Financial Risk Assessment and Forecasting;2026;2;2;2;0;6;3125;0,75;alta;0,8;alta
+fbff08-00219;Explainable AI for Compliance and Regulatory Models;2020;1;2;2;2;7;9009;0,875;alta;0,9;alta
+fbff08-00222;AI-Driven Judicial Decision Support Systems: A Comprehensive Analysis of Machine Learning, NLP, and Explainable AI for Legal Case Resolution;2025;1;2;2;2;7;3838;0,875;alta;0,9;alta
+fbff08-00226;EXPLAINABLE ARTIFICIAL INTELLIGENCE (XAI) IN PSYCHOMETRIC MODELLING: IMPROVING TRANSPARENCY AND FAIRNESS IN ALGORITHMIC PERSONALITY PREDICTIONS;2025;0;2;2;2;6;3095;0,75;alta;0,8;alta
+fbff08-00230;An interactive healthcare risk intelligence framework using explainable AI, predictive analytics, r shiny dashboards, and large language model governance;2025;2;2;2;2;8;6941;1,0;alta;1,0;alta
+fbff08-00240;Transparency and Interpretability in Cloudbased Machine Learning with Explainable AI;2024;0;2;0;2;4;3364;0,5;média;0,4;baixa
+fbff08-00241;Transforming Islamic Religious Education Assessment through Explainable Artificial Intelligence (XAI): Developing a Transparent and Human-Centered Evaluation Model;2026;2;2;2;2;8;8506;1,0;alta;1,0;alta
+fbff08-00250;Enhancing Trust and Transparency in Metaverse Financial Systems Through Explainable Artificial Intelligence for Risk Assessment;2026;1;2;2;2;7;5192;0,875;alta;0,9;alta
+fbff08-00252;Explainable AI (XAI) for Cloud Resource Forecasting in E-Commerce Environments;2025;1;2;2;2;7;4713;0,875;alta;0,9;alta
+fbff08-00253;Advancing Trustworthy Clinical Decision Support Through Explainable Artificial Intelligence: A Framework for Transparent, Interpretable, and Ethical Healthcare Analytics;2026;1;2;1;2;6;4528;0,75;alta;0,7;média
+fbff08-00258;Explainable AI (XAI) and its Role in Ethical Decision-Making;2021;0;2;2;2;6;6886;0,75;alta;0,8;alta
+fbff08-00259;Explainable Artificial Intelligence for Financial Crime Prevention: Translating Machine Learning Outputs into Regulatory and Complia Decision-Making;2024;0;2;1;2;5;3386;0,625;média;0,6;média
+fbff08-00260;Ensemble Machine Learning-Based Real Estate Price Prediction with Explainable Artificial Intelligence Methods for Determinant Analysis;2025;2;2;2;1;7;6061;0,875;alta;0,9;alta
+fbff08-00279;Explainable AI Systems to Enhance Patient Safety and Clinical Accountability;2026;0;1;1;1;3;3278;0,375;baixa;0,4;baixa
+fbff08-00283;Explainable AI (XAI) in Healthcare: Building Trust in Medical Diagnosis Systems;2025;2;2;2;2;8;7185;1,0;alta;1,0;alta
+fbff08-00284;Evaluation of Explainable Artificial Intelligence using TOPSIS Method;2024;0;2;2;2;6;5768;0,75;alta;0,8;alta
+fbff08-00292;Interpretable machine learning for traffic congestion prediction: Unveiling the impact of different COVID-19 periods;2025;2;1;2;2;7;12625;0,875;alta;0,9;alta
+fbff08-00293;IRAF-BRB: An explainable AI framework for enhanced interpretability in project risk assessment;2025;1;2;2;2;7;14788;0,875;alta;0,9;alta
+fbff08-00298;Explainable AI (XAI): Bridging the gap between black-box models and human trust;2026;1;2;1;2;6;5272;0,75;alta;0,7;média
+fbff08-00299;Federated Financial Fraud Detection and Investigation Platform using Machine Learning;2026;1;2;2;2;7;3297;0,875;alta;0,9;alta
+fbff08-00301;Explainable Artificial Intelligence for Urban Planning: Challenges, Solutions, and Future Trends from a New Perspective;2024;1;2;2;2;7;6319;0,875;alta;0,9;alta
+fbff08-00308;Enhancing Transparency and Accountability in Predictive Maintenance with Explainable AI;2024;1;2;2;2;7;3317;0,875;alta;0,9;alta
+fbff08-00309;An Explainable Artificial Intelligence Framework for Medical Diagnosis;2026;2;2;2;2;8;4427;1,0;alta;1,0;alta
+fbff08-00310;Explainable AI/ML Testing: Ensuring Transparency, Accountability, and Compliance;2023;0;2;2;2;6;4773;0,75;alta;0,8;alta
+fbff08-00311;Attentiveness on criticisms and definition about Explainable Artificial Intelligence;2024;0;2;2;2;6;6833;0,75;alta;0,8;alta
+fbff08-00318;Unraveling Cybersecurity Threats Via Interpretable Machine Learning and Computer Algorithms Enhancing Trust in Data Science Pipelines;2025;2;2;2;2;8;10823;1,0;alta;1,0;alta
+fbff08-00323;Blockchain-Enabled Explainable AI: A Framework for Verifiable and Trustworthy Machine Learning Interpretability;2025;1;2;2;2;7;1632;0,875;alta;0,9;alta
+fbff08-00338;From Black Box to Classroom: Ethical and Explainable AI for Educational Decision Support;2026;1;2;1;2;6;3040;0,75;alta;0,7;média
+fbff08-00340;The Role of Explainable AI (XAI) in Marketing Decision-Making and Strategic Business Intelligence;2021;0;2;2;2;6;4979;0,75;alta;0,8;alta
+fbff08-00346;Explainable Artificial Intelligence for Infrastructure Condition Assessment: A Comprehensive Review;2026;1;2;2;2;7;4634;0,875;alta;0,9;alta
+fbff08-00349;Knowledge-Based Machine Learning Models for Decision Support Systems;2024;2;2;2;1;7;6638;0,875;alta;0,9;alta
+fbff08-00351;Explainable AI-Assisted Clinical Decision Support Using Electronic Health Record Time-Series Data;2026;1;2;1;2;6;2512;0,75;alta;0,7;média
+fbff08-00354;A Hybrid Machine Learning Model for Detecting and Preventing Corruption in Kenya’s Public Procurement Contracts;2025;0;2;2;2;6;2101;0,75;alta;0,8;alta
+fbff08-00365;Explainable AI Models for Autonomous UAV Decision Making in Complex Terrains: A Comparative Analysis;2025;1;2;1;2;6;5979;0,75;alta;0,7;média
+fbff08-00372;Explainable Artificial Intelligence Models for Trustworthy Decision-Making in Autonomous Systems;2026;0;2;1;2;5;2558;0,625;média;0,6;média
+fbff08-00375;Explainable AI (XAI) for Credit Scoring Models in FinTech: SHAPValue Interpretation within Digital Lending Ecosystems;2025;2;2;2;2;8;6064;1,0;alta;1,0;alta
+fbff08-00377;Visualizing Deep Learning Decisions: Grad-CAM-Based Explainable AI for Medical Image Analysis;2024;2;2;2;2;8;4174;1,0;alta;1,0;alta
+fbff08-00378;Explainable Artificial Intelligence Frameworks for Interpretable Decision-Making in High-Stakes Systems;2025;2;2;2;2;8;4241;1,0;alta;1,0;alta
+fbff08-00379;Explainable AI (XAI) in Auditing: Bridging the Gap Between Predictive Fraud Models and Regulatory Standards;2026;2;2;2;2;8;6710;1,0;alta;1,0;alta
+fbff08-00382;Proactive Detection of Tax Fraud Using Explainable AI Techniques: A Hybrid Approach;2025;2;2;2;2;8;7632;1,0;alta;1,0;alta
+fbff08-00383;The Role Explainable Artificial Intelligence in Enhancing Auditor Judgment Quality in Indonesia;2025;0;1;1;1;3;3055;0,375;baixa;0,4;baixa
+fbff08-00386;PREDICTIVE ANALYTICS FOR CREDIT RISK ASSESSMENT: ENHANCING FAIRNESS, TRANSPARENCY, AND OVERSIGHT IN CREDIT DECISION OUTCOMES;2025;1;2;1;2;6;5648;0,75;alta;0,7;média
+fbff08-00391;EXPLAINABLE ARTIFICIAL INTELLIGENCE FOR RELIABLE DECISION-MAKING IN AUTOMATED SYSTEMS;2026;0;2;2;2;6;4676;0,75;alta;0,8;alta
+fbff08-00395;Explainable pattern recognition models for anomaly detection in safety-critical healthcare diagnostics and clinical decision-support systems;2024;2;2;2;2;8;6994;1,0;alta;1,0;alta
+fbff08-00396;THE ROLE OF EXPLAINABLE ARTIFICIAL INTELLIGENCE IN CREDIT RISK ASSESSMENT: BALANCING PREDICTIVE ACCURACY, ALGORITHMIC FAIRNESS, AND REGULATORY COMPLIANCE IN DIGITAL BANKING;2026;2;2;2;2;8;10939;1,0;alta;1,0;alta
+fbff08-00402;Explainable Generative AI for Enterprise CRM Analytics: Interpretable Machine Learning Models for Customer Trust, Compliance, and Ethical AI Governance;2025;2;2;2;2;8;8602;1,0;alta;1,0;alta
+fbff08-00403;The Emergence of Explainable Artificial Intelligence in Modern Decision Systems;2023;0;2;2;2;6;5236;0,75;alta;0,8;alta
+fbff08-00407;Enhancing Transparency in Decision-Making Systems Using Explainable Artificial Intelligence Models;2023;1;2;2;2;7;3244;0,875;alta;0,9;alta
+fbff08-00421;A Unified Theoretical-Practical Framework for Explainable Machine Learning in Critical Public Sector Applications;2024;0;2;2;2;6;5055;0,75;alta;0,8;alta
+fbff08-00422;A global machine learning framework for classifying national CO2 emission levels: responsible and explainable artificial intelligence for sustainable climate governance;2026;2;2;2;2;8;11653;1,0;alta;1,0;alta
+fbff08-00427;Explainable and Ensemble-Based Machine Learning Frameworks for Credit Risk Assessment: Integrating Deep Learning, Alternative Data, and Interpretability in Modern Financial Decision-Making;2025;1;2;1;2;6;2213;0,75;alta;0,7;média
+fbff08-00432;AgriVeda AI: An Intelligent Smart Agriculture Platform Using Machine Learning and Explainable AI;2026;2;2;2;1;7;3295;0,875;alta;0,9;alta
+fbff08-00436;Explainable Artificial Intelligence in Robotics: Building Transparent and Trustworthy Autonomous Systems;2025;0;2;1;2;5;5863;0,625;média;0,6;média
+sb-W4400439174;Explainable Fraud Detection with Deep Symbolic Classification;2024;2;2;2;1;7;7574;0,875;alta;0,9;alta
+sb-W3131457744;What do we want from Explainable Artificial Intelligence (XAI)? – A stakeholder perspective on XAI and a conceptual model guiding interdisciplinary XAI research;2021;0;1;2;2;5;15530;0,625;média;0,7;média
+sb-W4380767690;Explainable artificial intelligence (XAI): Precepts, models, and opportunities for research in construction;2023;1;2;2;2;7;11158;0,875;alta;0,9;alta
+sb-W7135378209;Opacity as a feature, not a flaw: Role-sensitive explainability, institutional trust, and the LoBOX ethics governance framework for AI;2026;0;2;1;2;5;9993;0,625;média;0,6;média
+sb-W4395672944;Explainable Learning Analytics: Assessing the stability of student success prediction models by means of explainable AI;2024;2;2;2;2;8;11258;1,0;alta;1,0;alta
+sb-W4322754167;The coming of age of interpretable and explainable machine learning models;2023;0;2;2;2;6;11570;0,75;alta;0,8;alta
+sb-W3208501238;Exploring Explainable AI in the Financial Sector: Perspectives of Banks and Supervisory Authorities;2022;0;2;0;2;4;6475;0,5;média;0,4;baixa
+sb-W4391591080;XAI-CF — Examining the role of explainable artificial intelligence in cyber forensics;2026;2;2;2;2;8;21926;1,0;alta;1,0;alta
+sb-W4416322169;Explainable AI for Federated Learning-Based Intrusion Detection Systems in Connected Vehicles;2025;2;2;2;2;8;7883;1,0;alta;1,0;alta
+sb-W3119394424;Expanding Explainability: Towards Social Transparency in AI systems;2021;1;2;2;1;6;15091;0,75;alta;0,8;alta
+sb-W4410029562;AI and Machine Learning in Financial Decision-Making;2025;2;2;2;2;8;9260;1,0;alta;1,0;alta
+sb-W4411306486;Predictive Analytics for Risk Management in Finance;2025;1;2;1;2;6;4768;0,75;alta;0,7;média
+sb-W4414834751;Enhancing Financial Security through the Integration of Machine Learning Models for Effective Fraud Detection in Transaction Systems;2025;2;1;2;1;6;5168;0,75;alta;0,8;alta
+sb-W4410577271;AI-Powered Fraud Risk Scoring for Buy Now, Pay Later (BNPL) Platforms;2025;0;1;1;1;3;3283;0,375;baixa;0,4;baixa
+sb-W4412137273;Learning Analytics and Predictive Modeling: Enhancing Student Success through Data-Driven Insights;2025;2;2;2;2;8;5319;1,0;alta;1,0;alta
+sb-W3108895775;Explainable AI for Interpretable Credit Scoring;2020;2;2;2;2;8;8273;1,0;alta;1,0;alta
+sb-W3093029790;Interpretable Machine Learning – A Brief History, State-of-the-Art and Challenges;2020;0;2;1;2;5;6139;0,625;média;0,6;média
+sb-W4413427330;EXPLAINABLE AI MODELS FOR CREDIT RISK SCORING IN BANKING: BALANCING ACCURACY AND REGULATORY TRANSPARENCY;2025;1;1;2;2;6;1857;0,75;alta;0,8;alta
+sb-W4409410133;Protocol for Evaluating Explainability in Actuarial Models;2025;2;2;2;2;8;9752;1,0;alta;1,0;alta
+sb-W4412008824;Using Blockchain Ledgers to Record AI Decisions in IoT;2025;2;2;1;2;7;11037;0,875;alta;0,8;alta
+sb-W7214077200;Governing Smart Energy with Responsible AI: A Comparative Legal Framework for Algorithmic Governance and Energy Justice;2026;1;2;1;2;6;7805;0,75;alta;0,7;média
+sb-W7204723014;Blackwell: An Explainable Anamnesis-Based Multi-agent Framework for Remote Clinical Diagnosis;2026;2;2;2;1;7;11015;0,875;alta;0,9;alta
+sb-W7221308735;Explainable Machine Learning for Loan-Delinquency Prediction in U.S. Community Banks: A Quantitative Study Using Gradient Boosting and SHAP;2026;1;2;2;2;7;14926;0,875;alta;0,9;alta
+sb-W4400415583;Explainability analysis: An in-depth comparison between Fuzzy Cognitive Maps and LAMDA;2024;2;2;2;2;8;16048;1,0;alta;1,0;alta
+sb-W4412094111;Evaluating Trustworthiness in AI: Risks, Metrics, and Applications Across Industries;2025;2;2;2;2;8;22569;1,0;alta;1,0;alta
+sb-W4410289730;Resolving value conflicts in public AI governance: A procedural justice framework;2025;0;2;2;2;6;10578;0,75;alta;0,8;alta
+sb-W7137890337;EKT-XAI: Efficient Kolmogorov-Arnold Network Transformer for Lightweight Smishing Detection with Explainable AI;2026;2;2;2;2;8;6991;1,0;alta;1,0;alta
+sb-W7128910496;Conceptual Misalignment in XAI;2026;0;2;2;2;6;8756;0,75;alta;0,8;alta
+sb-W4410994593;Algorithmic Integrity: A Predictive Framework for Combating Corruption in Public Procurement through AI and Data Analytics;2023;2;2;2;2;8;8608;1,0;alta;1,0;alta
+sb-W4408996664;Digital Transformation and Data Governance: Strategies for Regulatory Compliance and Secure AI-Driven Business Operations;2021;1;2;1;2;6;9310;0,75;alta;0,7;média
+sb-W4401352975;Explainable Graph Neural Networks: An Application to Open Statistics Knowledge Graphs for Estimating House Prices;2024;2;2;2;2;8;13461;1,0;alta;1,0;alta
+sb-W7131673864;Human-Centered and Quantitative Explainability Evaluation of Facial Emotion Recognition for Trustworthy Mental Health Monitoring;2026;2;2;2;1;7;10072;0,875;alta;0,9;alta
+sb-W4392929659;Explainable machine learning-based security and privacy protection framework for internet of medical things systems;2026;2;2;2;2;8;15994;1,0;alta;1,0;alta
+sb-W7131792324;A Machine Learning-Driven CRM Approach for Identifying Member Churn in a Brazilian Agro-Industrial Cooperative: A Practical Case Study;2026;2;2;2;2;8;6905;1,0;alta;1,0;alta
+sb-W4413535001;Personalized Antidepressant Treatment Recommendation Using Reinforcement Learning and Predictive Modelling on Synthetic Patient Data;2025;2;2;2;0;6;4417;0,75;alta;0,8;alta
+sb-W4413768747;Designing an AI-Driven Legislation Framework to Improve Indonesia's Law-Making Transparency and Public Participation;2025;1;2;1;2;6;7017;0,75;alta;0,7;média
+sb-W4407532695;BALANCING TRANSPARENCY AND PERFORMANCE: A COMPARATIVE ANALYSIS OF EXPLAINABLE ARTIFICIAL INTELLIGENCE (XAI) TECHNIQUES ACROSS DOMAINS;2024;0;1;1;2;4;1909;0,5;média;0,5;média
+sb-W7210265650;Artificial Intelligence in Financial Reporting Fraud Detection: An Empirical Investigation of Auditor Trust as a Mediating Mechanism in U.S. Markets;2026;2;2;2;1;7;7883;0,875;alta;0,9;alta
+sb-W7212021651;Robust Explainable Supplier Risk Prediction under Imperfect Domain Knowledge: Empirically Vetted Monotonic XGBoost with TreeSHAP;2026;1;1;2;1;5;3611;0,625;média;0,7;média
+sb-W4404650595;AI and machine learning as tools for financial inclusion: challenges and opportunities in credit scoring;2024;2;2;2;2;8;8382;1,0;alta;1,0;alta
+sb-W4411378993;AI in Finance: Fighting Fraud with Cloud-Powered Compliance;2025;0;2;1;2;5;3466;0,625;média;0,6;média
+sb-W4414269015;Cognitive Regulatory Engines: Integrating Explainable AI (XAI) in Real-Time Compliance Platforms for Financial Institutions;2025;0;2;1;2;5;4322;0,625;média;0,6;média
+sb-W7130428943;EXPLAINABLE AI FRAMEWORKS FOR ETHICAL DECISION-MAKING IN CLOUD-BASED AUTOMATION SYSTEMS;2026;0;2;2;2;6;6796;0,75;alta;0,8;alta
+sb-W7221602207;The Responsibility Gap in Explainable AI;2026;0;2;2;2;6;9286;0,75;alta;0,8;alta
+sb-W4413301784;AI in Personalized Medicines: Opportunities and Challenges;2025;1;2;1;1;5;3765;0,625;média;0,6;média
+sb-W7140205675;AI-Driven Predictive Modeling for Detecting Suspicious Trading Patterns, Anomalous Order Activity, and Market Manipulation in U.S. Equity Markets;2026;1;2;2;2;7;8089;0,875;alta;0,9;alta
+sb-W7212307560;Beyond Black-Box Budgeting: An Explainable Deep Learning Framework for Fiscal Impact Prediction and Resource Allocation in Multi-Level Government Systems;2026;2;2;2;2;8;9441;1,0;alta;1,0;alta
+sb-W4410037553;Enhancing Safety in Autonomous Maritime Transportation Systems with Real-Time AI Agents;2025;2;2;2;2;8;16288;1,0;alta;1,0;alta
+sb-W7161545954;Ai Integration for A Sustainable Reporting and Accountability Framework;2026;2;2;2;2;8;6259;1,0;alta;1,0;alta
+sb-W7167810377;Bridging The Financial Divide: AI-Driven Credit Scoring Models For Underserved Populations;2026;2;2;2;2;8;10146;1,0;alta;1,0;alta
+sb-W7223145768;Digital Twin AI Framework for Predictive Manufacturing Optimization: Architecture and Implementation Roadmap;2026;2;2;2;1;7;18309;0,875;alta;0,9;alta
+sb-W7155493278;A Unified Taxonomy of Explainability: Theoretical Foundations for XAI Methods;2026;0;2;2;2;6;6093;0,75;alta;0,8;alta
+sb-W7165046442;An Adaptive Governance-Centric MLOps Framework for Risk-Tiered Control and Continuous Assurance of Responsible AI in High-Stakes Domains;2026;2;2;2;2;8;6019;1,0;alta;1,0;alta
+sb-W7225429206;A machine learning framework for privacy-preserving financial risk assessment using explainable artificial intelligence and blockchain-based trust management;2026;2;2;2;2;8;25597;1,0;alta;1,0;alta
+sb-W7154707668;Evaluating Handcrafted Image Descriptors for Defect Detection in the X-Ray Inspection of Turbine Blade Castings: A Feature Separability Study;2026;2;2;2;1;7;5729;0,875;alta;0,9;alta

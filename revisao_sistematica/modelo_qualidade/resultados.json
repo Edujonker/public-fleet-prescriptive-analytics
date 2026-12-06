@@ -1,0 +1,343 @@
+{
+ "gerado_em": "2026-12-06",
+ "funil": {
+  "funil": [
+   {
+    "etapa": "Identificados (bases e outros métodos)",
+    "n": 5320,
+    "retencao": null
+   },
+   {
+    "etapa": "Únicos após duplicatas",
+    "n": 3010,
+    "retencao": 0.5658
+   },
+   {
+    "etapa": "Aprovados nos critérios objetivos",
+    "n": 2150,
+    "retencao": 0.7143
+   },
+   {
+    "etapa": "Mantidos na triagem por título e resumo",
+    "n": 855,
+    "retencao": 0.3977
+   },
+   {
+    "etapa": "Textos completos recuperados",
+    "n": 230,
+    "retencao": 0.269
+   },
+   {
+    "etapa": "Incluídos (bases e outros métodos)",
+    "n": 190,
+    "retencao": 0.8261
+   }
+  ],
+  "rendimento_total": 0.0357,
+  "snowballing": {
+   "buscados": 297,
+   "recuperados": 86,
+   "incluidos": 55
+  },
+  "snowballing_incluidos": 55,
+  "incluidos_total": 245,
+  "vies_disponibilidade": {
+   "grupo": {
+    "chi2": 20.3998,
+    "gl": 2,
+    "p": 0.0,
+    "v_cramer": 0.1331,
+    "taxa_recuperacao": {
+     "bases": 0.1868,
+     "outros": 0.3254,
+     "snowballing": 0.2896
+    },
+    "tabela": {
+     "bases": {
+      "não recuperado": 283,
+      "recuperado": 65
+     },
+     "outros": {
+      "não recuperado": 342,
+      "recuperado": 165
+     },
+     "snowballing": {
+      "não recuperado": 211,
+      "recuperado": 86
+     }
+    }
+   },
+   "periodo": {
+    "chi2": 5.1792,
+    "gl": 3,
+    "p": 0.1591,
+    "v_cramer": 0.0671,
+    "taxa_recuperacao": {
+     "até 2022": 0.3529,
+     "2023–2024": 0.2981,
+     "2025": 0.2707,
+     "2026": 0.2505
+    },
+    "tabela": {
+     "até 2022": {
+      "não recuperado": 66,
+      "recuperado": 36
+     },
+     "2023–2024": {
+      "não recuperado": 146,
+      "recuperado": 62
+     },
+     "2025": {
+      "não recuperado": 256,
+      "recuperado": 95
+     },
+     "2026": {
+      "não recuperado": 368,
+      "recuperado": 123
+     }
+    }
+   }
+  }
+ },
+ "qualidade": {
+  "n": 245,
+  "media_Q": 6.7959,
+  "dp_Q": 1.2607,
+  "distribuicao_Q": {
+   "3": 4,
+   "4": 11,
+   "5": 21,
+   "6": 55,
+   "7": 58,
+   "8": 96
+  },
+  "itens": {
+   "Q1": {
+    "0": 47,
+    "1": 66,
+    "2": 132
+   },
+   "Q2": {
+    "1": 18,
+    "2": 227
+   },
+   "Q3": {
+    "0": 3,
+    "1": 56,
+    "2": 186
+   },
+   "Q4": {
+    "0": 4,
+    "1": 47,
+    "2": 194
+   }
+  },
+  "faixas_iguais": {
+   "alta": 209,
+   "média": 32,
+   "baixa": 4
+  },
+  "I_medio_iguais": 0.8495,
+  "faixas_Q3_dobro": {
+   "alta": 187,
+   "média": 51,
+   "baixa": 7
+  },
+  "I_medio_Q3_dobro": 0.8543,
+  "reclassificados_entre_pesos": 25,
+  "alfa_cronbach": 0.4079,
+  "spearman_Q_palavras": {
+   "rho": 0.4847,
+   "p": 0.0
+  },
+  "correlacao_itens": {
+   "Q1": {
+    "Q1": 1.0,
+    "Q2": 0.239,
+    "Q3": 0.4442,
+    "Q4": -0.0277
+   },
+   "Q2": {
+    "Q1": 0.239,
+    "Q2": 1.0,
+    "Q3": 0.1751,
+    "Q4": 0.2422
+   },
+   "Q3": {
+    "Q1": 0.4442,
+    "Q2": 0.1751,
+    "Q3": 1.0,
+    "Q4": 0.0358
+   },
+   "Q4": {
+    "Q1": -0.0277,
+    "Q2": 0.2422,
+    "Q3": 0.0358,
+    "Q4": 1.0
+   }
+  },
+  "sensibilidade": {
+   "sem validação da explicação (XAI)": {
+    "todos": {
+     "k": 151,
+     "n": 245,
+     "p": 0.6163,
+     "ic95": [
+      0.5541,
+      0.675
+     ]
+    },
+    "alta": {
+     "k": 123,
+     "n": 209,
+     "p": 0.5885,
+     "ic95": [
+      0.5208,
+      0.6531
+     ]
+    },
+    "diferenca_pp": -2.78
+   },
+   "validação com usuários": {
+    "todos": {
+     "k": 50,
+     "n": 245,
+     "p": 0.2041,
+     "ic95": [
+      0.1584,
+      0.2589
+     ]
+    },
+    "alta": {
+     "k": 44,
+     "n": 209,
+     "p": 0.2105,
+     "ic95": [
+      0.1607,
+      0.2708
+     ]
+    },
+    "diferenca_pp": 0.64
+   },
+   "métricas de fidelidade ou estabilidade": {
+    "todos": {
+     "k": 60,
+     "n": 245,
+     "p": 0.2449,
+     "ic95": [
+      0.1953,
+      0.3024
+     ]
+    },
+    "alta": {
+     "k": 57,
+     "n": 209,
+     "p": 0.2727,
+     "ic95": [
+      0.2169,
+      0.3368
+     ]
+    },
+    "diferenca_pp": 2.78
+   },
+   "contexto público": {
+    "todos": {
+     "k": 42,
+     "n": 245,
+     "p": 0.1714,
+     "ic95": [
+      0.1294,
+      0.2236
+     ]
+    },
+    "alta": {
+     "k": 36,
+     "n": 209,
+     "p": 0.1722,
+     "ic95": [
+      0.1271,
+      0.2292
+     ]
+    },
+    "diferenca_pp": 0.08
+   },
+   "proposta conceitual (sem avaliação)": {
+    "todos": {
+     "k": 36,
+     "n": 245,
+     "p": 0.1469,
+     "ic95": [
+      0.1081,
+      0.1967
+     ]
+    },
+    "alta": {
+     "k": 17,
+     "n": 209,
+     "p": 0.0813,
+     "ic95": [
+      0.0514,
+      0.1264
+     ]
+    },
+    "diferenca_pp": -6.56
+   },
+   "estudo de caso com dados reais": {
+    "todos": {
+     "k": 29,
+     "n": 245,
+     "p": 0.1184,
+     "ic95": [
+      0.0837,
+      0.1648
+     ]
+    },
+    "alta": {
+     "k": 28,
+     "n": 209,
+     "p": 0.134,
+     "ic95": [
+      0.0943,
+      0.1868
+     ]
+    },
+    "diferenca_pp": 1.56
+   }
+  }
+ },
+ "confiabilidade": {
+  "tamanho_amostra": {
+   "d=0.1": 196,
+   "d=0.15": 88,
+   "d=0.2": 49
+  },
+  "premissas_tamanho": "p_o = 0,85 e p_e = 0,50 esperados; z = 1,96",
+  "populacao": {
+   "Triagem": {
+    "mantidos": 855,
+    "excluidos": 1295
+   },
+   "TextoCompleto": {
+    "mantidos": 245,
+    "excluidos": 71
+   }
+  },
+  "preenchidas": {
+   "A": {
+    "Triagem": 0,
+    "TextoCompleto": 0,
+    "Qualidade": 0
+   },
+   "B": {
+    "Triagem": 0,
+    "TextoCompleto": 0,
+    "Qualidade": 0
+   }
+  },
+  "situacao": "aguardando avaliação humana"
+ },
+ "figuras": [
+  "fig_funil.png",
+  "fig_qualidade.png"
+ ]
+}
