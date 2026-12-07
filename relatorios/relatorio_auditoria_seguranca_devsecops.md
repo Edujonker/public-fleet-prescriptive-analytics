@@ -1,8 +1,8 @@
 # 🛡️ Relatório de Auditoria de Segurança DevSecOps & 'Security by Design'
 
-**Data da Emissão:** 17/11/2026 09:02:07  
-**Score Geral de Segurança:** `70.0/100.0`  
-**Arquivos Analisados:** `540`  
+**Data da Emissão:** 07/12/2026 09:44:20  
+**Score Geral de Segurança:** `10.0/100.0`  
+**Arquivos Analisados:** `1167`  
 
 ## 1. Conformidade de Bancos de Dados & Armazenamento
 
@@ -17,6 +17,54 @@
 ### 1. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
 
 - **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `scripts/artigos_analise.py` (Linha 198)
+- **Trecho do Código:**
+```
+h = hashlib.md5(p.read_bytes()).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 2. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `scripts/gerar_epubs.py` (Linha 150)
+- **Trecho do Código:**
+```
+tcc_hash = hashlib.md5((ROOT / "tcc_eduardo.pdf").resolve().read_bytes()).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 3. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `scripts/gerar_epubs.py` (Linha 152)
+- **Trecho do Código:**
+```
+h = hashlib.md5(p.read_bytes()).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 4. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `scripts/gerar_protocolo_sigma_artigos.py` (Linha 54)
+- **Trecho do Código:**
+```
+h = hashlib.md5()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 5. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
 - **Localização:** `scripts/gerar_relatorio_pbs.py` (Linha 328)
 - **Trecho do Código:**
 ```
@@ -26,7 +74,7 @@ hashes = {hashlib.md5(p.read_bytes()).hexdigest() for p in arquivos}
 - **💡 Correção e Melhoria Recomendada:**
 > Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
 
-### 2. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+### 6. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
 
 - **Categoria:** `A02:2021 - Cryptographic Failures`
 - **Localização:** `scripts/rsl_prisma.py` (Linha 354)
@@ -38,7 +86,19 @@ md5 = hashlib.md5(path.read_bytes()).hexdigest()
 - **💡 Correção e Melhoria Recomendada:**
 > Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
 
-### 3. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+### 7. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `scripts/epub_util.py` (Linha 64)
+- **Trecho do Código:**
+```
+h = hashlib.md5(data).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 8. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
 
 - **Categoria:** `A02:2021 - Cryptographic Failures`
 - **Localização:** `scripts/gerar_protocolo_e_relatorio_rsl.py` (Linha 42)
@@ -50,10 +110,10 @@ h = hashlib.md5()
 - **💡 Correção e Melhoria Recomendada:**
 > Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
 
-### 4. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+### 9. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
 
 - **Categoria:** `A02:2021 - Cryptographic Failures`
-- **Localização:** `scripts/buscar_artigos.py` (Linha 367)
+- **Localização:** `scripts/buscar_artigos.py` (Linha 813)
 - **Trecho do Código:**
 ```
 slug += "_" + hashlib.sha1((r["doi"] or r["titulo"]).encode("utf-8")).hexdigest()[:10]
@@ -62,10 +122,10 @@ slug += "_" + hashlib.sha1((r["doi"] or r["titulo"]).encode("utf-8")).hexdigest(
 - **💡 Correção e Melhoria Recomendada:**
 > Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
 
-### 5. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+### 10. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
 
 - **Categoria:** `A02:2021 - Cryptographic Failures`
-- **Localização:** `scripts/buscar_artigos.py` (Linha 778)
+- **Localização:** `scripts/buscar_artigos.py` (Linha 1292)
 - **Trecho do Código:**
 ```
 md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()
@@ -73,6 +133,174 @@ md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()
 - **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
 - **💡 Correção e Melhoria Recomendada:**
 > Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 11. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `biblio_now/biblionow/nucleo.py` (Linha 257)
+- **Trecho do Código:**
+```
+return hashlib.md5(f.read_bytes()).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 12. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `biblio_now/biblionow/validacao.py` (Linha 153)
+- **Trecho do Código:**
+```
+md5.setdefault(hashlib.md5(f.read_bytes()).hexdigest(), []).append(f.name)
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 13. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `biblio_now/biblionow/base.py` (Linha 379)
+- **Trecho do Código:**
+```
+slug += "_" + hashlib.sha1((r["doi"] or r["titulo"]).encode("utf-8")).hexdigest()[:10]
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 14. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `biblio_now/biblionow/base.py` (Linha 821)
+- **Trecho do Código:**
+```
+md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 15. [HIGH] Manipulação Insegura do DOM (XSS em JavaScript)
+
+- **Categoria:** `A03:2021 - Injection (XSS)`
+- **Localização:** `biblio_now/biblionow/static/app.js` (Linha 277)
+- **Trecho do Código:**
+```
+sel.innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${i === 0 ? (n > 1 ? "OU · qualquer bloco 
+```
+- **Diagnóstico de Ameaça:** Inserção direta de dados dinâmicos no DOM através de 'innerHTML' sem sanitização contra XSS.
+- **💡 Correção e Melhoria Recomendada:**
+> Prefira 'textContent' ou 'innerText' para strings normais, ou utilize sanitizadores DOM (DOMPurify) antes de renderizar HTML dinâmico.
+
+### 16. [HIGH] Manipulação Insegura do DOM (XSS em JavaScript)
+
+- **Categoria:** `A03:2021 - Injection (XSS)`
+- **Localização:** `biblio_now/biblionow/static/app.js` (Linha 565)
+- **Trecho do Código:**
+```
+el.innerHTML = r.total ? cab + tab : `A pesquisa "${esc(estadoApp.pesquisa)}" ainda não tem obras. Elas aparecem aqui co
+```
+- **Diagnóstico de Ameaça:** Inserção direta de dados dinâmicos no DOM através de 'innerHTML' sem sanitização contra XSS.
+- **💡 Correção e Melhoria Recomendada:**
+> Prefira 'textContent' ou 'innerText' para strings normais, ou utilize sanitizadores DOM (DOMPurify) antes de renderizar HTML dinâmico.
+
+### 17. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `biblio_now/scripts_originais/buscar_artigos.py` (Linha 368)
+- **Trecho do Código:**
+```
+slug += "_" + hashlib.sha1((r["doi"] or r["titulo"]).encode("utf-8")).hexdigest()[:10]
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 18. [HIGH] Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)
+
+- **Categoria:** `A02:2021 - Cryptographic Failures`
+- **Localização:** `biblio_now/scripts_originais/buscar_artigos.py` (Linha 779)
+- **Trecho do Código:**
+```
+md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()
+```
+- **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+- **💡 Correção e Melhoria Recomendada:**
+> Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.
+
+### 19. [MEDIUM] Exposição de Dados Pessoais Sensíveis (LGPD)
+
+- **Categoria:** `LGPD Art. 46 / A04:2021`
+- **Localização:** `cofre_senhas/cli.py` (Linha 16)
+- **Trecho do Código:**
+```
+print("erro: senha mestra não pode ser vazia", file=sys.stderr)
+```
+- **Diagnóstico de Ameaça:** Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.
+- **💡 Correção e Melhoria Recomendada:**
+> Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria.
+
+### 20. [MEDIUM] Exposição de Dados Pessoais Sensíveis (LGPD)
+
+- **Categoria:** `LGPD Art. 46 / A04:2021`
+- **Localização:** `cofre_senhas/cli.py` (Linha 21)
+- **Trecho do Código:**
+```
+print("erro: as senhas não coincidem", file=sys.stderr)
+```
+- **Diagnóstico de Ameaça:** Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.
+- **💡 Correção e Melhoria Recomendada:**
+> Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria.
+
+### 21. [MEDIUM] Exposição de Dados Pessoais Sensíveis (LGPD)
+
+- **Categoria:** `LGPD Art. 46 / A04:2021`
+- **Localização:** `cofre_senhas/cli.py` (Linha 111)
+- **Trecho do Código:**
+```
+print(f"senha     : {entrada.senha}")
+```
+- **Diagnóstico de Ameaça:** Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.
+- **💡 Correção e Melhoria Recomendada:**
+> Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria.
+
+### 22. [MEDIUM] Exposição de Dados Pessoais Sensíveis (LGPD)
+
+- **Categoria:** `LGPD Art. 46 / A04:2021`
+- **Localização:** `cofre_senhas/cli.py` (Linha 155)
+- **Trecho do Código:**
+```
+print("erro: informe ao menos um campo para alterar (--site/--usuario/--senha/--nota)", file=sys.stderr)
+```
+- **Diagnóstico de Ameaça:** Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.
+- **💡 Correção e Melhoria Recomendada:**
+> Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria.
+
+### 23. [MEDIUM] Exposição de Dados Pessoais Sensíveis (LGPD)
+
+- **Categoria:** `LGPD Art. 46 / A04:2021`
+- **Localização:** `cofre_senhas/cli.py` (Linha 195)
+- **Trecho do Código:**
+```
+print(f"erro: senha mestra atual incorreta ({exc})", file=sys.stderr)
+```
+- **Diagnóstico de Ameaça:** Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.
+- **💡 Correção e Melhoria Recomendada:**
+> Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria.
+
+### 24. [MEDIUM] Exposição de Dados Pessoais Sensíveis (LGPD)
+
+- **Categoria:** `LGPD Art. 46 / A04:2021`
+- **Localização:** `cofre_senhas/cli.py` (Linha 199)
+- **Trecho do Código:**
+```
+print("senha mestra alterada com sucesso")
+```
+- **Diagnóstico de Ameaça:** Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.
+- **💡 Correção e Melhoria Recomendada:**
+> Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria.
 
 
 ## 3. Práticas de Segurança em Vigor no Sistema (FROTAGOV)

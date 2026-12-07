@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-11-15T14:53:08.980493+00:00",
+  "gerado_em_utc": "2026-12-07T12:44:37.489962+00:00",
   "fonte_grafo": "Neo4j local (graphdb/)",
   "testes": {
     "T1_integridade": {
@@ -235,6 +235,6 @@
     "grafos_modelo_nulo_e_concentracao.png",
     "grafos_centralidade_vs_glosa.png"
   ],
-  "duracao_s": 22.1,
+  "duracao_s": 17.4,
   "todos_testes_aprovados": true
 }

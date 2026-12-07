@@ -39,7 +39,7 @@ Pipeline completo de revisão sistemática implementado em [`scripts/rsl_prisma.
 
 **Critérios de Qualidade (Q1–Q4):** Extraídos dos 245 incluídos com codificação por 7 categorias (domínio, problema, técnica ML, técnica XAI, público, validação XAI, governança, evidência).
 
-**Figura PRISMA:** [`funil_artigos_prisma_sigma.png`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/dissertacao_frotas/resultados/figuras/funil_artigos_prisma_sigma.png) — Diagrama de fluxo PRISMA 2020 com contagens atualizadas.
+**Figura PRISMA:** [`revisao_sistematica/modelo_qualidade/fig_funil.png`](revisao_sistematica/modelo_qualidade/fig_funil.png) — funil PRISMA 2020 gerado dos dados atuais por `scripts/pbs_modelo_qualidade.py`. O funil antigo (5.198 registros e 274 inclusões) foi movido para `backup_arquivos_desatualizados/arquivados_20261207/figuras_desatualizadas/`.
 
 ---
 

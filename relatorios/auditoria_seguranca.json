@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-11-17T09:02:07.429589",
-  "score_seguranca": 70.0,
-  "total_arquivos_analisados": 540,
+  "timestamp": "2026-12-07T09:44:20.275198",
+  "score_seguranca": 10.0,
+  "total_arquivos_analisados": 1167,
   "distribuicao_linguagens": {
-    ".py": 253,
-    ".env": 3,
-    ".sh": 13,
+    ".py": 305,
+    ".env": 4,
+    ".sh": 17,
+    ".json": 765,
     ".example": 3,
-    ".json": 240,
-    ".html": 17,
-    ".yml": 2,
+    ".html": 57,
+    ".yml": 3,
     ".yaml": 3,
-    ".css": 2,
-    ".js": 4
+    ".css": 5,
+    ".js": 5
   },
   "bancos_dados": [
     {
@@ -36,14 +36,58 @@
     {
       "motor": "SQLite 3 (resultados_dissertacao.db)",
       "caminho": "dados/resultados_dissertacao.db",
-      "tamanho_mb": 566.83,
+      "tamanho_mb": 566.85,
       "tabelas_auditadas": 24,
       "criptografia_repouso": "Modo Read-Only / Analítico Confinado",
       "status": "APROVADO"
     }
   ],
-  "total_achados": 5,
+  "total_achados": 24,
   "achados": [
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "scripts/artigos_analise.py",
+      "linha": 198,
+      "codigo_trecho": "h = hashlib.md5(p.read_bytes()).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "scripts/gerar_epubs.py",
+      "linha": 150,
+      "codigo_trecho": "tcc_hash = hashlib.md5((ROOT / \"tcc_eduardo.pdf\").resolve().read_bytes()).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "scripts/gerar_epubs.py",
+      "linha": 152,
+      "codigo_trecho": "h = hashlib.md5(p.read_bytes()).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "scripts/gerar_protocolo_sigma_artigos.py",
+      "linha": 54,
+      "codigo_trecho": "h = hashlib.md5()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
     {
       "regra_id": "SEC-003",
       "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
@@ -71,6 +115,17 @@
       "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
       "severidade": "HIGH",
       "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "scripts/epub_util.py",
+      "linha": 64,
+      "codigo_trecho": "h = hashlib.md5(data).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
       "arquivo": "scripts/gerar_protocolo_e_relatorio_rsl.py",
       "linha": 42,
       "codigo_trecho": "h = hashlib.md5()",
@@ -83,7 +138,7 @@
       "severidade": "HIGH",
       "categoria": "A02:2021 - Cryptographic Failures",
       "arquivo": "scripts/buscar_artigos.py",
-      "linha": 367,
+      "linha": 813,
       "codigo_trecho": "slug += \"_\" + hashlib.sha1((r[\"doi\"] or r[\"titulo\"]).encode(\"utf-8\")).hexdigest()[:10]",
       "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
       "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
@@ -94,10 +149,164 @@
       "severidade": "HIGH",
       "categoria": "A02:2021 - Cryptographic Failures",
       "arquivo": "scripts/buscar_artigos.py",
-      "linha": 778,
+      "linha": 1292,
       "codigo_trecho": "md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()",
       "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
       "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "biblio_now/biblionow/nucleo.py",
+      "linha": 257,
+      "codigo_trecho": "return hashlib.md5(f.read_bytes()).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "biblio_now/biblionow/validacao.py",
+      "linha": 153,
+      "codigo_trecho": "md5.setdefault(hashlib.md5(f.read_bytes()).hexdigest(), []).append(f.name)",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "biblio_now/biblionow/base.py",
+      "linha": 379,
+      "codigo_trecho": "slug += \"_\" + hashlib.sha1((r[\"doi\"] or r[\"titulo\"]).encode(\"utf-8\")).hexdigest()[:10]",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "biblio_now/biblionow/base.py",
+      "linha": 821,
+      "codigo_trecho": "md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-006",
+      "titulo": "Manipulação Insegura do DOM (XSS em JavaScript)",
+      "severidade": "HIGH",
+      "categoria": "A03:2021 - Injection (XSS)",
+      "arquivo": "biblio_now/biblionow/static/app.js",
+      "linha": 277,
+      "codigo_trecho": "sel.innerHTML = Array.from({ length: n }, (_, i) => `<option value=\"${i + 1}\">${i === 0 ? (n > 1 ? \"OU · qualquer bloco ",
+      "descricao": "Inserção direta de dados dinâmicos no DOM através de 'innerHTML' sem sanitização contra XSS.",
+      "sugestao": "Prefira 'textContent' ou 'innerText' para strings normais, ou utilize sanitizadores DOM (DOMPurify) antes de renderizar HTML dinâmico."
+    },
+    {
+      "regra_id": "SEC-006",
+      "titulo": "Manipulação Insegura do DOM (XSS em JavaScript)",
+      "severidade": "HIGH",
+      "categoria": "A03:2021 - Injection (XSS)",
+      "arquivo": "biblio_now/biblionow/static/app.js",
+      "linha": 565,
+      "codigo_trecho": "el.innerHTML = r.total ? cab + tab : `A pesquisa \"${esc(estadoApp.pesquisa)}\" ainda não tem obras. Elas aparecem aqui co",
+      "descricao": "Inserção direta de dados dinâmicos no DOM através de 'innerHTML' sem sanitização contra XSS.",
+      "sugestao": "Prefira 'textContent' ou 'innerText' para strings normais, ou utilize sanitizadores DOM (DOMPurify) antes de renderizar HTML dinâmico."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "biblio_now/scripts_originais/buscar_artigos.py",
+      "linha": 368,
+      "codigo_trecho": "slug += \"_\" + hashlib.sha1((r[\"doi\"] or r[\"titulo\"]).encode(\"utf-8\")).hexdigest()[:10]",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-003",
+      "titulo": "Algoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)",
+      "severidade": "HIGH",
+      "categoria": "A02:2021 - Cryptographic Failures",
+      "arquivo": "biblio_now/scripts_originais/buscar_artigos.py",
+      "linha": 779,
+      "codigo_trecho": "md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()",
+      "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
+      "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
+    },
+    {
+      "regra_id": "SEC-008",
+      "titulo": "Exposição de Dados Pessoais Sensíveis (LGPD)",
+      "severidade": "MEDIUM",
+      "categoria": "LGPD Art. 46 / A04:2021",
+      "arquivo": "cofre_senhas/cli.py",
+      "linha": 16,
+      "codigo_trecho": "print(\"erro: senha mestra não pode ser vazia\", file=sys.stderr)",
+      "descricao": "Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.",
+      "sugestao": "Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria."
+    },
+    {
+      "regra_id": "SEC-008",
+      "titulo": "Exposição de Dados Pessoais Sensíveis (LGPD)",
+      "severidade": "MEDIUM",
+      "categoria": "LGPD Art. 46 / A04:2021",
+      "arquivo": "cofre_senhas/cli.py",
+      "linha": 21,
+      "codigo_trecho": "print(\"erro: as senhas não coincidem\", file=sys.stderr)",
+      "descricao": "Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.",
+      "sugestao": "Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria."
+    },
+    {
+      "regra_id": "SEC-008",
+      "titulo": "Exposição de Dados Pessoais Sensíveis (LGPD)",
+      "severidade": "MEDIUM",
+      "categoria": "LGPD Art. 46 / A04:2021",
+      "arquivo": "cofre_senhas/cli.py",
+      "linha": 111,
+      "codigo_trecho": "print(f\"senha     : {entrada.senha}\")",
+      "descricao": "Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.",
+      "sugestao": "Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria."
+    },
+    {
+      "regra_id": "SEC-008",
+      "titulo": "Exposição de Dados Pessoais Sensíveis (LGPD)",
+      "severidade": "MEDIUM",
+      "categoria": "LGPD Art. 46 / A04:2021",
+      "arquivo": "cofre_senhas/cli.py",
+      "linha": 155,
+      "codigo_trecho": "print(\"erro: informe ao menos um campo para alterar (--site/--usuario/--senha/--nota)\", file=sys.stderr)",
+      "descricao": "Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.",
+      "sugestao": "Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria."
+    },
+    {
+      "regra_id": "SEC-008",
+      "titulo": "Exposição de Dados Pessoais Sensíveis (LGPD)",
+      "severidade": "MEDIUM",
+      "categoria": "LGPD Art. 46 / A04:2021",
+      "arquivo": "cofre_senhas/cli.py",
+      "linha": 195,
+      "codigo_trecho": "print(f\"erro: senha mestra atual incorreta ({exc})\", file=sys.stderr)",
+      "descricao": "Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.",
+      "sugestao": "Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria."
+    },
+    {
+      "regra_id": "SEC-008",
+      "titulo": "Exposição de Dados Pessoais Sensíveis (LGPD)",
+      "severidade": "MEDIUM",
+      "categoria": "LGPD Art. 46 / A04:2021",
+      "arquivo": "cofre_senhas/cli.py",
+      "linha": 199,
+      "codigo_trecho": "print(\"senha mestra alterada com sucesso\")",
+      "descricao": "Registro em logs de terminal ou console contendo CPFs, senhas ou dados pessoais em texto claro.",
+      "sugestao": "Aplique mascaramento de dados sensíveis ('***.***.***-**') antes de registrar qualquer evento em logs de auditoria."
     }
   ]
 }

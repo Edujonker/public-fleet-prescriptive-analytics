@@ -3,9 +3,9 @@
     "script": "02_preprocessamento.py",
     "autor": "Eduardo Henrique dos Santos",
     "instituicao": "PPGCAP / CCT / UDESC",
-    "timestamp_inicio": "2026-11-17T08:48:56.379701",
-    "timestamp_fim": "2026-11-17T08:49:11.024779",
-    "duracao_segundos": 14.65,
+    "timestamp_inicio": "2026-12-07T09:35:44.628989",
+    "timestamp_fim": "2026-12-07T09:35:58.034990",
+    "duracao_segundos": 13.41,
     "status": "SUCESSO"
   },
   "etapas_rastreabilidade": [

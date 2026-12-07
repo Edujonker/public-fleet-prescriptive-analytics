@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-11-17T08:51:15.478510",
-  "duracao_segundos": 2.23,
+  "timestamp": "2026-12-07T09:37:56.991337",
+  "duracao_segundos": 2.39,
   "modelo_avaliado": "HistGradientBoostingClassifier",
   "amostra_avaliada_shap": 1500,
   "spearman_rho_medio": 0.4481,

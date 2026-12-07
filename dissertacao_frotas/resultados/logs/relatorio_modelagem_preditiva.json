@@ -1,9 +1,9 @@
 {
   "metadados": {
     "script": "04_modelos_preditivos.py",
-    "timestamp_inicio": "2026-11-17T08:49:14.776563",
-    "timestamp_fim": "2026-11-17T08:49:45.815857",
-    "duracao_segundos": 31.04,
+    "timestamp_inicio": "2026-12-07T09:36:01.730905",
+    "timestamp_fim": "2026-12-07T09:36:27.697625",
+    "duracao_segundos": 25.97,
     "status": "SUCESSO"
   },
   "metricas_classificacao": [
@@ -106,7 +106,7 @@
     {
       "comparacao": "HistGradientBoosting vs RandomForest",
       "w_statistic": 4946995.5,
-      "p_value": 9.898019904042768e-14,
+      "p_value": 9.898019907935232e-14,
       "significativo_alpha_005": true,
       "conclusao": "Diferença inferencial entre os dois principais ensembles."
     }

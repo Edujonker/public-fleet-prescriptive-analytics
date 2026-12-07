@@ -75,7 +75,9 @@ ETAPAS=(
   "scripts/gerar_relatorio_figuras_memoria_calculo.py"
   "scripts/gerar_mapeamento_bpm.py"
   # literatura
-  "scripts/rsl_prisma.py --sem-rede"
+  # rsl_prisma.py fora da rotina: a execução da PBS está congelada na data-limite (25/11/2026).
+  # Rodá-la de novo relê fontes que mudam depois dessa data (por exemplo, o referencias.bib do Overleaf)
+  # e altera as contagens publicadas. Para uma nova execução deliberada: .venv/bin/python scripts/rsl_prisma.py --sem-rede
   "scripts/gerar_protocolo_e_relatorio_rsl.py"
   "scripts/gerar_lista_cafe.py"
   # PBS por último (lê os demais) e verificação de frases antigas (só relatório)

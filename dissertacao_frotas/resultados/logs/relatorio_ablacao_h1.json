@@ -1,6 +1,6 @@
 {
   "script": "04b_ablacao_h1.py",
-  "gerado_em": "2026-11-17T08:49:46",
+  "gerado_em": "2026-12-07T09:36:28",
   "painel": "dados/processados/painel_veiculo_mes_longitudinal.parquet",
   "n_treino": 37524,
   "n_teste": 4754,
