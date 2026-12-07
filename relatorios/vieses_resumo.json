@@ -1,0 +1,172 @@
+{
+ "n_acervo": 1304,
+ "n_lidos": 1304,
+ "com_vies": 645,
+ "por_tipo": {
+  "Algorítmico e equidade": 528,
+  "Automação e excesso de confiança": 134,
+  "Institucional e social": 104,
+  "Seleção e amostragem": 71,
+  "Histórico": 71,
+  "Representação": 66,
+  "Cognitivo e implícito": 54,
+  "Implantação e retroalimentação": 35,
+  "Publicação e relato": 26,
+  "Confirmação": 20,
+  "Variável omitida e proxy": 18,
+  "Rótulo e anotação": 11,
+  "Medição": 11,
+  "Temporal": 10,
+  "Ancoragem e disponibilidade": 7,
+  "Agregação": 5,
+  "Avaliação": 5
+ },
+ "tratamento": {
+  "só menciona": 320,
+  "discute medida ou correção": 305,
+  "aplica correção": 17,
+  "mede": 3
+ },
+ "pesquisa": [
+  {
+   "tipo": "Disponibilidade dos textos",
+   "categoria": "Estatístico",
+   "etapa": "Dados",
+   "obj": "PBS",
+   "prova": "Recuperação do texto completo de 18,7% nas bases e 32,5% nas outras fontes; χ² = 20,40, p < 0,001, V = 0,133 (revisao_sistematica/modelo_qualidade/resultados.json).",
+   "efeito": "Favorece estudos de acesso aberto e de outras fontes.",
+   "mitigacao": "Declarado nas limitações; lista de textos para acesso CAFe.",
+   "situacao": "declarado"
+  },
+  {
+   "tipo": "Cobertura da busca",
+   "categoria": "Estatístico",
+   "etapa": "Dados",
+   "obj": "PBS",
+   "prova": "A frase de busca une governança e setor público com OR; só 42 dos 245 incluídos (17,1%) são do setor público (revisao_sistematica/picoc_resumo.json).",
+   "efeito": "O contexto público vira opcional, e a síntese reflete sobretudo saúde e finanças.",
+   "mitigacao": "Desvio declarado; string revisada recomendada para a próxima execução.",
+   "situacao": "declarado"
+  },
+  {
+   "tipo": "Idioma",
+   "categoria": "Estatístico",
+   "etapa": "Dados",
+   "obj": "PBS",
+   "prova": "Só inglês e português são aceitos; 90,7% dos registros aprovados nos critérios objetivos estão em inglês (revisao_sistematica/dados/04_criterios_objetivos.csv).",
+   "efeito": "Exclui literatura em outros idiomas e sub-representa estudos locais.",
+   "mitigacao": "Snowballing e fontes nacionais complementares.",
+   "situacao": "declarado"
+  },
+  {
+   "tipo": "Medição da qualidade",
+   "categoria": "Estatístico",
+   "etapa": "Avaliação",
+   "obj": "PBS",
+   "prova": "A nota Q1–Q4 vem de contagem de termos e correlaciona-se com o tamanho do texto (ρ = 0,48); alfa de Cronbach = 0,41 (resultados.json).",
+   "efeito": "Textos longos pontuam mais; a nota mede extensão em parte.",
+   "mitigacao": "Nota usada só para caracterizar; dupla avaliação humana de 30 estudos preparada.",
+   "situacao": "pendente"
+  },
+  {
+   "tipo": "Avaliador único e automação",
+   "categoria": "Humano",
+   "etapa": "Avaliação",
+   "obj": "PBS",
+   "prova": "0 das 245 inclusões conferidas por pessoa (revisao_sistematica/dados/09_validacao_avaliador.csv).",
+   "efeito": "Erros sistemáticos das regras não são detectados.",
+   "mitigacao": "Amostra estratificada para dois avaliadores e cálculo do kappa (revisao_sistematica/validacao_humana/).",
+   "situacao": "pendente"
+  },
+  {
+   "tipo": "Representação dos dados",
+   "categoria": "Estatístico",
+   "etapa": "Dados",
+   "obj": "Dados da frota",
+   "prova": "Um único ente, o Poder Executivo de Santa Catarina: 77.867 ordens de serviço de 7.580 veículos e 35 órgãos (relatorio_auditoria_dados_brutos.json).",
+   "efeito": "Os resultados podem não valer para outros entes, contratos e perfis de frota.",
+   "mitigacao": "Base sintética B só testa o código; replicação em outros entes prevista.",
+   "situacao": "declarado"
+  },
+  {
+   "tipo": "Imputação de dados ausentes",
+   "categoria": "Estatístico",
+   "etapa": "Dados",
+   "obj": "Dados da frota",
+   "prova": "Valores ausentes viram órgão \"PMSC - POLÍCIA MILITAR\", cidade \"FLORIANOPOLIS\" e ano \"2018\" (linhas 161–163); o valor venal é fixado por categoria, de R$ 28 mil a R$ 280 mil (linhas 166–172) em scripts/criar_tabela_veiculos_consolidada.py.",
+   "efeito": "Concentra registros sem informação num órgão, numa cidade e num ano, e distorce a razão gasto/valor venal usada no critério de antieconomicidade.",
+   "mitigacao": "Marcar os registros imputados, usar valor FIPE real e refazer as contagens.",
+   "situacao": "pendente"
+  },
+  {
+   "tipo": "Rótulo e desbalanceamento",
+   "categoria": "Estatístico",
+   "etapa": "Dados",
+   "obj": "Modelos",
+   "prova": "O alvo \"corretiva no mês seguinte\" é positivo em 78,4% das instâncias de teste (painel_veiculo_mes_longitudinal.parquet).",
+   "efeito": "Métricas como F1 e PR-AUC ficam altas mesmo para modelos fracos; a ROC-AUC e a calibração informam melhor.",
+   "mitigacao": "Relato de ROC-AUC, Brier e ECE com intervalo de confiança.",
+   "situacao": "mitigado"
+  },
+  {
+   "tipo": "Variável omitida",
+   "categoria": "Estatístico",
+   "etapa": "Modelo",
+   "obj": "Modelos",
+   "prova": "Na ablação de H1, o abastecimento \"não testado: a base de abastecimentos cobre jan/2019 a fev/2022 e não se sobrepõe ao teste (2025–2026)\" (relatorio_ablacao_h1.json).",
+   "efeito": "O teste de fusão de fontes não inclui uma das três fontes previstas.",
+   "mitigacao": "Declarado; teste pendente com dados de abastecimento recentes.",
+   "situacao": "declarado"
+  },
+  {
+   "tipo": "Temporal e vazamento",
+   "categoria": "Estatístico",
+   "etapa": "Avaliação",
+   "obj": "Modelos",
+   "prova": "Treino até 2024-12 e teste a partir de 2025-01, com embargo de 30 dias na validação em dobras (04_modelos_preditivos.py; executar_validacao_temporal_5dobras.py).",
+   "efeito": "Sem o corte temporal, o desempenho seria superestimado.",
+   "mitigacao": "Validação fora do tempo com embargo.",
+   "situacao": "mitigado"
+  },
+  {
+   "tipo": "Escolha da métrica",
+   "categoria": "Estatístico",
+   "etapa": "Avaliação",
+   "obj": "Modelos",
+   "prova": "Em MAE, a mediana (R$ 2.133,49) vence o HistGradientBoosting (R$ 2.223,84); em RMSE, o HistGradientBoosting vence (metricas_regressao_temporal.csv).",
+   "efeito": "A conclusão sobre o melhor modelo depende da métrica escolhida.",
+   "mitigacao": "Relatar MAE e RMSE e justificar a métrica pela decisão de gestão.",
+   "situacao": "declarado"
+  },
+  {
+   "tipo": "Confirmação",
+   "categoria": "Humano",
+   "etapa": "Uso",
+   "obj": "Textos e saídas",
+   "prova": "O CSV de Wilcoxon registra p = 1,000000 e, na mesma linha, a conclusão \"HGB reduz erros absolutos com significância estatística extrema.\" (comparacao_regressao_wilcoxon.csv). A H2 não foi sustentada: o MAE do HistGradientBoosting é 8,7% maior que o do SVR-RBF (relatorio_h2_svr.json), mas o texto do TCC afirma que os ensembles \"superaram categoricamente\" o SVR-RBF.",
+   "efeito": "Frases fixas no código e no texto contradizem os resultados e favorecem a hipótese.",
+   "mitigacao": "Gerar conclusões a partir dos valores; alinhar o TCC à tabela oficial.",
+   "situacao": "pendente"
+  },
+  {
+   "tipo": "Automação e confiança na explicação",
+   "categoria": "Humano",
+   "etapa": "Uso",
+   "obj": "Explicabilidade",
+   "prova": "Concordância SHAP × LIME de 42,9% no top-5 e Spearman de 0,448; R² local do LIME de 0,243 (relatorio_explicabilidade_xai.json; relatorio_h4_fidelidade_estabilidade.json).",
+   "efeito": "Uma explicação isolada pode ser aceita como verdade, embora os métodos discordem.",
+   "mitigacao": "Triangulação, medidas de fidelidade e decisão humana final.",
+   "situacao": "mitigado"
+  },
+  {
+   "tipo": "Otimismo contrafactual",
+   "categoria": "Humano",
+   "etapa": "Uso",
+   "obj": "Prescrição",
+   "prova": "A economia de R$ 6.990.697,14 (13,66%) é simulada no cenário S0; frente à heurística gulosa a diferença é de R$ 848,32 (relatorio_otimizacao_milp.json).",
+   "efeito": "O ganho pode ser lido como economia realizada, e quase todo ele também é obtido pela heurística simples.",
+   "mitigacao": "Apresentar como estimativa e destacar a comparação com a heurística.",
+   "situacao": "declarado"
+  }
+ ]
+}

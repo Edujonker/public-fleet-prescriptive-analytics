@@ -101,3 +101,7 @@ traducao/cache/
 arquivos_traduzidos/**/*.pdf
 arquivos_traduzidos/**/*.epub
 arquivos_traduzidos/manifesto.json
+
+# relatório de vieses: textos e trechos de terceiros
+logs_livro/artigos/txt_cache/
+logs_livro/artigos/vieses_evidencias.csv
