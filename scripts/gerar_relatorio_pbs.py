@@ -383,6 +383,46 @@ ul { margin: 3pt 0 8pt 14pt; padding:0; } li { margin: 2pt 0; }
 """
 
 
+def secao_qualidade_pbs() -> str:
+    """PICOC, modelo de qualidade e validação humana da PBS, lidos de revisao_sistematica/ (scripts/pbs_picoc.py e pbs_modelo_qualidade.py)."""
+    M = ler_json(ROOT / "revisao_sistematica/modelo_qualidade/resultados.json")
+    K = ler_json(ROOT / "revisao_sistematica/picoc_resumo.json")
+    if not M or not K:
+        return "<p class=\"nota\">Modelo de qualidade e análise PICOC ainda não gerados (scripts/pbs_modelo_qualidade.py e scripts/pbs_picoc.py).</p>"
+    n, F, Q, C = K["n"], M["funil"], M["qualidade"], M["confiabilidade"]
+    pc = lambda a, b=n: f"{100 * a / b:.1f}".replace(".", ",") + "%"
+    br = lambda x, d=2: f"{x:.{d}f}".replace(".", ",")
+    fig = lambda arq, leg: (f'<div style="text-align:center; margin: 12pt 0;"><img src="file://{(ROOT / "revisao_sistematica/modelo_qualidade" / arq).resolve()}" style="max-width:92%;">'
+                            f'<p style="font-size:8pt; color:#444; margin-top:4pt;">{leg}</p></div>')
+    sb = F["snowballing"]
+    vd = F["vies_disponibilidade"]["grupo"]
+    h = [fig("fig_funil.png", f"<b>Figura A:</b> Funil PRISMA da busca principal, das {num(F['funil'][0]['n'])} identificações às {num(F['funil'][-1]['n'])} inclusões de bases e outros métodos. "
+                              f"O snowballing entra direto no texto completo, com {num(sb['buscados'])} textos buscados e {num(sb['incluidos'])} incluídos, para {num(F['incluidos_total'])} estudos. "
+                              "Fonte: revisao_sistematica/modelo_qualidade/fig_funil.png, gerada por scripts/pbs_modelo_qualidade.py.")]
+    h.append(f"<p>A recuperação do texto completo é o gargalo do funil. A taxa variou com a fonte, de {pc(vd['taxa_recuperacao']['bases'], 1)} nas bases a {pc(vd['taxa_recuperacao']['outros'], 1)} nas outras fontes "
+             f"(χ² = {br(vd['chi2'])}; V de Cramér = {br(vd['v_cramer'])}), o que indica um viés pequeno a favor de textos de acesso aberto.</p>")
+    h.append("<h2>3.2.1 Estrutura PICOC da pergunta</h2>")
+    h.append("<p>A pergunta primária foi escrita na estrutura PICOC, com população, intervenção, comparação, desfecho e contexto (Santos, Pimenta e Nobre, 2007; Kitchenham e Charters, 2007). "
+             "A comparação e o desfecho não estavam na ficha de extração e foram codificados nos textos completos por <code>scripts/pbs_picoc.py</code>, com resultado em <code>revisao_sistematica/dados/09b_picoc.csv</code>.</p>")
+    h.append(tabela(["Componente", "Categoria", "Estudos", "Percentual"],
+                    [("C: comparação", esc(k), num(v), pc(v)) for k, v in K["comparacao"].items()] + [("O: desfecho", esc(k), num(v), pc(v)) for k, v in K["desfecho"].items()]))
+    x = K["cruzamentos"]
+    h.append(f"<p>Só {x['picoc completo (C, O de explicação e O de decisão)']} estudos reúnem comparação, avaliação da explicação e resultado da decisão, e {x['picoc completo no setor público']} deles no setor público. "
+             f"O contexto público aparece em {K['setor_publico']} estudos ({pc(K['setor_publico'])}), porque a frase de busca une governança e setor público com OR; o desvio está declarado na seção da PBS.</p>")
+    h.append("<h2>3.2.2 Modelo de qualidade e validação humana</h2>")
+    fi = Q["faixas_iguais"]
+    h.append(f"<p>O índice normalizado I = Σ wᵢQᵢ / (2 Σ wᵢ) classificou {fi['alta']} estudos como de qualidade alta, {fi['média']} como média e {fi['baixa']} como baixa. "
+             f"O alfa de Cronbach das quatro dimensões foi de {br(Q['alfa_cronbach'])}, e a nota total correlaciona-se com o tamanho do texto (ρ = {br(Q['spearman_Q_palavras']['rho'])}), porque as dimensões são pontuadas por contagem de termos. "
+             "Restritas aos estudos de qualidade alta, as proporções principais quase não mudam.</p>")
+    h.append(fig("fig_qualidade.png", "<b>Figura B:</b> Distribuição da nota de qualidade por faixa e relação entre a nota e o tamanho do texto. Fonte: revisao_sistematica/modelo_qualidade/fig_qualidade.png."))
+    pre = C.get("preenchidas", {})
+    feitos = sum(v for av in pre.values() for v in av.values()) if pre else 0
+    h.append(f"<p>Dupla avaliação humana: amostra estratificada com semente fixa, com 100 registros da triagem, 40 textos completos e 30 estudos para a nota de qualidade, em "
+             f"<code>revisao_sistematica/validacao_humana/</code>. Situação: <b>{esc(C.get('situacao', '—'))}</b> ({feitos} avaliações preenchidas). "
+             f"Para estimar o kappa de Cohen com margem de 0,15 são necessários cerca de {C['tamanho_amostra']['d=0.15']} registros.</p>")
+    return "\n".join(h)
+
+
 def montar_html() -> str:
     grupos = inventariar_scripts()
     rotas = inventariar_rotas()
@@ -547,15 +587,8 @@ snowballing com {num(sum(sb.values()))} referências ({num(sb.get('Snowballing r
 <b>{inc} estudos incluídos</b> ({inc_d.get('bases', 0)} de bases, {inc_d.get('outros', 0)} de outros métodos, {inc_d.get('snowballing', 0)} por snowballing).
 Data-limite do protocolo: {esc(prisma.get('data_limite_protocolo', '—'))}. Limite configurado: {num(prisma.get('max_textos', 0))} textos.</p>
 
-<div style="text-align:center; margin: 12pt 0;">
-  <img src="file://{str((ROOT / 'dissertacao_frotas/resultados/figuras/funil_artigos_prisma_sigma.png').resolve())}" style="max-width:98%; border:1pt solid #c9d6cf; border-radius:4pt;">
-  <p style="font-size:8pt; color:#444; margin-top:4pt;"><b>Figura A:</b> Funil Quantitativo de Artigos (PRISMA 2020 / Protocolo SIGMA): Do Volume Bruto Identificado aos 274 Estudos Finais Incluídos.</p>
-</div>
-
-<div style="text-align:center; margin: 12pt 0;">
-  <img src="file://{str((ROOT / 'dissertacao_frotas/resultados/figuras/funil_metodologico_selecao_artigos_detalhado.png').resolve())}" style="max-width:98%; border:1pt solid #c9d6cf; border-radius:4pt;">
-  <p style="font-size:8pt; color:#444; margin-top:4pt;"><b>Figura B:</b> Rastreabilidade Metodológica das Causas de Descarte e Critérios de Inclusão por Etapa do Funil.</p>
-</div>""")
+""")
+        h.append(secao_qualidade_pbs())
 
     if fipe:
         n_arq, n_uni, meses, anos = fipe
@@ -644,6 +677,10 @@ Data-limite do protocolo: {esc(prisma.get('data_limite_protocolo', '—'))}. Lim
         ("Protocolo da PBS e registro de incorporações", "revisao_sistematica/protocolo_sigma.pdf", "scripts/gerar_protocolo_e_relatorio_rsl.py"),
         ("Relatório da revisão sistemática (PRISMA 2020)", "revisao_sistematica/relatorio_revisao_sistematica.pdf", "scripts/gerar_protocolo_e_relatorio_rsl.py"),
         ("Registro de incorporações (somente acréscimos)", "revisao_sistematica/registro_incorporacoes.csv", "scripts/gerar_protocolo_e_relatorio_rsl.py"),
+        ("Artigo da PBS", "Metodologia de Pesquisa/artigo_pbs_prescritiva_xai_governanca.pdf", "scripts/atualizar_artigo_pbs_dados.py"),
+        ("Modelo de qualidade da PBS", "revisao_sistematica/modelo_qualidade/RELATORIO.md", "scripts/pbs_modelo_qualidade.py"),
+        ("Comparação e desfecho (PICOC)", "revisao_sistematica/dados/09b_picoc.csv", "scripts/pbs_picoc.py"),
+        ("Planilha de dupla avaliação humana", "revisao_sistematica/validacao_humana/avaliador_A.xlsx", "scripts/pbs_modelo_qualidade.py"),
         ("Apresentação SIC", "SIC/SIC_final.pptx", "scripts/gerar_apresentacao_sic.py"),
         ("MEP", "mep.pdf", "scripts/gerar_mep_pdf.py"),
         ("Certificado de reprodutibilidade (H1–H4)", "dissertacao_frotas/resultados/logs/certificado_reprodutibilidade_cientifica.json", "dissertacao_frotas/src/09_validacao_estatistica.py"),
@@ -695,7 +732,9 @@ Data-limite do protocolo: {esc(prisma.get('data_limite_protocolo', '—'))}. Lim
 <li><b>Senha de teste no repositório público.</b> A senha usada pelos dados de exemplo e pelos testes do sistema de gestão aparece em texto claro em 8 arquivos (por exemplo <code>sistema_gestao_frotas/backend/app/seed_data.py</code> e <code>frontend/js/api.js</code>) e no histórico do GitHub. Se ela for ou já tiver sido usada em algum sistema real, precisa ser trocada; no código, deve vir de variável de ambiente.</li>
 <li><b>Métricas digitadas no banco de resultados.</b> <code>scripts/criar_banco_dados_resultados.py</code>, linhas 199 e 216: as métricas de regressão e de séries temporais são inseridas como constantes (por exemplo, MAE de R$ 895,40), enquanto a tabela oficial registra MAE de R$ 2.223,84 para o modelo multimodal.</li>
 <li><b>Outros indicadores constantes.</b> <code>src/indicadores_gfi.py</code>: confiabilidade de quilometragem de 84,6% (linha 152) e indicadores IND-05 e IND-06 (linhas 166–167) estão fixos no código.</li>
-<li><b>Revisão sistemática.</b> A triagem é assistida por regras e precisa da validação do autor (<code>revisao_sistematica/dados/09_validacao_avaliador.csv</code>); as consultas exatas de Scopus e IEEE não foram arquivadas; a ACM Digital Library não foi exportada.</li>
+<li><b>Revisão sistemática.</b> A triagem é assistida por regras e ainda não passou pela dupla avaliação humana preparada em <code>revisao_sistematica/validacao_humana/</code>; as consultas exatas de Scopus e IEEE não foram arquivadas; a ACM Digital Library não foi exportada; a frase de busca une governança e setor público com OR, o que torna o contexto público opcional.</li>
+<li><b>Nota de qualidade da PBS.</b> As notas Q1–Q4 vêm de contagem de termos: acompanham o tamanho do texto e têm baixa consistência interna (ver seção 3.2.2). Servem para caracterizar a evidência, não para excluir estudos.</li>
+<li><b>Funil antigo fora de uso.</b> <code>dissertacao_frotas/resultados/figuras/funil_artigos_prisma_sigma.png</code> e <code>funil_metodologico_selecao_artigos_detalhado.png</code> mostram uma execução anterior (5.198 registros e 274 inclusões) e não têm gerador no projeto. Este relatório passou a usar a figura gerada dos dados atuais.</li>
 <li><b>Legislação de SC não localizada em fonte oficial.</b> Decretos estaduais nº 1.488/2008 e nº 2.056/2009 e a IN SEA nº 05/2024. Os textos da qualificação passaram a citar o Decreto SC nº 311/2011 (Sistema GVE), alterado pelo Decreto nº 577/2016.</li>
 <li><b>Corrigido – MILP lido de arquivo antigo.</b> A etapa 08 gravava o resultado em <code>results/solver_logs/</code>, e a etapa 09 lia <code>resultados/logs/</code>, onde havia uma versão de 22/10/2026 (R$ 10,75 mi; 12,82%). A etapa 08 passou a gravar nos dois locais, e o certificado voltou a registrar R$ 6,99 mi (13,66%), coerente com os textos.</li>
 <li><b>Corrigido – gerador do SIC.</b> <code>scripts/gerar_apresentacao_sic.py</code> tinha um comando <code>pip install</code> colado na primeira linha, inclusive na versão publicada no GitHub, e não executava.</li>
