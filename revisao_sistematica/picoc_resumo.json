@@ -1,0 +1,27 @@
+{
+ "n": 245,
+ "lidos": 245,
+ "sem_texto": 0,
+ "setor_publico": 42,
+ "comparacao": {
+  "Modelo de referência (baseline)": 129,
+  "Sem comparação identificada": 85,
+  "Modelo opaco x interpretável": 53,
+  "Decisão humana ou prática atual": 44
+ },
+ "desfecho": {
+  "Conformidade e auditabilidade": 212,
+  "Desempenho preditivo": 200,
+  "Qualidade da explicação": 69,
+  "Estudo com pessoas": 68,
+  "Resultado da decisão (custo, tempo, eficiência)": 30
+ },
+ "cruzamentos": {
+  "comparação e qualidade da explicação": 77,
+  "comparação e resultado da decisão": 22,
+  "setor público com comparação": 27,
+  "setor público com resultado da decisão": 9,
+  "picoc completo (C, O de explicação e O de decisão)": 9,
+  "picoc completo no setor público": 1
+ }
+}

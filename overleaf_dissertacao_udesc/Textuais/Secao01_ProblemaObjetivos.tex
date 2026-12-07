@@ -1,0 +1,40 @@
+% Gerado por scripts/tcc_estrutura.py (introdução: problema, justificativa e objetivos). Não editar à mão: altere o script e rode-o de novo.
+
+\section{Problema e pergunta de pesquisa}
+
+Na frota do Poder Executivo de Santa Catarina, a decisão de manutenção ainda é, em grande parte, reativa. O veículo vai à oficina depois da falha, e a escolha entre consertar, manter em uso ou retirar da frota raramente se apoia em uma previsão de custo e de risco. Os dados para outra prática existem, mas ficam em sistemas separados: as ordens de serviço das oficinas credenciadas, o cadastro patrimonial e o registro de abastecimentos.
+
+O problema de pesquisa é a falta de um método que transforme esses registros em recomendações de manutenção que respeitem o orçamento e possam ser explicadas a gestores e a órgãos de controle. Delimitado desse modo, o problema leva à seguinte pergunta de pesquisa:
+
+\begin{quote}
+``Como conceber, validar e avaliar uma arquitetura computacional analítico-prescritiva orientada por dados empíricos censitários que integre aprendizado de máquina calibrado, inteligência artificial explicável, teoria dos grafos e otimização inteira mista, de modo a antecipar falhas críticas, minimizar custos de manutenção sob restrições fiscais estritas e fornecer suporte à decisão auditável para a gestão de frotas no setor público?''
+\end{quote}
+
+\section{Justificativa}
+
+A justificativa tem três dimensões. A primeira é econômica. Entre outubro de 2020 e agosto de 2026, a base reúne 77.867 ordens de serviço e R\$ 138,76 milhões liquidados em manutenção. Com esse volume, decisões tomadas sem previsão pesam diretamente no orçamento, e mesmo ganhos percentuais pequenos têm valor absoluto relevante.
+
+A segunda dimensão é jurídica e de governança. A Lei Complementar nº 101/2000 exige planejamento e controle da despesa, e a Lei nº 14.133/2021 inclui o planejamento, a eficiência e a economicidade entre os princípios das contratações públicas. Um modelo que apoie essas decisões precisa ser auditável. A Lei nº 13.709/2018, no art. 20, garante ao titular dos dados o direito de pedir a revisão de decisões tomadas apenas com base em tratamento automatizado, o que reforça a exigência de explicação e de decisão humana final.
+
+A terceira dimensão é científica. A pesquisa bibliográfica sistemática do capítulo 2 mostra que a literatura que combina aprendizado de máquina e explicabilidade prevê muito e prescreve pouco: 86,1\% dos 245 estudos incluídos tratam de previsão, e 3,3\% de otimização ou prescrição. Só 20,4\% testam a explicação com usuários, e 17,1\% tratam do setor público. Apenas um estudo reúne, no setor público, comparação com outra abordagem, avaliação da explicação e medida do resultado da decisão. A pesquisa ocupa esse espaço com um estudo de caso sobre dados reais de uma frota pública.
+
+\section{Objetivos}
+
+\subsection{Objetivo geral}
+
+Desenvolver, calibrar, avaliar e documentar uma arquitetura computacional analítico-prescritiva de apoio à decisão para a manutenção da frota veicular do setor público, com base em dados longitudinais do Estado de Santa Catarina, integrando detecção de anomalias, previsão calibrada de risco e de custo, explicabilidade algorítmica, análise de redes e otimização inteira mista sob restrições de orçamento e de capacidade.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+  \item[a)] Auditar e sanear a base de ordens de serviço, patrimônio e abastecimento, corrigindo hodômetros inconsistentes e classificações de manutenção divergentes.
+  \item[b)] Avaliar a estabilidade do detector de anomalias \textit{Isolation Forest} entre sementes aleatórias e sua aderência às glosas da fiscalização.
+  \item[c)] Treinar, calibrar e comparar modelos de aprendizado de máquina que preveem o risco de falha e o custo da manutenção, sob validação temporal.
+  \item[d)] Medir o ganho preditivo de integrar o cadastro patrimonial e o abastecimento às ordens de serviço.
+  \item[e)] Comparar as explicações de SHAP e LIME quanto à fidelidade, à estabilidade e à concordância entre os dois métodos.
+  \item[f)] Formular e resolver um modelo de programação linear inteira mista que planeje as intervenções sob limites de orçamento e de capacidade das oficinas.
+  \item[g)] Mapear a rede entre veículos e oficinas credenciadas e identificar comunidades e concentração de mercado.
+\end{itemize}
+
+O objetivo c testa a hipótese H2, o objetivo d testa a hipótese H1, o objetivo e testa a hipótese H4, e o objetivo f testa a hipótese H3. As hipóteses são apresentadas adiante, neste capítulo.
+

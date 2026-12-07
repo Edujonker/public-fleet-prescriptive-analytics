@@ -1,0 +1,30 @@
+% Gerado por scripts/tcc_estrutura.py (metodologia: caracterização da pesquisa). Não editar à mão: altere o script e rode-o de novo.
+
+\section{Caracterização da pesquisa}
+
+A pesquisa é classificada segundo os eixos de \citeonline{gil2002}, a tipologia de pesquisa em Computação de \citeonline{wazlawick2017} e a lógica de argumentação de \citeonline{volpato2017}. O quadro a seguir resume a classificação.
+
+\begin{table}[H]
+\centering
+\caption{Caracterização da pesquisa}
+\footnotesize
+\begin{tabular}{|p{0.18\textwidth}|p{0.27\textwidth}|p{0.47\textwidth}|}
+\hline
+\textbf{Eixo} & \textbf{Classificação} & \textbf{Justificativa} \\ \hline
+Natureza & Aplicada & Busca resolver um problema concreto de gestão, a manutenção da frota pública, com pergunta e critérios científicos. \\ \hline
+Abordagem & Quantitativa & Os dados são numéricos, e a análise usa métricas, intervalos de confiança e testes estatísticos. \\ \hline
+Objetivo & Explicativa e comparativa & Compara modelos e explicações e testa hipóteses sobre desempenho, fidelidade e custo. \\ \hline
+Procedimento & Estudo de caso com experimento computacional & Os experimentos usam dados históricos de um único ente e uma instância contrafactual, sem intervenção na operação real. \\ \hline
+Fonte dos dados & Secundária e documental & Registros administrativos de ordens de serviço, patrimônio e abastecimento do Poder Executivo de Santa Catarina. \\ \hline
+Lógica & Hipotético-dedutiva & As hipóteses são refutáveis, e o critério de decisão de cada uma foi fixado antes dos testes. \\ \hline
+Tipo em Computação & Avaliação empírica de técnicas & Compara técnicas sob um protocolo definido e discute a validade dos resultados. \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (2026), com base em Gil (2002), Wazlawick (2017) e Volpato (2017).}
+\end{table}
+
+O universo da pesquisa é a frota do Poder Executivo estadual atendida pela rede credenciada de manutenção gerida pela Secretaria de Estado da Administração. Como a pesquisa usa todas as ordens de serviço registradas de outubro de 2020 a agosto de 2026, não há amostragem: o estudo é censitário, com 77.867 ordens de serviço. O painel mensal usado na previsão acompanha 5.914 veículos. A otimização trabalha com um recorte, uma instância de 2.000 veículos sorteados da base em um horizonte de 36 meses.
+
+Os dados foram obtidos por acesso autorizado aos sistemas da Secretaria, exportados e preservados em arquivo somente leitura, com resumo criptográfico SHA-256 para verificar a integridade. Não houve questionários, entrevistas nem coleta de dados com pessoas. Os dados pessoais foram pseudonimizados antes da análise, conforme o protocolo descrito neste capítulo.
+
+A análise segue as fases do CRISP-DM. Cada hipótese tem um teste definido antes da execução: comparação pareada com intervalo de confiança por \textit{bootstrap} e teste de Wilcoxon para os modelos, medidas de fidelidade e de estabilidade para as explicações e solução exata pelo \textit{solver} HiGHS para a otimização. As seções seguintes descrevem a base, o saneamento e os protocolos de validação.
+

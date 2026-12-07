@@ -1,0 +1,172 @@
+% Gerado por scripts/pbs_secao.py a partir de revisao_sistematica/. Não editar à mão: regere o arquivo.
+\section{Pesquisa Bibliográfica Sistemática (PBS): protocolo, execução e resultados}
+\label{sec:pbs}
+
+Esta seção descreve a Pesquisa Bibliográfica Sistemática (PBS) que fundamenta o trabalho: a pergunta, o protocolo, as fontes, os critérios, o fluxo de seleção, a avaliação de qualidade, a síntese dos resultados e os limites. Diferentemente da revisão estruturada de 40 obras, escolhidas pela aderência ao problema, a PBS seguiu um protocolo definido antes da busca e registra a decisão sobre cada registro, para que a seleção possa ser auditada e repetida. Os números foram lidos dos arquivos da revisão em 25/11/2026.
+
+\subsection{Método e protocolo}
+
+A condução seguiu os procedimentos de revisão sistemática de \cite{kitchenham2004}, as diretrizes de mapeamento sistemático de \cite{petersen2008} e, para a busca complementar por referências, o snowballing de \cite{wohlin2014}. O planejamento e a execução adotaram o método SystematicSearchFlow (SSF) \cite{ferenhof2016demystifying}, em sua atualização para o apoio de ferramentas computacionais \cite{ferenhof2025demystifying}, e o relato segue o PRISMA 2020 \cite{page2021prisma}. O SSF organiza o processo; o PRISMA padroniza o que deve ser relatado.
+
+\begin{table}[H]
+\centering
+\caption{Fases do SSF e sua aplicação nesta PBS}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Fase do SSF} & \textbf{Atividades} & \textbf{Aplicação nesta pesquisa} & \textbf{Produto rastreável} \\
+\midrule
+1. Protocolo & Tema, perguntas, estratégia de busca, critérios & Pergunta primária, cinco perguntas secundárias, frase de busca em três blocos, período 2020--2026, critérios objetivos e de inclusão & Protocolo em PDF (Metodologia de Pesquisa) \\
+2. Busca & Execução e registro das consultas e fontes & Scopus e IEEE Xplore; bibliotecas, Periódicos CAPES e busca por API (OpenAlex e Semantic Scholar) como outros métodos & registro\_fontes\_consultadas.md; 01\_registros\_identificados.csv \\
+3. Seleção e análise & Deduplicação, critérios, triagem, texto completo, snowballing, extração e qualidade & Regras explícitas aplicadas por código; texto completo; snowballing regressivo e progressivo; ficha de extração e escala de qualidade Q1--Q4 & Arquivos 03 a 09 em revisao\_sistematica/dados/ \\
+4. Síntese e escrita & Mapeamento, síntese temática e relato & Tabelas de frequência, fluxograma PRISMA e síntese por pergunta & resultados\_prisma.json; relatorio\_revisao\_sistematica.pdf \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026), com base em Ferenhof e Fernandes (2016).}
+\end{table}
+
+\subsection{Perguntas de pesquisa}
+
+\textbf{Pergunta primária.} Que abordagens, técnicas ou arquiteturas de suporte à decisão integram analítica preditiva ou prescritiva e/ou mineração de processos com IA explicável (XAI), e como tratam governança de dados, privacidade e transparência em contextos do setor público?
+
+\begin{itemize}
+  \item \textbf{SQ1:} que problemas decisórios, processos e domínios são abordados, e com quais técnicas de analítica, otimização ou mineração de processos?
+  \item \textbf{SQ2:} como a mineração de processos é combinada a modelos de previsão, prescrição, otimização ou suporte à decisão?
+  \item \textbf{SQ3:} que técnicas de XAI são empregadas, para quais públicos e com que formas de validação?
+  \item \textbf{SQ4:} que mecanismos de governança, privacidade, responsabilização e auditabilidade são incorporados?
+  \item \textbf{SQ5:} que evidências, limitações e requisitos são relatados para transferir essas abordagens a órgãos públicos, inclusive na gestão de frotas?
+\end{itemize}
+
+\subsection{Estrutura PICOC da pergunta}
+
+A estratégia PICO decompõe a pergunta em população, intervenção, comparação e desfecho, e liga cada componente aos termos da busca \cite{santos2007pico}. Em Engenharia de Software e Computação, as diretrizes de revisão sistemática acrescentam o contexto, formando o PICOC, e admitem que a comparação seja opcional \cite{kitchenham2007guidelines}. O quadro a seguir escreve a pergunta primária nesse formato e mostra onde cada componente entra na busca, nos critérios e na ficha de extração.
+
+\begin{table}[H]
+\centering
+\caption{Pergunta primária da PBS na estrutura PICOC}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Componente} & \textbf{Definição nesta PBS} & \textbf{Bloco da busca} & \textbf{Critério} & \textbf{Campo da extração} \\
+\midrule
+P: população e problema & Decisões de gestão apoiadas por dados organizacionais, como manutenção, auditoria, alocação de recursos e compras & Bloco 1, pelos termos de suporte à decisão e de processos & CI1 & dominio; problema \\
+I: intervenção & Analítica preditiva ou prescritiva, ou mineração de processos, combinada com IA explicável & Blocos 1 e 2 & CI1 e CI2 & tecnica\_ml; tecnica\_xai; pm\_integrada\_decisao \\
+C: comparação & Modelo de referência, modelo opaco, decisão humana ou prática atual & Não entra na busca, por ser opcional & Nenhum & comparacao (novo) \\
+O: desfecho & Desempenho preditivo, qualidade da explicação, estudo com pessoas, resultado da decisão e auditabilidade & Bloco 3, em parte, pelos termos de responsabilização e auditabilidade & CI3 & validacao\_xai; evidencia; desfecho\_medido (novo) \\
+C: contexto & Setor público e governo & Bloco 3, unido por OR à governança & CI4 & contexto\_publico\_CI4 \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026), com base em Santos, Pimenta e Nobre (2007) e em Kitchenham e Charters (2007).}
+\end{table}
+
+Escrita assim, a pergunta mostra duas fragilidades do protocolo. A primeira é o contexto, que divide o terceiro bloco da busca com a governança e por isso se torna opcional: 42 dos 245 incluídos (17,1\%) são do setor público. A segunda é que a comparação e o desfecho não aparecem na pergunta. Codificados a partir dos textos completos, 85 estudos (34,7\%) não comparam a proposta com alternativa alguma, 129 (52,7\%) comparam com um modelo de referência e 44 (18,0\%) com a decisão humana ou a prática atual.
+
+Quanto ao desfecho, 81,6\% dos estudos medem desempenho preditivo, 28,2\% medem a qualidade da explicação, 27,8\% envolvem pessoas por entrevistas, questionários ou estudos com usuários e 12,2\% medem o resultado da decisão, como custo, tempo ou eficiência. Só 9 estudos reúnem comparação, avaliação da explicação e resultado da decisão, e 1 deles no setor público. A regra de estudo com pessoas é mais ampla que a da validação da explicação, que conta 50 estudos em que a própria explicação foi testada com usuários. Esse é o tipo de evidência que a dissertação produz, ao comparar a política do MILP com a prática reconstruída, medir a fidelidade e a estabilidade das explicações e estimar o custo esperado. A codificação de C e O é automática, por contagem de termos, e entra na validação humana da PBS.
+
+\subsection{Estratégia de busca e fontes}
+
+A frase de busca combina três blocos conceituais com o operador AND: analítica para decisão, explicabilidade, e governança ou setor público. Foi aplicada a título, resumo e palavras-chave:
+
+\begin{quote}\footnotesize\ttfamily\raggedright
+("prescriptive analytics" OR "predictive analytics" OR "decision support" OR "decision support system*" OR "process mining" OR "process optimization" OR "business process*") AND\\
+("explainable artificial intelligence" OR "explainable AI" OR XAI OR "interpretable machine learning" OR "algorithmic transparency") AND\\
+("data governance" OR "privacy by design" OR "data protection" OR privacy OR accountability OR auditability OR "public sector" OR government OR "public administration")
+\end{quote}
+
+O período coberto é de 2020 a 2026, com data-limite de execução em 25/11/2026, e os idiomas aceitos são inglês e português. As bases de dados foram a Scopus (666 registros) e a IEEE Xplore (25). A ACM Digital Library estava no protocolo e não foi consultada. Como outros métodos, entraram 4.629 registros de bibliotecas de referências do autor, exportações do Portal de Periódicos CAPES, da base do mestrado, das referências da dissertação e de uma busca por API no OpenAlex e no Semantic Scholar, feita com o sistema Biblio-now. A busca diária automática do Biblio-now não entra na revisão, cuja busca tem data fixa.
+
+\subsection{Critérios de seleção}
+
+\begin{itemize}
+  \item \textbf{CO1 -- Duplicatas:} remoção por DOI normalizado e por título normalizado, preservando o registro de origem.
+  \item \textbf{CO2 -- Idioma:} inglês ou português.
+  \item \textbf{CO3 -- Período:} publicações de 2020 a 2026.
+  \item \textbf{CO4 -- Tipo:} estudos primários completos em periódicos ou conferências com avaliação por pares; excluem-se estudos secundários, capítulos, livros, editoriais e preprints.
+  \item \textbf{CO5 -- Acesso:} a falta de texto completo não é motivo de exclusão por conteúdo; o caso é registrado como ``texto completo não recuperado''.
+  \item \textbf{Inclusão:} CI1 (analítica para decisão, previsão, prescrição, otimização ou mineração de processos) \textbf{E} CI2 (explicabilidade ou transparência de modelos) \textbf{E} (CI3, governança, privacidade ou responsabilização, \textbf{OU} CI4, contexto público).
+\end{itemize}
+
+Na leitura do texto completo, foram excluídos ainda os estudos em que a XAI é incidental (menos de cinco menções), os sem relação com decisão, governança ou contexto público e os textos curtos demais para extração.
+
+\subsection{Fluxo de seleção (PRISMA 2020)}
+
+A busca identificou \textbf{5.320 registros}: 691 de bases de dados e 4.629 de outros métodos. Após remover 2.310 duplicatas dentro dos grupos e 771 entre os grupos, restaram 3.010 registros únicos. O snowballing identificou mais 5.451 registros (3.849 pelas referências dos incluídos e 1.602 pelos trabalhos que os citam). Foram buscados 1.152 textos completos e recuperados 316 (27,4\%). Ao final, \textbf{245 estudos} foram incluídos: 56 das bases, 134 de outros métodos e 55 do snowballing.
+
+\begin{table}[H]
+\centering
+\caption{Fluxo de seleção da PBS (PRISMA 2020)}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Etapa} & \textbf{Bases de dados} & \textbf{Outros métodos} & \textbf{Snowballing} \\
+\midrule
+Registros identificados & 691 & 4.629 & 5.451 \\
+Duplicatas removidas & 15 & 2.295 (+ 771 entre grupos) & deduplicados contra o corpus \\
+Registros únicos & 676 & 2.334 & — \\
+Aprovados nos critérios objetivos (CO2--CO4) & 424 & 1.726 & 3.404 \\
+Excluídos na triagem por título e resumo & 76 & 1.219 & 3.107 \\
+Textos completos buscados & 348 & 507 & 297 \\
+Textos completos não recuperados (CO5) & 283 & 342 & 211 \\
+Excluídos na elegibilidade & 9 & 31 & 31 \\
+\textbf{Incluídos} & \textbf{56} & \textbf{134} & \textbf{55} \\
+\bottomrule
+\end{tabularx}
+\fonte{revisao\_sistematica/resultados\_prisma.json, gerado por scripts/rsl\_prisma.py.}
+\end{table}
+
+\subsection{Extração e avaliação da qualidade}
+
+Para cada estudo incluído, uma ficha registra domínio, problema decisório, técnicas de aprendizado de máquina e de XAI, público da explicação, forma de validação da explicação, mecanismos de governança, tipo de evidência e integração com mineração de processos. Na análise PICOC, a ficha ganhou dois campos, a comparação e o desfecho medido, codificados por regras sobre o texto completo em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09b\_picoc.csv}. A qualidade foi avaliada em quatro dimensões, de 0 a 2 pontos: contexto e dados (Q1), procedimento (Q2), evidência e validação (Q3), e XAI e governança (Q4). A pontuação caracteriza a força da evidência e não exclui estudos. A média foi de 6,8 em 8 pontos; 75,9\% dos estudos tiveram pontuação máxima em evidência e validação, e 19,2\% não descreveram contexto e dados de forma suficiente.
+
+\subsection{Resultados por pergunta de pesquisa}
+
+Os 245 estudos são recentes (2020: 5; 2021: 8; 2022: 4; 2023: 11; 2024: 37; 2025: 73; 2026: 106; 2027: 1) e quase todos publicados em periódicos (213). Os domínios mais frequentes são: Saúde (147; 60,0\%); Finanças e bancos (127; 51,8\%); Cibersegurança (52; 21,2\%); Educação (50; 20,4\%); Transporte e frotas (40; 16,3\%); Indústria e manutenção (37; 15,1\%).
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos estudos incluídos por pergunta de pesquisa}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Pergunta} & \textbf{O que os estudos mostram} & \textbf{Implicação para esta pesquisa} \\
+\midrule
+SQ1 -- problemas e técnicas & Problemas: Previsão (211; 86,1\%); Suporte à decisão e recomendação (147; 60,0\%); Detecção de anomalias e fraude (91; 37,1\%); Avaliação de risco (70; 28,6\%); Otimização e prescrição (8; 3,3\%). Técnicas: Redes neurais / deep learning (174; 71,0\%); Ensembles de árvores (104; 42,4\%); Árvore de decisão (68; 27,8\%); Modelos lineares (56; 22,9\%). & Prescrição e otimização são raras na literatura com XAI; o MILP da pesquisa ocupa esse espaço. \\
+SQ2 -- mineração de processos & Só 1 estudo integra mineração de processos a um modelo de decisão. & É a lacuna mais nítida da revisão; a pesquisa não a cobre e a registra como trabalho futuro. \\
+SQ3 -- XAI, públicos e validação & Técnicas: SHAP (148; 60,4\%); LIME (103; 42,0\%); Importância de atributos / permutação (67; 27,3\%); Atenção / saliência / gradientes (55; 22,4\%); Contrafactuais (46; 18,8\%). Validação da explicação: estudos com usuários em 50 (20,4\%); métricas de fidelidade ou estabilidade em 60 (24,5\%); nenhuma forma de validação em 151 (61,6\%). & Justifica a hipótese H4: medir fidelidade e estabilidade de SHAP e LIME, e não só exibir explicações. \\
+SQ4 -- governança & Responsabilização (accountability) (180; 73,5\%); Equidade e viés (140; 57,1\%); GDPR / LGPD / AI Act (91; 37,1\%); Supervisão humana (75; 30,6\%); Técnicas de preservação de privacidade (74; 30,2\%); Trilha de auditoria e registro (63; 25,7\%). & Responsabilização, supervisão humana e trilha de auditoria orientam as salvaguardas da pesquisa (pseudonimização, decisão humana, registro). \\
+SQ5 -- setor público e transferência & Contexto público em 42 estudos (17,1\%); transporte e frotas em 40; compras públicas em 5. Evidência: propostas conceituais sem avaliação em 36 (14,7\%); estudo de caso com dados reais em 29 (11,8\%). & Estudos empíricos com dados reais de frotas públicas são escassos; o caso de Santa Catarina contribui com evidência desse tipo. \\
+\bottomrule
+\end{tabularx}
+\fonte{revisao\_sistematica/dados/09\_extracao\_qualidade.csv.}
+\end{table}
+
+\begin{quote}
+\textbf{O que a PBS mostra, em síntese.} A explicabilidade é um campo maduro em técnicas (SHAP em 60,4\% e LIME em 42,0\% dos estudos), mas pouco avaliado com quem decide: só 20,4\% dos estudos testam a explicação com usuários. A literatura prevê muito (86,1\%) e prescreve pouco (3,3\%), e o setor público aparece em 17,1\% dos estudos. Essas três lacunas, prescrição, avaliação da explicação e contexto público, definem o espaço em que esta pesquisa se posiciona.
+\end{quote}
+
+\subsection{Desvios do protocolo e limitações}
+
+\begin{itemize}
+  \item A ACM Digital Library, prevista no protocolo, não foi consultada.
+  \item As consultas exatas submetidas à Scopus e à IEEE Xplore não foram arquivadas no momento da exportação; o registro das fontes marca essa pendência.
+  \item A busca por API (OpenAlex e Semantic Scholar) usou uma consulta própria, diferente da frase do protocolo, e por isso foi tratada como ``outros métodos''.
+  \item A triagem e a elegibilidade foram aplicadas por regras explícitas em código, por um único avaliador. Das 245 inclusões, 0 foram conferidas por avaliador humano até esta versão; os números são preliminares.
+  \item Dos 1.152 textos completos buscados, 836 (72,6\%) não foram recuperados, sobretudo por acesso fechado. O resultado favorece estudos de acesso aberto.
+  \item A restrição a inglês e português e o uso de bibliotecas pessoais como fonte podem introduzir viés de seleção.
+  \item A frase de busca une governança e setor público no mesmo bloco, com OR, e o critério de inclusão repete essa escolha (CI3 OU CI4). Lida pela estratégia PICOC, a escolha deixa o contexto opcional: só 42 dos 245 incluídos (17,1\%) são do setor público. A escolha foi mantida para não perder estudos de governança de outros setores, e o efeito é declarado aqui.
+  \item Os números desta seção substituem os de versões anteriores do artigo da PBS, que vinham de uma execução anterior do protocolo, com 274 inclusões.
+\end{itemize}
+
+\subsection{Uso de ferramentas computacionais e de IA na revisão}
+
+A triagem não foi feita por modelo de linguagem: os critérios foram traduzidos em regras explícitas (expressões regulares sobre título, resumo e palavras-chave) no script \texttt{scripts/\allowbreak{}rsl\_prisma.py}, e cada decisão fica registrada com o motivo. O sistema Biblio-now automatizou a coleta por API, a deduplicação e o download de textos de acesso aberto. Ferramentas de IA generativa apoiaram a escrita e a correção desses scripts, sob revisão do autor, conforme a declaração de uso ético de IA do trabalho. A decisão final sobre cada inclusão é do autor, e a validação humana das inclusões está registrada em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09\_validacao\_avaliador.csv}.
+
+\subsection{Artefatos e reprodutibilidade}
+
+\begin{itemize}
+  \item Protocolo: \texttt{Metodologia de Pesquisa/\allowbreak{}protocolo\_pesquisa\_bibliografica\_sistematica.pdf}.
+  \item Execução: \texttt{scripts/\allowbreak{}rsl\_prisma.py} gera \texttt{revisao\_sistematica/\allowbreak{}resultados\_prisma.json} e as planilhas de 01 a 09 em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}}.
+  \item Registro das fontes: \texttt{revisao\_sistematica/\allowbreak{}registro\_fontes\_consultadas.md}; relatório: \texttt{revisao\_sistematica/\allowbreak{}relatorio\_revisao\_sistematica.pdf}.
+  \item Artigo da PBS: \texttt{Metodologia de Pesquisa/\allowbreak{}artigo\_pbs\_prescritiva\_xai\_governanca.docx}.
+  \item Repositório público do projeto: github.com/Edujonker/public-fleet-prescriptive-analytics.
+\end{itemize}

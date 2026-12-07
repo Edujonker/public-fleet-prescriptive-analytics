@@ -1,0 +1,26 @@
+% Gerado por scripts/tcc_estrutura.py (conclusão: retomada dos objetivos). Não editar à mão: altere o script e rode-o de novo.
+
+\section{Retomada dos objetivos e resposta à pergunta}
+
+O objetivo geral foi atendido. A arquitetura foi construída, calibrada e avaliada com os dados de Santa Catarina, e o código e os resultados estão documentados no repositório público do projeto. O quadro a seguir indica onde cada objetivo específico foi tratado e o que o trabalho entregou.
+
+\begin{table}[H]
+\centering
+\caption{Objetivos específicos e entregas}
+\footnotesize
+\begin{tabular}{|p{0.18\textwidth}|p{0.27\textwidth}|p{0.47\textwidth}|}
+\hline
+\textbf{Objetivo específico} & \textbf{Capítulo} & \textbf{Entrega} \\ \hline
+a) Auditar e sanear a base de ordens de serviço, patrimônio e abastecimento, corrigindo hodômetros inconsistentes e classificações de manutenção divergentes. & 3 & Base auditada e saneada, com a correção dos hodômetros e o registro de cada exclusão. \\ \hline
+b) Avaliar a estabilidade do detector de anomalias \textit{Isolation Forest} entre sementes aleatórias e sua aderência às glosas da fiscalização. & 4 & Detector calibrado, com estabilidade medida entre sementes. A aderência às glosas ficou para o teste confirmatório com os dados de 2026. \\ \hline
+c) Treinar, calibrar e comparar modelos de aprendizado de máquina que preveem o risco de falha e o custo da manutenção, sob validação temporal. & 5 e 6 & Modelos de risco e de custo comparados sob validação temporal. O resultado da hipótese H2 está na síntese das hipóteses, a seguir. \\ \hline
+d) Medir o ganho preditivo de integrar o cadastro patrimonial e o abastecimento às ordens de serviço. & 6 & Estudo de ablação das fontes de dados. O resultado da hipótese H1 está na síntese das hipóteses, a seguir. \\ \hline
+e) Comparar as explicações de SHAP e LIME quanto à fidelidade, à estabilidade e à concordância entre os dois métodos. & 8 & Medidas de fidelidade, estabilidade e concordância das explicações. O resultado da hipótese H4 está na síntese das hipóteses, a seguir. \\ \hline
+f) Formular e resolver um modelo de programação linear inteira mista que planeje as intervenções sob limites de orçamento e de capacidade das oficinas. & 9 & Modelo resolvido de forma exata no cenário S0, comparado à prática reconstruída e a uma heurística. O resultado da hipótese H3 está na síntese das hipóteses, a seguir. \\ \hline
+g) Mapear a rede entre veículos e oficinas credenciadas e identificar comunidades e concentração de mercado. & 10 & Rede bipartida entre veículos e oficinas, com detecção de comunidades e medida de concentração. \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+Em resposta à pergunta de pesquisa, a arquitetura mostrou-se viável e auditável. No cenário simulado, a otimização reduziu o custo esperado frente à prática reconstruída. A integração de fontes trouxe ganho preditivo pequeno, e as explicações de SHAP e LIME divergiram mais do que o critério da hipótese admitia. Por isso, o trabalho recomenda usar as explicações como apoio à revisão humana, e não como justificativa única de uma decisão administrativa.
+

@@ -1740,8 +1740,10 @@ def main():
             O impacto financeiro e orçamentário decorrente da aplicação do framework atinge <strong>R$ 6.990.613,11 de economia direta no Cenário Canônico S0 (redução de 13,66% nos dispêndios de manutenção)</strong>, com <strong>projeção trienal de economia acumulada de R$ 40.088.374,00 para o horizonte 2027–2029</strong> sob cenários estocásticos de inflação setorial e desgaste mecânico modelado via distribuição de Weibull, elevando simultaneamente a prontidão operacional das viaturas policiais de 93,12% para 95,26%.
         </p>
 
+        <!--TCC_INTRO-->
+        <h2>1.4 Hipóteses de pesquisa</h2>
+        <p>As quatro hipóteses e seus critérios de avaliação são os seguintes.</p>
         <div class="box-destaque">
-            <strong>As Quatro Hipóteses Centrais de Pesquisa (H1 a H4) e Critérios Formais de Avaliação:</strong>
             <ul style="margin: 3px 0 0 16px; padding: 0;">
                 <li><strong>Hipótese H1 (Integração Multimodal):</strong> Conforme formulada originalmente no anteprojeto de pesquisa, a modelagem preditiva multimodal (integrando manutenção, cadastro patrimonial e abastecimento) propõe que a fusão de bases heterogêneas reduz o erro de predição de custo e eleva o PR-AUC frente a modelos restritos exclusivamente a ordens de serviço. Na avaliação experimental, separa-se a comprovação de significância estatística do teste pareado da sua relevância prática operacional (adotando-se na discussão o patamar referencial de 15,0% de ganho como critério analítico de corte para justificar os custos operacionais de integração contínua de dados legados no setor público).</li>
                 <li><strong>Hipótese H2 (Superioridade dos Modelos Não Lineares):</strong> Modelos ensemble baseados em árvores (<em>HistGradientBoosting</em> e <em>Extra Trees</em>) superam o regressor vetorial de suporte com núcleo radial (<em>Support Vector Regression - SVR-RBF</em>) e baselines lineares paramétricos em tempo de treinamento computacional e métricas preditivas de erro sob distribuição empírica assimétrica não Gaussiana.</li>
@@ -1749,6 +1751,8 @@ def main():
                 <li><strong>Hipótese H4 (Concordância e Auditabilidade da XAI):</strong> As atribuições de importância local e global produzidas pelos métodos de inteligência artificial explicável SHAP (valores de Shapley) e LIME (aproximação linear local) exibem convergência estrutural estrita (&gt;85% de similaridade de Jaccard Top-5), viabilizando sua intercambialidade direta e auditabilidade perante órgãos de controle público (TCE-SC).</li>
             </ul>
         </div>
+
+        <!--TCC_ESTRUTURA-->
 
         <!-- CAPÍTULO 2 -->
         <div id="capitulo-2">
@@ -1784,7 +1788,7 @@ def main():
             (c) <strong>Classe C (Contextuais, 10 obras, 25,0%):</strong> Pesquisas em domínios adjacentes (frotas agrícolas, térmicas ou elétricas puras), que provêm subsídios conceituais e cenários de transição tecnológica.
         </p>
         <div style="background: #f8fafc; border-left: 4px solid #0284c7; padding: 8px 12px; margin: 10px 0; font-size: 8.5pt; color: #334155; line-height: 1.4;">
-            <strong>Ressalva Metodológica:</strong> Em estrito rigor epistemológico, a expressão formal <em>revisão sistemática</em> exige demonstrar estratégia exaustiva de busca, critérios pré-registrados de elegibilidade, seleção em múltiplas bases e avaliação crítica de risco de viés (como estabelecido pelos protocolos PRISMA). Como o corpus bibliográfico aqui analisado é deliberadamente heterogêneo, reunindo formulações de programação inteira mista, algoritmos de aprendizado de máquina, levantamentos empíricos de serviços públicos e artigos conceituais , , é metodologicamente mais rigoroso e seguro denominá-la <strong>revisão estruturada da literatura</strong>, conduzida sob síntese temática, narrativa e integradora para fundamentar as restrições e objetivos do modelo prescritivo.
+            <strong>Ressalva Metodológica:</strong> Em estrito rigor epistemológico, a expressão formal <em>revisão sistemática</em> exige demonstrar estratégia exaustiva de busca, critérios pré-registrados de elegibilidade, seleção em múltiplas bases e avaliação crítica de risco de viés (como estabelecido pelos protocolos PRISMA). Como o corpus bibliográfico aqui analisado é deliberadamente heterogêneo, reunindo formulações de programação inteira mista, algoritmos de aprendizado de máquina, levantamentos empíricos de serviços públicos e artigos conceituais , , é metodologicamente mais rigoroso e seguro denominá-la <strong>revisão estruturada da literatura</strong>, conduzida sob síntese temática, narrativa e integradora para fundamentar as restrições e objetivos do modelo prescritivo. A revisão sistemática propriamente dita, com protocolo, fluxo PRISMA e avaliação de qualidade, é apresentada na seção 2.3.
         </div>
         <p>
             A Tabela a seguir sintetiza as <strong>13 obras fundamentais (Classe A)</strong>, organizadas em quatro eixos metodológicos estruturantes:
@@ -2047,8 +2051,9 @@ def main():
         </table>
         <div class="fonte-tabela">Fonte: Elaborado pelo autor a partir da análise taxonômica do corpus de 40 obras (2026).</div>
 
-        <div id="secao-2-3">
-        <h2>2.3 Fundamentos Teóricos Estruturantes Complementares</h2>
+        <!--PBS_SECAO-->
+        <div id="secao-2-4">
+        <h2>2.4 Fundamentos Teóricos Estruturantes Complementares</h2>
         </div>
         <p>
             Além dos 40 estudos aplicados mapeados na matriz, a presente pesquisa ancora-se em sete referenciais teóricos seminais da literatura científica:
@@ -2079,8 +2084,9 @@ def main():
         <p>
             A metodologia adotada fundamenta-se no framework <em>CRISP-DM</em>, adaptado para atender às exigências de transparência do setor público.
         </p>
+        <!--TCC_METODO-->
         <div id="secao-3-1">
-        <h2>3.1 Composição da Base Empírica e Estrutura Contábil do Dispêndio</h2>
+        <h2>3.2 Composição da Base Empírica e Estrutura Contábil do Dispêndio</h2>
         </div>
         <p>
             A pesquisa apoia-se em uma base de dados exaustiva compreendendo:
@@ -2105,7 +2111,7 @@ def main():
         {render_figura_inline(1)}
 
         <div id="secao-3-2">
-        <h2>3.2 Distribuição Temporal, Integridade dos Registros e Controle de Vazamento</h2>
+        <h2>3.3 Distribuição Temporal, Integridade dos Registros e Controle de Vazamento</h2>
         </div>
         <p>
             A distribuição temporal das despesas revela estabilidade ao longo do período observado, com picos orçamentários sazonais nos fechamentos de exercício financeiro:
@@ -2124,7 +2130,7 @@ def main():
         </p>
 
         <div id="secao-3-3">
-        <h3>3.3 Protocolo Exaustivo de Validação Temporal em 5 Dobras Sequenciais (Expanding-Window com Embargo de 30 Dias)</h3>
+        <h3>3.4 Protocolo Exaustivo de Validação Temporal em 5 Dobras Sequenciais (Expanding-Window com Embargo de 30 Dias)</h3>
         </div>
         <p>
             Para assegurar a reprodutibilidade dos resultados fora da amostra ao longo dos anos e comprovar a robustez preditiva perante ciclos orçamentários plurianuais, executou-se a matriz exaustiva de validação temporal com embargo de purga temporal de 30 dias entre o término da janela de treino e o início da janela de teste. A Tabela a seguir consolida os parâmetros de partição e o desempenho empírico por dobra temporal:
@@ -2169,7 +2175,7 @@ def main():
         </div>
 
         <div id="secao-3-4">
-        <h3>3.4 Protocolo de Anonimização, Pseudonimização e Conformidade com a LGPD</h3>
+        <h3>3.5 Protocolo de Anonimização, Pseudonimização e Conformidade com a LGPD</h3>
         </div>
         <div class="box-destaque">
             <strong>Anonimização e Pseudonimização Criptográfica (Lei nº 13.709/2018):</strong>
@@ -2182,7 +2188,7 @@ def main():
         </div>
 
         <div id="secao-3-5">
-        <h3>3.5 Plano de Auditoria Metodológica e Resolução dos Critérios de Rigor Científico</h3>
+        <h3>3.6 Plano de Auditoria Metodológica e Resolução dos Critérios de Rigor Científico</h3>
         </div>
         <p>
             Para consolidar a pesquisa nos mais elevados padrões de rigor metodológico, reprodutibilidade científica independente e aderência aos preceitos da ciência aberta (Open Science), assegurando ausência de HARKing (<em>Hypothesizing After Results are Known</em>), transparência analítica e certificação matemática formal , , implementou-se o protocolo sistemático de auditoria estruturado em oito pilares prioritários:
@@ -2250,7 +2256,7 @@ def main():
         </table>
 
         <div id="secao-3-6">
-        <h3>3.6 Matriz de Rastreabilidade Científica Integral (Código-Fonte, Dados Brutos e Evidências Verificáveis)</h3>
+        <h3>3.7 Matriz de Rastreabilidade Científica Integral (Código-Fonte, Dados Brutos e Evidências Verificáveis)</h3>
         </div>
         <p>
             A Tabela a seguir formaliza o vínculo inequívoco e auditável entre as páginas e seções da presente dissertação, os dados de entrada com certificação criptográfica SHA-256, os scripts de execução no VS Code e os artefatos de saída gerados:
@@ -2375,7 +2381,7 @@ def main():
 
         <!-- SEÇÃO 3.7: TABELA ÚNICA DE RESULTADOS OFICIAIS -->
         <div id="secao-3-7">
-        <h3>3.7 Tabela Única de Resultados Oficiais e Evidências Experimentais Auditadas</h3>
+        <h3>3.8 Tabela Única de Resultados Oficiais e Evidências Experimentais Auditadas</h3>
         </div>
         <p>
             Em cumprimento às diretrizes de integridade, auditabilidade e reprodutibilidade científica, a Tabela a seguir consolida <strong>todas as 59 métricas e indicadores quantitativos oficiais</strong> gerados e validados ao longo da pesquisa. Para cada indicador, discriminam-se a categoria temática, a métrica formal, o valor auditado com seus respectivos intervalos de confiança (95%), a janela temporal de observação, o algoritmo matemático responsável pelo processamento e o arquivo de saída auditável de origem:
@@ -3110,7 +3116,7 @@ def main():
 
         <!-- SEÇÃO 3.8: EXPERIMENTOS ABLATIVOS -->
         <div id="secao-3-8">
-        <h3>3.8 Desenho Experimental Ablativo Multinível (E0 a E5) e Isolamento de Contribuição Marginal</h3>
+        <h3>3.9 Desenho Experimental Ablativo Multinível (E0 a E5) e Isolamento de Contribuição Marginal</h3>
         </div>
         <p>
             Para responder com rigor de padrão internacional à pergunta central da pesquisa, <em>&ldquo;Em que condições a integração de modelos preditivos calibrados, análise de redes e otimização inteira mista melhora a alocação de recursos de manutenção em frotas públicas, comparativamente a políticas convencionais, considerando restrições de segurança, orçamento e incerteza?&rdquo;</em> , , estruturou-se um protocolo experimental ablativo em <strong>seis configurações controladas e progressivas (E0 a E5)</strong>. Esse protocolo isola a contribuição marginal específica de cada camada tecnológica na qualidade da decisão prescritiva:
@@ -3197,7 +3203,7 @@ def main():
             <em>Conclusão Ablativa e Delimitação Epistemológica:</em> O confronto ablativo revela que <strong>a otimização linear simples sem aprendizado de máquina (E4) captura 47,5% da economia potencial, enquanto a integração com modelos supervisionados calibrados e estimativas de risco residual (E5) viabiliza os 52,5% restantes (R$ 4,88M adicionais)</strong>, elevando simultaneamente a prontidão operacional de 93,12% para 95,26%. Esse resultado evidencia que o valor econômico medido reflete a modelagem conjunta de decisão sob restrições públicas contrafactuais auditadas, não devendo ser extrapolado como garantia macroeconômica irrestrita fora das condições de contorno paramétricas estabelecidas.
         </p>
 
-        <h2>3.4 ESTRATIFICAÇÃO DOS CUSTOS DE ABASTECIMENTO POR CATEGORIA VEICULAR E SECRETARIA</h2>
+        <h2>3.10 ESTRATIFICAÇÃO DOS CUSTOS DE ABASTECIMENTO POR CATEGORIA VEICULAR E SECRETARIA</h2>
         <p>
             Em complemento aos dispêndios de manutenção mecânica, a pesquisa realizou a ingestão integral da base de <strong>1.000.000 de abastecimentos de combustível (2019 a 2022)</strong> fornecida pelo Estado de Santa Catarina, totalizando <strong>R$ 153.488.476,96</strong> e <strong>34.311.319 litros</strong> distribuídos em 12.291 veículos públicos ativos.
         </p>
@@ -3819,9 +3825,9 @@ def main():
         <p>
             A presente dissertação investigou a aplicação integrada de técnicas de aprendizado de máquina, inteligência artificial explicável, teoria dos grafos e programação matemática à gestão de frotas públicas. Os experimentos permitiram avaliar as quatro hipóteses formuladas, identificando resultados favoráveis à otimização prescritiva no cenário simulado, ganhos preditivos modestos decorrentes da integração de bases administrativas e limitações na concordância entre métodos de explicabilidade. Os resultados devem ser interpretados à luz das condições experimentais, das características dos dados utilizados e da ausência de validação prospectiva da economia projetada.
         </p>
-
+        <!--TCC_CONCL_OBJ-->
+        <h2>13.2 Sustentação das hipóteses</h2>
         <div class="box-destaque">
-            <strong>Síntese da Sustentação das 4 Hipóteses Centrais de Pesquisa e Discussão Epistemológica:</strong>
             <ol style="margin: 3px 0 0 16px; padding: 0;">
                 <li><strong>Hipótese H1, NÃO SUSTENTADA SEGUNDO O CRITÉRIO DE RELEVÂNCIA PRÁTICA (apesar de ganho estatístico significante com p &lt; 10^-6):</strong>
                     <br><em>Classificação epistemológica:</em> Sob a ótica puramente inferencial/estatística, a hipótese de ganho preditivo foi formalmente confirmada (Wilcoxon pareado p &lt; 10^-6). Contudo, sob o critério analítico de corte adotado na discussão (patamar referencial de 15,0% de ganho como exigência de relevância prática para justificar os custos operacionais e a sobrecarga de governança na integração contínua de bases heterogêneas no setor público), a hipótese H1 classifica-se formal e conclusivamente como <strong>NÃO SUSTENTADA</strong> (ganho observado de apenas 1,13% no teste out-of-time e 0,62% no estudo ablativo).
@@ -3851,7 +3857,7 @@ def main():
         </div>
 
         <div id="secao-13-1">
-        <h2>13.1 Validade Externa, Condições de Contorno e Generalização da Arquitetura Prescritiva</h2>
+        <h2>13.3 Validade Externa, Condições de Contorno e Generalização da Arquitetura Prescritiva</h2>
         </div>
         <p>
             A arquitetura apresenta potencial de adaptação a outros entes federativos, condicionado à compatibilidade estrutural e semântica das bases administrativas, à disponibilidade dos atributos requeridos e à parametrização das restrições normativas e operacionais locais. Conforme as características dos sistemas institucionais, poderão ser necessárias adaptações nas rotinas de ingestão, integração, processamento e validação dos dados.
@@ -3885,6 +3891,8 @@ def main():
                 <li><strong>Nível 3, Cenários Contrafactuais Simulados:</strong> Projeções financeiras trienais de Monte Carlo (1.000 iterações estocásticas) que avaliam a resiliência do poliedro frente a choques inflacionários setoriais (6,08% a.a.) e volatilidade de custos mecânicos.</li>
             </ul>
         </div>
+
+        <!--TCC_CONCL_FUT-->
 
         <!-- REFERÊNCIAS (ABNT NBR 6023) -->
         <div class="quebra-pagina"></div>
@@ -4413,6 +4421,15 @@ python public-fleet-prescriptive-analytics/scripts/11_consolidar_auditoria_porta
     </html>
     """
 
+    import pbs_secao  # seção 2.3: Pesquisa Bibliográfica Sistemática, gerada de revisao_sistematica/
+    html_content = html_content.replace("<!--PBS_SECAO-->", pbs_secao.html("2.3", estilo="tcc"), 1)
+    html_content = pbs_secao.inserir_referencias(html_content)
+    import tcc_estrutura as TE  # NBR 14724: problema, justificativa, objetivos, caracterização, retomada e trabalhos futuros
+    for marca, blocos in (("<!--TCC_INTRO-->", TE.intro()), ("<!--TCC_ESTRUTURA-->", TE.estrutura_trabalho("1.5")),
+                          ("<!--TCC_METODO-->", TE.metodo()), ("<!--TCC_CONCL_OBJ-->", TE.conclusao_objetivos()),
+                          ("<!--TCC_CONCL_FUT-->", TE.conclusao_futuros("13.4"))):
+        html_content = html_content.replace(marca, TE.html(blocos, quadro={"<!--TCC_METODO-->": "3.1", "<!--TCC_CONCL_OBJ-->": "13.1"}.get(marca)), 1)
+    html_content = TE.inserir_referencias(html_content)
     html_content = gerar_sumario_automatico(html_content)
 
     print("Gerando PDF com WeasyPrint (300 DPI - Dissertação Completa)...")
