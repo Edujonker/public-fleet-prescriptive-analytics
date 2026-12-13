@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-13T08:55:26.288357",
+  "timestamp": "2026-12-13T15:53:45.839982",
   "score_seguranca": 10.0,
-  "total_arquivos_analisados": 1272,
+  "total_arquivos_analisados": 1293,
   "distribuicao_linguagens": {
-    ".py": 312,
     ".env": 4,
-    ".sh": 18,
-    ".json": 861,
     ".example": 3,
+    ".json": 880,
+    ".py": 314,
     ".html": 58,
+    ".sh": 18,
     ".yml": 3,
     ".yaml": 3,
     ".css": 5,
@@ -62,7 +62,7 @@
       "categoria": "A02:2021 - Cryptographic Failures",
       "arquivo": "scripts/gerar_epubs.py",
       "linha": 150,
-      "codigo_trecho": "tcc_hash = hashlib.md5((ROOT / \"tcc_eduardo.pdf\").resolve().read_bytes()).hexdigest()",
+      "codigo_trecho": "tcc_hash = hashlib.md5((ROOT / \"relatorios/principais/tcc_eduardo.pdf\").resolve().read_bytes()).hexdigest()",
       "descricao": "Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.",
       "sugestao": "Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512."
     },

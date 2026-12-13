@@ -40,7 +40,7 @@ if [ -n "$PID_PIPELINE" ] && kill -0 "$PID_PIPELINE" 2>/dev/null; then
     [ "$(restante)" -le 0 ] && { log "Prazo atingido esperando o pipeline."; echo "| — | pipeline principal | prazo atingido | — |" >> "$RES"; exit 0; }
     sleep 30
   done
-  rc=$(grep -o 'FIM_PIPELINE rc=[0-9]*' logs_execucao_completa.log 2>/dev/null | tail -1)
+  rc=$(grep -o 'FIM_PIPELINE rc=[0-9]*' logs/logs_execucao_completa.log 2>/dev/null | tail -1)
   log "Pipeline principal terminou (${rc:-rc desconhecido})."
   echo "| 0 | executar_tudo.sh (pipeline 01–22) | ${rc:-terminado} | — |" >> "$RES"
 fi

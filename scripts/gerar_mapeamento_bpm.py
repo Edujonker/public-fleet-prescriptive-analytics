@@ -26,7 +26,7 @@ import sys as _sys_ia; from pathlib import Path as _P_ia; _sys_ia.path.insert(0,
 import uso_etico_ia; uso_etico_ia.ativar()  # seção "Uso ético de inteligência artificial" em todo PDF
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "bpm"
-PDF = ROOT / "mapeamento_bpm_projeto.pdf"
+PDF = ROOT / "relatorios/principais/mapeamento_bpm_projeto.pdf"
 
 # Tipos: start, timer, end, task (serviço/script), user (humana), gw (exclusivo), sub (subprocesso)
 # Nó: (id, tipo, raia, coluna, rótulo, artefato)   Fluxo: (origem, destino, rótulo)
@@ -39,7 +39,7 @@ PROCESSOS = [
         "nos": [
             ("s", "start", 0, 0, "Novo ciclo", ""),
             ("t1", "user", 0, 1, "Obter extrações da SEA/SC", "dados/"),
-            ("p1", "sub", 1, 2, "P01 Pipeline científico 01–09", "executar_todos_os_scripts.py"),
+            ("p1", "sub", 1, 2, "P01 Pipeline científico 01–09", "scripts/executar_todos_os_scripts.py"),
             ("p3", "sub", 1, 3, "P03 Busca diária de literatura", "scripts/atualizacao_diaria_artigos.sh"),
             ("p4", "sub", 1, 4, "P04 Revisão sistemática PRISMA", "scripts/rsl_prisma.py"),
             ("p5", "sub", 1, 5, "P05 Grafo Neo4j e análise", "scripts/analise_grafos_frotas.py"),
@@ -79,11 +79,11 @@ PROCESSOS = [
     {
         "id": "P02_orquestracao", "nome": "P02 · Orquestração integrada (executar_tudo)",
         "objetivo": "Executar em sequência o pipeline, os relatórios, os testes do sistema e a auditoria de segurança.",
-        "gatilho": "./executar_tudo.sh", "dono": "Mestrando",
+        "gatilho": "scripts/executar_tudo.sh", "dono": "Mestrando",
         "raias": ["Orquestrador", "Etapas"],
         "nos": [
-            ("s", "start", 0, 0, "executar_tudo.sh", "executar_tudo.sh"),
-            ("t1", "sub", 1, 1, "Etapas 01–09 (P01)", "executar_todos_os_scripts.py"),
+            ("s", "start", 0, 0, "scripts/executar_tudo.sh", "scripts/executar_tudo.sh"),
+            ("t1", "sub", 1, 1, "Etapas 01–09 (P01)", "scripts/executar_todos_os_scripts.py"),
             ("t2", "task", 1, 2, "10 Compilar dissertação", "scripts/compilar_dissertacao_mestrado_completa.py"),
             ("t3", "task", 1, 3, "11 Laudo de auditoria", "scripts/gerar_relatorio_auditoria_pdf.py"),
             ("t4", "task", 1, 4, "12–13 Abastecimentos", "scripts/processar_abastecimentos.py"),

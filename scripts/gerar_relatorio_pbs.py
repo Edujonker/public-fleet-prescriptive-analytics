@@ -29,7 +29,7 @@ import weasyprint
 import sys as _sys_ia; from pathlib import Path as _P_ia; _sys_ia.path.insert(0, str(_P_ia(__file__).resolve().parent))
 import uso_etico_ia; uso_etico_ia.ativar()  # seção "Uso ético de inteligência artificial" em todo PDF
 ROOT = Path(__file__).resolve().parent.parent
-SAIDA = ROOT / "PBS.pdf"
+SAIDA = ROOT / "relatorios/principais/PBS.pdf"
 LOGO = Path(__file__).resolve().parent.parent / "SIC/img/udesc_logos/Imagem 20.png"
 
 GRUPOS_SCRIPTS = [
@@ -156,7 +156,7 @@ def inventariar_scripts():
                 (l.strip("# ")[:170] for l in txt.splitlines()[1:12] if l.startswith("#") and len(l) > 4), "—")
             itens.append((r, txt.count("\n") + 1, desc))
         grupos.append((titulo, pasta, itens))
-    for extra in ("executar_todos_os_scripts.py", "executar_tudo.sh"):
+    for extra in ("scripts/executar_todos_os_scripts.py", "scripts/executar_tudo.sh"):
         p = ROOT / extra
         if p.exists():
             txt = p.read_text(encoding="utf-8", errors="replace")
@@ -670,7 +670,7 @@ Data-limite do protocolo: {esc(prisma.get('data_limite_protocolo', '—'))}. Lim
         ("Figura: centralidade × glosa", "dissertacao_frotas/resultados/figuras/grafos_centralidade_vs_glosa.png", "scripts/analise_grafos_frotas.py"),
         ("Protocolo SIGMA da base de artigos (PDF)", "artigos/protocolo_sigma.pdf", "scripts/gerar_protocolo_sigma_artigos.py"),
         ("Fichamento sistemático da base de artigos (Excel)", "artigos/fichamento.xlsx", "scripts/gerar_protocolo_sigma_artigos.py"),
-        ("Declaração de Uso Ético de IA (PPGCAP/UDESC)", "declaraçãode uso de ia.pdf", "scripts/gerar_declaracao_uso_ia_pdf.py"),
+        ("Declaração de Uso Ético de IA (PPGCAP/UDESC)", "relatorios/principais/declaraçãode uso de ia.pdf", "scripts/gerar_declaracao_uso_ia_pdf.py"),
         ("Relatório de conciliação prático-teórica", "conciliação do trabalho prático com o referencial teórico.pdf", "scripts/gerar_html_conciliacao_expandido.py"),
         ("Relatório de qualificação de pesquisa", "qualificação de pesquisa.pdf", "scripts/gerar_relatorio_qualificacao_pdf.py"),
         ("Mapeamento BPM de processos de pesquisa", "mapeamento de pesquisa.pdf", "scripts/gerar_mapeamento_bpm.py"),
@@ -682,7 +682,7 @@ Data-limite do protocolo: {esc(prisma.get('data_limite_protocolo', '—'))}. Lim
         ("Comparação e desfecho (PICOC)", "revisao_sistematica/dados/09b_picoc.csv", "scripts/pbs_picoc.py"),
         ("Planilha de dupla avaliação humana", "revisao_sistematica/validacao_humana/avaliador_A.xlsx", "scripts/pbs_modelo_qualidade.py"),
         ("Apresentação SIC", "SIC/SIC_final.pptx", "scripts/gerar_apresentacao_sic.py"),
-        ("MEP", "mep.pdf", "scripts/gerar_mep_pdf.py"),
+        ("MEP", "relatorios/principais/mep.pdf", "scripts/gerar_mep_pdf.py"),
         ("Certificado de reprodutibilidade (H1–H4)", "dissertacao_frotas/resultados/logs/certificado_reprodutibilidade_cientifica.json", "dissertacao_frotas/src/09_validacao_estatistica.py"),
         ("Executor de atualização sem supervisão", "scripts/atualizacao_noturna.sh", "—"),
     ]

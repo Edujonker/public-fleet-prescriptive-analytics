@@ -83,7 +83,7 @@ from urllib.parse import quote_plus, urlparse
 import requests
 
 # ── Cofre de senhas local (credenciais de API em credenciais_api.bin) ──────────
-COFRE_PADRAO = Path(__file__).resolve().parent.parent / "credenciais_api.bin"
+COFRE_PADRAO = Path(__file__).resolve().parent.parent / "cofre_senhas/credenciais_api.bin"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 try:
     from cofre_senhas.cofre import Cofre

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Gera "livro de frotas.pdf": Gestão de Frotas em Tempos de Inteligência Artificial – analítica prescritiva para reduzir custos e fortalecer a governança, com estudo de caso em Santa Catarina.
+Gera "relatorios/principais/livro de frotas.pdf": Gestão de Frotas em Tempos de Inteligência Artificial – analítica prescritiva para reduzir custos e fortalecer a governança, com estudo de caso em Santa Catarina.
 
 Todos os números de tabelas são lidos dos arquivos de resultado no momento da execução.
 Texto autoral: livro_cap_a.py, livro_cap_b.py e livro_conteudo.py.
@@ -36,7 +36,7 @@ from livro_cap_d import CAP_D
 from livro_conteudo import (ERRATA, ESTAT_EXPLICA, GLOSSARIO, REFS_METODO,
                             TESTES_NEO4J, TESTES_PYTEST)
 
-SAIDA = ROOT / "livro de frotas.pdf"
+SAIDA = ROOT / "relatorios/principais/livro de frotas.pdf"
 LOGS = ROOT / "logs_livro"
 CACHE = LOGS / "img_cache"
 CHARTS = ROOT / "charts"
@@ -529,7 +529,7 @@ Para frotas, isso significa que a explicação de uma recomendação de manuten�
 Os dados administrativos não são públicos; para reproduzir com dados próprios, as colunas esperadas estão em <code>dados/dicionario_de_dados_banco.md</code>.</p>
 <pre class="code">python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-./executar_tudo.sh                      # roda executar_todos_os_scripts.py (pipeline completo)
+scripts/executar_tudo.sh                    # roda executar_todos_os_scripts.py (pipeline completo)
 .venv/bin/python -m pytest tests -v     # testes automatizados (Capítulo 16)
 .venv/bin/python scripts/estudo_robustez_100.py status   # andamento do estudo de robustez</pre>
 <p>As credenciais (por exemplo, <code>OPENALEX_API_KEY</code>) são lidas de variáveis de ambiente e nunca são versionadas.</p></section>""")

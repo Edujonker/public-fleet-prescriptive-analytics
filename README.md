@@ -348,19 +348,19 @@ Cofre local e offline para armazenar credenciais de API (OpenAlex, Semantic Scho
 
 ```bash
 # Criar um novo cofre (define a senha mestra)
-python3 -m cofre_senhas init credenciais_api.bin
+python3 -m cofre_senhas init cofre_senhas/credenciais_api.bin
 
 # Adicionar uma credencial
-python3 -m cofre_senhas add credenciais_api.bin --site OpenAlex --usuario OPENALEX_API_KEY --senha "SUA_CHAVE"
+python3 -m cofre_senhas add cofre_senhas/credenciais_api.bin --site OpenAlex --usuario OPENALEX_API_KEY --senha "SUA_CHAVE"
 
 # Listar entradas (exige senha mestra)
-python3 -m cofre_senhas list credenciais_api.bin
+python3 -m cofre_senhas list cofre_senhas/credenciais_api.bin
 
 # Revelar senha de uma entrada
-python3 -m cofre_senhas show credenciais_api.bin <ID>
+python3 -m cofre_senhas show cofre_senhas/credenciais_api.bin <ID>
 
 # Alterar a senha mestra (re-cifra todo o cofre)
-python3 -m cofre_senhas trocar-senha credenciais_api.bin
+python3 -m cofre_senhas trocar-senha cofre_senhas/credenciais_api.bin
 ```
 
 ### BiblioNow (`biblio_now/`)
@@ -454,9 +454,15 @@ Geral_de_OS_23439885_202609110934/
 ├── .gitignore                              # Arquivos/pastas excluídos do controle de versão
 ├── pytest.ini                              # Configuração global dos testes (pytest)
 ├── requirements.txt                        # Dependências raiz (ciência de dados + LGPD)
-├── executar_todos_os_scripts.py            # Orquestrador principal — pipeline completo de ponta a ponta
-├── executar_tudo.sh                        # Alternativa em shell script para Linux
 ├── README.md                               # Este documento
+├── relatorios/principais/                  # PDFs e DOCX gerados (PBS, TCC, qualificação, vieses, livro...)
+├── documentos_recebidos/                   # Documentos recebidos (aulas, PCA-E 2026, e-mails, modelos)
+├── data_CSV/                               # CSVs que estavam soltos na raiz
+├── logs/                                   # Logs de execução (inclui organizar_raiz_mapa.tsv)
+├── registros/                              # Registro de comunicação
+├── instaladores/                           # Instaladores locais (fora do Git)
+├── scripts/executar_todos_os_scripts.py    # Orquestrador principal — pipeline completo de ponta a ponta
+├── scripts/executar_tudo.sh                # Alternativa em shell script para Linux
 │
 ├── dados/                                  # Dados brutos, intermediários e finais
 │   ├── Geral_de_OS_23439885_202609110934.csv          # Base bruta de OS (350.737 registros)
@@ -913,7 +919,7 @@ Variáveis obrigatórias:
 
 ```bash
 # Pipeline de ponta a ponta (20+ etapas: ~15–30 min com dataset completo)
-python3 executar_todos_os_scripts.py
+python3 scripts/executar_todos_os_scripts.py
 
 # Ou individualmente (recomendado para depuração)
 python3 dissertacao_frotas/src/01_auditoria_dados.py
@@ -1146,7 +1152,7 @@ Para reproduzir os resultados da dissertação do zero:
 
 Ou simplesmente:
 ```bash
-python3 executar_todos_os_scripts.py
+python3 scripts/executar_todos_os_scripts.py
 ```
 
 ---

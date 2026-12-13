@@ -38,7 +38,7 @@ def compilar_mapeamento_pdf():
         html_content = f.read()
 
     # Nomes e caminhos de saída
-    pdf_solicitado = BASE_DIR / "mapeamento_de_pesquisa.pdf"
+    pdf_solicitado = BASE_DIR / "relatorios/principais/mapeamento_de_pesquisa.pdf"
     pdf_relatorios = PDF_DIR / "mapeamento_de_pesquisa.pdf"
     pdf_documentos = DOCS_DIR / "mapeamento_de_pesquisa.pdf"
 

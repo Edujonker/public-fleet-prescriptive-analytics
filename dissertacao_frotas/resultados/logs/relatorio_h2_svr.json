@@ -1,6 +1,6 @@
 {
   "script": "04c_comparacao_svr_h2.py",
-  "gerado_em": "2026-12-13T08:49:31",
+  "gerado_em": "2026-12-13T15:45:28",
   "criterio_pre_definido": {
     "registrado_em": "2026-11-15",
     "regressao": "competitivo se limite superior do IC95 de (MAE_ens - MAE_SVR)/MAE_SVR <= +0,05",
@@ -24,44 +24,44 @@
         {
           "semente": 42,
           "mae": 2024.8194756531516,
-          "tempo_s": 6.6
+          "tempo_s": 6.0
         },
         {
           "semente": 7,
           "mae": 2033.7645472411998,
-          "tempo_s": 5.9
+          "tempo_s": 6.3
         },
         {
           "semente": 101,
           "mae": 2037.829962485587,
-          "tempo_s": 6.0
+          "tempo_s": 6.7
         },
         {
           "semente": 2024,
           "mae": 2036.4086368059297,
-          "tempo_s": 6.0
+          "tempo_s": 5.3
         },
         {
           "semente": 31337,
           "mae": 2030.959677542184,
-          "tempo_s": 7.2
+          "tempo_s": 5.2
         }
       ],
       "HistGradientBoosting": [
         {
           "semente": 42,
           "mae": 2200.0643025815325,
-          "tempo_s": 0.2
+          "tempo_s": 0.3
         },
         {
           "semente": 7,
           "mae": 2276.005234996339,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         },
         {
           "semente": 101,
           "mae": 2285.5665171853507,
-          "tempo_s": 0.2
+          "tempo_s": 0.5
         },
         {
           "semente": 2024,
@@ -78,17 +78,17 @@
         {
           "semente": 42,
           "mae": 2277.74678486816,
-          "tempo_s": 0.7
+          "tempo_s": 0.8
         },
         {
           "semente": 7,
-          "mae": 2284.895378875725,
-          "tempo_s": 0.8
+          "mae": 2284.8953788757253,
+          "tempo_s": 1.0
         },
         {
           "semente": 101,
           "mae": 2316.764581245552,
-          "tempo_s": 0.8
+          "tempo_s": 0.9
         },
         {
           "semente": 2024,
@@ -98,7 +98,7 @@
         {
           "semente": 31337,
           "mae": 2281.8119918605735,
-          "tempo_s": 0.7
+          "tempo_s": 0.8
         }
       ],
       "ExtraTrees": [
@@ -115,7 +115,7 @@
         {
           "semente": 101,
           "mae": 2305.682796375762,
-          "tempo_s": 0.2
+          "tempo_s": 0.3
         },
         {
           "semente": 2024,
@@ -134,66 +134,66 @@
         {
           "semente": 42,
           "roc_auc": 0.8146925015298951,
-          "tempo_s": 3.3
+          "tempo_s": 3.6
         },
         {
           "semente": 7,
           "roc_auc": 0.8121906270167986,
-          "tempo_s": 3.5
+          "tempo_s": 4.0
         },
         {
           "semente": 101,
           "roc_auc": 0.8211888120286305,
-          "tempo_s": 3.5
+          "tempo_s": 3.6
         },
         {
           "semente": 2024,
           "roc_auc": 0.8058838564216955,
-          "tempo_s": 3.3
+          "tempo_s": 3.1
         },
         {
           "semente": 31337,
           "roc_auc": 0.82768773326984,
-          "tempo_s": 3.6
+          "tempo_s": 3.3
         }
       ],
       "HistGradientBoosting": [
         {
           "semente": 42,
           "roc_auc": 0.8609765273365623,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         },
         {
           "semente": 7,
           "roc_auc": 0.8605943146383286,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         },
         {
           "semente": 101,
           "roc_auc": 0.8641444022548461,
-          "tempo_s": 0.5
+          "tempo_s": 0.3
         },
         {
           "semente": 2024,
           "roc_auc": 0.8587170602622021,
-          "tempo_s": 0.4
+          "tempo_s": 0.3
         },
         {
           "semente": 31337,
           "roc_auc": 0.8690153950262223,
-          "tempo_s": 0.9
+          "tempo_s": 0.4
         }
       ],
       "RandomForest": [
         {
           "semente": 42,
           "roc_auc": 0.8585925278461792,
-          "tempo_s": 0.3
+          "tempo_s": 0.4
         },
         {
           "semente": 7,
           "roc_auc": 0.8594534201770709,
-          "tempo_s": 0.3
+          "tempo_s": 0.4
         },
         {
           "semente": 101,
@@ -203,39 +203,39 @@
         {
           "semente": 2024,
           "roc_auc": 0.8563090419410557,
-          "tempo_s": 0.3
+          "tempo_s": 0.4
         },
         {
           "semente": 31337,
           "roc_auc": 0.8634474645513388,
-          "tempo_s": 0.3
+          "tempo_s": 0.4
         }
       ],
       "ExtraTrees": [
         {
           "semente": 42,
           "roc_auc": 0.854524860534137,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         },
         {
           "semente": 7,
           "roc_auc": 0.8581057549118509,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         },
         {
           "semente": 101,
           "roc_auc": 0.8585363968829823,
-          "tempo_s": 0.2
+          "tempo_s": 0.3
         },
         {
           "semente": 2024,
           "roc_auc": 0.8571780275736178,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         },
         {
           "semente": 31337,
           "roc_auc": 0.854233501674008,
-          "tempo_s": 0.2
+          "tempo_s": 0.4
         }
       ]
     }
@@ -244,42 +244,42 @@
     "regressao|SVR-RBF": {
       "media": 2032.7564599456105,
       "dp": 5.155560359983443,
-      "tempo_medio_s": 6.34
+      "tempo_medio_s": 5.9
     },
     "regressao|HistGradientBoosting": {
       "media": 2253.9698172981275,
       "dp": 35.72196867647867,
-      "tempo_medio_s": 0.22000000000000003
+      "tempo_medio_s": 0.33999999999999997
     },
     "regressao|RandomForest": {
       "media": 2287.9400356567876,
-      "dp": 16.363409259641937,
-      "tempo_medio_s": 0.74
+      "dp": 16.363409259641916,
+      "tempo_medio_s": 0.8400000000000001
     },
     "regressao|ExtraTrees": {
       "media": 2285.711131723488,
       "dp": 17.68356258516708,
-      "tempo_medio_s": 0.2
+      "tempo_medio_s": 0.21999999999999997
     },
     "classificacao|SVC-RBF": {
       "media": 0.8163287060533719,
       "dp": 0.008389634625225233,
-      "tempo_medio_s": 3.4400000000000004
+      "tempo_medio_s": 3.5199999999999996
     },
     "classificacao|HistGradientBoosting": {
       "media": 0.8626895399036323,
       "dp": 0.004038503527355823,
-      "tempo_medio_s": 0.44000000000000006
+      "tempo_medio_s": 0.36000000000000004
     },
     "classificacao|RandomForest": {
       "media": 0.8593128316948313,
       "dp": 0.002596164781001986,
-      "tempo_medio_s": 0.3
+      "tempo_medio_s": 0.38
     },
     "classificacao|ExtraTrees": {
       "media": 0.8565157083153192,
       "dp": 0.002013829642001947,
-      "tempo_medio_s": 0.2
+      "tempo_medio_s": 0.38
     }
   },
   "comparacao_pareada_semente42": {
@@ -330,5 +330,5 @@
     }
   },
   "h2_sustentada": false,
-  "duracao_s": 67.0
+  "duracao_s": 66.7
 }

@@ -34,7 +34,7 @@ LOGS = DF / "resultados/logs"
 FIGS = DF / "resultados/figuras"
 PROC = DF / "dados/processados"
 LOA = ROOT / "resultados_loa_pca_2026"
-SAIDA = ROOT / "relatorio_figuras_memoria_calculo.pdf"
+SAIDA = ROOT / "relatorios/principais/relatorio_figuras_memoria_calculo.pdf"
 e = html.escape
 
 

@@ -138,7 +138,7 @@ def _titulo_pdf(p: Path) -> str:
 
 
 def tcc():
-    origem = (ROOT / "tcc_eduardo.pdf").resolve()
+    origem = (ROOT / "relatorios/principais/tcc_eduardo.pdf").resolve()
     out = SAIDA / "tcc" / "tcc_eduardo.epub"
     r = U.pdf_para_epub(origem, out, "TCC – Eduardo Lopes Jonker (versão revisada)", AUTOR,
                         descricao=f"Versão digital reflowable de {origem.name}.")
@@ -147,7 +147,7 @@ def tcc():
 
 def relatorios():
     vistos, feitos = {}, []
-    tcc_hash = hashlib.md5((ROOT / "tcc_eduardo.pdf").resolve().read_bytes()).hexdigest()
+    tcc_hash = hashlib.md5((ROOT / "relatorios/principais/tcc_eduardo.pdf").resolve().read_bytes()).hexdigest()
     for p in sorted((ROOT / "relatorios_pdf").glob("*.pdf")):
         h = hashlib.md5(p.read_bytes()).hexdigest()
         if h in vistos:

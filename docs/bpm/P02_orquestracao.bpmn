@@ -4,7 +4,7 @@
     <bpmn:participant id="Part_P02_orquestracao" name="P02 · Orquestração integrada (executar_tudo)" processRef="Proc_P02_orquestracao" />
   </bpmn:collaboration>
   <bpmn:process id="Proc_P02_orquestracao" name="P02 · Orquestração integrada (executar_tudo)" isExecutable="false">
-    <bpmn:documentation>Objetivo: Executar em sequência o pipeline, os relatórios, os testes do sistema e a auditoria de segurança. | Gatilho: ./executar_tudo.sh | Dono: Mestrando</bpmn:documentation>
+    <bpmn:documentation>Objetivo: Executar em sequência o pipeline, os relatórios, os testes do sistema e a auditoria de segurança. | Gatilho: scripts/executar_tudo.sh | Dono: Mestrando</bpmn:documentation>
     <bpmn:laneSet id="LS_P02_orquestracao">
       <bpmn:lane id="L0_P02_orquestracao" name="Orquestrador">
         <bpmn:flowNodeRef>s</bpmn:flowNodeRef>
@@ -23,12 +23,12 @@
         <bpmn:flowNodeRef>e</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="s" name="executar_tudo.sh">
-      <bpmn:documentation>Artefato: executar_tudo.sh</bpmn:documentation>
+    <bpmn:startEvent id="s" name="scripts/executar_tudo.sh">
+      <bpmn:documentation>Artefato: scripts/executar_tudo.sh</bpmn:documentation>
       <bpmn:outgoing>F0</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:callActivity id="t1" name="Etapas 01–09 (P01)">
-      <bpmn:documentation>Artefato: executar_todos_os_scripts.py</bpmn:documentation>
+      <bpmn:documentation>Artefato: scripts/executar_todos_os_scripts.py</bpmn:documentation>
       <bpmn:incoming>F0</bpmn:incoming>
       <bpmn:outgoing>F1</bpmn:outgoing>
     </bpmn:callActivity>

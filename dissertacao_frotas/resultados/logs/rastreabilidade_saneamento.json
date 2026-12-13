@@ -3,9 +3,9 @@
     "script": "02_preprocessamento.py",
     "autor": "Eduardo Lopes Jonker",
     "instituicao": "PPGCAP / CCT / UDESC",
-    "timestamp_inicio": "2026-12-13T08:47:09.405315",
-    "timestamp_fim": "2026-12-13T08:47:26.902068",
-    "duracao_segundos": 17.5,
+    "timestamp_inicio": "2026-12-13T15:42:58.857030",
+    "timestamp_fim": "2026-12-13T15:43:14.758805",
+    "duracao_segundos": 15.9,
     "status": "SUCESSO"
   },
   "etapas_rastreabilidade": [

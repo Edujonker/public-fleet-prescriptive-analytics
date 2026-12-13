@@ -1,9 +1,9 @@
 {
   "metadados": {
     "script": "03_analise_descritiva.py",
-    "timestamp_inicio": "2026-12-13T08:47:28.386070",
-    "timestamp_fim": "2026-12-13T08:47:29.925036",
-    "duracao_segundos": 1.54,
+    "timestamp_inicio": "2026-12-13T15:43:16.317633",
+    "timestamp_fim": "2026-12-13T15:43:17.766739",
+    "duracao_segundos": 1.45,
     "status": "SUCESSO"
   },
   "estatisticas_gerais": [

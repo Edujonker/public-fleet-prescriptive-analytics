@@ -33,7 +33,7 @@
       <bpmn:outgoing>F1</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:callActivity id="p1" name="P01 Pipeline científico 01–09">
-      <bpmn:documentation>Artefato: executar_todos_os_scripts.py</bpmn:documentation>
+      <bpmn:documentation>Artefato: scripts/executar_todos_os_scripts.py</bpmn:documentation>
       <bpmn:incoming>F1</bpmn:incoming>
       <bpmn:outgoing>F2</bpmn:outgoing>
     </bpmn:callActivity>

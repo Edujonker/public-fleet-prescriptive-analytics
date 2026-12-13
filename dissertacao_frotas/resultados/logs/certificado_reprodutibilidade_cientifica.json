@@ -1,8 +1,8 @@
 {
   "titulo": "Certificado de Reprodutibilidade e Integridade Técnico-Científica",
   "instituicao": "PPGCAP / CCT / UDESC",
-  "timestamp_emissao": "2026-12-13T08:50:34.337779",
-  "duracao_validacao_segundos": 0.35,
+  "timestamp_emissao": "2026-12-13T15:46:32.760834",
+  "duracao_validacao_segundos": 0.47,
   "status_geral_pesquisa": "VALIDAÇÃO AUTOMATIZADA; triagem e decisões finais dependem da revisão do autor",
   "regra_de_decisao": "Cada hipótese é avaliada pelo texto do anteprojeto (operacionalizado antes da execução nos scripts 04b, 04c, 07b e 08) e pelo limiar numérico pré-registrado na qualificação. SUSTENTADA = atende os dois; PARCIALMENTE = atende um; NÃO SUSTENTADA = nenhum. Quando só existe um critério, vale esse.",
   "principios_cientificos_atendidos": {

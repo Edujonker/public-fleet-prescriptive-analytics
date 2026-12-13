@@ -107,3 +107,8 @@ logs_livro/artigos/txt_cache/
 logs_livro/artigos/vieses_evidencias.csv
 artigos/seminais/**/*.pdf
 logs_atualizacao_completa/.lock
+
+# organização da raiz
+instaladores/
+logs/*.log
+documentos_recebidos/

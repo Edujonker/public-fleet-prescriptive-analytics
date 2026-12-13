@@ -33,7 +33,7 @@ from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
-SAIDA_DOCX = ROOT / "relatorio.biblionow.docx"
+SAIDA_DOCX = ROOT / "relatorios/principais/relatorio.biblionow.docx"
 
 
 def set_cell_background(cell, fill_hex):

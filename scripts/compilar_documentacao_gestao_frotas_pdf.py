@@ -612,7 +612,7 @@ def compilar_documentacao_pdf():
 </html>
 """
 
-    pdf_nome_usuario = BASE_DIR / "documentacao_gestao_de_frotas.pdf"
+    pdf_nome_usuario = BASE_DIR / "relatorios/principais/documentacao_gestao_de_frotas.pdf"
     pdf_na_pasta_relatorios = PDF_DIR / "documentacao_gestao_de_frotas.pdf"
     pdf_na_pasta_docs = DOCS_DIR / "documentacao_gestao_de_frotas.pdf"
 

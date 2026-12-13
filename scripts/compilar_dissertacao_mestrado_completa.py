@@ -358,7 +358,7 @@ def main():
     
     gfi, grafos, df_leilao, resumo_orgaos, exp_data, milp_s0, stats_adv = carregar_dados_integrados()
     catalogo_97 = construir_catalogo_97_figuras()
-    pdf_out = BASE_DIR / "dissertacao_versao_revisada.pdf"
+    pdf_out = BASE_DIR / "relatorios/principais/dissertacao_versao_revisada.pdf"
     
     # 1. Tabela dos 38 Indicadores GFI
     matriz_38 = gfi.get('matriz_exaustiva_38_indicadores', [])
@@ -2976,8 +2976,8 @@ python public-fleet-prescriptive-analytics/scripts/11_consolidar_auditoria_porta
 
     # Sincronização nos destinos oficiais da dissertação (atualizando tcc_eduardo.pdf e tcc.pdf)
     destinos = [
-        BASE_DIR / "tcc_eduardo.pdf",
-        BASE_DIR / "dissertacao.pdf",
+        BASE_DIR / "relatorios/principais/tcc_eduardo.pdf",
+        BASE_DIR / "relatorios/principais/dissertacao.pdf",
         RELATORIOS_DIR / "dissertacao_mestrado_completa_ppgcap_udesc.pdf",
         RELATORIOS_DIR / "relatorio_dissertacao_completo.pdf",
         PDF_DIR / "relatorio_dissertacao_completo.pdf",

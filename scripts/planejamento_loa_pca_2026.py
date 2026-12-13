@@ -387,7 +387,7 @@ img { width:100%; } ul { margin: 3pt 0 8pt 14pt; padding:0; } li { margin: 2pt 0
           "<li>O valor é o aprovado nas OS cobradas, que se aproxima da despesa liquidada, mas não é o empenho.</li>"
           "<li>Não há correção de preços nem variáveis externas (tamanho da frota, IPCA); a projeção estende o padrão de 2022–2025.</li>"
           "<li>Dois testes retrospectivos são poucos para estimar o erro com precisão.</li></ul></body></html>"]
-    pdf = ROOT / "relatorio_loa_pca_2026.pdf"
+    pdf = ROOT / "relatorios/principais/relatorio_loa_pca_2026.pdf"
     weasyprint.HTML(string="\n".join(H), base_url=str(ROOT)).write_pdf(pdf)
     (ROOT / "relatorios_pdf").mkdir(exist_ok=True)
     shutil.copy2(pdf, ROOT / "relatorios_pdf" / pdf.name)

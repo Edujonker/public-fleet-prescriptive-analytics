@@ -27,7 +27,7 @@ from pathlib import Path
 
 def main():
     start_total = time.time()
-    root_dir = Path(__file__).resolve().parent
+    root_dir = Path(__file__).resolve().parent.parent
     python_bin = root_dir / ".venv" / "bin" / "python3"
     if not python_bin.exists():
         python_bin = Path(sys.executable)
@@ -114,8 +114,8 @@ def main():
     print("=" * 84)
     for desc, t_sec in tempos.items():
         print(f"  • {desc:<60} : {t_sec:>7.2f}s")
-    print(f"Documento Final Atualizado: {root_dir / 'dissertacao_versao_revisada.pdf'}")
-    print(f"Documentação do Sistema:    {root_dir / 'documentacao_gestao_de_frotas.pdf'}")
+    print(f"Documento Final Atualizado: {root_dir / 'relatorios/principais/dissertacao_versao_revisada.pdf'}")
+    print(f"Documentação do Sistema:    {root_dir / 'relatorios/principais/documentacao_gestao_de_frotas.pdf'}")
     print(f"Auditoria de Segurança:     {root_dir / 'relatorios' / 'relatorio_auditoria_seguranca_devsecops.md'}")
     print("=" * 84)
 

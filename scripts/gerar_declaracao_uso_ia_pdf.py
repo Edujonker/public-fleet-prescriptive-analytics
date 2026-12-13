@@ -427,9 +427,9 @@ def compilar_declaracao_pdf():
     print(f"✓ HTML salvo em: {HTML_FILE}")
 
     # Nomes dos arquivos PDF de saída
-    pdf_solicitado = ROOT / "declaraçãode uso de ia.pdf"
-    pdf_com_espaco = ROOT / "declaração de uso de ia.pdf"
-    pdf_normalizado = ROOT / "declaracao_de_uso_de_ia.pdf"
+    pdf_solicitado = ROOT / "relatorios/principais/declaraçãode uso de ia.pdf"
+    pdf_com_espaco = ROOT / "relatorios/principais/declaração de uso de ia.pdf"
+    pdf_normalizado = ROOT / "relatorios/principais/declaracao_de_uso_de_ia.pdf"
     pdf_relatorios = PDF_DIR / "declaracao_de_uso_de_ia.pdf"
     pdf_documentos = DOCS_DIR / "declaracao_de_uso_de_ia.pdf"
 

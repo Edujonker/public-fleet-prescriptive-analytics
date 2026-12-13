@@ -1,8 +1,8 @@
 # 🛡️ Relatório de Auditoria de Segurança DevSecOps & 'Security by Design'
 
-**Data da Emissão:** 13/12/2026 08:55:26  
+**Data da Emissão:** 13/12/2026 15:53:45  
 **Score Geral de Segurança:** `10.0/100.0`  
-**Arquivos Analisados:** `1272`  
+**Arquivos Analisados:** `1293`  
 
 ## 1. Conformidade de Bancos de Dados & Armazenamento
 
@@ -32,7 +32,7 @@ h = hashlib.md5(p.read_bytes()).hexdigest()
 - **Localização:** `scripts/gerar_epubs.py` (Linha 150)
 - **Trecho do Código:**
 ```
-tcc_hash = hashlib.md5((ROOT / "tcc_eduardo.pdf").resolve().read_bytes()).hexdigest()
+tcc_hash = hashlib.md5((ROOT / "relatorios/principais/tcc_eduardo.pdf").resolve().read_bytes()).hexdigest()
 ```
 - **Diagnóstico de Ameaça:** Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
 - **💡 Correção e Melhoria Recomendada:**

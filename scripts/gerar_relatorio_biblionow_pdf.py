@@ -23,7 +23,7 @@ from pathlib import Path
 import weasyprint
 
 ROOT = Path(__file__).resolve().parent.parent
-SAIDA_PDF = ROOT / "relatorio.biblionow.pdf"
+SAIDA_PDF = ROOT / "relatorios/principais/relatorio.biblionow.pdf"
 
 
 def esc(x) -> str:

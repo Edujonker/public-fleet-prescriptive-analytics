@@ -1,7 +1,7 @@
 # Relatório de Auditoria Técnico-Científica dos Dados Brutos
 
-**Data e Hora de Execução:** 13/12/2026 08:46:59  
-**Duração da Execução:** 9.86 segundos  
+**Data e Hora de Execução:** 13/12/2026 15:42:47  
+**Duração da Execução:** 11.30 segundos  
 **Ambiente:** Python 3.12 (Linux x86_64) | Pandas 3.0.6  
 **Instituição:** PPGCAP / CCT / UDESC — Mestrado Acadêmico em Computação Aplicada  
 

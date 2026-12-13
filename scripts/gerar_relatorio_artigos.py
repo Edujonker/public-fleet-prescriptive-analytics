@@ -33,7 +33,7 @@ import artigos_lexico as L
 from artigos_criticas import CRITICAS
 
 ANALISE = ROOT / "logs_livro" / "artigos" / "analise.json"
-SAIDA_PDF = ROOT / "relatorioartigos.pdf"
+SAIDA_PDF = ROOT / "relatorios/principais/relatorioartigos.pdf"
 PASTA = ROOT / "artigos_por_eixo"
 e = html.escape
 

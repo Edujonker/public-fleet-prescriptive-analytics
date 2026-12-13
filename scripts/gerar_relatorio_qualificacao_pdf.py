@@ -264,7 +264,7 @@ def compilar_pdf():
         html_content = f.read()
 
     # Nomes e caminhos de saída
-    pdf_solicitado = BASE_DIR / "qualificacao_de_pesquisa.pdf"
+    pdf_solicitado = BASE_DIR / "relatorios/principais/qualificacao_de_pesquisa.pdf"
     pdf_relatorios = PDF_DIR / "qualificacao_de_pesquisa.pdf"
     pdf_documentos = DOCS_DIR / "qualificacao_de_pesquisa.pdf"
 

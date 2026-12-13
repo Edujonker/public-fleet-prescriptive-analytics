@@ -38,7 +38,7 @@ import relatorio_modelos_comum as RC  # noqa: E402
 ART = ROOT / "logs_livro" / "artigos"
 CACHE = ART / "txt_cache"
 FIG = ROOT / "relatorios" / "figuras_vieses"
-SAIDA = ROOT / "vieses.pdf"
+SAIDA = ROOT / "relatorios/principais/vieses.pdf"
 
 # tipo: (categoria NIST, etapa do ciclo, padrões, menções mínimas)
 TIPOS = {

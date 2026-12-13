@@ -38,7 +38,7 @@ def compilar_conciliacao_pdf():
         html_content = f.read()
 
     # Nomes dos arquivos de saída
-    pdf_longo = BASE_DIR / "conciliacao_teorico_pratica.pdf"
+    pdf_longo = BASE_DIR / "relatorios/principais/conciliacao_teorico_pratica.pdf"
     pdf_relatorios = PDF_DIR / "conciliacao_teorico_pratica.pdf"
     pdf_documentos = DOCS_DIR / "conciliacao_teorico_pratica.pdf"
 

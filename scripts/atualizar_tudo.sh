@@ -43,7 +43,7 @@ etapa() {
 }
 
 # 1. pipeline científico
-etapa bash executar_tudo.sh
+etapa bash scripts/executar_tudo.sh
 # 2. revisão sistemática
 etapa "$PY" -W ignore scripts/rsl_prisma.py --sem-rede
 etapa "$PY" -W ignore scripts/pbs_picoc.py

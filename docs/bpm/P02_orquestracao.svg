@@ -21,7 +21,7 @@
 <polyline fill='none' stroke='#333' stroke-width='1.1' marker-end='url(#a)' points='1525,65 1580,65 1580,195 1636,195'/>
 <text x='1556' y='61' font-size='8.5' fill='#b04a3a'>não</text>
 <circle cx='153.0' cy='65.0' r='17.0' fill='#fff' stroke='#00693e' stroke-width='1.5'/>
-<text x='153.0' y='93.0' text-anchor='middle' font-size='8.5'>executar_tudo.sh</text>
+<text x='153.0' y='93.0' text-anchor='middle' font-size='8.5'>scripts/executar_tudo.sh</text>
 <rect x='244.0' y='164.0' width='118' height='62' rx='8' fill='#ffffff' stroke='#00693e' stroke-width='2.2'/>
 <rect x='297.0' y='213.0' width='12' height='11' fill='none' stroke='#00693e'/><text x='303.0' y='222.0' text-anchor='middle' font-size='10'>+</text>
 <text x='303.0' y='198.0' text-anchor='middle' font-size='9'>Etapas 01–09 (P01)</text>
