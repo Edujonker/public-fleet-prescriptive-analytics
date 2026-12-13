@@ -4,7 +4,7 @@
 Script 01: Auditoria Integral e Perfil de Integridade dos Dados Brutos
 Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Henrique dos Santos
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretriz: Exigência 1 (Imutabilidade) e Exigência 2 (Rastreabilidade Científica).
@@ -281,7 +281,7 @@ def executar_auditoria_completa():
     relatorio_json = {
         "metadados": {
             "script": "01_auditoria_dados.py",
-            "autor": "Eduardo Henrique dos Santos",
+            "autor": "Eduardo Lopes Jonker",
             "instituicao": "PPGCAP / CCT / UDESC",
             "timestamp_inicio": inicio_execucao.isoformat(),
             "timestamp_fim": fim_execucao.isoformat(),

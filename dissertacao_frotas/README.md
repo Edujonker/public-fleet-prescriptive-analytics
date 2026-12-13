@@ -1,7 +1,7 @@
 # Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos para Gestão Estratégica e Auditoria da Frota Pública de Santa Catarina
 
 **Dissertação de Mestrado Acadêmico em Computação Aplicada (PPGCAP / CCT / UDESC)**  
-**Autor:** Eduardo Henrique dos Santos  
+**Autor:** Eduardo Lopes Jonker  
 **Orientador:** Profa. Dra. Vivian Kremer Kalempa  
 
 ---

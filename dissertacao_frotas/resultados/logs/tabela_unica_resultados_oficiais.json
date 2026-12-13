@@ -10,9 +10,9 @@
     "tamanho_n": 350737,
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Extração e Carga ETL / SQL",
-    "arquivo_origem": "relatorios/auditoria_dados.json",
-    "hash_status": "5c3f89ea... (Verificado)",
-    "verificacao": "digitado no script; sem fonte reproduzível localizada — não citar sem conferir"
+    "arquivo_origem": "relatorio_auditoria_dados_brutos.json",
+    "hash_status": "",
+    "verificacao": "calculado"
   },
   {
     "id": "M02",
@@ -26,7 +26,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Deduplicação Relacional (cd_manutencao_oficina)",
     "arquivo_origem": "os_consolidadas_processadas.parquet",
-    "hash_status": "Verificado (Média 4,50 itens/OS)",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -41,7 +41,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Filtro de Liquidação Fiscal SEA",
     "arquivo_origem": "os_consolidadas_processadas.parquet",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -56,7 +56,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Reprovação Técnica SEA DITI",
     "arquivo_origem": "os_consolidadas_processadas.parquet",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -71,7 +71,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Cancelamento de Empenho",
     "arquivo_origem": "os_consolidadas_processadas.parquet",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -86,7 +86,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Retenção Cautelar",
     "arquivo_origem": "os_consolidadas_processadas.parquet",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -101,7 +101,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Liquidação SIAF / SIGFrota",
     "arquivo_origem": "os_consolidadas_processadas.parquet (todas as situações)",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -115,9 +115,9 @@
     "tamanho_n": 77867,
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Glosa Técnica de Engenharia Mecânica",
-    "arquivo_origem": "relatorios/auditoria_dados.json",
-    "hash_status": "Verificado (30,2% do valor cotado)",
-    "verificacao": "digitado no script; sem fonte reproduzível localizada — não citar sem conferir"
+    "arquivo_origem": "relatorio_auditoria_dados_brutos.json",
+    "hash_status": "",
+    "verificacao": "calculado"
   },
   {
     "id": "M09",
@@ -131,7 +131,7 @@
     "periodo": "2020-10 a 2026-03",
     "algoritmo_metodo": "Rastreamento Longitudinal de Chassi/Placa",
     "arquivo_origem": "painel_veiculo_mes_longitudinal.parquet",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -146,7 +146,7 @@
     "periodo": "2020-10 a 2026-03",
     "algoritmo_metodo": "Agregação Mensal com Lags Temporais",
     "arquivo_origem": "painel_veiculo_mes_longitudinal.parquet",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -161,7 +161,7 @@
     "periodo": "2020-10 a 2026-03",
     "algoritmo_metodo": "Prevalência Empírica da Classe Alvo",
     "arquivo_origem": "painel_veiculo_mes_longitudinal.parquet",
-    "hash_status": "Fundamenta PR-AUC > ROC-AUC",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -206,7 +206,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Otimização de Estabilidade Multissemente",
     "arquivo_origem": "relatorio_deteccao_anomalias.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -221,7 +221,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Isolation Forest Multidimensional (Score < -0,15)",
     "arquivo_origem": "relatorio_deteccao_anomalias.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -251,7 +251,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Jaccard Intersection-over-Union Multiseed",
     "arquivo_origem": "relatorio_deteccao_anomalias.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -266,53 +266,53 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Agregação de Valor Aprovado em OSs Anômalas",
     "arquivo_origem": "relatorio_deteccao_anomalias.json (aprovado nas OS anômalas)",
-    "hash_status": "Verificado (Glosas Potenciais)",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
     "id": "M19",
     "categoria": "Validação Temporal",
     "metrica": "Validação Temporal: PR-AUC Médio nas 5 Dobras",
-    "valor_oficial": "0,8941",
-    "intervalo_confianca": "[0,8830; 0,9052] (± 0,0089 SEM)",
+    "valor_oficial": "0,8941 ± 0,0089",
+    "intervalo_confianca": "média ± desvio-padrão entre as 5 dobras",
     "experimento": "Expanding-Window com Embargo de 30 Dias",
     "conjunto_amostral": "5 Dobras Sequenciais Fora da Amostra",
     "tamanho_n": 5,
-    "periodo": "2020-10 a 2026-03",
+    "periodo": "2020-10 a 2026-02",
     "algoritmo_metodo": "HistGradientBoostingClassifier",
     "arquivo_origem": "relatorios/validacao_cruzada_temporal_5dobras.json",
-    "hash_status": "Verificado (Sem Data Leakage)",
-    "verificacao": "consta em relatorios/validacao_cruzada_temporal_5dobras.json (não regenerado nesta versão)"
+    "hash_status": "",
+    "verificacao": "calculado"
   },
   {
     "id": "M20",
     "categoria": "Validação Temporal",
     "metrica": "Validação Temporal: ROC-AUC Médio nas 5 Dobras",
-    "valor_oficial": "0,7544",
-    "intervalo_confianca": "[0,7201; 0,7887] (± 0,0276 SEM)",
+    "valor_oficial": "0,7544 ± 0,0281",
+    "intervalo_confianca": "média ± desvio-padrão entre as 5 dobras",
     "experimento": "Expanding-Window com Embargo de 30 Dias",
     "conjunto_amostral": "5 Dobras Sequenciais Fora da Amostra",
     "tamanho_n": 5,
-    "periodo": "2020-10 a 2026-03",
+    "periodo": "2020-10 a 2026-02",
     "algoritmo_metodo": "HistGradientBoostingClassifier",
     "arquivo_origem": "relatorios/validacao_cruzada_temporal_5dobras.json",
-    "hash_status": "Verificado (Sem Data Leakage)",
-    "verificacao": "consta em relatorios/validacao_cruzada_temporal_5dobras.json (não regenerado nesta versão)"
+    "hash_status": "",
+    "verificacao": "calculado"
   },
   {
     "id": "M21",
     "categoria": "Validação Temporal",
     "metrica": "Validação Temporal: MAE Médio nas 5 Dobras",
-    "valor_oficial": "R$ 2.273,16",
-    "intervalo_confianca": "[2.229,51; 2.316,81] (± 35,15 SEM)",
+    "valor_oficial": "R$ 2.273,16 ± 35,15",
+    "intervalo_confianca": "média ± desvio-padrão entre as 5 dobras",
     "experimento": "Expanding-Window com Embargo de 30 Dias",
     "conjunto_amostral": "5 Dobras Sequenciais Fora da Amostra",
     "tamanho_n": 5,
-    "periodo": "2020-10 a 2026-03",
+    "periodo": "2020-10 a 2026-02",
     "algoritmo_metodo": "HistGradientBoostingRegressor",
     "arquivo_origem": "relatorios/validacao_cruzada_temporal_5dobras.json",
-    "hash_status": "Verificado (Sem Data Leakage)",
-    "verificacao": "digitado no script; sem fonte reproduzível localizada — não citar sem conferir"
+    "hash_status": "",
+    "verificacao": "calculado"
   },
   {
     "id": "M22",
@@ -334,14 +334,14 @@
     "categoria": "Classificação ML",
     "metrica": "Classificador Campeão: PR-AUC Out-of-Sample (Holdout)",
     "valor_oficial": "0,9510",
-    "intervalo_confianca": "[0,9420; 0,9590] (Bootstrap BCa 10k)",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Avaliação Supervisionada de Risco",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGradientBoostingClassifier",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Campeão Absoluto",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -349,14 +349,14 @@
     "categoria": "Classificação ML",
     "metrica": "Classificador Campeão: ROC-AUC Out-of-Sample (Holdout)",
     "valor_oficial": "0,8737",
-    "intervalo_confianca": "[0,8617; 0,8878] (Bootstrap BCa 10k)",
+    "intervalo_confianca": "[0,8613; 0,8871] (bootstrap percentil, 1.000 reamostragens)",
     "experimento": "Avaliação Supervisionada de Risco",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGradientBoostingClassifier",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Campeão Absoluto",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -364,14 +364,14 @@
     "categoria": "Classificação ML",
     "metrica": "Classificador Campeão: F1-Score Máximo",
     "valor_oficial": "0,9111",
-    "intervalo_confianca": "[0,9020; 0,9200]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Avaliação Supervisionada de Risco",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGradientBoostingClassifier",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -379,14 +379,14 @@
     "categoria": "Classificação ML",
     "metrica": "Classificador Campeão: Brier Score Pós-Calibração",
     "valor_oficial": "0,1046",
-    "intervalo_confianca": "[0,0980; 0,1110]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Calibração de Probabilidades",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "CalibratedClassifierCV (Regressão Isotônica)",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Redução vs Baseline (0,1695)",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -394,29 +394,29 @@
     "categoria": "Classificação ML",
     "metrica": "Classificador Campeão: Erro Esperado de Calibração (ECE)",
     "valor_oficial": "0,0189",
-    "intervalo_confianca": "[0,0140; 0,0210]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Calibração de Probabilidades",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "Expected Calibration Error (10 bins)",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Excelente Calibração",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
     "id": "M28",
     "categoria": "Significância Estatística",
     "metrica": "Classificação: HistGB vs Regressão Logística",
-    "valor_oficial": "Δ ROC-AUC = +0,0445 (0,8737 × 0,8292); teste de DeLong exato não executado",
-    "intervalo_confianca": "p-valor Assintótico Exato",
+    "valor_oficial": "Δ ROC-AUC = +0,0445 (0,8737 × 0,8292); DeLong exato z = 7,74, p = 9.81e-15",
+    "intervalo_confianca": "IC 95% da diferença [0,0332, 0,0558]",
     "experimento": "Contraste Pareado de Curvas ROC",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "Teste de DeLong et al. (1988)",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Sustenta Hipótese H2",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -424,14 +424,14 @@
     "categoria": "Regressão ML",
     "metrica": "Regressores: MAE do HistGradientBoosting",
     "valor_oficial": "R$ 2.223,84",
-    "intervalo_confianca": "[2.146,76; 2.321,17] (Bootstrap BCa 10k)",
+    "intervalo_confianca": "[2135,07; 2307,34] (bootstrap percentil, 1.000 reamostragens)",
     "experimento": "Regressão Não Linear de Custos",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGradientBoostingRegressor",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Campeão entre Ensembles",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -439,14 +439,14 @@
     "categoria": "Regressão ML",
     "metrica": "Regressores: RMSE do HistGradientBoosting",
     "valor_oficial": "R$ 3.769,31",
-    "intervalo_confianca": "[3.642,10; 3.918,30]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Regressão Não Linear de Custos",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGradientBoostingRegressor",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Menor RMSE Global",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -454,14 +454,14 @@
     "categoria": "Regressão ML",
     "metrica": "Redução no Erro Quadrático Médio (RMSE) vs Baseline Histórico",
     "valor_oficial": "10,23% de redução",
-    "intervalo_confianca": "vs Mediana (R$ 4.199,01)",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Benchmark vs Estimador L1 Ingênuo",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGB vs Estimador Mediana",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -469,29 +469,29 @@
     "categoria": "Regressão ML",
     "metrica": "Confronto H2: MAE HistGB vs SVR-RBF",
     "valor_oficial": "R$ 2.253,97 vs R$ 2.032,76 (subamostra de 12.000; SVR melhor)",
-    "intervalo_confianca": "Δ = -R$ 333,14 por OS",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Benchmark com Algoritmos de Kernel",
-    "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-    "tamanho_n": 8456,
+    "conjunto_amostral": "Subamostra de treino de 12.000 e teste fora do tempo",
+    "tamanho_n": 12000,
     "periodo": "2025-01 a 2026-03",
     "algoritmo_metodo": "HistGB vs SVR com Kernel RBF",
     "arquivo_origem": "relatorio_h2_svr.json",
-    "hash_status": "Sustenta Hipótese H2",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
     "id": "M33",
     "categoria": "Eficiência Computacional",
     "metrica": "Confronto H2: tempo de treino HistGB vs SVR-RBF",
-    "valor_oficial": "0,1 s vs 4,8 s (12.000 linhas)",
-    "intervalo_confianca": "Aceleração de 102,5x",
+    "valor_oficial": "0,2 s vs 6,3 s (12.000 linhas)",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Benchmark de Escalabilidade",
-    "conjunto_amostral": "Conjunto de Treino (80%)",
-    "tamanho_n": 33822,
+    "conjunto_amostral": "Subamostra de treino de 12.000 e teste fora do tempo",
+    "tamanho_n": 12000,
     "periodo": "2020-10 a 2024-12",
     "algoritmo_metodo": "HistGB O(N) vs SVR-RBF O(N²)",
     "arquivo_origem": "relatorio_h2_svr.json",
-    "hash_status": "Sustenta Hipótese H2",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -499,14 +499,14 @@
     "categoria": "Significância Estatística",
     "metrica": "Confronto H2: diferença de MAE HistGB − SVR-RBF",
     "valor_oficial": "ΔMAE HistGB − SVR = +8,65% (IC 95% 6,83% a 10,52%; bootstrap pareado)",
-    "intervalo_confianca": "Significante após Correção de Holm",
+    "intervalo_confianca": "IC 95% por bootstrap pareado; sem correção de Holm",
     "experimento": "Testes Não Paramétricos Múltiplos",
-    "conjunto_amostral": "Resíduos Pareados Holdout",
-    "tamanho_n": 8456,
+    "conjunto_amostral": "Subamostra de treino de 12.000 e teste fora do tempo",
+    "tamanho_n": 12000,
     "periodo": "2025-01 a 2026-03",
     "algoritmo_metodo": "Wilcoxon Signed-Rank Test",
     "arquivo_origem": "relatorio_h2_svr.json",
-    "hash_status": "Sustenta Hipótese H2",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -514,14 +514,14 @@
     "categoria": "Estudo Ablativo (H1)",
     "metrica": "MAE da Fonte Isolada de Manutenção (M)",
     "valor_oficial": "R$ 2.237,81",
-    "intervalo_confianca": "[2.298,15; 2.344,41]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Estudo Ablativo Multimodal (5 Dobras)",
-    "conjunto_amostral": "Painel Longitudinal",
-    "tamanho_n": 42278,
-    "periodo": "2020-10 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGB com Atributos Exclusivos de OS (M)",
     "arquivo_origem": "relatorio_ablacao_h1.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -529,14 +529,14 @@
     "categoria": "Estudo Ablativo (H1)",
     "metrica": "MAE da Fonte Integrada Multimodal (M+P)",
     "valor_oficial": "R$ 2.223,84",
-    "intervalo_confianca": "[2.288,76; 2.334,88]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Estudo Ablativo Multimodal (5 Dobras)",
-    "conjunto_amostral": "Painel Longitudinal",
-    "tamanho_n": 42278,
-    "periodo": "2020-10 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "HistGB com Manutenção + Patrimônio + Combustível",
     "arquivo_origem": "relatorio_ablacao_h1.json",
-    "hash_status": "Verificado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -544,14 +544,14 @@
     "categoria": "Estudo Ablativo (H1)",
     "metrica": "Ganho Relativo no MAE com Fusão Multimodal",
     "valor_oficial": "+0,62%",
-    "intervalo_confianca": "[-0,26%; 1,52%] (Δ = R$ 13,97/OS)",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Teste da Hipótese H1",
-    "conjunto_amostral": "Painel Longitudinal",
-    "tamanho_n": 42278,
-    "periodo": "2020-10 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "Comparativo Pareado de Dobras Temporais",
     "arquivo_origem": "relatorio_ablacao_h1.json",
-    "hash_status": "p < 10^-15 (Wilcoxon)",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -566,7 +566,7 @@
     "periodo": "2026",
     "algoritmo_metodo": "Critério Rígido Pré-Fixado (15,0%)",
     "arquivo_origem": "certificado_reprodutibilidade_cientifica.json",
-    "hash_status": "Integridade Metodológica Total",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -574,14 +574,14 @@
     "categoria": "Concordância Analítica",
     "metrica": "Regressão Não Paramétrica de Passing-Bablok (Custos)",
     "valor_oficial": "β = 0,2629; α = R$ 1.991,42",
-    "intervalo_confianca": "β: [3,052; 3,614] | α: [-6.502,86; -5.247,98]",
+    "intervalo_confianca": "estimativa pontual",
     "experimento": "Concordância Previsto vs Real",
-    "conjunto_amostral": "Amostra de Teste (3.123.691 pares)",
-    "tamanho_n": 2500,
-    "periodo": "2025-01 a 2026-03",
+    "conjunto_amostral": "Teste fora do tempo (veículo-mês a partir de 2025-01)",
+    "tamanho_n": 4754,
+    "periodo": "2025-01 a 2025-11",
     "algoritmo_metodo": "Passing & Bablok (1983) com Kendall Score",
     "arquivo_origem": "relatorio_modelagem_preditiva.json",
-    "hash_status": "Comprova Erro Proporcional",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -626,7 +626,7 @@
     "periodo": "2025-01 a 2026-03",
     "algoritmo_metodo": "Jaccard Top-5 / Spearman Rank Correlation",
     "arquivo_origem": "relatorio_explicabilidade_xai.json",
-    "hash_status": "Refuta H4 (>85%) / Triangulação Mandatória",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -641,7 +641,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "HiGHS Simplex Dual / Branch-and-Cut",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Sustenta Hipótese H3",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -656,7 +656,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "HiGHS Dual Simplex Continuous",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Dual <= Primal Respeitado",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -671,14 +671,14 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "(Primal - Dual) / Dual * 100",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Formulação Quase-Ideal",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
     "id": "M46",
     "categoria": "Otimização Prescritiva",
     "metrica": "MILP Cenário S0: Tempo de Solução do Solver HiGHS",
-    "valor_oficial": "8,19 segundos",
+    "valor_oficial": "9,94 segundos",
     "intervalo_confianca": "0,25 s / período mensal",
     "experimento": "Tempo de Convergência Exata",
     "conjunto_amostral": "36 Problemas Mensais Sequenciais",
@@ -686,7 +686,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "HiGHS C++ Interior Point / Dual Simplex",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Viabilidade Computacional Total",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -716,7 +716,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "Restrição x_it >= m_it",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Sustenta H-M2",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -731,7 +731,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "(Custo_BL0 - Custo_MILP1) / Custo_BL0",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Sustenta H-M1",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -746,7 +746,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "MILP-1 (com ML) vs MILP-0 (médias)",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Sustenta H-M3",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -761,7 +761,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "Heurística Gulosa Risco/Custo",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Fora da Região Viável",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -776,7 +776,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "Variáveis Duais HiGHS",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Gargalo Restritivo Dominante",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -791,7 +791,7 @@
     "periodo": "Horizonte 36 Meses",
     "algoritmo_metodo": "Variáveis Duais HiGHS",
     "arquivo_origem": "relatorio_otimizacao_milp.json",
-    "hash_status": "Rede Credenciada com Folga",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -836,7 +836,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Louvain Community Detection",
     "arquivo_origem": "relatorio_teoria_grafos.json",
-    "hash_status": "Especialização Regional",
+    "hash_status": "",
     "verificacao": "calculado"
   },
   {
@@ -881,7 +881,7 @@
     "periodo": "2020-01 a 2026-03",
     "algoritmo_metodo": "Enquadramento no Art. 5º Dec. 47.539/2018",
     "arquivo_origem": "relatorios/indicadores_gfi_consolidados.json",
-    "hash_status": "Cartilha GFI 2026",
+    "hash_status": "",
     "verificacao": "calculado"
   }
 ]

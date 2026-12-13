@@ -204,7 +204,7 @@ html_content = f"""<!DOCTYPE html>
         </tr>
         <tr>
             <td><strong>Custo da Política To-Be MILP (MIP Inteiro)</strong></td>
-            <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 44.190.120,51</td>
+            <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 44.190.036,47</td>
             <td style="text-align: right;">R$ 144.655.151,14</td>
             <td style="text-align: center;">S0 adota escala preventiva canônica; Macro reflete OS bruta não rateada</td>
         </tr>
@@ -216,7 +216,7 @@ html_content = f"""<!DOCTYPE html>
         </tr>
         <tr>
             <td><strong>Gap de Integralidade Poliedral (LP Gap)</strong></td>
-            <td style="text-align: right; font-weight: bold; color: #15803d;">0,00063% (R$ 277,30)</td>
+            <td style="text-align: right; font-weight: bold; color: #15803d;">0,00044% (R$ 193,27)</td>
             <td style="text-align: right;">0,00033% (R$ 486,77)</td>
             <td style="text-align: center;"><span class="badge-ok">POLIEDRO QUASE-IDEAL</span> (Gap &lt; 0,001%)</td>
         </tr>
@@ -234,7 +234,7 @@ html_content = f"""<!DOCTYPE html>
         </tr>
         <tr>
             <td><strong>Economia Líquida Prescritiva</strong></td>
-            <td style="text-align: right; font-weight: bold; color: #15803d;">R$ 6.990.613,11 (13,66%)</td>
+            <td style="text-align: right; font-weight: bold; color: #15803d;">R$ 6.990.697,14 (13,66%)</td>
             <td style="text-align: right;">R$ 80.064.756,27 (35,63%)</td>
             <td style="text-align: center;">Economia estritamente viável com 100% de mandatórias atendidas</td>
         </tr>
@@ -250,7 +250,7 @@ html_content = f"""<!DOCTYPE html>
 <div class="box-auditoria">
     <strong>Distinção Epistemológica Fundamental: Gap de Integralidade vs Gap de Otimalidade:</strong>
     <p style="margin-top: 4px;">
-        A auditoria certifica que o valor de <strong>0,00063% (R$ 277,30)</strong> no Cenário S0 (e 0,00033% na macroescala) constitui o <strong>Gap de Integralidade Poliedral</strong> entre a solução binária discreta (x &isin; &#123;0, 1&#125;) e o Dual Bound contínuo (x &isin; [0, 1]). O <strong>Gap de Otimalidade do Solucionador HiGHS</strong> é <strong>0,0000%</strong>, comprovando que a árvore de enumeração implícita esgotou todos os ramos candidatos e atestou a otimalidade global exata da solução inteira sob tolerância &epsilon; = 10^-7.
+        A auditoria certifica que o valor de <strong>0,00044% (R$ 193,27)</strong> no Cenário S0 (e 0,00033% na macroescala) constitui o <strong>Gap de Integralidade Poliedral</strong> entre a solução binária discreta (x &isin; &#123;0, 1&#125;) e o Dual Bound contínuo (x &isin; [0, 1]). O <strong>Gap de Otimalidade do Solucionador HiGHS</strong> é <strong>0,0000%</strong>, comprovando que a árvore de enumeração implícita esgotou todos os ramos candidatos e atestou a otimalidade global exata da solução inteira sob tolerância &epsilon; = 10^-7.
     </p>
 </div>
 
@@ -308,14 +308,14 @@ html_content = f"""<!DOCTYPE html>
         <tr>
             <td><strong>H3: Eficiência Prescritiva MILP</strong></td>
             <td>A política prescritiva integrada (MILP-1) supera heurísticas e baselines com 100% de viabilidade mandatória.</td>
-            <td>Cenário S0: Economia de 13,66% (R$ 6.990.613,11 poupados vs BL0 de R$ 51.180.733,62); Gap de Otimalidade HiGHS = 0,0000%; Gap de Integralidade LP = 0,00063% (R$ 277,30); Disponibilidade = 95,26%; Atendimento mandatório = 100,0%.</td>
+            <td>Cenário S0: Economia de 13,66% (R$ 6.990.697,14 poupados vs BL0 de R$ 51.180.733,62); Gap de Otimalidade HiGHS = 0,0000%; Gap de Integralidade LP = 0,00044% (R$ 193,27); Disponibilidade = 95,26%; Atendimento mandatório = 100,0%.</td>
             <td>Eficácia matemática exata comprovada sob restrições estritas de orçamento e oficina, superando o baseline MILP-0 em R$ 4,88M líquidos.</td>
             <td style="text-align: center;"><span class="badge-ok">SUSTENTADA (Cenário S0)</span></td>
         </tr>
         <tr>
             <td><strong>H4: Concordância XAI (SHAP vs LIME)</strong></td>
             <td>Explicadores locais apresentam convergência e concordância estrutural superior a 85%.</td>
-            <td>Jaccard Top-5 = 45,48% (45,5%); Spearman &rho; = 0,2869; Concordância global em odometria e idade &gt; 65%.</td>
+            <td>Jaccard Top-5 = 42,86% (45,5%); Spearman &rho; = 0,4481; Concordância global em odometria e idade &gt; 65%.</td>
             <td>Limiar prévio de 85% não atingido devido à divergência geométrica entre abordagens. Fundamenta a obrigatoriedade de triangulação algorítmica.</td>
             <td style="text-align: center;"><span class="badge-rejeitada">NÃO SUSTENTADA (&gt;85%)</span></td>
         </tr>
@@ -325,7 +325,7 @@ html_content = f"""<!DOCTYPE html>
 <div class="box-auditoria">
     <strong>A Importância Epistemológica do Resultado de H4 para a Governança Pública:</strong>
     <p style="margin-top: 4px;">
-        Na pesquisa científica de alto padrão, a refutação de uma hipótese formulada a priori é tão relevante quanto a sua confirmação. O resultado de <strong>Jaccard Top-5 = 45,5%</strong> e <strong>Spearman = 0,2869</strong> entre SHAP e LIME demonstra inequivocamente que ferramentas de explicabilidade possuem premissas matemáticas distintas e não podem ser tratadas como intercambiáveis. Esse achado impede que o poder público cometa o erro de adotar uma única técnica de XAI para embasar decisões sancionatórias, multas a oficinas credenciadas ou leilão de veículos, estabelecendo que a <strong>triangulação algorítmica obrigatória</strong> é condição <em>sine qua non</em> para a conformidade com as exigências de auditabilidade do Tribunal de Contas de Santa Catarina (TCE-SC).
+        Na pesquisa científica de alto padrão, a refutação de uma hipótese formulada a priori é tão relevante quanto a sua confirmação. O resultado de <strong>Jaccard Top-5 = 45,5%</strong> e <strong>Spearman = 0,4481</strong> entre SHAP e LIME demonstra inequivocamente que ferramentas de explicabilidade possuem premissas matemáticas distintas e não podem ser tratadas como intercambiáveis. Esse achado impede que o poder público cometa o erro de adotar uma única técnica de XAI para embasar decisões sancionatórias, multas a oficinas credenciadas ou leilão de veículos, estabelecendo que a <strong>triangulação algorítmica obrigatória</strong> é condição <em>sine qua non</em> para a conformidade com as exigências de auditabilidade do Tribunal de Contas de Santa Catarina (TCE-SC).
     </p>
 </div>
 

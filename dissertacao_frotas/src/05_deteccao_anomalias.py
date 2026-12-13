@@ -4,7 +4,7 @@
 Script 05: Detecção Não Supervisionada de Anomalias e Sobrepreço via Isolation Forest
 Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Henrique dos Santos
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretrizes:

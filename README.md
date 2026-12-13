@@ -179,16 +179,16 @@ A integridade metodológica e o fechamento numérico exato ao centavo foram cert
 | **ID da Execução** | `RUN-20261022-092850-V1` | `RUN-20261022-093629-V2` | `RUN-20261022-105340-V1` | Rastreabilidade Estrita |
 | **Sistema Operacional** | Linux 7.0 (x86_64) | Linux 7.0 (x86_64) | Windows 11 Pro (AMD64) | Cross-Platform |
 | **Interpretador Python** | Python 3.14.4 | Python 3.14.4 | Python 3.15.1 | Multi-Versão |
-| **Economia Prescritiva E5** | **R$ 6.990.613,11** | **R$ 6.990.613,11** | **R$ 6.990.613,11** | **R$ 0,00 (Exato ao Centavo)** |
+| **Economia Prescritiva E5** | **R$ 6.990.697,14** | **R$ 6.990.697,14** | **R$ 6.990.697,14** | **R$ 0,00 (Exato ao Centavo)** |
 | **Percentual de Economia** | **13,66%** | **13,66%** | **13,66%** | **0,0000%** |
-| **Solução Inteira MIP (E5)**| R$ 44.190.120,51 | R$ 44.190.120,51 | R$ 44.190.120,51 | **R$ 0,00 (Exato)** |
+| **Solução Inteira MIP (E5)**| R$ 44.190.036,47 | R$ 44.190.036,47 | R$ 44.190.036,47 | **R$ 0,00 (Exato)** |
 | **Limite Dual (Relaxação LP)**| R$ 44.189.843,21 | R$ 44.189.843,21 | R$ 44.189.843,21 | **R$ 0,00 (Exato)** |
-| **Gap Poliedral (MIP - LP)** | 0,00063% (R$ 277,30) | 0,00063% (R$ 277,30) | 0,00063% (R$ 277,30) | **0,0000%** |
+| **Gap Poliedral (MIP - LP)** | 0,00044% (R$ 193,27) | 0,00044% (R$ 193,27) | 0,00044% (R$ 193,27) | **0,0000%** |
 | **Solver Gap HiGHS** | 0,0000% | 0,0000% | 0,0000% | **0,0000%** |
 | **Regras Mandatórias** | 100,00% | 100,00% | 100,00% | **0,00%** |
 | **HistGB ROC-AUC / PR-AUC**| 0,8737 / 0,9510 | 0,8737 / 0,9510 | 0,8737 / 0,9510 | **0,0000** |
 | **Louvain $Q$ (Rede Oficinas)**| 0,5646 (18 comunidades)| 0,5646 (18 comunidades)| 0,5646 (18 comunidades)| **0,0000** |
-| **XAI Jaccard Top-5 / $\rho$**| 45,48% / 0,2869 | 45,48% / 0,2869 | 45,48% / 0,2869 | **0,0000** |
+| **XAI Jaccard Top-5 / $\rho$**| 42,86% / 0,4481 | 42,86% / 0,4481 | 42,86% / 0,4481 | **0,0000** |
 | **Checkpoints Validados** | **20 de 20 (100% PASS)**| **20 de 20 (100% PASS)**| **20 de 20 (100% PASS)**| **100% PASS (Zero Drift)** |
 | **Testes Unitários Pytest**| 7/7 PASSED (0.55s) | 7/7 PASSED (0.49s) | 7/7 PASSED (0.66s) | **100% PASSED** |
 

@@ -16,7 +16,7 @@
 
 ## Cap. 3 — Revisão de literatura — slides 4–5 | 1:30
 
-“Os métodos usados — modelos preditivos, SHAP, LIME, grafos, Louvain e MILP — são conhecidos. A pesquisa se posiciona pela integração e avaliação desses métodos em dados administrativos de uma frota pública catarinense, com orçamento, capacidade e obrigações explícitas. A comparação de SHAP e LIME encontrou concordância Top-5 de 45,48%; isso descreve este teste, não uma superioridade universal.”
+“Os métodos usados — modelos preditivos, SHAP, LIME, grafos, Louvain e MILP — são conhecidos. A pesquisa se posiciona pela integração e avaliação desses métodos em dados administrativos de uma frota pública catarinense, com orçamento, capacidade e obrigações explícitas. A comparação de SHAP e LIME encontrou concordância Top-5 de 42,86%; isso descreve este teste, não uma superioridade universal.”
 
 ## Cap. 4 — Proposta — slides 6–7 | 2:00
 
@@ -45,7 +45,7 @@
 - **Louvain:** 18 comunidades, modularidade **Q = 0,5646** na rede avaliada; isso não prova irregularidade.
 - **S0:** redução potencial modelada de **13,66%** (cerca de **R$ 6,99 milhões**) para **2.000 veículos / 36 meses**; não é economia realizada.
 - Disponibilidade média simulada: **95,26%**; atendimento das manutenções mandatórias codificadas: **100%**.
-- Concordância Top-5 SHAP × LIME: **45,48%**.
+- Concordância Top-5 SHAP × LIME: **42,86%**.
 
 ## Fontes
 

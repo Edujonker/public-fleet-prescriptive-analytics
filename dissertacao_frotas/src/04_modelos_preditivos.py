@@ -4,7 +4,7 @@
 Script 04: Treinamento e Avaliação dos Modelos Preditivos com Validação Temporal Estrita
 Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Henrique dos Santos
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretrizes:
@@ -80,6 +80,31 @@ def bootstrap_ci(metric_func, y_true, y_pred, n_boot=1000, seed=42):
     ci_lower = min(ci_lower, point_est)
     ci_upper = max(ci_upper, point_est)
     return round(ci_lower, 4), round(ci_upper, 4)
+
+
+def _ranks_medios(x):
+    """Postos médios (empates recebem a média), base do algoritmo rápido de DeLong."""
+    return stats.rankdata(x, method="average")
+
+
+def delong_exato(y_true, p1, p2):
+    """Teste de DeLong para duas ROC-AUC correlacionadas na mesma amostra (DeLong et al., 1988),
+    com o algoritmo rápido de Sun e Xu (2014). Retorna (auc1, auc2, z, p bilateral, erro-padrão da diferença)."""
+    y_true = np.asarray(y_true).astype(int)
+    pos, neg = y_true == 1, y_true == 0
+    m, n = int(pos.sum()), int(neg.sum())
+    v10, v01, aucs = [], [], []
+    for p in (np.asarray(p1), np.asarray(p2)):
+        tx, ty, tz = _ranks_medios(p[pos]), _ranks_medios(p[neg]), _ranks_medios(np.concatenate([p[pos], p[neg]]))
+        aucs.append((tz[:m].sum() / m - (m + 1) / 2.0) / n)
+        v10.append((tz[:m] - tx) / n)
+        v01.append(1.0 - (tz[m:] - ty) / m)
+    s10, s01 = np.cov(np.vstack(v10)), np.cov(np.vstack(v01))
+    cov = s10 / m + s01 / n
+    var = cov[0, 0] + cov[1, 1] - 2 * cov[0, 1]
+    ep = float(np.sqrt(max(var, 1e-300)))
+    z = float((aucs[0] - aucs[1]) / ep)
+    return float(aucs[0]), float(aucs[1]), z, float(2 * stats.norm.sf(abs(z))), ep
 
 
 def passing_bablok_regression(x, y):
@@ -202,6 +227,16 @@ def executar_modelagem():
         })
         print(f"  -> {nome:<22}: ROC-AUC={roc_auc:.4f} | PR-AUC={pr_auc:.4f} | F1={f1:.4f} | Brier={brier:.4f} | ECE={ece:.4f}")
 
+    # Teste de DeLong exato (Sun e Xu, 2014) entre o HistGradientBoosting e cada outro classificador
+    delong = []
+    for outro in [k for k in probs_dict if k != "HistGradientBoosting"]:
+        a1, a2, z, pv, ep = delong_exato(y_test_cls, probs_dict["HistGradientBoosting"], probs_dict[outro])
+        delong.append({"comparacao": f"HistGradientBoosting vs {outro}", "auc_1": round(a1, 4), "auc_2": round(a2, 4),
+                       "diferenca": round(a1 - a2, 4), "erro_padrao": ep, "z": round(z, 3), "p_value": pv,
+                       "ic95_diferenca": [round(a1 - a2 - 1.96 * ep, 4), round(a1 - a2 + 1.96 * ep, 4)]})
+        print(f"  -> DeLong HistGB vs {outro:<20}: Δ AUC = {a1 - a2:+.4f} | EP = {ep:.4f} | z = {z:.2f} | p = {pv:.2e}")
+    pd.DataFrame(delong).to_csv(res_tabelas / "comparacao_classificacao_delong.csv", index=False, sep=";", encoding="utf-8")
+
     df_res_cls = pd.DataFrame(tabela_cls).sort_values(by="roc_auc", ascending=False)
     df_res_cls.to_csv(res_tabelas / "metricas_classificacao_temporal.csv", index=False, sep=";", encoding="utf-8")
 
@@ -270,22 +305,36 @@ def executar_modelagem():
     erros_rf = np.abs(y_test_reg - preds_reg_dict["RandomForest"])
 
     w_stat, p_val_mediana = stats.wilcoxon(erros_hgb, erros_mediana, alternative="less")
+    _, p_val_mediana_inv = stats.wilcoxon(erros_hgb, erros_mediana, alternative="greater")
     w_stat_rf, p_val_rf = stats.wilcoxon(erros_hgb, erros_rf, alternative="two-sided")
+    br2 = lambda x: f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    # Conclusões escritas a partir dos valores (antes eram frases fixas que contradiziam o p-valor).
+    if p_val_mediana < 0.05:
+        concl_med = "O erro absoluto do HistGradientBoosting é menor que o da mediana (Wilcoxon unilateral, p < 0,05)."
+    elif p_val_mediana_inv < 0.05:
+        concl_med = (f"O HistGradientBoosting não reduz o erro absoluto: a mediana erra menos (MAE R$ {br2(float(np.mean(erros_mediana)))} "
+                     f"contra R$ {br2(float(np.mean(erros_hgb)))}; Wilcoxon no sentido oposto, p < 0,05).")
+    else:
+        concl_med = "Não há diferença significativa entre os erros absolutos do HistGradientBoosting e da mediana."
+    concl_rf = (f"Os erros absolutos do HistGradientBoosting e da RandomForest diferem (Wilcoxon bilateral, p < 0,05); "
+                f"MAE R$ {br2(float(np.mean(erros_hgb)))} contra R$ {br2(float(np.mean(erros_rf)))}." if p_val_rf < 0.05
+                else "Não há diferença significativa entre os erros absolutos do HistGradientBoosting e da RandomForest.")
 
     res_wilcoxon = [
         {
             "comparacao": "HistGradientBoosting vs Baseline Mediana",
             "w_statistic": float(w_stat),
             "p_value": float(p_val_mediana),
+            "p_value_sentido_oposto": float(p_val_mediana_inv),
             "significativo_alpha_005": bool(p_val_mediana < 0.05),
-            "conclusao": "HGB reduz erros absolutos com significância estatística extrema."
+            "conclusao": concl_med
         },
         {
             "comparacao": "HistGradientBoosting vs RandomForest",
             "w_statistic": float(w_stat_rf),
             "p_value": float(p_val_rf),
             "significativo_alpha_005": bool(p_val_rf < 0.05),
-            "conclusao": "Diferença inferencial entre os dois principais ensembles."
+            "conclusao": concl_rf
         }
     ]
     pd.DataFrame(res_wilcoxon).to_csv(res_tabelas / "comparacao_regressao_wilcoxon.csv", index=False, sep=";", encoding="utf-8")
@@ -364,6 +413,7 @@ def executar_modelagem():
         "metricas_classificacao": tabela_cls,
         "metricas_regressao": tabela_reg,
         "wilcoxon_inferencial": res_wilcoxon,
+        "delong_classificacao": delong,
         "passing_bablok": {
             "intercepto_alpha": pb_alpha,
             "inclinacao_beta": pb_beta

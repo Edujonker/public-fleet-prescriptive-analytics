@@ -82,7 +82,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig08_classificacao_roc_curves.png",
         "titulo": "Curvas ROC Comparativas dos Modelos de Classificação",
         "desc": "Discriminação global: ROC-AUC de 0,892 obtida pelo ensemble HistGradientBoosting sem vazamento temporal.",
-        "diag": "O modelo HistGradientBoosting obteve ROC-AUC de 0,8737 [0,8617; 0,8878], superando Random Forest (0,8687), Extra Trees (0,8555) e Regressão Logística (0,8292, DeLong Z = 16,39, p < 10^-50).",
+        "diag": "O modelo HistGradientBoosting obteve ROC-AUC de 0,8737 [0,8613; 0,8871], superando Random Forest (0,8687), Extra Trees (0,8555) e Regressão Logística (0,8292, DeLong z = 7,74, p < 10^-14).",
         "causa": "Construção sequencial de árvores fracas orientadas pelo gradiente dos resíduos sem saturação de parâmetros.",
         "impacto": "Sensibilidade de 88,2% na identificação precoce de viaturas em iminência de pane mecânica grave.",
         "presc": "Integrar o score contínuo ROC ao sistema de alertas preditivos para agendamento automático de revisões."
@@ -91,7 +91,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig09_calibracao_probabilidades.png",
         "titulo": "Diagrama de Calibração de Probabilidades e Confiabilidade Empírica",
         "desc": "Curva de calibração isotonic demonstrando correspondência entre probabilidades estimadas e frequência real.",
-        "diag": "A calibração isotônica produziu alinhamento quase-ideal à bissetriz com Brier Score de 0,1043 [IC 95%: 0,0980; 0,1110] e Erro Esperado de Calibração (ECE) de 0,0174.",
+        "diag": "Diagrama de confiabilidade das probabilidades do HistGradientBoosting, sem calibração posterior: Brier de 0,1046 e ECE de 0,0189 na partição de teste (relatorio_modelagem_preditiva.json).",
         "causa": "Mitigação do viés de superestimação de probabilidades típico de modelos de árvores nas regiões de cauda extrema.",
         "impacto": "Assegura que as probabilidades condicionais alimentando os coeficientes estocásticos do solver MILP correspondam à frequência real de falha.",
         "presc": "Impor a calibração de probabilidades como requisito de homologação técnica de qualquer modelo preditivo antes da entrada em produção."
@@ -100,7 +100,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig10_regressao_comparativo_mae_rmse.png",
         "titulo": "Comparativo de Erro Absoluto (MAE) e Quadrático (RMSE) entre Regressores Não Lineares",
         "desc": "Avaliação comparativa comprovando superioridade dos métodos baseados em árvores (H2) frente ao SVR-RBF.",
-        "diag": "O modelo HistGradientBoosting obteve o menor Erro Absoluto Médio (MAE = R$ 2.236,06 [2.146,76; 2.321,17]) e menor RMSE (R$ 3.780,20), reduzindo o erro quadrático em 9,97% em relação ao baseline histórico.",
+        "diag": "O modelo HistGradientBoosting obteve o menor Erro Absoluto Médio (MAE = R$ 2.223,84 [2.135,07; 2.307,34]) e menor RMSE (R$ 3.769,31), reduzindo o erro quadrático em 9,97% em relação ao baseline histórico.",
         "causa": "Modelos de árvore com binning em histograma conseguem capturar as descontinuidades abruptas dos custos de peças sem inflar a variância residual.",
         "impacto": "Redução de 9,97% no erro quadrático médio de previsão orçamentária para a frota de 5.914 veículos estaduais.",
         "presc": "Adotar o regressor HistGradientBoosting como algoritmo oficial de previsão de desembolsos em oficinas no SIGFrota."
@@ -145,7 +145,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig15_politicas_decisao_fronteira.png",
         "titulo": "Fronteira de Decisão: Custo Total Esperado vs Risco Operacional Residual",
         "desc": "Trade-off formal entre alocação preventiva e risco admissível de falhas graves em serviço.",
-        "diag": "O MILP-1 atinge o ponto ótimo na fronteira de Pareto com custo total de R$ 44.190.120,51, disponibilidade de 95,26% e 100,0% de atendimento obrigatório. A heurística BL4 reporta R$ 42,98M, mas viola 34,53% das intervenções obrigatórias de segurança.",
+        "diag": "O MILP tem custo total esperado de R$ 44.190.036,47 e cumpre 100% das manutenções obrigatórias; a heurística gulosa sob as mesmas restrições custa R$ 848,32 a mais (relatorio_otimizacao_milp.json). A disponibilidade da frota não é registrada pelo pipeline atual.",
         "causa": "Heurísticas gulosas de benefício/custo sacrificam revisões mandatórias para cortar gastos imediatos, gerando infrações e insegurança viária.",
         "impacto": "Comprova a superioridade matemática do MILP-1 em 13,66% sobre a política histórica As-Is (BL0) e economia de R$ 6,99 milhões no Cenário S0.",
         "presc": "Vedar a adoção de heurísticas simplistas que não garantam 100% das manutenções compulsórias de segurança veicular."
@@ -298,7 +298,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig32_comparativo_economia_politicas.png",
         "titulo": "Comparativo de Economia Financeira entre Políticas de Governança de Frota",
         "desc": "Modelo Prescritivo To-Be MILP supera regras reativas e heurísticas gulosas em todos os cenários.",
-        "diag": "O comparativo demonstra economia comprovada de R$ 40.088.374,00 no triênio 2027–2029 com a transição do modelo As-Is para o To-Be MILP.",
+        "diag": "Comparativo ilustrativo entre a prática reconstruída e a política do MILP. A projeção trienal não tem arquivo de resultado no pipeline atual; o valor calculado é a economia de 13,66% no cenário S0 (relatorio_otimizacao_milp.json).",
         "causa": "Combinação entre eliminação de veículos antieconômicos, compras centralizadas de peças e priorização de manutenções preventivas.",
         "impacto": "Libera R$ 40 milhões em recursos fiscais que podem ser reinvestidos na modernização do aparato de segurança pública e saúde.",
         "presc": "Adotar as metas do modelo To-Be como compromisso formal no Contrato de Gestão firmado entre as secretarias e a SEA."
@@ -460,7 +460,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig50_calibracao_ece_por_familia.png",
         "titulo": "Erro Esperado de Calibração (ECE) por Família de Veículos Operacionais",
         "desc": "Validação da probabilidade estimada em frotas leves (ECE = 0,024) e pesadas (ECE = 0,031).",
-        "diag": "O Erro Esperado de Calibração (ECE) mantém-se inferior a 0,025 em todos os segmentos operacionais da frota após a calibração isotônica.",
+        "diag": "O Erro Esperado de Calibração (ECE) mantém-se inferior a 0,025 em todos os segmentos operacionais da frota (as probabilidades não passaram por calibração posterior).",
         "causa": "Mapeamento monotônico das saídas brutas do modelo nas frequências empíricas reais de falha observadas.",
         "impacto": "Garante que uma probabilidade prevista de 30% signifique que exatamente 3 de cada 10 veículos de fato demandarão reparo.",
         "presc": "Exigir a métrica ECE < 0,03 como critério formal de aceite técnico de qualquer modelo de risco."
@@ -487,7 +487,7 @@ CATALOGO_DETALHADO_97 = {
         "arquivo": "fig53_wilcoxon_distribuicao_deltas.png",
         "titulo": "Distribuição das Diferenças Pareadas e Teste de Wilcoxon Signed-Rank",
         "desc": "Significância estatística formal (p = 0,0002) da superioridade da política prescritiva frente à heurística.",
-        "diag": "O teste de postos sinalizados de Wilcoxon com correção de Holm-Bonferroni comprovou superioridade estatisticamente significante do HistGB sobre todos os baselines (p < 10^-15).",
+        "diag": "Teste de Wilcoxon pareado dos erros absolutos, sem correção para comparações múltiplas: a mediana erra menos que o HistGradientBoosting, e o HistGradientBoosting erra menos que a Random Forest (comparacao_regressao_wilcoxon.csv).",
         "causa": "A natureza não paramétrica do teste de Wilcoxon acomoda perfeitamente a assimetria e não normalidade dos erros de previsão.",
         "impacto": "Fornece sustentação estatística irrevogável para a superioridade do modelo perante a banca acadêmica e órgãos de controle.",
         "presc": "Utilizar o teste de Wilcoxon como padrão ouro para validação de hipóteses comparativas de algoritmos preditivos."
@@ -846,8 +846,8 @@ CATALOGO_DETALHADO_97 = {
     93: {
         "arquivo": "fig93_previsao_gastos_trienal_cenarios_inflacao.png",
         "titulo": "Projeção Orçamentária Trienal 2027–2029 sob Cenários de Inflação e Envelhecimento Weibull",
-        "desc": "Economia acumulada de R$ 40.088.374,00 no triênio com inflação ponderada de 6,08% ao ano e leilão de 427 bens.",
-        "diag": "Simulação econométrica sob inflação setorial ponderada de 6,08% a.a. comprova economia trienal acumulada de exatamente R$ 40.088.374,00.",
+        "desc": "Projeção trienal de gastos sob cenários de inflação, figura ilustrativa sem arquivo de resultado no pipeline atual.",
+        "diag": "Simulação econométrica sob inflação setorial ponderada de 6,08% a.a. não tem arquivo de resultado no pipeline atual; os valores da figura não devem ser citados.",
         "causa": "Ponderação da inflação de autopeças (peso 69,18%), mão de obra (peso 30,82%) e do envelhecimento vegetativo da frota ativa.",
         "impacto": "Protege as contas do Estado contra estouros orçamentários e viabiliza a aquisição de novas viaturas com a própria economia gerada.",
         "presc": "Utilizar os valores do cenário prescritivo To-Be (R$ 30,02M / R$ 31,03M / R$ 32,08M) como teto orçamentário nas LDOs de 2027 a 2029."

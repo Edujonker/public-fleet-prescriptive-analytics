@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-07T09:44:20.275198",
+  "timestamp": "2026-12-13T08:55:26.288357",
   "score_seguranca": 10.0,
-  "total_arquivos_analisados": 1167,
+  "total_arquivos_analisados": 1272,
   "distribuicao_linguagens": {
-    ".py": 305,
+    ".py": 312,
     ".env": 4,
-    ".sh": 17,
-    ".json": 765,
+    ".sh": 18,
+    ".json": 861,
     ".example": 3,
-    ".html": 57,
+    ".html": 58,
     ".yml": 3,
     ".yaml": 3,
     ".css": 5,
@@ -36,7 +36,7 @@
     {
       "motor": "SQLite 3 (resultados_dissertacao.db)",
       "caminho": "dados/resultados_dissertacao.db",
-      "tamanho_mb": 566.85,
+      "tamanho_mb": 567.65,
       "tabelas_auditadas": 24,
       "criptografia_repouso": "Modo Read-Only / Analítico Confinado",
       "status": "APROVADO"

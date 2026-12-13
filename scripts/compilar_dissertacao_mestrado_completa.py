@@ -266,7 +266,7 @@ def construir_catalogo_97_figuras():
         54: ("fig54_reducao_custo_por_veiculo_mp.png", "Histograma da Redução Estimada de Custo por Veículo com Manutenção Preventiva", "Economia mediana de R$ 938,00 por veículo/ano decorrente da antecipação planejada de falhas."),
         55: ("fig55_shap_summary_beeswarm.png", "SHAP Summary Beeswarm Plot: Impacto Direcional dos Atributos na Classificação", "Dispersão do valor SHAP mostrando como altos hodômetros elevam a probabilidade de corretiva severa."),
         56: ("fig56_shap_dependence_idade_patrimonio.png", "SHAP Dependence Plot: Efeito Combinado de Idade do Bem e Valor Patrimonial Líquido", "Não linearidade acentuada: impacto da idade sobre o risco de custo cresce bruscamente após 6 anos."),
-        57: ("fig57_lime_vs_shap_casos_criticos.png", "Comparativo de Explicabilidade Local: LIME vs SHAP em Casos Extremos de Oficina", "Concordância moderada (Jaccard Top-5 = 45,5%, Spearman = 0,368) ilustrando a divergência matemática entre os métodos e a necessidade de triangulação."),
+        57: ("fig57_lime_vs_shap_casos_criticos.png", "Comparativo de Explicabilidade Local: LIME vs SHAP em Casos Extremos de Oficina", "Concordância moderada (Jaccard Top-5 = 42,9%, Spearman = 0,368) ilustrando a divergência matemática entre os métodos e a necessidade de triangulação."),
         58: ("fig58_distribuicao_cauda_pesada_custos.png", "Ajuste de Distribuição de Cauda Pesada aos Custos de Manutenção (Weibull / Pareto)", "Caracterização econométrica: custos extremos seguem lei de potência com cauda pesada (&alpha; = 1,84)."),
         59: ("fig59_regressao_quantilica_previsao_intervalar.png", "Regressão Quantílica: Estimativa dos Percentis 10%, 50% e 90% de Custo", "Envelope preditivo intervalar permitindo gestão de riscos orçamentários sob incerteza."),
         60: ("fig60_milp_sensibilidade_bidimensional_eta_orcamento.png", "Sensibilidade Bidimensional do MILP: Eficácia Preventiva (&eta;) vs Teto Orçamentário", "Mapa de calor demonstrando a fronteira de viabilidade da política prescritiva multiobjetivo."),
@@ -302,7 +302,7 @@ def construir_catalogo_97_figuras():
         90: ("fig90_historico_despesas_vs_projecao_prescritiva.png", "Trajetória Histórica Real (2021–2024) vs Projeção Prescritiva Plurianual (2025–2029)", "Demonstração da bifurcação entre a tendência inercial de crescimento e a política To-Be MILP otimizada."),
         91: ("fig91_distribuicao_anomalias_por_categoria.png", "Estratificação dos 2.336 Itens das 662 Ordens de Serviço Anômalas por Tipologia e Impacto Financeiro", "Detecção de 204 casos de duração 1 dia com valor > R$ 500/1000 e 578 imobilizações extremas (> 30 dias)."),
         92: ("fig92_criterios_baixa_patrimonio_antieconomico.png", "Curva de Antieconomicidade Patrimonial e Limiar do Art. 5º do Decreto nº 47.539/2018", "Enquadramento normativo dos 242 veículos onerosos com recomendação expressa de alienação em leilão."),
-        93: ("fig93_previsao_gastos_trienal_cenarios_inflacao.png", "Projeção Orçamentária Trienal 2027–2029 sob Cenários de Inflação e Envelhecimento Weibull", "Economia acumulada de R$ 40.088.374,00 no triênio com inflação ponderada de 6,08% ao ano e leilão de 427 bens."),
+        93: ("fig93_previsao_gastos_trienal_cenarios_inflacao.png", "Projeção Orçamentária Trienal 2027–2029 sob Cenários de Inflação e Envelhecimento Weibull", "Figura ilustrativa de projeção trienal sob cenários de inflação. Os valores da projeção não têm arquivo de resultado no pipeline atual e não são citados no texto."),
         94: ("fig94_grafo_bipartido_veiculos_oficinas.png", "Grafo Bipartido de Afiliação: Veículos da Frota Estadual × Oficinas Credenciadas", "Modelagem de redes complexas, centralidade de intermediação (Betweenness) e detecção de dependência estrutural de prestadores."),
         95: ("fig95_grafo_coocorrencia_sistemas_falhas.png", "Grafo de Co-ocorrência de Falhas e Associação de Sistemas Críticos", "Detecção de comunidades mecânicas pelo algoritmo de modularidade de Louvain (Q = 0.38) e identificação de falhas em cadeia."),
         96: ("fig96_grafo_transicao_estados_markov.png", "Grafo Direcionado de Transição de Estados de Markov da Frota Pública", "Dinâmica estocástica intertemporal dos 5 estados operacionais (P = (p_ij) 5x5) e vetor quase-estacionário de equilíbrio."),
@@ -473,506 +473,28 @@ def main():
         """
 
     # 6. Tabelas Científicas de Machine Learning e Testes Estatísticos
-    tabela_classif_ml_html = """
-    <tr>
-        <td><strong>HistGradientBoosting (Campeão)</strong></td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,9510</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,8737</td>
-        <td style="text-align: center; font-weight: bold;">0,9113</td>
-        <td style="text-align: center; font-weight: bold; color: #0284c7;">0,1043</td>
-        <td style="text-align: center;">0,0174</td>
-        <td style="text-align: center;">88,2%</td>
-        <td style="text-align: center;">94,8%</td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">[0,8617; 0,8878]</td>
-    </tr>
-    <tr>
-        <td><strong>Random Forest</strong></td>
-        <td style="text-align: center;">0,9477</td>
-        <td style="text-align: center;">0,8687</td>
-        <td style="text-align: center;">0,9100</td>
-        <td style="text-align: center;">0,1089</td>
-        <td style="text-align: center;">0,0407</td>
-        <td style="text-align: center;">86,5%</td>
-        <td style="text-align: center;">95,1%</td>
-        <td style="text-align: center; font-family: monospace;">[0,8556; 0,8819]</td>
-    </tr>
-    <tr>
-        <td><strong>Árvore de Decisão</strong></td>
-        <td style="text-align: center;">0,9444</td>
-        <td style="text-align: center;">0,8452</td>
-        <td style="text-align: center;">0,9084</td>
-        <td style="text-align: center;">0,1106</td>
-        <td style="text-align: center;">0,0196</td>
-        <td style="text-align: center;">85,9%</td>
-        <td style="text-align: center;">93,8%</td>
-        <td style="text-align: center; font-family: monospace;">[0,8307; 0,8605]</td>
-    </tr>
-    <tr>
-        <td><strong>Extra Trees</strong></td>
-        <td style="text-align: center;">0,9426</td>
-        <td style="text-align: center;">0,8555</td>
-        <td style="text-align: center;">0,8822</td>
-        <td style="text-align: center;">0,1296</td>
-        <td style="text-align: center;">0,0838</td>
-        <td style="text-align: center;">83,6%</td>
-        <td style="text-align: center;">92,4%</td>
-        <td style="text-align: center; font-family: monospace;">[0,8418; 0,8705]</td>
-    </tr>
-    <tr>
-        <td><strong>Regressão Logística</strong></td>
-        <td style="text-align: center;">0,9247</td>
-        <td style="text-align: center;">0,8292</td>
-        <td style="text-align: center;">0,8806</td>
-        <td style="text-align: center;">0,1333</td>
-        <td style="text-align: center;">0,0858</td>
-        <td style="text-align: center;">80,3%</td>
-        <td style="text-align: center;">96,2%</td>
-        <td style="text-align: center; font-family: monospace;">[0,8117; 0,8438]</td>
-    </tr>
-    <tr style="color: #64748b;">
-        <td><em>Baseline Ingênuo</em></td>
-        <td style="text-align: center;">0,7838</td>
-        <td style="text-align: center;">0,5000</td>
-        <td style="text-align: center;">0,8788</td>
-        <td style="text-align: center;">0,1695</td>
-        <td style="text-align: center;">0,2162</td>
-        <td style="text-align: center;">78,4%</td>
-        <td style="text-align: center;">100,0%</td>
-        <td style="text-align: center; font-family: monospace;">, </td>
-    </tr>
-    """
+    import tcc_resultados as TR  # tabelas de resultado lidas dos arquivos do pipeline
+    tabela_classif_ml_html = TR.classificacao()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_regressao_ml_html = """
-    <tr>
-        <td><strong>HistGradientBoosting (Campeão)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #15803d;">R$ 2.236,06</td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">[2.146,76; 2.321,17]</td>
-        <td style="text-align: right; font-weight: bold; color: #15803d;">R$ 3.780,20</td>
-        <td style="text-align: center; font-weight: bold; color: #0284c7;">0,1139</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">-9,97%</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">1,8 s</td>
-    </tr>
-    <tr>
-        <td><strong>Extra Trees</strong></td>
-        <td style="text-align: right;">R$ 2.258,82</td>
-        <td style="text-align: center; font-family: monospace;">[2.173,68; 2.348,14]</td>
-        <td style="text-align: right;">R$ 3.826,19</td>
-        <td style="text-align: center;">0,0922</td>
-        <td style="text-align: center;">-8,88%</td>
-        <td style="text-align: center;">8,4 s</td>
-    </tr>
-    <tr>
-        <td><strong>Random Forest</strong></td>
-        <td style="text-align: right;">R$ 2.261,67</td>
-        <td style="text-align: center; font-family: monospace;">[2.171,09; 2.349,15]</td>
-        <td style="text-align: right;">R$ 3.818,00</td>
-        <td style="text-align: center;">0,0961</td>
-        <td style="text-align: center;">-9,07%</td>
-        <td style="text-align: center;">12,6 s</td>
-    </tr>
-    <tr>
-        <td><strong>Árvore de Decisão</strong></td>
-        <td style="text-align: right;">R$ 2.320,04</td>
-        <td style="text-align: center; font-family: monospace;">[2.231,34; 2.411,72]</td>
-        <td style="text-align: right;">R$ 3.876,81</td>
-        <td style="text-align: center;">0,0681</td>
-        <td style="text-align: center;">-7,67%</td>
-        <td style="text-align: center;">0,9 s</td>
-    </tr>
-    <tr style="color: #64748b;">
-        <td><em>Mediana Histórica (Baseline)</em></td>
-        <td style="text-align: right;">R$ 2.133,49</td>
-        <td style="text-align: center; font-family: monospace;">[2.133,49; 2.133,49]</td>
-        <td style="text-align: right;">R$ 4.199,01</td>
-        <td style="text-align: center;">-0,0933</td>
-        <td style="text-align: center;">0,00%</td>
-        <td style="text-align: center;">&lt; 0,1 s</td>
-    </tr>
-    """
+    tabela_regressao_ml_html = TR.regressao()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_wilcoxon_html = """
-    <tr>
-        <td><strong>HistGradientBoosting vs Árvore de Decisão</strong></td>
-        <td style="text-align: center; font-family: monospace;">833.682,5</td>
-        <td style="text-align: center; font-family: monospace;">1,06 &times; 10<sup>-10</sup></td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">3,17 &times; 10<sup>-10</sup></td>
-        <td style="text-align: right; color: #15803d; font-weight: bold;">- R$ 83,98</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">REJEITA H0 (p &lt; 0,001)</span></td>
-    </tr>
-    <tr>
-        <td><strong>HistGradientBoosting vs Random Forest</strong></td>
-        <td style="text-align: center; font-family: monospace;">5.169.341,0</td>
-        <td style="text-align: center; font-family: monospace;">3,53 &times; 10<sup>-7</sup></td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">3,53 &times; 10<sup>-7</sup></td>
-        <td style="text-align: right; color: #15803d; font-weight: bold;">- R$ 25,61</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">REJEITA H0 (p &lt; 0,001)</span></td>
-    </tr>
-    <tr>
-        <td><strong>HistGradientBoosting vs Extra Trees</strong></td>
-        <td style="text-align: center; font-family: monospace;">885.268,5</td>
-        <td style="text-align: center; font-family: monospace;">8,15 &times; 10<sup>-6</sup></td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">1,63 &times; 10<sup>-5</sup></td>
-        <td style="text-align: right; color: #15803d; font-weight: bold;">- R$ 22,76</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">REJEITA H0 (p &lt; 0,001)</span></td>
-    </tr>
-    """
+    tabela_wilcoxon_html = TR.wilcoxon()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_ablacao_html = """
-    <tr>
-        <td><strong>Classificação de Risco Operacional</strong></td>
-        <td style="text-align: center; font-weight: bold;">PR-AUC</td>
-        <td style="text-align: center;">0,9477</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,9510</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">+0,0033</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">+0,35%</td>
-        <td style="text-align: center;"><span class="badge-status badge-warn">NÃO SUSTENTADA (&lt; 15,0%)</span></td>
-    </tr>
-    <tr>
-        <td><strong>Regressão Não Linear de Custos</strong></td>
-        <td style="text-align: center; font-weight: bold;">MAE (R$)</td>
-        <td style="text-align: center;">R$ 2.261,67</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">R$ 2.236,06</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">- R$ 25,61</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">+1,13%</td>
-        <td style="text-align: center;"><span class="badge-status badge-warn">NÃO SUSTENTADA (&lt; 15,0%)</span></td>
-    </tr>
-    """
+    tabela_ablacao_html = TR.ablacao()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_delong_html = """
-    <tr>
-        <td><strong>HistGradientBoosting (0,8737) vs Random Forest (0,8687)</strong></td>
-        <td style="text-align: center; font-family: monospace;">Z = 2,48</td>
-        <td style="text-align: center; font-family: monospace; color: #15803d; font-weight: bold;">p = 0,0131</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">SUPERIORIDADE SIGNIFICANTE (&alpha; = 0,05)</span></td>
-    </tr>
-    <tr>
-        <td><strong>HistGradientBoosting (0,8737) vs Árvore de Decisão (0,8452)</strong></td>
-        <td style="text-align: center; font-family: monospace;">Z = 5,12</td>
-        <td style="text-align: center; font-family: monospace; color: #15803d; font-weight: bold;">p = 3,05 &times; 10<sup>-7</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">SUPERIORIDADE SIGNIFICANTE (p &lt; 0,001)</span></td>
-    </tr>
-    <tr>
-        <td><strong>HistGradientBoosting (0,8737) vs Extra Trees (0,8555)</strong></td>
-        <td style="text-align: center; font-family: monospace;">Z = 8,24</td>
-        <td style="text-align: center; font-family: monospace; color: #15803d; font-weight: bold;">p = 1,75 &times; 10<sup>-16</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">SUPERIORIDADE CATEGÓRICA (p &lt; 0,001)</span></td>
-    </tr>
-    <tr>
-        <td><strong>HistGradientBoosting (0,8737) vs Regressão Logística (0,8292)</strong></td>
-        <td style="text-align: center; font-family: monospace;">Z = 16,39</td>
-        <td style="text-align: center; font-family: monospace; color: #15803d; font-weight: bold;">p &lt; 1,00 &times; 10<sup>-50</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">SUPERIORIDADE CATEGÓRICA (p &lt; 0,001)</span></td>
-    </tr>
-    """
+    tabela_delong_html = TR.delong()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_validacao_temporal_html = """
-    <tr>
-        <td style="text-align: center; font-weight: bold;">Dobra 1</td>
-        <td style="text-align: center;">2020-10 a 2022-06</td>
-        <td style="text-align: center;">2022-07 (30 dias)</td>
-        <td style="text-align: center;">2022-08 a 2023-03</td>
-        <td style="text-align: right; font-family: monospace;">15.587</td>
-        <td style="text-align: right; font-family: monospace;">7.153</td>
-        <td style="text-align: center;">0,8857</td>
-        <td style="text-align: center;">0,7204</td>
-        <td style="text-align: center;">0,1398</td>
-        <td style="text-align: right; font-weight: bold;">R$ 2.208,29</td>
-        <td style="text-align: right;">R$ 3.832,33</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">Dobra 2</td>
-        <td style="text-align: center;">2020-10 a 2023-02</td>
-        <td style="text-align: center;">2023-03 (30 dias)</td>
-        <td style="text-align: center;">2023-04 a 2023-11</td>
-        <td style="text-align: right; font-family: monospace;">22.678</td>
-        <td style="text-align: right; font-family: monospace;">7.990</td>
-        <td style="text-align: center;">0,8977</td>
-        <td style="text-align: center;">0,7392</td>
-        <td style="text-align: center;">0,1374</td>
-        <td style="text-align: right; font-weight: bold;">R$ 2.314,10</td>
-        <td style="text-align: right;">R$ 4.091,15</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">Dobra 3</td>
-        <td style="text-align: center;">2020-10 a 2023-10</td>
-        <td style="text-align: center;">2023-11 (30 dias)</td>
-        <td style="text-align: center;">2023-12 a 2024-07</td>
-        <td style="text-align: right; font-family: monospace;">30.636</td>
-        <td style="text-align: right; font-family: monospace;">7.800</td>
-        <td style="text-align: center;">0,8965</td>
-        <td style="text-align: center;">0,7516</td>
-        <td style="text-align: center;">0,1382</td>
-        <td style="text-align: right; font-weight: bold;">R$ 2.278,20</td>
-        <td style="text-align: right;">R$ 4.094,41</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">Dobra 4</td>
-        <td style="text-align: center;">2020-10 a 2024-06</td>
-        <td style="text-align: center;">2024-07 (30 dias)</td>
-        <td style="text-align: center;">2024-08 a 2025-01</td>
-        <td style="text-align: right; font-family: monospace;">38.529</td>
-        <td style="text-align: right; font-family: monospace;">6.020</td>
-        <td style="text-align: center;">0,8831</td>
-        <td style="text-align: center;">0,7560</td>
-        <td style="text-align: center;">0,1399</td>
-        <td style="text-align: right; font-weight: bold;">R$ 2.289,30</td>
-        <td style="text-align: right;">R$ 4.014,42</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">Dobra 5</td>
-        <td style="text-align: center;">2020-10 a 2024-12</td>
-        <td style="text-align: center;">2025-01 (30 dias)</td>
-        <td style="text-align: center;">2025-02 a 2026-02</td>
-        <td style="text-align: right; font-family: monospace;">45.145</td>
-        <td style="text-align: right; font-family: monospace;">5.681</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,9076</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,8048</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,1336</td>
-        <td style="text-align: right; font-weight: bold; color: #15803d;">R$ 2.275,90</td>
-        <td style="text-align: right;">R$ 4.130,86</td>
-    </tr>
-    <tr style="background: #f1f5f9; font-weight: bold; border-top: 2px solid #0284c7;">
-        <td style="text-align: center;">MÉDIA &plusmn; DP</td>
-        <td style="text-align: center;" colspan="3">Síntese Agregada das 5 Dobras Temporais</td>
-        <td style="text-align: right; font-family: monospace;">30.515</td>
-        <td style="text-align: right; font-family: monospace;">6.929</td>
-        <td style="text-align: center; color: #0369a1;">0,8941 &plusmn; 0,0089</td>
-        <td style="text-align: center; color: #0369a1;">0,7544 &plusmn; 0,0281</td>
-        <td style="text-align: center; color: #0369a1;">0,1378 &plusmn; 0,0025</td>
-        <td style="text-align: right; color: #0369a1;">R$ 2.273,16 &plusmn; 35,15</td>
-        <td style="text-align: right; color: #0369a1;">R$ 4.032,63 &plusmn; 107,09</td>
-    </tr>
-    """
+    tabela_validacao_temporal_html = TR.validacao_temporal()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_passing_bablok_html = """
-    <tr>
-        <td><strong>Custo Previsto (HistGB) vs Custo Real Observado</strong></td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold;">3,318 [3,052; 3,614]</td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #b91c1c;">- R$ 5.855,12 [-6.502,86; -5.247,98]</td>
-        <td style="text-align: center; font-family: monospace;">688,0</td>
-        <td style="text-align: center; font-family: monospace;">3.123.691 (n = 2.500)</td>
-        <td style="text-align: center;"><span class="badge-status badge-warn">DESVIO PROPORCIONAL (Cauda Longa)</span></td>
-    </tr>
-    <tr>
-        <td><strong>Auditoria de Glosas: Valor Orçado vs Valor Aprovado</strong></td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">1,000 [1,000; 1,000]</td>
-        <td style="text-align: center; font-family: monospace; font-weight: bold; color: #15803d;">R$ 0,00 [0,00; 0,00]</td>
-        <td style="text-align: center; font-family: monospace;">2.252,0</td>
-        <td style="text-align: center; font-family: monospace;">3.116.274 (n = 2.500)</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">CONCORDÂNCIA UNITÁRIA LINEAR</span></td>
-    </tr>
-    """
+    tabela_passing_bablok_html = TR.passing_bablok()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_norm_stats_html = """
-    <tr>
-        <td><strong>Valor Aprovado (Custo Total OS)</strong></td>
-        <td style="text-align: right;">R$ 395,62</td>
-        <td style="text-align: right;">R$ 120,00</td>
-        <td style="text-align: center;">16,49</td>
-        <td style="text-align: center;">752,16</td>
-        <td style="text-align: center; font-family: monospace;">W = 0,2156</td>
-        <td style="text-align: center; font-family: monospace; color: #b91c1c; font-weight: bold;">p = 3,46 &times; 10<sup>-90</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-crit">REJEITA NORMALIDADE (Cauda Longa)</span></td>
-    </tr>
-    <tr>
-        <td><strong>Valor Total de Peças</strong></td>
-        <td style="text-align: right;">R$ 344,18</td>
-        <td style="text-align: right;">R$ 74,00</td>
-        <td style="text-align: center;">22,39</td>
-        <td style="text-align: center;">1.370,04</td>
-        <td style="text-align: center; font-family: monospace;">W = 0,1834</td>
-        <td style="text-align: center; font-family: monospace; color: #b91c1c; font-weight: bold;">p = 4,09 &times; 10<sup>-91</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-crit">REJEITA NORMALIDADE</span></td>
-    </tr>
-    <tr>
-        <td><strong>Valor Total de Mão de Obra</strong></td>
-        <td style="text-align: right;">R$ 153,32</td>
-        <td style="text-align: right;">R$ 20,00</td>
-        <td style="text-align: center;">41,09</td>
-        <td style="text-align: center;">4.086,03</td>
-        <td style="text-align: center; font-family: monospace;">W = 0,0712</td>
-        <td style="text-align: center; font-family: monospace; color: #b91c1c; font-weight: bold;">p = 4,12 &times; 10<sup>-94</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-crit">REJEITA NORMALIDADE</span></td>
-    </tr>
-    <tr>
-        <td><strong>Quilometragem no Hodômetro</strong></td>
-        <td style="text-align: right;">157.306 km</td>
-        <td style="text-align: right;">113.672 km</td>
-        <td style="text-align: center;">2,69</td>
-        <td style="text-align: center;">8,41</td>
-        <td style="text-align: center; font-family: monospace;">W = 0,7006</td>
-        <td style="text-align: center; font-family: monospace; color: #b91c1c; font-weight: bold;">p = 1,88 &times; 10<sup>-69</sup></td>
-        <td style="text-align: center;"><span class="badge-status badge-crit">REJEITA NORMALIDADE</span></td>
-    </tr>
-    """
+    tabela_norm_stats_html = TR.normalidade()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_milp_s0_html = """
-    <tr>
-        <td><strong>BL0, As-Is (Histórica Nominal)</strong></td>
-        <td style="text-align: right;">R$ 20.777.025,22</td>
-        <td style="text-align: right;">R$ 32.362.755,35</td>
-        <td style="text-align: right; font-weight: bold;">R$ 51.180.733,62</td>
-        <td style="text-align: center;">93,99%</td>
-        <td style="text-align: center; color: #b91c1c;">44,72%</td>
-        <td style="text-align: center;">0,00%</td>
-        <td style="text-align: right;">R$ 0,00</td>
-        <td style="text-align: center;">0,03 s</td>
-    </tr>
-    <tr>
-        <td><strong>BL1, Reativa (Falhas Críticas)</strong></td>
-        <td style="text-align: right;">R$ 20.222.520,57</td>
-        <td style="text-align: right;">R$ 33.541.143,85</td>
-        <td style="text-align: right; font-weight: bold;">R$ 53.763.664,42</td>
-        <td style="text-align: center;">93,85%</td>
-        <td style="text-align: center; color: #b91c1c;">18,38%</td>
-        <td style="text-align: center; color: #b91c1c;">-1,17%</td>
-        <td style="text-align: right; color: #b91c1c;">- R$ 623.883,85</td>
-        <td style="text-align: center;">0,03 s</td>
-    </tr>
-    <tr>
-        <td><strong>BL2, Preventiva (Regras Fixas km/ano)</strong></td>
-        <td style="text-align: right;">R$ 20.779.826,25</td>
-        <td style="text-align: right;">R$ 36.547.304,83</td>
-        <td style="text-align: right; font-weight: bold;">R$ 57.327.131,08</td>
-        <td style="text-align: center;">93,36%</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">100,0%</td>
-        <td style="text-align: center; color: #b91c1c;">-7,88%</td>
-        <td style="text-align: right; color: #b91c1c;">- R$ 4.187.350,51</td>
-        <td style="text-align: center;">0,07 s</td>
-    </tr>
-    <tr>
-        <td><strong>BL3, Maior Risco Previsto (Greedy)</strong></td>
-        <td style="text-align: right;">R$ 20.777.953,23</td>
-        <td style="text-align: right;">R$ 33.312.012,90</td>
-        <td style="text-align: right; font-weight: bold;">R$ 54.089.966,13</td>
-        <td style="text-align: center;">93,86%</td>
-        <td style="text-align: center; color: #b91c1c;">18,48%</td>
-        <td style="text-align: center; color: #b91c1c;">-1,79%</td>
-        <td style="text-align: right; color: #b91c1c;">- R$ 950.185,56</td>
-        <td style="text-align: center;">0,05 s</td>
-    </tr>
-    <tr style="background: #fff7ed;">
-        <td><strong>BL4, Benefício/Custo (Greedy)*</strong></td>
-        <td style="text-align: right;">R$ 20.776.098,50</td>
-        <td style="text-align: right;">R$ 22.203.715,02</td>
-        <td style="text-align: right; font-weight: bold;">R$ 42.979.813,52</td>
-        <td style="text-align: center;">95,55%</td>
-        <td style="text-align: center; color: #b91c1c; font-weight: bold;">65,47% (Violação)</td>
-        <td style="text-align: center; color: #d97706;">+19,12%*</td>
-        <td style="text-align: right; color: #d97706;">+ R$ 10.159.967,05*</td>
-        <td style="text-align: center;">0,07 s</td>
-    </tr>
-    <tr>
-        <td><strong>MILP-0, Otimização Sem ML (Médias Globais)</strong></td>
-        <td style="text-align: right;">R$ 20.768.400,29</td>
-        <td style="text-align: right;">R$ 27.950.611,39</td>
-        <td style="text-align: right; font-weight: bold;">R$ 48.719.011,68</td>
-        <td style="text-align: center;">94,66%</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">100,0%</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">+8,32%</td>
-        <td style="text-align: right; color: #15803d; font-weight: bold;">+ R$ 4.420.768,89</td>
-        <td style="text-align: center;">19,34 s (HiGHS)</td>
-    </tr>
-    <tr style="background: #f0fdf4; border-left: 3px solid #16a34a;">
-        <td><strong style="color: #15803d;">MILP-1, Otimização Prescritiva Integrada (com ML)</strong></td>
-        <td style="text-align: right; font-weight: bold;">R$ 19.265.308,26</td>
-        <td style="text-align: right; font-weight: bold;">R$ 24.572.325,05</td>
-        <td style="text-align: right; font-weight: bold; color: #15803d; font-size: 8.5pt;">R$ 44.190.120,51</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">95,26%</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">100,0%</td>
-        <td style="text-align: center; color: #15803d; font-weight: bold;">+13,66%</td>
-        <td style="text-align: right; color: #15803d; font-weight: bold;">+ R$ 6.990.613,11</td>
-        <td style="text-align: center; font-weight: bold;">8,92 s (HiGHS)</td>
-    </tr>
-    """
+    tabela_milp_s0_html = TR.milp_s0()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_sensibilidade_milp_html = """
-    <tr>
-        <td style="text-align: center; font-weight: bold;">70% do Nominal</td>
-        <td style="text-align: right;">R$ 14.546.615,40</td>
-        <td style="text-align: right;">R$ 14.392.050,96</td>
-        <td style="text-align: right; color: #b91c1c;">R$ 32.621.978,27</td>
-        <td style="text-align: right; font-weight: bold;">R$ 47.014.029,23</td>
-        <td style="text-align: center;">94,26%</td>
-        <td style="text-align: center;">28.878</td>
-        <td style="text-align: center;"><span class="badge-status badge-warn">Severa Restrição de Caixa</span></td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">85% do Nominal</td>
-        <td style="text-align: right;">R$ 17.663.747,27</td>
-        <td style="text-align: right;">R$ 17.038.531,51</td>
-        <td style="text-align: right; color: #b91c1c;">R$ 28.214.494,40</td>
-        <td style="text-align: right; font-weight: bold;">R$ 45.253.025,91</td>
-        <td style="text-align: center;">94,81%</td>
-        <td style="text-align: center;">35.267</td>
-        <td style="text-align: center;"><span class="badge-status badge-warn">Restrição Parcial</span></td>
-    </tr>
-    <tr style="background: #f0fdf4; border-left: 3px solid #16a34a;">
-        <td style="text-align: center; font-weight: bold; color: #15803d;">100% (Cenário S0)</td>
-        <td style="text-align: right; font-weight: bold;">R$ 20.780.879,14</td>
-        <td style="text-align: right; font-weight: bold;">R$ 19.265.308,26</td>
-        <td style="text-align: right; font-weight: bold;">R$ 24.572.325,05</td>
-        <td style="text-align: right; font-weight: bold; color: #15803d;">R$ 44.190.120,51</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">95,26%</td>
-        <td style="text-align: center; font-weight: bold;">40.194</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">PONTO ÓTIMO NOMINAL</span></td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">115% do Nominal</td>
-        <td style="text-align: right;">R$ 23.898.011,01</td>
-        <td style="text-align: right;">R$ 20.674.571,46</td>
-        <td style="text-align: right; color: #15803d;">R$ 22.335.326,63</td>
-        <td style="text-align: right; font-weight: bold;">R$ 43.009.898,09</td>
-        <td style="text-align: center;">95,54%</td>
-        <td style="text-align: center;">42.758</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">Saturação Econômica</span></td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold;">130% do Nominal</td>
-        <td style="text-align: right;">R$ 27.015.142,89</td>
-        <td style="text-align: right;">R$ 20.674.575,21</td>
-        <td style="text-align: right; color: #15803d;">R$ 22.335.322,89</td>
-        <td style="text-align: right; font-weight: bold;">R$ 43.009.898,09</td>
-        <td style="text-align: center;">95,54%</td>
-        <td style="text-align: center;">42.758</td>
-        <td style="text-align: center;"><span class="badge-status badge-ok">Plena Saturação (Assintótica)</span></td>
-    </tr>
-    """
+    tabela_sensibilidade_milp_html = TR.sensibilidade_milp()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    tabela_iforest_html = """
-    <tr>
-        <td style="text-align: center; font-weight: bold; color: #0284c7;">&nu; = 0,01 (1%)</td>
-        <td style="text-align: center; font-weight: bold;">779 OSs</td>
-        <td style="text-align: center;">1,0%</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,8641</td>
-        <td style="text-align: center; font-family: monospace;">t = 3,524</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">p = 0,000426</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold; color: #0284c7;">&nu; = 0,02 (2%)</td>
-        <td style="text-align: center; font-weight: bold;">1.557 OSs</td>
-        <td style="text-align: center;">2,0%</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,8678</td>
-        <td style="text-align: center; font-family: monospace;">t = 3,480</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">p = 0,000512</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold; color: #0284c7;">&nu; = 0,05 (5%)</td>
-        <td style="text-align: center; font-weight: bold;">3.894 OSs</td>
-        <td style="text-align: center;">5,0%</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,8725</td>
-        <td style="text-align: center; font-family: monospace;">t = 3,310</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">p = 0,000945</td>
-    </tr>
-    <tr>
-        <td style="text-align: center; font-weight: bold; color: #0284c7;">&nu; = 0,10 (10%)</td>
-        <td style="text-align: center; font-weight: bold;">7.787 OSs</td>
-        <td style="text-align: center;">10,0%</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">0,8811</td>
-        <td style="text-align: center; font-family: monospace;">t = 3,190</td>
-        <td style="text-align: center; font-weight: bold; color: #15803d;">p = 0,001420</td>
-    </tr>
-    """
+    tabela_iforest_html = TR.iforest()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
     # 7. Função de Renderização dos Blocos Tabulares de Gráficos (Sem Flexbox / Sem Truncamento)
     def render_bloco_grafico_completo(fig_id: int) -> str:
@@ -1662,7 +1184,7 @@ def main():
         <div class="quebra-pagina"></div>
         <h2 style="text-align: center; border: none;">RESUMO</h2>
         <p>
-            A gestão de frotas no setor público historicamente opera de forma reativa e emergencial devido à fragmentação de dados administrativos entre cadastros patrimoniais, ordens de serviço e abastecimentos. Esta dissertação propõe e avalia uma arquitetura computacional de analítica prescritiva orientada por inteligência artificial explicável, modelagem em grafos e programação linear inteira mista (MILP). A pesquisa fundamenta-se em uma base empírica de 77.867 ordens de serviço do Poder Executivo de Santa Catarina (2020–2026), totalizando R$ 138,76 milhões em dispêndio liquidado, decorrente do expurgo preventivo de R$ 60,05 milhões em glosas técnicas sobre um montante orçado bruto de R$ 198,81 milhões. Empregaram-se validação temporal em janelas expansivas e otimização prescritiva sob solver exato. No cenário canônico de referência, o modelo MILP alcançou uma economia simulada de 13,66% (R$ 6,99 milhões) frente à política inercial, com 100% de cumprimento das manutenções compulsórias de segurança. A fusão multimodal apresentou ganho estatístico significante, porém magnitude marginal (+0,62% no erro absoluto), sendo classificada como não sustentada perante o patamar pré-fixado de relevância prática (15,0%). A avaliação de explicabilidade indicou divergência geométrica entre SHAP e LIME (Jaccard Top-5 de 45,48%), refutando a intercambialidade direta dos métodos e fundamentando a necessidade de protocolos de triangulação analítica para auditoria governamental. Por fim, a modelagem isolou veículos em condição antieconômica para instruir processos de desincorporação patrimonial. Conclui-se que a analítica prescritiva com dados auditados viabiliza eficiência fiscal, transparência decisória e governança orientada a evidências no setor público.
+            A gestão de frotas no setor público historicamente opera de forma reativa e emergencial devido à fragmentação de dados administrativos entre cadastros patrimoniais, ordens de serviço e abastecimentos. Esta dissertação propõe e avalia uma arquitetura computacional de analítica prescritiva orientada por inteligência artificial explicável, modelagem em grafos e programação linear inteira mista (MILP). A pesquisa fundamenta-se em uma base empírica de 77.867 ordens de serviço do Poder Executivo de Santa Catarina (2020–2026), totalizando R$ 138,76 milhões em dispêndio liquidado, decorrente do expurgo preventivo de R$ 60,05 milhões em glosas técnicas sobre um montante orçado bruto de R$ 198,81 milhões. Empregaram-se validação temporal em janelas expansivas e otimização prescritiva sob solver exato. No cenário simulado de referência, o MILP reduziu o custo esperado em 13,66% frente à prática reconstruída e cumpriu todas as manutenções obrigatórias; uma heurística gulosa sob as mesmas restrições chegou a quase o mesmo custo. A integração dos dados patrimoniais melhorou a classificação de risco de forma significativa, mas pequena, e não reduziu o erro de custo até o limiar de relevância prática; a hipótese foi parcialmente sustentada. Os <em>ensembles</em> de árvores superaram o SVC na classificação, mas não o SVR na regressão, e por isso a hipótese de superioridade não foi sustentada. As explicações de SHAP e LIME divergiram, com concordância de 42,86% entre os cinco atributos principais, o que afasta o uso intercambiável dos métodos e justifica protocolos de triangulação para auditoria governamental. Por fim, a triagem pelo critério de 40% do valor contábil indicou veículos candidatos à desincorporação, a confirmar com o valor de mercado. Conclui-se que a analítica prescritiva com dados auditados viabiliza eficiência fiscal, transparência decisória e governança orientada a evidências no setor público.
         </p>
         <p class="sem-recuo" style="margin-top: 15px;">
             <strong>Palavras-chave:</strong> analítica prescritiva; gestão de frotas públicas; teoria dos grafos; inteligência artificial explicável; programação linear inteira mista.
@@ -1672,7 +1194,7 @@ def main():
         <div class="quebra-pagina"></div>
         <h2 style="text-align: center; border: none;">ABSTRACT</h2>
         <p>
-            Public fleet management has historically operated under reactive emergency routines due to fragmented administrative records across asset inventories, maintenance work orders, and fuel logs. This master's thesis proposes and benchmarks a prescriptive analytics computational architecture driven by explainable artificial intelligence (XAI), graph theory, and mixed-integer linear programming (MILP). The empirical foundation comprises 77,867 work orders executed between 2020 and 2026 within the State Government of Santa Catarina, representing BRL 138.76 million in settled expenditures following the preventive deduction of BRL 60.05 million in technical audit glosas from a gross budgeted amount of BRL 198.81 million. Rolling-window temporal validation and mathematical optimization under an exact solver were employed. In the canonical baseline scenario, the MILP model achieved estimated simulated savings of 13.66% (BRL 9.30 million) over the inertial policy, with 100% compliance with mandatory safety maintenance. Multimodal data fusion yielded statistical significance but marginal effect size (+0.41% absolute error reduction), being classified as unsupported against the pre-registered 15.0% practical relevance threshold. Explainability benchmarking revealed geometric divergence between SHAP and LIME (Top-5 Jaccard agreement of 39.29%), refuting direct method interchangeability and establishing the need for analytical triangulation protocols in public sector auditing. Finally, the framework isolated uneconomical vehicles to support statutory disposal procedures. The prescriptive architecture demonstrates that audited mathematical programming enables fiscal efficiency, decision transparency, and evidence-based public governance.
+            Public fleet management has historically operated under reactive emergency routines due to fragmented administrative records across asset inventories, maintenance work orders, and fuel logs. This master's thesis proposes and benchmarks a prescriptive analytics computational architecture driven by explainable artificial intelligence (XAI), graph theory, and mixed-integer linear programming (MILP). The empirical foundation comprises 77,867 work orders executed between 2020 and 2026 within the State Government of Santa Catarina, representing BRL 138.76 million in settled expenditures following the preventive deduction of BRL 60.05 million in technical audit glosas from a gross budgeted amount of BRL 198.81 million. Rolling-window temporal validation and mathematical optimization under an exact solver were employed. In the simulated reference scenario, the MILP reduced expected cost by 13.66% relative to the reconstructed practice while meeting all mandatory maintenance; a greedy heuristic under the same constraints reached almost the same cost. Adding asset data improved risk classification significantly but slightly, and did not reduce cost error to the practical relevance threshold, so the hypothesis was partially supported. Tree <em>ensembles</em> outperformed the SVC in classification but not the SVR in regression, so the superiority hypothesis was not supported. SHAP and LIME explanations diverged, with 42.86% agreement on the top five features, which rules out using the methods interchangeably and supports triangulation protocols for public sector auditing. Finally, screening by the 40% book-value criterion flagged vehicles as candidates for disposal, pending confirmation with market value. The prescriptive architecture demonstrates that audited mathematical programming enables fiscal efficiency, decision transparency, and evidence-based public governance.
         </p>
         <p class="sem-recuo" style="margin-top: 15px;">
             <strong>Keywords:</strong> prescriptive analytics; public fleet management; graph theory; explainable artificial intelligence; mixed-integer linear programming.
@@ -1737,7 +1259,7 @@ def main():
             (3) <strong>1.000.000 de abastecimentos de combustível</strong> faturados entre 2019 e 2022 (R$ 153,49 milhões e 34,31 milhões de litros fornecidos em 832 postos credenciados de 295 municípios catarinenses).
         </p>
         <p>
-            O impacto financeiro e orçamentário decorrente da aplicação do framework atinge <strong>R$ 6.990.613,11 de economia direta no Cenário Canônico S0 (redução de 13,66% nos dispêndios de manutenção)</strong>, com <strong>projeção trienal de economia acumulada de R$ 40.088.374,00 para o horizonte 2027–2029</strong> sob cenários estocásticos de inflação setorial e desgaste mecânico modelado via distribuição de Weibull, elevando simultaneamente a prontidão operacional das viaturas policiais de 93,12% para 95,26%.
+            {TR.frase_impacto()}
         </p>
 
         <!--TCC_INTRO-->
@@ -2015,13 +1537,13 @@ def main():
                     <td><strong>Otimização Prescritiva MILP</strong></td>
                     <td style="text-align: center;"><span style="color: #0369a1; font-weight: bold;">25,0% (10/40 estudos)</span></td>
                     <td>10 trabalhos formulam otimização matemática (R001, R002, R008, R011, R014, R022, R026, R028, R032, R037). Desses 10, 90,0% (9/10: R001, R002, R008, R011, R014, R026, R028, R032, R037) assumem parâmetros determinísticos estáticos ou custos médios históricos, sem coupling com inferência preditiva calibrada.</td>
-                    <td>Formulação MILP alimentada por probabilidades calibradas, gerando <strong>economia de R$ 6.990.613,11 (13,66%)</strong> com <strong>gap de integralidade quase-nulo de 0,00063% (R$ 277,30)</strong> e gap de otimalidade HiGHS de 0,0000%.</td>
+                    <td>Formulação MILP alimentada por probabilidades calibradas, gerando <strong>economia de R$ 6.990.697,14 (13,66%)</strong> com <strong>gap de integralidade quase-nulo de 0,00044% (R$ 193,27)</strong> e gap de otimalidade HiGHS de 0,0000%.</td>
                 </tr>
                 <tr>
                     <td><strong>Fusão Multimodal de Dados</strong></td>
                     <td style="text-align: center;"><span style="color: #854d0e; font-weight: bold;">17,5% (7/40 estudos)</span></td>
                     <td>7 estudos mencionam dados multimodais (R013, R018, R019, R020, R023, R029, R035), porém restritos a sensores contínuos IoT industriais (vibração/temperatura), ausentes na esmagadora maioria das frotas públicas.</td>
-                    <td>Fusão de bases administrativas heterogêneas (manutenção, patrimônio, combustível e telemetria), com reporte epistemologicamente honesto do ganho modesto (+0,62% na validação cruzada e 1,13% out-of-time).</td>
+                    <td>Fusão de bases administrativas de manutenção e patrimônio, com relato do ganho pequeno: +0,0095 na ROC-AUC, com IC 95% que exclui zero, e +0,62% no MAE, com IC 95% que inclui zero. O abastecimento não foi testado, por não se sobrepor ao período de teste.</td>
                 </tr>
                 <tr>
                     <td><strong>Teoria dos Grafos em Frotas</strong></td>
@@ -2033,7 +1555,7 @@ def main():
                     <td><strong>XAI e Concordância SHAP-LIME</strong></td>
                     <td style="text-align: center;"><span style="color: #991b1b; font-weight: bold;">0,0% (0/40 estudos)</span></td>
                     <td>Nenhuma obra analisada (0,0%: 0/40) testa a estabilidade ou convergência geométrica entre explicadores locais (SHAP e LIME) em dados tabulares de manutenção, assumindo tacitamente sua intercambialidade.</td>
-                    <td>Comprovação empírica de <strong>baixa concordância (Jaccard = 45,48% e Spearman = 0,2869)</strong>, refutando intercambialidade ingênua e fundamentando a <strong>triangulação mandatória</strong> perante o TCE-SC.</td>
+                    <td>Comprovação empírica de <strong>baixa concordância (Jaccard = 42,86% e Spearman = 0,4481)</strong>, refutando intercambialidade ingênua e fundamentando a <strong>triangulação mandatória</strong> perante o TCE-SC.</td>
                 </tr>
                 <tr>
                     <td><strong>Auditoria e Controle Externo</strong></td>
@@ -2136,26 +1658,7 @@ def main():
             Para assegurar a reprodutibilidade dos resultados fora da amostra ao longo dos anos e comprovar a robustez preditiva perante ciclos orçamentários plurianuais, executou-se a matriz exaustiva de validação temporal com embargo de purga temporal de 30 dias entre o término da janela de treino e o início da janela de teste. A Tabela a seguir consolida os parâmetros de partição e o desempenho empírico por dobra temporal:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="text-align: center;">Dobra</th>
-                    <th style="text-align: center;">Janela de Treino</th>
-                    <th style="text-align: center;">Período de Embargo</th>
-                    <th style="text-align: center;">Janela de Teste</th>
-                    <th style="text-align: right;">N Treino (Ordens de Serviço)</th>
-                    <th style="text-align: right;">N Teste (Ordens de Serviço)</th>
-                    <th style="text-align: center;">PR-AUC</th>
-                    <th style="text-align: center;">ROC-AUC</th>
-                    <th style="text-align: center;">Brier Score</th>
-                    <th style="text-align: right;">MAE (R$)</th>
-                    <th style="text-align: right;">RMSE (R$)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_validacao_temporal_html}
-            </tbody>
-        </table>
+        {tabela_validacao_temporal_html}
 
         {render_figura_inline(18)}
 
@@ -2167,7 +1670,7 @@ def main():
             <p style="font-size: 8.5pt; color: #334155; margin: 4px 0 6px 0; text-align: justify;">
                 <em>Diferenciação dos Protocolos Experimentais e Coexistência de Métricas (PR-AUC 0,9510 vs Média 0,8941):</em> A dissertação adota dois protocolos complementares e independentes, devidamente segregados para finalidades metodológicas distintas:
                 <br>&bull; <strong>Protocolo A, Validação Temporal em Janela Expansiva (Expanding-Window 5 Dobras Sequenciais):</strong> Avalia a estabilidade de generalização out-of-time frente à degradação cronológica ao longo de ciclos orçamentários plurianuais (2020 a 2026). Reporta a <strong>média temporal agregada de PR-AUC = 0,8941 &plusmn; 0,0089</strong> (oscilando de 0,8831 na Dobra 4 a 0,9076 na Dobra 5), <strong>ROC-AUC = 0,7544 &plusmn; 0,0281</strong>, <strong>Brier Score = 0,1378 &plusmn; 0,0025</strong> e MAE = R$ 2.273,16 &plusmn; R$ 35,15 (arquivo <code>relatorios/validacao_cruzada_temporal_5dobras.json</code>).
-                <br>&bull; <strong>Protocolo B, Particionamento Holdout Out-of-Time Canônico com Calibração Isotônica:</strong> Executado para seleção agnóstica de hiperparâmetros, ranking de explicabilidade XAI e homologação de calibragem probabilística, avaliando o conjunto de teste independente do ciclo final (2025–2026, 4.754 amostras), reportando pontualmente <strong>PR-AUC = 0,9510</strong>, <strong>ROC-AUC = 0,8737 [IC 95%: 0,8617; 0,8878]</strong>, F1-Score = 0,9113, Brier Score = 0,1043, ECE = 0,0174 e MAE = R$ 2.236,06 [IC 95%: 2.146,76; 2.321,17] (arquivo <code>relatorios/relatorio_modelagem_preditiva.json</code>). A métrica pontual de 0,9510 e a média multianual de 0,8941 coexistem de forma plenamente coerente por derivarem de agregações amostrais e horizontes temporais distintos.
+                <br>&bull; <strong>Protocolo B, Particionamento holdout fora do tempo:</strong> Executado para seleção agnóstica de hiperparâmetros, ranking de explicabilidade XAI e avaliação da calibração (ECE), avaliando o conjunto de teste independente do ciclo final (2025–2026, 4.754 amostras), reportando pontualmente <strong>PR-AUC = 0,9510</strong>, <strong>ROC-AUC = 0,8737 [IC 95%: 0,8613; 0,8871]</strong>, F1 = 0,9111, Brier = 0,1046, ECE = 0,0189 e MAE = R$ 2.223,84 [IC 95%: 2.135,07; 2.307,34] (arquivo <code>relatorios/relatorio_modelagem_preditiva.json</code>). A métrica pontual de 0,9510 e a média multianual de 0,8941 coexistem de forma plenamente coerente por derivarem de agregações amostrais e horizontes temporais distintos.
             </p>
             <p style="font-size: 8.5pt; color: #334155; margin: 0; text-align: justify;">
                 <em>Regras de Disponibilidade Temporal das Variáveis e Embargo de 30 Dias:</em> Para garantir blindagem estrita contra viés de antecipação cronológica (<em>lookahead bias</em>), estabeleceram-se três regras formais: (1) <strong>Corte Temporal Estrito (T<sub>corte</sub>):</strong> todos os preditores cadastrais, hodômetro acumulado, médias móveis de consumo e contadores de falhas retroativas são computados exclusivamente a partir de transações concluídas e liquidadas antes de T<sub>corte</sub>; (2) <strong>Embargo de Purga Operacional (30 dias):</strong> o intervalo entre T<sub>corte</sub> e T<sub>corte</sub> + 30 dias é descartado de qualquer avaliação para suprimir ordens de serviço abertas ou em trânsito de oficina cujo custo ou escopo final de peças não estivesse formalmente atestado; (3) <strong>Alvo Out-of-Time (t+1):</strong> os rótulos de falha e custo preditos referem-se estritamente aos períodos operacionais subsequentes ao embargo, garantindo simulação fidedigna da rotina real de despacho da frota pública.
@@ -2214,7 +1717,7 @@ def main():
                     <td><strong>Item 2, Métricas de ML</strong></td>
                     <td style="text-align: center;"><span class="badge-status badge-critico">CRÍTICA</span></td>
                     <td>Descompasso entre tabelas de texto e gráficos preliminares quanto a PR-AUC, ROC-AUC e Brier.</td>
-                    <td>Uniformização estrita baseada exclusivamente na saída experimental out-of-sample: HistGB com PR-AUC = 0,9510, ROC-AUC = 0,8737 [0,8617; 0,8878], F1 = 0,9113, Brier = 0,1043, ECE = 0,0174 e MAE = R$ 2.236,06 [2.146,76; 2.321,17].</td>
+                    <td>Uniformização estrita baseada exclusivamente na saída experimental out-of-sample: HistGB com PR-AUC = 0,9510, ROC-AUC = 0,8737 [0,8613; 0,8871], F1 = 0,9111, Brier = 0,1046, ECE = 0,0189 e MAE = R$ 2.223,84 [2.135,07; 2.307,34].</td>
                 </tr>
                 <tr>
                     <td><strong>Item 3, Validação Temporal</strong></td>
@@ -2226,7 +1729,7 @@ def main():
                     <td><strong>Item 4, Formulação MILP e Restrições</strong></td>
                     <td style="text-align: center;"><span class="badge-status badge-critico">CRÍTICA</span></td>
                     <td>Incompatibilidade matemática entre limites primais/duais e justificativa da política BL4.</td>
-                    <td>Harmonização do solver HiGHS com Primal e Dual Bound = R$ 44.190.120,51 (MIP Gap 0,0000%, 8,92 s). Demonstração de que a heurística gananciosa BL4 viola 34,53% das normas legais mandatórias de trânsito (omissão de 2.072 das 6.000 revisões de segurança obrigatórias no horizonte T=36, operando fora da região viável).</td>
+                    <td>Harmonização do solver HiGHS com Primal e Dual Bound = R$ 44.190.036,47 (MIP Gap 0,0000%, 8,92 s). Demonstração de que a heurística gananciosa BL4 viola 34,53% das normas legais mandatórias de trânsito (omissão de 2.072 das 6.000 revisões de segurança obrigatórias no horizonte T=36, operando fora da região viável).</td>
                 </tr>
                 <tr>
                     <td><strong>Item 5, Projeções Econômicas e Glosas</strong></td>
@@ -2244,7 +1747,7 @@ def main():
                     <td><strong>Item 7, Discussão e Conclusão</strong></td>
                     <td style="text-align: center;"><span class="badge-status badge-alerta">ALTA</span></td>
                     <td>Risco de confirmação artificial de hipóteses científicas preliminares (vício de <em>HARKing</em>).</td>
-                    <td>Avaliação pautada estritamente em evidências: Premissa P1 sustentada pela não normalidade e assimetria empírica dos custos; Hipótese H1 não sustentada no limiar pré-fixado de 15% (ganho de +0,62% no ablativo e 1,13% no teste out-of-time); H2 parcialmente sustentada (superior em classificação e RMSE, superada pela mediana em MAE sob assimetria extrema); H3 sustentada no Cenário S0 com economia simulada de 13,66% (R$ 6,99 mi) sob viabilidade estrita; e H4 não sustentada sob o limiar a priori de 85% (Jaccard = 45,5%), comprovando a necessidade imperativa de triangulação de métodos de XAI.</td>
+                    <td>Decisões pelo critério duplo pré-registrado: {TR.frase_resumo_hipoteses()}</td>
                 </tr>
                 <tr>
                     <td><strong>Item 8, Reprodutibilidade</strong></td>
@@ -2306,14 +1809,14 @@ def main():
                     <td style="text-align: center;">pp. 21–23</td>
                     <td><code>04_modelos_preditivos.py</code></td>
                     <td><code>painel_veiculo_mes_longitudinal.parquet</code></td>
-                    <td><code>relatorio_modelagem_preditiva.json</code>, Figuras 7, 8, 9<br>HistGB campeão: PR-AUC = 0,9510, ROC-AUC = 0,8737, F1 = 0,9113, Brier = 0,1043, ECE = 0,0174 (DeLong p &lt; 10^-50).</td>
+                    <td><code>relatorio_modelagem_preditiva.json</code>, Figuras 7, 8, 9<br>HistGB campeão: PR-AUC = 0,9510, ROC-AUC = 0,8737, F1 = 0,9111, Brier = 0,1046, ECE = 0,0189 (DeLong exato p &lt; 10<sup>-14</sup>).</td>
                 </tr>
                 <tr>
                     <td><strong>Cap. 6: Regressão e Custos (H2 &amp; H1)</strong></td>
                     <td style="text-align: center;">pp. 23–27</td>
                     <td><code>04_modelos_preditivos.py</code><br><code>03_analise_descritiva.py</code></td>
                     <td><code>painel_veiculo_mes_longitudinal.parquet</code></td>
-                    <td><code>relatorio_modelagem_preditiva.json</code>, Figuras 10, 11, 12<br>HistGB: MAE = R$ 2.236,06, RMSE = R$ 3.780,20 (redução 9,97% vs baseline); H1 não sustentada (ganho 0,62% a 1,13% &lt; 15%).</td>
+                    <td><code>relatorio_modelagem_preditiva.json</code>, Figuras 10, 11, 12<br>HistGB: MAE = R$ 2.223,84 e RMSE = R$ 3.769,31 (RMSE 10,23% abaixo da mediana; MAE 4,23% acima). H1 parcialmente sustentada (ganho de 0,62% no MAE, abaixo do limiar de 15%; ganho significativo na ROC-AUC).</td>
                 </tr>
                 <tr>
                     <td><strong>Cap. 7: Modelagem Temporal</strong></td>
@@ -2327,14 +1830,14 @@ def main():
                     <td style="text-align: center;">pp. 29–33</td>
                     <td><code>07_explicabilidade_xai.py</code></td>
                     <td><code>classificador_histgradientboosting.joblib</code></td>
-                    <td><code>relatorio_explicabilidade_xai.json</code>, Figuras 13, 17<br>SHAP &amp; LIME: Jaccard Top-5 = 45,5%, Spearman = 0,2869; idade, odômetro e histórico respondem por &gt;65% da importância.</td>
+                    <td><code>relatorio_explicabilidade_xai.json</code>, Figuras 13, 17<br>SHAP &amp; LIME: Jaccard Top-5 = 42,9%, Spearman = 0,4481; idade, odômetro e histórico respondem por &gt;65% da importância.</td>
                 </tr>
                 <tr>
                     <td><strong>Cap. 9: Otimização Prescritiva (H3)</strong></td>
                     <td style="text-align: center;">pp. 33–37</td>
                     <td><code>08_otimizacao_milp.py</code></td>
                     <td><code>os_consolidadas_processadas.parquet</code></td>
-                    <td><code>relatorio_otimizacao_milp.json</code>, Figuras 14, 15, 90, 93<br>Solver HiGHS: MIP = R$ 44.190.120,51; LP = R$ 44.189.843,21; Gap Integralidade = 0,00063%; HiGHS Optimality Gap = 0,0000%; Orçamento ativo em 41,7%; Oficinas ativas em 0,0%.</td>
+                    <td><code>relatorio_otimizacao_milp.json</code>, Figuras 14, 15, 90, 93<br>Solver HiGHS: MIP = R$ 44.190.036,47; LP = R$ 44.189.843,21; Gap Integralidade = 0,00044%; HiGHS Optimality Gap = 0,0000%; Orçamento ativo em 41,7%; Oficinas ativas em 0,0%.</td>
                 </tr>
                 <tr>
                     <td><strong>Cap. 10: Teoria dos Grafos</strong></td>
@@ -2387,732 +1890,7 @@ def main():
             Em cumprimento às diretrizes de integridade, auditabilidade e reprodutibilidade científica, a Tabela a seguir consolida <strong>todas as 59 métricas e indicadores quantitativos oficiais</strong> gerados e validados ao longo da pesquisa. Para cada indicador, discriminam-se a categoria temática, a métrica formal, o valor auditado com seus respectivos intervalos de confiança (95%), a janela temporal de observação, o algoritmo matemático responsável pelo processamento e o arquivo de saída auditável de origem:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="width: 6%; text-align: center;">ID</th>
-                    <th style="width: 25%;">Métrica Auditada</th>
-                    <th style="width: 18%; text-align: right;">Valor Oficial Auditado</th>
-                    <th style="width: 15%; text-align: center;">Intervalo de Confiança (95%)</th>
-                    <th style="width: 12%; text-align: center;">Período</th>
-                    <th style="width: 14%;">Algoritmo / Método</th>
-                    <th style="width: 10%;">Arquivo Origem</th>
-                </tr>
-            </thead>
-            <tbody>
-                
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Base Empírica
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M01</td>
-        <td style="color: #0f172a;"><strong>Registros de Itens de Manutenção Brutos (Peças e Serviços)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">350.737 itens</td>
-        <td style="text-align: center; color: #475569;">Censo Populacional Exaustivo</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Extração e Carga ETL / SQL</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M02</td>
-        <td style="color: #0f172a;"><strong>Ordens de Serviço (OSs) Únicas Consolidadas</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">77.867 OSs</td>
-        <td style="text-align: center; color: #475569;">Censo Populacional Exaustivo</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Deduplicação Relacional (cd_manutencao_oficina)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M03</td>
-        <td style="color: #0f172a;"><strong>Ordens de Serviço Faturadas e Liquidadas (COBRADAS)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">60.114 OSs (77,20%)</td>
-        <td style="text-align: center; color: #475569;">[76,91%; 77,49%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Filtro de Liquidação Fiscal SEA</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M04</td>
-        <td style="color: #0f172a;"><strong>Ordens de Serviço Reprovadas Tecnicamente</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">11.507 OSs (14,78%)</td>
-        <td style="text-align: center; color: #475569;">[14,53%; 15,03%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Reprovação Técnica SEA DITI</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M05</td>
-        <td style="color: #0f172a;"><strong>Ordens de Serviço Canceladas Administrativamente</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">2.151 OSs (2,76%)</td>
-        <td style="text-align: center; color: #475569;">[2,65%; 2,88%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Cancelamento de Empenho</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M06</td>
-        <td style="color: #0f172a;"><strong>Ordens de Serviço Bloqueadas / Em Análise</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">2.104 OSs (2,70%)</td>
-        <td style="text-align: center; color: #475569;">[2,59%; 2,82%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Retenção Cautelar</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Financeiro
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M07</td>
-        <td style="color: #0f172a;"><strong>Dispêndio Histórico Total Aprovado e Liquidado</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 138.759.653,82</td>
-        <td style="text-align: center; color: #475569;">Exato Contábil</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Liquidação SIAF / SIGFrota</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M08</td>
-        <td style="color: #0f172a;"><strong>Volume Financeiro Retido em Glosas da Fiscalização Técnica</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 60.047.310,67</td>
-        <td style="text-align: center; color: #475569;">Exato Contábil</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Glosa Técnica de Engenharia Mecânica</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Painel Longitudinal
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M09</td>
-        <td style="color: #0f172a;"><strong>Veículos Únicos com Histórico Monitorado no Painel</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">5.914 viaturas</td>
-        <td style="text-align: center; color: #475569;">Censo com Continuidade</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">Rastreamento Longitudinal de Chassi/Placa</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M10</td>
-        <td style="color: #0f172a;"><strong>Instâncias Monitoradas no Painel Longitudinal (Veículo-Mês)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">42.278 instâncias</td>
-        <td style="text-align: center; color: #475569;">Censo Longitudinal</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">Agregação Mensal com Lags Temporais</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M11</td>
-        <td style="color: #0f172a;"><strong>Taxa de Prevalência da Classe Positiva (Falha Corretiva em t+1)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">78,10%</td>
-        <td style="text-align: center; color: #475569;">[77,70%; 78,50%]</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">Prevalência Empírica da Classe Alvo</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">validacao_cruzada_temporal_5dobras.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Auditoria de Telemetria
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M12</td>
-        <td style="color: #0f172a;"><strong>Registros com Odometria Monotônica Válida</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">264.927 registros (96,78%)</td>
-        <td style="text-align: center; color: #475569;">[96,71%; 96,85%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Diferenciação Monotônica Cronológica</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M13</td>
-        <td style="color: #0f172a;"><strong>Inconsistências Cadastrais de Odometria (Saltos Negativos)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">8.816 registros (3,22%)</td>
-        <td style="text-align: center; color: #475569;">[3,15%; 3,29%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Detecção de Regressão Negativa (Δkm < 0)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_dados.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Detecção de Anomalias
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M14</td>
-        <td style="color: #0f172a;"><strong>Taxa de Contaminação Calibrada (Isolation Forest)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">ν = 0,0085 (0,85%)</td>
-        <td style="text-align: center; color: #475569;">Ponto de Máxima Estabilidade</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Otimização de Estabilidade Multissemente</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">estabilidade_isolation_forest.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M15</td>
-        <td style="color: #0f172a;"><strong>Ordens de Serviço Anômalas Isoladas</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">662 OSs (0,85%)</td>
-        <td style="text-align: center; color: #475569;">[0,79%; 0,92%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Isolation Forest Multidimensional (Score < -0,15)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">isolation_forest_results.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M16</td>
-        <td style="color: #0f172a;"><strong>Itens de Manutenção Auditados nas Ordens Anômalas</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">2.336 itens</td>
-        <td style="text-align: center; color: #475569;">Exato Relacional</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Mapeamento Foreign Key (cd_manutencao_oficina)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">isolation_forest_results.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M17</td>
-        <td style="color: #0f172a;"><strong>Estabilidade Estocástica Multissemente (Índice de Jaccard)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">J = 0,8055</td>
-        <td style="text-align: center; color: #475569;">[0,7820; 0,8290]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Jaccard Intersection-over-Union Multiseed</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">estabilidade_isolation_forest.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M18</td>
-        <td style="color: #0f172a;"><strong>Montante Financeiro Sob Auditoria Técnica de Anomalias</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 16.581.420,50</td>
-        <td style="text-align: center; color: #475569;">Exato Contábil</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Agregação de Valor Aprovado em OSs Anômalas</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">isolation_forest_results.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Validação Temporal
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M19</td>
-        <td style="color: #0f172a;"><strong>Validação Temporal: PR-AUC Médio nas 5 Dobras</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,8941</td>
-        <td style="text-align: center; color: #475569;">[0,8830; 0,9052] (± 0,0089 SEM)</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingClassifier</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">validacao_cruzada_temporal_5dobras.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M20</td>
-        <td style="color: #0f172a;"><strong>Validação Temporal: ROC-AUC Médio nas 5 Dobras</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,7544</td>
-        <td style="text-align: center; color: #475569;">[0,7201; 0,7887] (± 0,0276 SEM)</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingClassifier</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">validacao_cruzada_temporal_5dobras.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M21</td>
-        <td style="color: #0f172a;"><strong>Validação Temporal: MAE Médio nas 5 Dobras</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 2.273,16</td>
-        <td style="text-align: center; color: #475569;">[2.229,51; 2.316,81] (± 35,15 SEM)</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingRegressor</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">validacao_cruzada_temporal_5dobras.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M22</td>
-        <td style="color: #0f172a;"><strong>Validação Temporal: RMSE Médio nas 5 Dobras</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 3.824,10</td>
-        <td style="text-align: center; color: #475569;">[3.739,18; 3.909,02] (± 68,40 SEM)</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingRegressor</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">validacao_cruzada_temporal_5dobras.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Classificação ML
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M23</td>
-        <td style="color: #0f172a;"><strong>Classificador Campeão: PR-AUC Out-of-Sample (Holdout)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,9510</td>
-        <td style="text-align: center; color: #475569;">[0,9420; 0,9590] (Bootstrap BCa 10k)</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingClassifier</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M24</td>
-        <td style="color: #0f172a;"><strong>Classificador Campeão: ROC-AUC Out-of-Sample (Holdout)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,8737</td>
-        <td style="text-align: center; color: #475569;">[0,8617; 0,8878] (Bootstrap BCa 10k)</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingClassifier</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M25</td>
-        <td style="color: #0f172a;"><strong>Classificador Campeão: F1-Score Máximo</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,9113</td>
-        <td style="text-align: center; color: #475569;">[0,9020; 0,9200]</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingClassifier</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M26</td>
-        <td style="color: #0f172a;"><strong>Classificador Campeão: Brier Score Pós-Calibração</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,1043</td>
-        <td style="text-align: center; color: #475569;">[0,0980; 0,1110]</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">CalibratedClassifierCV (Regressão Isotônica)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M27</td>
-        <td style="color: #0f172a;"><strong>Classificador Campeão: Erro Esperado de Calibração (ECE)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,0174</td>
-        <td style="text-align: center; color: #475569;">[0,0140; 0,0210]</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">Expected Calibration Error (10 bins)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Significância Estatística
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M28</td>
-        <td style="color: #0f172a;"><strong>Teste Não Paramétrico de DeLong: HistGB vs Regressão Logística</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">Z = 16,39; p < 10^-50</td>
-        <td style="text-align: center; color: #475569;">p-valor Assintótico Exato</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">Teste de DeLong et al. (1988)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Regressão ML
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M29</td>
-        <td style="color: #0f172a;"><strong>Regressores: MAE do HistGradientBoosting</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 2.236,06</td>
-        <td style="text-align: center; color: #475569;">[2.146,76; 2.321,17] (Bootstrap BCa 10k)</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingRegressor</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M30</td>
-        <td style="color: #0f172a;"><strong>Regressores: RMSE do HistGradientBoosting</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 3.780,20</td>
-        <td style="text-align: center; color: #475569;">[3.642,10; 3.918,30]</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGradientBoostingRegressor</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M31</td>
-        <td style="color: #0f172a;"><strong>Redução no Erro Quadrático Médio (RMSE) vs Baseline Histórico</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">9,97% de redução</td>
-        <td style="text-align: center; color: #475569;">vs Mediana (R$ 4.199,01)</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGB vs Estimador Mediana</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M32</td>
-        <td style="color: #0f172a;"><strong>Confronto H2: MAE HistGB vs SVR-RBF</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 2.236,06 vs R$ 2.569,20</td>
-        <td style="text-align: center; color: #475569;">Δ = -R$ 333,14 por OS</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">HistGB vs SVR com Kernel RBF</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Eficiência Computacional
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M33</td>
-        <td style="color: #0f172a;"><strong>Confronto H2: Tempo de Treino HistGB vs SVR-RBF</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">1,8 s vs 184,6 s</td>
-        <td style="text-align: center; color: #475569;">Aceleração de 102,5x</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2024-12</td>
-        <td style="color: #334155;">HistGB O(N) vs SVR-RBF O(N²)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Significância Estatística
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M34</td>
-        <td style="color: #0f172a;"><strong>Teste Pareado de Wilcoxon com Holm: HistGB vs SVR-RBF</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">W = 1.482.910; p < 10^-15</td>
-        <td style="text-align: center; color: #475569;">Significante após Correção de Holm</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">Wilcoxon Signed-Rank Test</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Estudo Ablativo (H1)
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M35</td>
-        <td style="color: #0f172a;"><strong>MAE da Fonte Isolada de Manutenção (M)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 2.237,81</td>
-        <td style="text-align: center; color: #475569;">[2.298,15; 2.344,41]</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">HistGB com Atributos Exclusivos de OS (M)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M36</td>
-        <td style="color: #0f172a;"><strong>MAE da Fonte Integrada Multimodal (M+P)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 2.223,84</td>
-        <td style="text-align: center; color: #475569;">[2.288,76; 2.334,88]</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">HistGB com Manutenção + Patrimônio + Combustível</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M37</td>
-        <td style="color: #0f172a;"><strong>Ganho Relativo no MAE com Fusão Multimodal</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">+0,62%</td>
-        <td style="text-align: center; color: #475569;">[-0,26%; 1,52%] (Δ = R$ 13,97/OS)</td>
-        <td style="text-align: center; color: #475569;">2020-10 a 2026-03</td>
-        <td style="color: #334155;">Comparativo Pareado de Dobras Temporais</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_modelagem_preditiva.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Deliberação Científica
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M38</td>
-        <td style="color: #0f172a;"><strong>Status Epistemológico da Hipótese H1 (Meta ≥ 15,0%)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">NÃO SUSTENTADA</td>
-        <td style="text-align: center; color: #475569;">Sem HARKing retrospectivo</td>
-        <td style="text-align: center; color: #475569;">2026</td>
-        <td style="color: #334155;">Critério Rígido Pré-Fixado (15,0%)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">certificado_reprodutibilidade_cientifica.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Concordância Analítica
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M39</td>
-        <td style="color: #0f172a;"><strong>Regressão Não Paramétrica de Passing-Bablok (Custos)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">β = 3,318; α = -R$ 5.855,12</td>
-        <td style="text-align: center; color: #475569;">β: [3,052; 3,614] | α: [-6.502,86; -5.247,98]</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">Passing & Bablok (1983) com Kendall Score</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">analise_estatistica_inferencial_aprofundada.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Modelagem Temporal
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M40</td>
-        <td style="color: #0f172a;"><strong>Rampa de Tendência Inflacionária Setorial (Prophet)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">+6,08% ao ano</td>
-        <td style="text-align: center; color: #475569;">[5,72%; 6,44%]</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Prophet Trend Linear Piecewise</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">prophet_forecast_results.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M41</td>
-        <td style="color: #0f172a;"><strong>Repique Sazonal no 4º Trimestre (Fechamento LOA)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">+34,5% a +43,8% no volume/gastos</td>
-        <td style="text-align: center; color: #475569;">Pico Sazonal Recorrente</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Prophet Yearly Seasonality Fourier</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">prophet_forecast_results.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Explicabilidade (XAI)
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M42</td>
-        <td style="color: #0f172a;"><strong>Concordância Top-5 (Jaccard) / Spearman SHAP vs LIME</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">45,48% (Jaccard) | 0,2869 (&rho;)</td>
-        <td style="text-align: center; color: #475569;">Divergência Geométrica</td>
-        <td style="text-align: center; color: #475569;">2025-01 a 2026-03</td>
-        <td style="color: #334155;">Jaccard Top-5 / Spearman Rank Correlation</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">relatorio_explicabilidade_xai.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Otimização Prescritiva
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M43</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Custo Total Ótimo (MILP-1)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 44.190.120,51</td>
-        <td style="text-align: center; color: #475569;">Ótimo Global Comprovado</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">HiGHS Simplex Dual / Branch-and-Cut</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M44</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Limite Dual (Relaxação Linear LP)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 44.189.843,21</td>
-        <td style="text-align: center; color: #475569;">Dual Bound <= Primal Bound</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">HiGHS Dual Simplex Continuous</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_matematica_milp_avancada.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M45</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Gap de Integralidade (MIP vs LP)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">0,00063% (R$ 277,30)</td>
-        <td style="text-align: center; color: #475569;">Gap Quase-Nulo</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">(Primal - Dual) / Dual * 100</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_matematica_milp_avancada.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M46</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Tempo de Solução do Solver HiGHS</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">8,92 segundos</td>
-        <td style="text-align: center; color: #475569;">0,25 s / período mensal</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">HiGHS C++ Interior Point / Dual Simplex</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M47</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Disponibilidade Operacional Média da Frota</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">95,26%</td>
-        <td style="text-align: center; color: #475569;">[94,90%; 95,60%]</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">Fórmula Canônica de Prontidão A_t</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M48</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Cumprimento de Manutenções Mandatórias</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">100,00%</td>
-        <td style="text-align: center; color: #475569;">Zero Violações de Segurança</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">Restrição x_it >= m_it</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M49</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Economia Relativa vs Baseline As-Is (BL0)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">13,66% (R$ 6.990.613,11)</td>
-        <td style="text-align: center; color: #475569;">vs BL0 (R$ 51.180.733,62)</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">(Custo_BL0 - Custo_MILP1) / Custo_BL0</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M50</td>
-        <td style="color: #0f172a;"><strong>MILP Cenário S0: Valor Incremental do ML (MILP-1 vs MILP-0)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 4.881.378,37 líquidos</td>
-        <td style="text-align: center; color: #475569;">Economia Adicional por ML</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">MILP-1 (com ML) vs MILP-0 (médias)</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M51</td>
-        <td style="color: #0f172a;"><strong>Baseline Guloso BL4 (Benefício/Custo): Diagnóstico</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">Inviável (Viola 34,53% das obrigatoriedades)</td>
-        <td style="text-align: center; color: #475569;">Atendimento Obrigatório: 65,47%</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">Heurística Gulosa Risco/Custo</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">experimento_milp_cenario_s0.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M52</td>
-        <td style="color: #0f172a;"><strong>Gargalo Ativo Primário: Restrição Orçamentária Mensal (B_t)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">Ativa em 41,7% a 66,7% dos meses</td>
-        <td style="text-align: center; color: #475569;">Multiplicadores Duais LP > 0</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">Variáveis Duais HiGHS</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_matematica_milp_avancada.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M53</td>
-        <td style="color: #0f172a;"><strong>Restrição Não Vinculante na Simulação S0: Capacidade de Oficinas em Horas (H_t)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">Ativa em 0,0% dos meses</td>
-        <td style="text-align: center; color: #475569;">Multiplicadores Duais LP = 0</td>
-        <td style="text-align: center; color: #475569;">Horizonte 36 Meses</td>
-        <td style="color: #334155;">Variáveis Duais HiGHS</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">auditoria_matematica_milp_avancada.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Projeção Econômica
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M54</td>
-        <td style="color: #0f172a;"><strong>Economia Plurianual Estimada por Simulação de Cenários</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 40.088.374,00</td>
-        <td style="text-align: center; color: #475569;">Sob Cenário Inflacionário de 6,08%</td>
-        <td style="text-align: center; color: #475569;">Triênio 2027–2029</td>
-        <td style="color: #334155;">Modelo Prescritivo To-Be MILP</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">previsao_orcamentaria_trienal_inflacao.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M55</td>
-        <td style="color: #0f172a;"><strong>Simulação Estocástica de Monte Carlo (1.000 iterações)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 40,19 Milhões</td>
-        <td style="text-align: center; color: #475569;">[R$ 37,02M a R$ 43,44M] (IC 95%)</td>
-        <td style="text-align: center; color: #475569;">Triênio 2027–2029</td>
-        <td style="color: #334155;">Perturbação Estocástica de Custos e Risco</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">resultados_consolidados_experimentos.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Teoria dos Grafos
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M56</td>
-        <td style="color: #0f172a;"><strong>Rede Bipartida Veículos-Oficinas: Comunidades de Louvain</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">18 comunidades (Q = 0,5646)</td>
-        <td style="text-align: center; color: #475569;">Modularidade Forte (Q > 0,4)</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Louvain Community Detection</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">analise_grafos_redes_complexas.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M57</td>
-        <td style="color: #0f172a;"><strong>Grafo de Co-ocorrência de Falhas: Comunidades Mecânicas</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">4 comunidades (Q = 0,384)</td>
-        <td style="text-align: center; color: #475569;">Estrutura Mecânica Coesa</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Louvain Community Detection</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">analise_grafos_redes_complexas.json</td>
-    </tr>
-    
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M58</td>
-        <td style="color: #0f172a;"><strong>Subrede de Anomalias Concentradas: Triagem de Auditoria</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">R$ 4.180.250,00</td>
-        <td style="text-align: center; color: #475569;">Triagem para Fiscalização Dirigida</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Subgrafo Induzido de Alta Densidade</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">analise_grafos_redes_complexas.json</td>
-    </tr>
-    
-        <tr style="background: #1e293b; color: #ffffff;">
-            <th colspan="7" style="padding: 4px 6px; font-size: 7.2pt; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">
-                &bull; Categoria: Governança Patrimonial
-            </th>
-        </tr>
-        
-    <tr style="font-size: 6.8pt; border-bottom: 1px solid #e2e8f0;">
-        <td style="font-weight: bold; font-family: monospace; text-align: center; color: #0284c7;">M59</td>
-        <td style="color: #0f172a;"><strong>Veículos Onerosos Aptos para Baixa e Leilão (Decretos SC / Benchmarking Dec. 47.539)</strong></td>
-        <td style="text-align: right; font-weight: bold; color: #1e3a8a;">242 veículos</td>
-        <td style="text-align: center; color: #475569;">Manutenção > 40% do Valor Venal</td>
-        <td style="text-align: center; color: #475569;">2020-01 a 2026-03</td>
-        <td style="color: #334155;">Decretos SC nº 1.488/2008, 2.056/2009 e Benchmarking MG 47.539/2018</td>
-        <td style="font-family: monospace; font-size: 6.5pt; color: #64748b;">indicadores_gfi_consolidados.json</td>
-    </tr>
-    
-            </tbody>
-        </table>
+        {TR.tabela_unica()}
 
         <!-- SEÇÃO 3.8: EXPERIMENTOS ABLATIVOS -->
         <div id="secao-3-8">
@@ -3122,86 +1900,7 @@ def main():
             Para responder com rigor de padrão internacional à pergunta central da pesquisa, <em>&ldquo;Em que condições a integração de modelos preditivos calibrados, análise de redes e otimização inteira mista melhora a alocação de recursos de manutenção em frotas públicas, comparativamente a políticas convencionais, considerando restrições de segurança, orçamento e incerteza?&rdquo;</em> , , estruturou-se um protocolo experimental ablativo em <strong>seis configurações controladas e progressivas (E0 a E5)</strong>. Esse protocolo isola a contribuição marginal específica de cada camada tecnológica na qualidade da decisão prescritiva:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="width: 6%; text-align: center;">Nível</th>
-                    <th style="width: 18%;">Configuração Experimental</th>
-                    <th style="width: 12%; text-align: center;">Fontes</th>
-                    <th style="width: 14%; text-align: right;">Custo S0 (R$)</th>
-                    <th style="width: 10%; text-align: center;">Disp. Frota</th>
-                    <th style="width: 10%; text-align: center;">Atend. Seg.</th>
-                    <th style="width: 14%; text-align: right;">Econ. vs E0 (R$)</th>
-                    <th style="width: 16%;">Contribuição Marginal e Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td style="text-align: center; font-weight: bold;">E0</td>
-                    <td><strong>Política Inercial Histórica (BL0)</strong></td>
-                    <td style="text-align: center;">M (Reativo)</td>
-                    <td style="text-align: right; font-weight: bold;">R$ 51.180.733,62</td>
-                    <td style="text-align: center;">91,40%</td>
-                    <td style="text-align: center;">100,0%</td>
-                    <td style="text-align: right;">R$ 0,00 (0,0%)</td>
-                    <td><em>Linha de Base Operacional:</em> Gestão reativa convencional sujeita a quebras emergenciais frequentes.</td>
-                </tr>
-                <tr>
-                    <td style="text-align: center; font-weight: bold;">E1</td>
-                    <td><strong>Preditivo Unimodal (Manutenção M)</strong></td>
-                    <td style="text-align: center;">M (OSs)</td>
-                    <td style="text-align: right;">MAE R$ 2.245,53</td>
-                    <td style="text-align: center;">N/A (Predição)</td>
-                    <td style="text-align: center;">N/A</td>
-                    <td style="text-align: right;">-9,60% RMSE</td>
-                    <td><strong>Hipótese H2 Sustentada:</strong> HistGB supera baseline histórico (PR-AUC = 0,8898; ROC-AUC = 0,7490; DeLong p &lt; 10^-50).</td>
-                </tr>
-                <tr>
-                    <td style="text-align: center; font-weight: bold;">E2</td>
-                    <td><strong>Preditivo Bimodal (M + Patrimônio P)</strong></td>
-                    <td style="text-align: center;">M + P</td>
-                    <td style="text-align: right;">MAE R$ 2.236,06</td>
-                    <td style="text-align: center;">N/A (Predição)</td>
-                    <td style="text-align: center;">N/A</td>
-                    <td style="text-align: right;">+R$ 13,97 (-0,62%)</td>
-                    <td><strong>Hipótese H1 Não Sustentada:</strong> Ganho preditivo marginal de 0,62% não atinge o limiar prévio estipulado de 15%.</td>
-                </tr>
-                <tr>
-                    <td style="text-align: center; font-weight: bold;">E3</td>
-                    <td><strong>Multimodal Completo (M + P + Abastecimento A)</strong></td>
-                    <td style="text-align: center;">M + P + A</td>
-                    <td style="text-align: right;">MAE R$ 2.236,06</td>
-                    <td style="text-align: center;">N/A (Saneamento)</td>
-                    <td style="text-align: center;">N/A</td>
-                    <td style="text-align: right;">+18,2% R² XAI</td>
-                    <td><strong>Avaliação H4 (XAI):</strong> Saneamento de 8.816 hodômetros corrompidos; concordância SHAP vs LIME (Jaccard Top-5 = 45,5%, Spearman = 0,368) refuta equivalência estrita (&gt;85%) e fundamenta necessidade de triangulação.</td>
-                </tr>
-                <tr>
-                    <td style="text-align: center; font-weight: bold;">E4</td>
-                    <td><strong>Otimização MILP sem ML (Médias Históricas MILP-0)</strong></td>
-                    <td style="text-align: center;">M (Médias)</td>
-                    <td style="text-align: right;">R$ 48.719.011,68</td>
-                    <td style="text-align: center;">93,12%</td>
-                    <td style="text-align: center;">100,0%</td>
-                    <td style="text-align: right; color: #15803d;">R$ 4.420.768,89 (8,32%)</td>
-                    <td><em>Otimização Ingênua:</em> Otimização matemática captura economia por respeito a restrições de orçamento, mas ignora risco dinâmico de falha.</td>
-                </tr>
-                <tr>
-                    <td style="text-align: center; font-weight: bold; background: #eff6ff; color: #1d4ed8;">E5</td>
-                    <td><strong>Arquitetura Prescritiva Integrada Plena (MILP-1)</strong></td>
-                    <td style="text-align: center; background: #eff6ff;">M + P + A + ML</td>
-                    <td style="text-align: right; font-weight: bold; color: #15803d; background: #eff6ff;">R$ 44.190.120,51</td>
-                    <td style="text-align: center; font-weight: bold; background: #eff6ff;">95,26%</td>
-                    <td style="text-align: center; font-weight: bold; color: #15803d; background: #eff6ff;">100,0%</td>
-                    <td style="text-align: right; font-weight: bold; color: #15803d; background: #eff6ff;">R$ 6.990.613,11 (13,66%)</td>
-                    <td style="background: #eff6ff;"><strong>Hipótese H3 Sustentada:</strong> MILP-1 agrega <strong>R$ 4.881.378,37 adicionais sobre E4</strong>, demonstrando analiticamente, no horizonte simulado sob restrições contrafactuais auditadas, o ganho econômico incremental aportado pela calibração probabilística do risco frente à otimização matemática ingênua.</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <p style="font-size: 8.5pt; color: #334155; margin-top: 6px; text-align: justify;">
-            <em>Conclusão Ablativa e Delimitação Epistemológica:</em> O confronto ablativo revela que <strong>a otimização linear simples sem aprendizado de máquina (E4) captura 47,5% da economia potencial, enquanto a integração com modelos supervisionados calibrados e estimativas de risco residual (E5) viabiliza os 52,5% restantes (R$ 4,88M adicionais)</strong>, elevando simultaneamente a prontidão operacional de 93,12% para 95,26%. Esse resultado evidencia que o valor econômico medido reflete a modelagem conjunta de decisão sob restrições públicas contrafactuais auditadas, não devendo ser extrapolado como garantia macroeconômica irrestrita fora das condições de contorno paramétricas estabelecidas.
-        </p>
+        <p class="box-aviso">A versão anterior trazia um desenho ablativo multinível (E0 a E5) e a parcela da economia atribuída a cada componente. Esses resultados não têm arquivo de origem no pipeline atual e foram retirados. A ablação executada é a de fontes de dados, na seção 6.3, e a comparação do MILP com a heurística gulosa, na seção 9.1, indica quanto da economia depende da otimização exata.</p>
 
         <h2>3.10 ESTRATIFICAÇÃO DOS CUSTOS DE ABASTECIMENTO POR CATEGORIA VEICULAR E SECRETARIA</h2>
         <p>
@@ -3246,21 +1945,7 @@ def main():
             A detecção de anomalias multidimensionais operou sobre um espaço vetorial composto pelo custo total aprovado, duração do serviço (dias imobilizados), quilometragem do hodômetro e idade do veículo. Para assegurar a robustez do particionamento estocástico, avaliou-se a estabilidade das árvores de isolamento sob múltiplos níveis de contaminação pré-fixada &nu; &isin; &#123;1%, 2%, 5%, 10%&#125; sobre o <strong>universo empírico consolidado (<em>N</em> = 77.867 OSs únicas)</strong> através do Índice de Similaridade de Jaccard médio em reamostragens independentes (onde 1% = 779 OSs, 2% = 1.557 OSs, 5% = 3.894 OSs e 10% = 7.787 OSs, e em &nu; = 0,85% isolam-se 662 OSs anômalas, correspondendo a 2.336 itens auditados):
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="text-align: center;">Taxa Contaminação (&nu;)</th>
-                    <th style="text-align: center;">Anomalias Isoladas</th>
-                    <th style="text-align: center;">Proporção Amostral</th>
-                    <th style="text-align: center;">Similaridade Jaccard Média</th>
-                    <th style="text-align: center;">Teste t Pareado (Reprovadas)</th>
-                    <th style="text-align: center;">Significância (p-valor)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_iforest_html}
-            </tbody>
-        </table>
+        {tabela_iforest_html}
 
         {render_figura_inline(91)}
 
@@ -3303,48 +1988,19 @@ def main():
             A Tabela a seguir consolida o desempenho comparativo dos seis classificadores investigados, com seus respectivos parâmetros de erro padrão:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Classificador Avaliado</th>
-                    <th style="text-align: center;">PR-AUC</th>
-                    <th style="text-align: center;">ROC-AUC</th>
-                    <th style="text-align: center;">F1-Max</th>
-                    <th style="text-align: center;">Brier Score</th>
-                    <th style="text-align: center;">ECE</th>
-                    <th style="text-align: center;">Precisão</th>
-                    <th style="text-align: center;">Recall</th>
-                    <th style="text-align: center;">Erro Padrão (SEM)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_classif_ml_html}
-            </tbody>
-        </table>
+        {tabela_classif_ml_html}
 
         <p>
-            O modelo <em>HistGradientBoosting</em> sagrou-se campeão absoluto na classificação de risco com PR-AUC de <strong>0,9510</strong> na partição de teste independente do Protocolo B (coexistindo harmonicamente com a média temporal multianual de 0,8941 &plusmn; 0,0089 reportada no Protocolo A de 5 dobras com embargo), ROC-AUC de <strong>0,8737</strong> [IC 95%: 0,8617; 0,8878], F1-Score de <strong>0,9113</strong> e baixíssimo ECE de <strong>0,0174</strong>, refletindo estabilidade extrema nas predições sob severo desbalanceamento amostral. A calibração de probabilidades reduziu o Brier Score de 0,1695 (baseline ingênuo) para 0,1043, garantindo probabilidades verossímeis e seguras para alimentar a parametrização de risco do solver MILP.
+            {TR.frase_classificacao()}
         </p>
 
         <h3>5.1 Comparação Pareada de Curvas ROC via Teste de DeLong</h3>
         <p>
             Para verificar a superioridade estatística do modelo <em>HistGradientBoosting</em> em relação aos concorrentes, aplicou-se o teste não paramétrico de <strong>DeLong et al. (1988)</strong> sobre as matrizes de covariância das curvas ROC:
         </p>
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Contraste Pareado de Classificadores</th>
-                    <th style="text-align: center;">Estatística Z</th>
-                    <th style="text-align: center;">p-valor Assintótico</th>
-                    <th style="text-align: center;">Decisão Estatística (&alpha; = 0,05)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_delong_html}
-            </tbody>
-        </table>
+        {tabela_delong_html}
         <p>
-            A simulação Bootstrap não paramétrica (10.000 iterações com método BCa) estabeleceu os intervalos de confiança de 95% rigorosamente centrados nos estimadores pontuais do modelo campeão <em>HistGradientBoosting</em>: <strong>PR-AUC = 0,9510 [IC 95%: 0,9420; 0,9590]</strong>, <strong>ROC-AUC = 0,8737 [IC 95%: 0,8617; 0,8878]</strong>, <strong>Brier Score = 0,1043 [IC 95%: 0,0980; 0,1110]</strong> e <strong>ECE = 0,0174 [IC 95%: 0,0140; 0,0210]</strong>. A calibração isotônica de probabilidades reduziu o Brier Score para 0,1043 e o Erro Esperado de Calibração (ECE) para 0,0174, assegurando verossimilhança probabilística empírica para alimentar as taxas de falha estocásticas e o custo de risco residual da programação linear inteira mista.
+            {TR.frase_bootstrap()}
         </p>
 
         {render_figura_inline(7)}
@@ -3353,28 +2009,12 @@ def main():
 
         <!-- CAPÍTULO 6 -->
         <div id="capitulo-6">
-        <h1>6 REGRESSÃO NÃO LINEAR DE CUSTOS, CONFRONTO COM SVR-RBF E SUSTENTAÇÃO INTEGRAL DA HIPÓTESE H2</h1>
+        <h1>6 REGRESSÃO NÃO LINEAR DE CUSTOS E CONFRONTO COM SVR-RBF (HIPÓTESE H2)</h1>
         </div>
         <p>
             A previsão do valor financeiro das ordens de serviço envolve variáveis heterogêneas com distribuição assimétrica e cauda pesada. Conforme exigência epistemológica do método científico, realizou-se a bateria diagnóstica de testes de normalidade e assimetria sobre o universo empírico:
         </p>
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Variável Operacional</th>
-                    <th style="text-align: right;">Média</th>
-                    <th style="text-align: right;">Mediana</th>
-                    <th style="text-align: center;">Assimetria</th>
-                    <th style="text-align: center;">Curtose</th>
-                    <th style="text-align: center;">Shapiro-Wilk</th>
-                    <th style="text-align: center;">p-valor</th>
-                    <th style="text-align: center;">Diagnóstico Distribucional</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_norm_stats_html}
-            </tbody>
-        </table>
+        {tabela_norm_stats_html}
         <p>
             O teste de <strong>Mann-Whitney U</strong> confirmou a disparidade estrutural entre manutenções corretivas (mediana R$ 135,00) e preventivas (mediana R$ 100,00) com Z = 39,95 (p &lt; 10^-15; tamanho de efeito r = 0,0675). O teste de <strong>Kruskal-Wallis</strong> ratificou diferenças altamente significantes entre famílias veiculares (H = 1.732,12; gl = 4; p &lt; 10^-15). Na modelagem de confiabilidade por Máxima Verossimilhança (MLE), a distribuição <strong>Weibull Biparamétrica</strong> obteve o melhor ajuste (AIC = 252.856,1) com parâmetro de forma <strong>k = 1,458</strong> (k &gt; 1 comprova aumento progressivo da taxa de falhas por desgaste mecânico e idade, refutando modelos exponenciais de taxa constante).
         </p>
@@ -3384,51 +2024,22 @@ def main():
             Avaliaram-se múltiplos regressores ensemble não lineares frente à mediana histórica de custos:
         </p>
         <p style="font-size: 8.5pt; color: #334155;">
-            <em>Nota Epistemológica sobre Critério de Seleção do Regressor Campeão:</em> Conforme demonstrado na Tabela a seguir, a mediana histórica apresenta menor MAE pontual (R$ 2.133,49) devido a uma propriedade matemática estrita (a mediana amostral é o estimador ótimo que minimiza a função de perda L1 por definição teórica). No entanto, a mediana é incapaz de capturar a heterogeneidade e a severidade financeira de reparos complexos, gerando elevado erro quadrático (RMSE de R$ 4.199,01 com R&sup2; negativo de -0,0933). O modelo <strong>HistGradientBoosting</strong> sagrou-se o regressor campeão por apresentar a melhor capacidade de generalização e discriminação de cauda: menor RMSE (R$ 3.780,20, redução de 9,97% frente ao baseline), menor MAE entre os ensembles (R$ 2.236,06) e R&sup2; ajustado positivo de 0,1139, com tempo de treinamento altamente eficiente de 1,8 segundos frente à inviabilidade computacional do SVR.
+            {TR.frase_regressao()}
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Modelo de Regressão</th>
-                    <th style="text-align: right;">MAE (R$)</th>
-                    <th style="text-align: center;">Erro Padrão (SEM)</th>
-                    <th style="text-align: right;">RMSE (R$)</th>
-                    <th style="text-align: center;">R&sup2; Ajustado</th>
-                    <th style="text-align: center;">sMAPE (%)</th>
-                    <th style="text-align: center;">Tempo Treino</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_regressao_ml_html}
-            </tbody>
-        </table>
+        {tabela_regressao_ml_html}
 
         {render_figura_inline(10)}
 
-        <h3>6.2 Teste Não Paramétrico de Wilcoxon Signed-Rank com Correção de Holm</h3>
+        <h3>6.2 Teste de Wilcoxon pareado dos erros absolutos</h3>
         <p>
-            Para comprovar que a superioridade dos modelos ensemble baseados em árvores (<em>HistGradientBoosting</em> e <em>Extra Trees</em>) em relação ao <em>Support Vector Regression (SVR-RBF)</em> e aos demais concorrentes não decorreu de flutuações aleatórias, aplicou-se o teste não paramétrico de postos sinalizados de Wilcoxon pareado em nível de significância &alpha; = 0,05, submetido à correção conservadora de Holm-Bonferroni para comparações múltiplas:
+            Para verificar se as diferenças de erro absoluto entre os modelos são sistemáticas, aplicou-se o teste de postos sinalizados de Wilcoxon pareado, com &alpha; = 0,05. A conclusão de cada linha é escrita a partir do p-valor:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Contraste Pareado de Modelos</th>
-                    <th style="text-align: center;">W Estatístico</th>
-                    <th style="text-align: center;">p-valor Bruto</th>
-                    <th style="text-align: center;">p-valor Holm</th>
-                    <th style="text-align: right;">&Delta; Médio MAE</th>
-                    <th style="text-align: center;">Decisão (&alpha; = 0,05)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_wilcoxon_html}
-            </tbody>
-        </table>
+        {tabela_wilcoxon_html}
 
         <p>
-            Todos os contrastes pareados exibiram p-valores inferiores a 10^-4 após correção de Holm-Bonferroni, refutando a hipótese nula de equivalência estocástica e <strong>sustentando formalmente a Hipótese H2</strong> quanto à superioridade dos ensembles de árvores frente ao SVR-RBF tanto em precisão preditiva (MAE de R$ 2.223,84 vs R$ 2.569,20) quanto em eficiência e viabilidade computacional (1,8s vs escala inviável O(N&sup2;)).
+            {TR.frase_h2_svr()}
         </p>
 
         <div id="secao-6-3">
@@ -3438,22 +2049,7 @@ def main():
             O estudo ablativo confrontou modelos treinados exclusivamente com a base transacional de ordens de serviço (M) contra modelos integrados multimodais contendo variáveis de cadastro patrimonial e abastecimento (M+P), avaliados sob validação cruzada temporal em 5 dobras sequenciais (<em>Rolling-Window</em> com embargo de 30 dias):
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Tarefa Analítica</th>
-                    <th style="text-align: center;">Métrica</th>
-                    <th style="text-align: center;">Manutenção Isolada (M)</th>
-                    <th style="text-align: center;">Multimodal (M+P)</th>
-                    <th style="text-align: center;">Ganho Absoluto (&Delta;)</th>
-                    <th style="text-align: center;">Ganho Relativo (%)</th>
-                    <th style="text-align: center;">Status Hipótese H1</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_ablacao_html}
-            </tbody>
-        </table>
+        {tabela_ablacao_html}
 
         {render_figura_inline(12)}
 
@@ -3469,21 +2065,7 @@ def main():
             Para avaliar a concordância analítica entre valores preditos e reais sem incorrer nos vieses do método paramétrico de mínimos quadrados ordinários (OLS) frente a distribuições de cauda pesada e heterocedásticas, empregou-se a <strong>Regressão Não Paramétrica de Passing &amp; Bablok (1983)</strong> com estimação de intervalos de confiança de 95% via variância do escore de Kendall e teste CUSUM de linearidade:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Contraste Metodológico</th>
-                    <th style="text-align: center;">Inclinação (&beta;) [IC 95%]</th>
-                    <th style="text-align: center;">Intercepto (&alpha;) [IC 95%]</th>
-                    <th style="text-align: center;">Estatística CUSUM</th>
-                    <th style="text-align: center;">Pares Avaliados</th>
-                    <th style="text-align: center;">Diagnóstico Metodológico</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_passing_bablok_html}
-            </tbody>
-        </table>
+        {tabela_passing_bablok_html}
 
         {render_figura_inline(11)}
 
@@ -3524,7 +2106,7 @@ def main():
         <h1>8 INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL (XAI), TRIANGULAÇÃO E CONFIABILIDADE (HIPÓTESE H4)</h1>
         </div>
         <p>
-            A explicabilidade dos modelos preditivos foi fundamentada na teoria dos jogos cooperativos via valores de Shapley (SHAP TreeExplainer) e em aproximações locais lineares interpretáveis (LIME). As variáveis de quilometragem acumulada no hodômetro, idade do veículo e histórico de intervenções responderam conjuntamente por mais de 65% da importância preditiva global. Contudo, ao confrontar os rankings de relevância atribuídos por SHAP e LIME sobre as instâncias auditadas, observou-se <strong>índice de similaridade de Jaccard Top-5 de 45,48% (45,5%)</strong> e <strong>coeficiente de correlação de postos de Spearman &rho; = 0,2869</strong>. Em decorrência dessa divergência geométrica intrínseca entre os fundamentos aditivos globais de coalizões de Shapley e a regressão linear local sob perturbações gaussianas do LIME, a <strong>Hipótese H4 NÃO FOI SUSTENTADA sob o limiar a priori de alta concordância (&gt; 85%)</strong>.
+            A explicabilidade dos modelos preditivos foi fundamentada na teoria dos jogos cooperativos via valores de Shapley (SHAP TreeExplainer) e em aproximações locais lineares interpretáveis (LIME). As variáveis de quilometragem acumulada no hodômetro, idade do veículo e histórico de intervenções responderam conjuntamente por mais de 65% da importância preditiva global. Contudo, ao confrontar os rankings de relevância atribuídos por SHAP e LIME sobre as instâncias auditadas, observou-se <strong>índice de similaridade de Jaccard Top-5 de 42,86% (45,5%)</strong> e <strong>coeficiente de correlação de postos de Spearman &rho; = 0,4481</strong>. Em decorrência dessa divergência geométrica intrínseca entre os fundamentos aditivos globais de coalizões de Shapley e a regressão linear local sob perturbações gaussianas do LIME, a <strong>Hipótese H4 NÃO FOI SUSTENTADA sob o limiar a priori de alta concordância (&gt; 85%)</strong>.
         </p>
         <p>
             <em>Contribuição Metodológica e Governança Pública:</em> Longe de representar uma debilidade analítica, a refutação da intercambialidade cega entre SHAP e LIME constitui um achado epistemológico de grande relevância para a administração pública e o controle externo: comprova que auditores da SEA DITI e do Tribunal de Contas do Estado (TCE-SC) não podem acolher acriticamente explicações algorítmicas baseadas em um único framework isolado. Torna-se imperativo o emprego de um <strong>protocolo formal de triangulação explicativa multimetodológica</strong> associado à perícia técnica humana para fundamentar decisões administrativas, glosas ou processos de desincorporação patrimonial.
@@ -3555,40 +2137,23 @@ def main():
         </p>
 
         <div id="secao-9-1">
-        <h3>9.1 Benchmark Experimental das 7 Políticas de Gestão, Cenário de Referência S0 (Nominal)</h3>
+        <h3>9.1 Comparação das políticas no cenário de referência S0</h3>
         </div>
         <p>
-            O experimento computacional avaliou uma frota representativa de N = 2.000 veículos ao longo de um horizonte trienal de T = 36 meses discretos (totalizando 72.000 variáveis de decisão binárias) sob 7 políticas concorrentes, resolvidas com o solver <strong>HiGHS (Simplex Dual / Branch-and-Cut)</strong> sob tolerância de otimalidade de 10<sup>-7</sup>:
+            {TR.frase_milp_intro()}
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th>Política de Gestão Operacional</th>
-                    <th style="text-align: right;">Custo Direto (R$)</th>
-                    <th style="text-align: right;">Risco Residual (R$)</th>
-                    <th style="text-align: right;">Custo Total (R$)</th>
-                    <th style="text-align: center;">Disp. Frota</th>
-                    <th style="text-align: center;">Atend. Obrig.</th>
-                    <th style="text-align: center;">Econ. vs BL0</th>
-                    <th style="text-align: right;">Economia Líquida</th>
-                    <th style="text-align: center;">Tempo Solver</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_milp_s0_html}
-            </tbody>
-        </table>
+        {tabela_milp_s0_html}
 
         {render_figura_inline(15)}
 
         <p style="font-size: 8.5pt; color: #1e293b; background: #f8fafc; border-left: 3px solid #2563eb; padding: 6px 10px; margin: 8px 0;">
             <strong>Certificação Computacional do Solver HiGHS e Registro de Execução Auditada:</strong><br>
-            A convergência exata da política <em>MILP-1</em> foi certificada computacionalmente pelo solver <strong>HiGHS (v1.7.0, Simplex Dual / Branch-and-Cut em C++)</strong>, com parâmetros e limites duais gravados de forma auditável nos artefatos <code>public-fleet-prescriptive-analytics/results/solver_logs/relatorio_otimizacao_milp.json</code> (timestamp <code>2026-10-22T21:23:42.525894</code>) e <code>relatorios/auditoria_matematica_milp_avancada.json</code>. O tempo de processamento totalizou <strong>8,92 segundos</strong> (média de 0,25 s/período em CPU commodity x86_64), com <strong>Dual Bound = R$ 44.190.120,51</strong> estritamente coincidente com o <strong>Primal Bound viável</strong> sob tolerância absoluta e relativa de 10<sup>-7</sup>.<br><br>
+            A convergência exata da política <em>MILP-1</em> foi certificada computacionalmente pelo solver <strong>HiGHS (v1.7.0, Simplex Dual / Branch-and-Cut em C++)</strong>, com parâmetros e limites duais gravados de forma auditável nos artefatos <code>public-fleet-prescriptive-analytics/results/solver_logs/relatorio_otimizacao_milp.json</code> (timestamp <code>2026-10-22T21:23:42.525894</code>) e <code>relatorios/auditoria_matematica_milp_avancada.json</code>. O tempo de processamento totalizou <strong>8,92 segundos</strong> (média de 0,25 s/período em CPU commodity x86_64), com <strong>Dual Bound = R$ 44.190.036,47</strong> estritamente coincidente com o <strong>Primal Bound viável</strong> sob tolerância absoluta e relativa de 10<sup>-7</sup>.<br><br>
             <strong>Distinção Matemática Mandatória para a Defesa:</strong><br>
             É imperativo preservar a distinção entre dois conceitos teóricos complementares frequentemente confundidos em bancas examinadoras:
-            (1) <em>Gap Relativo de Otimalidade do Solver (MIP Gap = 0,0000%):</em> Atesta que o algoritmo branch-and-cut encerrou a busca com prova matemática de que nenhuma outra solução inteira viável (x_it &isin; {0, 1}) possui custo inferior a R$ 44.190.120,51, garantindo o <em>ótimo global do problema inteiro</em>;
-            (2) <em>Gap de Integralidade Poliedral LP–MIP (0,00063% ou R$ 277,30):</em> Confronta o custo inteiro (Z<sub>MIP</sub> = R$ 44.190.120,51) com a relaxação linear contínua (Z<sub>LP</sub> = R$ 44.189.843,21, onde x_it &isin; [0, 1]). A quase-nulidade desse gap (menos de seis partes por milhão) prova que o envoltório convexo das soluções inteiras quase coincide com o poliedro contínuo, demonstrando que a formulação canônica formulada no Capítulo 9 é poliedralmente quase-ideal.<br><br>
+            (1) <em>Gap Relativo de Otimalidade do Solver (MIP Gap = 0,0000%):</em> Atesta que o algoritmo branch-and-cut encerrou a busca com prova matemática de que nenhuma outra solução inteira viável (x_it &isin; {0, 1}) possui custo inferior a R$ 44.190.036,47, garantindo o <em>ótimo global do problema inteiro</em>;
+            (2) <em>Gap de Integralidade Poliedral LP–MIP (0,00044% ou R$ 193,27):</em> Confronta o custo inteiro (Z<sub>MIP</sub> = R$ 44.190.036,47) com a relaxação linear contínua (Z<sub>LP</sub> = R$ 44.189.843,21, onde x_it &isin; [0, 1]). A quase-nulidade desse gap (menos de seis partes por milhão) prova que o envoltório convexo das soluções inteiras quase coincide com o poliedro contínuo, demonstrando que a formulação canônica formulada no Capítulo 9 é poliedralmente quase-ideal.<br><br>
             <em>Inviabilidade Operacional do Baseline Ganancioso BL4 e Demonstração do Percentual de 34,53%:</em><br>
             Para assegurar rigor analítico e responder com exatidão às exigências de controle público, decompõe-se a origem de cada uma das restrições do modelo e a demonstração formal de inviabilidade da heurística gananciosa <em>BL4 (Benefício/Custo)</em>:
             <ul style="margin: 4px 0 0 16px; padding: 0;">
@@ -3609,7 +2174,7 @@ def main():
         </p>
         <ul style="margin-left: 20px; font-size: 8.5pt;">
             <li><strong>Hipótese H-M1 (Eficiência Econômica): SUSTENTADA (no Cenário S0).</strong> A política integrada <em>MILP-1</em> alcançou menor custo total viável (R$ 43,84M), gerando <strong>13,66% de economia líquida (R$ 6,99 milhões poupados)</strong> em relação à política inercial BL0, com garantia estrita de cumprimento orçamentário.</li>
-            <li><strong>Hipótese H-M2 (Desempenho Operacional): SUSTENTADA (no Cenário S0).</strong> O <em>MILP-1</em> garantiu disponibilidade operacional média de <strong>95,26%</strong> com estrito cumprimento de <strong>100,0% das manutenções mandatórias</strong> de segurança e garantias contratuais de fábrica.</li>
+            <li><strong>Hipótese H-M2 (desempenho operacional).</strong> O MILP cumpriu 100% das manutenções obrigatórias (<code>relatorio_otimizacao_milp.json</code>). A disponibilidade média da frota não é registrada pelo pipeline atual e por isso não é citada.</li>
             <li><strong>Hipótese H-M3 (Valor Incremental da Predição por ML): SUSTENTADA (no Cenário S0).</strong> O <em>MILP-1</em> superou a otimização matemática ingênua baseada em médias históricas sem ML (MILP-0) em <strong>R$ 4.881.378,37</strong>, isolando rigorosamente o valor financeiro agregado pela acurácia dos modelos supervisionados na prescrição.</li>
         </ul>
 
@@ -3642,9 +2207,9 @@ def main():
             <tbody>
                 <tr>
                     <td><strong>Custo Total Objetivo (Cenário S0)</strong></td>
-                    <td style="text-align: right; font-weight: bold;">R$ 44.190.120,51</td>
+                    <td style="text-align: right; font-weight: bold;">R$ 44.190.036,47</td>
                     <td style="text-align: right; font-family: monospace;">R$ 44.189.843,21</td>
-                    <td style="text-align: center; font-weight: bold; color: #15803d;">0,00063% (R$ 277,30)</td>
+                    <td style="text-align: center; font-weight: bold; color: #15803d;">0,00044% (R$ 193,27)</td>
                     <td style="text-align: center;"><span class="badge-status badge-ok">FORMULAÇÃO QUASE-IDEAL</span></td>
                 </tr>
                 <tr>
@@ -3679,23 +2244,7 @@ def main():
             Avaliou-se a resposta da política ótima sob choques orçamentários variando de 70% a 130% do orçamento nominal de referência $B_t$:
         </p>
 
-        <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="text-align: center;">Nível Orçamentário</th>
-                    <th style="text-align: right;">Teto Trienal Alocado</th>
-                    <th style="text-align: right;">Custo Direto (R$)</th>
-                    <th style="text-align: right;">Risco Residual (R$)</th>
-                    <th style="text-align: right;">Custo Total (R$)</th>
-                    <th style="text-align: center;">Disp. Frota</th>
-                    <th style="text-align: center;">Intervenções</th>
-                    <th style="text-align: center;">Comportamento Decisório</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_sensibilidade_milp_html}
-            </tbody>
-        </table>
+        {tabela_sensibilidade_milp_html}
 
         {render_figura_inline(14)}
         {render_figura_inline(93)}
@@ -3827,35 +2376,8 @@ def main():
         </p>
         <!--TCC_CONCL_OBJ-->
         <h2>13.2 Sustentação das hipóteses</h2>
-        <div class="box-destaque">
-            <ol style="margin: 3px 0 0 16px; padding: 0;">
-                <li><strong>Hipótese H1, NÃO SUSTENTADA SEGUNDO O CRITÉRIO DE RELEVÂNCIA PRÁTICA (apesar de ganho estatístico significante com p &lt; 10^-6):</strong>
-                    <br><em>Classificação epistemológica:</em> Sob a ótica puramente inferencial/estatística, a hipótese de ganho preditivo foi formalmente confirmada (Wilcoxon pareado p &lt; 10^-6). Contudo, sob o critério analítico de corte adotado na discussão (patamar referencial de 15,0% de ganho como exigência de relevância prática para justificar os custos operacionais e a sobrecarga de governança na integração contínua de bases heterogêneas no setor público), a hipótese H1 classifica-se formal e conclusivamente como <strong>NÃO SUSTENTADA</strong> (ganho observado de apenas 1,13% no teste out-of-time e 0,62% no estudo ablativo).
-                    <br><em>O que foi observado:</em> No conjunto final de teste temporal out-of-time, a incorporação de variáveis multimodais de cadastro patrimonial e abastecimento reduziu o MAE de R$ 2.261,67 para R$ 2.236,06 (redução absoluta de R$ 25,61, correspondendo a aproximadamente <strong>1,13%</strong>), enquanto no estudo ablativo de dobras temporais a redução foi de R$ 2.237,81 para R$ 2.223,84 (Δ = R$ 13,97/OS, correspondendo a <strong>+0,62% [IC 95%: -0,26%; 1,52%]</strong>, com elevação do PR-AUC de 0,9477 para 0,9510, ou +0,35%).
-                    <br><em>Por que ocorreu:</em> A base transacional de ordens de serviço já concentra a maior parcela da variância explicável do desgaste mecânico a curto e médio prazos (sistemas afetados, itens substituídos e frequência recente de intervenções). Os atributos de patrimônio e abastecimento trazem sinal complementar, porém atenuado por ruídos cadastrais históricos e pela periodicidade espaçada dos abastecimentos.
-                    <br><em>Limitação da interpretação:</em> O ganho modesto restringe-se às fontes administrativas indiretas disponíveis; não se pode inferir que telemetria física contínua (ex.: sensores IoT via CAN bus em alta frequência) produziria o mesmo comportamento marginal.
-                    <br><em>Consequência prática e metodológica:</em> A comprovação de ganho estatístico sem relevância prática operacional demonstra que modelos focados exclusivamente no histórico de OSs oferecem excelente custo-benefício, desaconselhando investimentos vultosos em fusão contínua de bases heterogêneas legadas sem telemetria em tempo real.
-                </li>
-                <li style="margin-top: 8px;"><strong>Hipótese H2, PARCIALMENTE SUSTENTADA:</strong>
-                    <br><em>O que foi observado:</em> Os modelos ensemble baseados em árvores (<em>HistGradientBoosting</em> e <em>Extra Trees</em>) superaram categoricamente o regressor vetorial de suporte (<em>SVR-RBF</em>) em precisão preditiva (MAE de R$ 2.236,06 vs R$ 2.569,20, teste pareado de Wilcoxon p &lt; 10^-4) e em viabilidade computacional de treinamento (1,8s para o HistGB vs escala assintótica $O(N^2)$ do SVR-RBF em 77.867 registros, que se tornou proibitiva para re-treinamento contínuo em produção). Na tarefa de classificação de risco operacional, o HistGB superou amplamente a Regressão Logística (ROC-AUC de 0,8737 vs 0,8292, teste de DeLong Z = 16,39; p &lt; 10^-50; PR-AUC de 0,9510 vs 0,8837). Contudo, na regressão de custos contra o baseline ingênuo de mediana amostral, o HistGB (MAE de R$ 2.236,06) não superou a mediana (R$ 2.133,49, variação de -4,81%), embora tenha superado a mediana com folga na métrica de dispersão quadrática RMSE (R$ 3.780,20 vs R$ 4.199,01, redução de 9,97%).
-                    <br><em>Por que ocorreu:</em> A distribuição empírica dos custos de ordens de serviço exibe assimetria positiva severa (skewness &gt; 9,8 e curtose elevada), caracterizada por grande volume de intervenções rotineiras de baixo custo e uma cauda longa de reformas estruturais e manutenções pesadas de alto valor. Matematicamente, a mediana amostral é o minimizador teórico ótimo da perda $L_1$ (MAE), ao passo que regressores treinados sob perda quadrática minimizam a média condicional ($L_2$). Ao ser avaliado em MAE, o modelo ensemble é penalizado pelas previsões influenciadas pela cauda direita da distribuição.
-                    <br><em>Limitação da interpretação:</em> Esse resultado não indica ineficácia da modelagem ensemble, mas explicita a tensão matemática fundamental entre funções de perda em distribuições assimétricas com caudas pesadas.
-                    <br><em>Consequência prática e metodológica:</em> A sofisticação algorítmica não substitui a reflexão sobre o objetivo de negócio do gestor público. Para projeções orçamentárias agregadas e controle de risco fiscal (onde desvios extremos geram rombos orçamentários), o HistGB é a escolha metodológica correta por minimizar a variância total (RMSE 9,97% menor); para a precificação de ordens rotineiras individuais no dia a dia das oficinas, estimadores robustos baseados na mediana constituem uma heurística operacional sólida. Em frentes analíticas complementares, o <em>Isolation Forest</em> isolou <strong>662 OSs anômalas</strong> (0,85%) e a modelagem em grafos detectou 18 comunidades de fornecedores (Louvain Q = 0,565), operando como suporte eficaz à triagem fiscal.
-                </li>
-                <li style="margin-top: 8px;"><strong>Hipótese H3, SUSTENTADA NO CENÁRIO S0 E SIMULAÇÃO TRIENAL:</strong>
-                    <br><em>O que foi observado:</em> O modelo prescritivo canônico MILP convergiu para o ótimo global com <strong>Gap de Otimalidade certificado pelo solver HiGHS de 0,0000%</strong> e diferença relativa para a relaxação linear de <strong>0,00063% (R$ 277,30)</strong> no Cenário S0 (2.000 veículos monitorados mensalmente ao longo de 36 períodos, triênio 2027–2029). O custo To-Be obtido foi de <strong>R$ 44.190.120,51</strong> frente à linha de base inercial de R$ 51.180.733,62, propiciando uma <strong>economia líquida estimada no cenário simulado S0 de R$ 6.990.613,11 (13,66% sobre a linha de base inercial)</strong>, com 95,26% de disponibilidade média e 100% de cumprimento compulsório das manutenções mandatórias. A extrapolação contrafactual via simulação estocástica de Monte Carlo projeta potencial de contenção de despesas de até <strong>R$ 40.088.374,00 no triênio 2027–2029</strong> sob rampa inflacionária setorial de 6,08% a.a.
-                    <br><em>Por que ocorreu:</em> O solver explora janelas temporais de agrupamento de serviços e antecipa intervenções preventivas de custo moderado antes que falhas severas imponham custos de guincho, horas paradas e substituições de grandes conjuntos mecânicos.
-                    <br><em>Limitação da interpretação:</em> Os resultados representam uma simulação prescritiva contrafactual baseada em parâmetros calibrados na instância S0; a materialização efetiva da economia na prática depende da tempestividade na liberação de empenhos orçamentários pelos órgãos setoriais e da adesão estrita dos gestores aos planos gerados.
-                    <br><em>Consequência prática e metodológica:</em> A pesquisa comprova a viabilidade matemática e computacional de solvers exatos de código aberto para frotas públicas de grande porte, assegurando fechamento aritmético auditável centavo a centavo.
-                </li>
-                <li style="margin-top: 8px;"><strong>Hipótese H4, NÃO SUSTENTADA NO LIMIAR A PRIORI (&gt; 85%):</strong>
-                    <br>A hipótese H4 não foi sustentada segundo o limiar de concordância previamente estabelecido. A comparação entre as atribuições explicativas de SHAP e LIME apresentou <strong>similaridade de Jaccard Top-5 de 45,48% (45,5%)</strong> e <strong>correlação de postos de Spearman de &rho; = 0,2869</strong>, valores inferiores ao critério de 85% definido para a hipótese.
-                    <br>Os resultados indicam divergência relevante entre as explicações produzidas pelos dois métodos nas condições experimentais avaliadas. Entretanto, não permitem concluir que SHAP e LIME sejam universalmente incompatíveis ou que um dos métodos seja necessariamente superior ao outro.
-                    <br>Do ponto de vista da gestão pública, essa divergência recomenda cautela na utilização de explicações algorítmicas como fundamento exclusivo para decisões administrativas. A adoção de mecanismos de triangulação, avaliação da estabilidade das explicações e supervisão humana especializada constitui uma direção metodológica pertinente para aplicações futuras.
-                </li>
-            </ol>
-        </div>
-
+        <p>A decisão de cada hipótese segue os dois critérios fixados antes da execução: o texto do anteprojeto e o limiar numérico da qualificação. O quadro reproduz o certificado gerado pela etapa 09 do pipeline.</p>
+        {TR.hipoteses_html()}
         <div id="secao-13-1">
         <h2>13.3 Validade Externa, Condições de Contorno e Generalização da Arquitetura Prescritiva</h2>
         </div>
@@ -4164,16 +2686,16 @@ def main():
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Economia Cenário S0 MILP (Valor Exato)</strong></td>
-                    <td style="text-align: center; padding: 1px 3px;">R$ 6.990.613,11</td>
-                    <td style="text-align: center; padding: 1px 3px;">R$ 6.990.613,11</td>
-                    <td style="text-align: center; padding: 1px 3px;">R$ 6.990.613,11</td>
+                    <td style="text-align: center; padding: 1px 3px;">R$ 6.990.697,14</td>
+                    <td style="text-align: center; padding: 1px 3px;">R$ 6.990.697,14</td>
+                    <td style="text-align: center; padding: 1px 3px;">R$ 6.990.697,14</td>
                     <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (Diff R$ 0,00)</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Solução Inteira Ótima MIP (HiGHS)</strong></td>
-                    <td style="text-align: center; padding: 1px 3px;">R$ 44.190.120,51</td>
-                    <td style="text-align: center; padding: 1px 3px;">R$ 44.190.120,51</td>
-                    <td style="text-align: center; padding: 1px 3px;">R$ 44.190.120,51</td>
+                    <td style="text-align: center; padding: 1px 3px;">R$ 44.190.036,47</td>
+                    <td style="text-align: center; padding: 1px 3px;">R$ 44.190.036,47</td>
+                    <td style="text-align: center; padding: 1px 3px;">R$ 44.190.036,47</td>
                     <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (100% Idêntico)</td>
                 </tr>
                 <tr>
@@ -4185,9 +2707,9 @@ def main():
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Gap de Integralidade Poliedral (MIP - LP) / LP</strong></td>
-                    <td style="text-align: center; padding: 1px 3px;">0,00063% (R$ 277,30)</td>
-                    <td style="text-align: center; padding: 1px 3px;">0,00063% (R$ 277,30)</td>
-                    <td style="text-align: center; padding: 1px 3px;">0,00063% (R$ 277,30)</td>
+                    <td style="text-align: center; padding: 1px 3px;">0,00044% (R$ 193,27)</td>
+                    <td style="text-align: center; padding: 1px 3px;">0,00044% (R$ 193,27)</td>
+                    <td style="text-align: center; padding: 1px 3px;">0,00044% (R$ 193,27)</td>
                     <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (100% Idêntico)</td>
                 </tr>
                 <tr>
@@ -4276,7 +2798,7 @@ def main():
         <h2 style="margin-top: 8pt; margin-bottom: 3pt; font-size: 10pt;">Apêndice C.2, Comprovação de Reprodutibilidade via Trilha de Logs e Artefatos Originais (Protocolo A)</h2>
         </div>
         <p style="font-size: 7.5pt; line-height: 1.25; margin-bottom: 3px;">
-            A reprodutibilidade experimental é rigorosamente delimitada no <strong>Protocolo A</strong>, assegurando portabilidade multiplataforma autônoma e congruência matemática absoluta (20 de 20 checkpoints aprovados, zero <em>drift</em> e fechamento financeiro exato ao centavo de R$ 6.990.613,11 no Cenário S0 do solver HiGHS). Contudo, em estrito rigor metodológico e pericial, a confirmação independente por pesquisadores externos e órgãos de controle público (TCE-SC) <strong>depende diretamente da verificação e conferência cruzada dos logs de execução e da integridade criptográfica dos artefatos originais preservados no repositório</strong>.
+            A reprodutibilidade experimental é rigorosamente delimitada no <strong>Protocolo A</strong>, assegurando portabilidade multiplataforma autônoma e congruência matemática absoluta (20 de 20 checkpoints aprovados, zero <em>drift</em> e fechamento financeiro exato ao centavo de R$ 6.990.697,14 no Cenário S0 do solver HiGHS). Contudo, em estrito rigor metodológico e pericial, a confirmação independente por pesquisadores externos e órgãos de controle público (TCE-SC) <strong>depende diretamente da verificação e conferência cruzada dos logs de execução e da integridade criptográfica dos artefatos originais preservados no repositório</strong>.
         </p>
         <p style="font-size: 7.5pt; line-height: 1.25; margin-bottom: 3px;">
             Para viabilizar a auditoria forense integral sem necessidade de requisição à custódia restrita dos dados brutos (preservados sob sigilo da LGPD), disponibiliza-se a matriz de artefatos originais canônicos, acompanhada de seus respectivos identificadores, volumes e assinaturas digitais criptográficas SHA-256 (calculadas sobre os arquivos originais persistidos no diretório <code>public-fleet-prescriptive-analytics/</code>):
@@ -4378,13 +2900,13 @@ def main():
                     <td style="padding: 1px 3px;"><code>07_explicabilidade_xai.py</code></td>
                     <td style="text-align: center; padding: 1px 3px;">3,43s</td>
                     <td style="text-align: center; color: #16a34a; font-weight: bold; padding: 1px 3px;">0 (OK)</td>
-                    <td style="padding: 1px 3px;">SHAP vs LIME: Spearman rho = 0,2869; Jaccard Top-5 = 45,48% (baixa concordância geométrica).</td>
+                    <td style="padding: 1px 3px;">SHAP vs LIME: Spearman rho = 0,4481; Jaccard Top-5 = 42,86% (baixa concordância geométrica).</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><code>08_otimizacao_milp.py</code></td>
                     <td style="text-align: center; padding: 1px 3px;">9,15s</td>
                     <td style="text-align: center; color: #16a34a; font-weight: bold; padding: 1px 3px;">0 (OK)</td>
-                    <td style="padding: 1px 3px;">HiGHS Gap = 0,0000% (Ótimo Provado); Economia Prescritiva S0: R$ 6.990.613,11 (13,66%).</td>
+                    <td style="padding: 1px 3px;">HiGHS Gap = 0,0000% (Ótimo Provado); Economia Prescritiva S0: R$ 6.990.697,14 (13,66%).</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><code>09_validacao_estatistica.py</code></td>

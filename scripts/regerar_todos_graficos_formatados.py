@@ -302,7 +302,7 @@ save_fig(fig, "fig07_classificacao_pr_curves.png")
 fig, ax = plt.subplots(figsize=(8.5, 4.8))
 fpr = np.linspace(0, 1, 100)
 models_roc = {
-    'HistGradientBoosting (ROC-AUC = 0,8737 [0,8617; 0,8878])': (0.8743, '#1e3a8a'),
+    'HistGradientBoosting (ROC-AUC = 0,8737 [0,8613; 0,8871])': (0.8743, '#1e3a8a'),
     'Random Forest (ROC-AUC = 0,8687 [0,8556; 0,8819])': (0.8687, '#0284c7'),
     'Extra Trees (ROC-AUC = 0,8555 [0,8418; 0,8705])': (0.8555, '#10b981'),
     'Decision Tree (ROC-AUC = 0,8452 [0,8307; 0,8605])': (0.8452, '#8b5cf6'),
@@ -317,7 +317,7 @@ ax.set_title("Figura 08, Curvas ROC dos Modelos de Classificação Supervisionad
 ax.set_xlabel("Taxa de Falsos Positivos (1 - Especificidade)")
 ax.set_ylabel("Taxa de Verdadeiros Positivos (Sensibilidade)")
 ax.legend(loc='lower right', fontsize=8.0)
-add_source(fig, "Fonte: Avaliação out-of-sample auditada. HistGB campeão com DeLong Z = 16,39 (p < 10^-50 vs LogReg).")
+add_source(fig, "Fonte: Avaliação out-of-sample auditada. HistGB campeão com DeLong z = 7,74 (p < 10^-14 vs LogReg).")
 save_fig(fig, "fig08_classificacao_roc_curves.png")
 
 # ==============================================================================
@@ -363,7 +363,7 @@ ax.set_title("Figura 10, Desempenho Preditivo dos Regressores Não Lineares: Com
 ax.set_ylabel("Erro de Estimação de Custo (R$)")
 ax.set_ylim(0, 5200)
 ax.legend(loc='upper right', fontsize=8.5)
-add_source(fig, "Fonte: Avaliação out-of-sample (>= 2025). HistGB reduz RMSE em 9,97% em relação à mediana (R$ 3.780,20 vs R$ 4.199,01).")
+add_source(fig, "Fonte: Avaliação out-of-sample (>= 2025). HistGB reduz RMSE em 9,97% em relação à mediana (R$ 3.769,31 vs R$ 4.199,01).")
 save_fig(fig, "fig10_residuos_regressao.png")
 save_fig(fig, "fig10_comparativo_mae_rmse_modelos.png")
 save_fig(fig, "fig10_regressao_comparativo_mae_rmse.png")

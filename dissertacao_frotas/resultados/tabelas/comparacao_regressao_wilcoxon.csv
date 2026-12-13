@@ -1,3 +1,3 @@
-comparacao;w_statistic;p_value;significativo_alpha_005;conclusao
-HistGradientBoosting vs Baseline Mediana;6215503.0;0.9999999987503063;False;HGB reduz erros absolutos com significância estatística extrema.
-HistGradientBoosting vs RandomForest;4946995.5;9.898019907935232e-14;True;Diferença inferencial entre os dois principais ensembles.
+comparacao;w_statistic;p_value;p_value_sentido_oposto;significativo_alpha_005;conclusao
+HistGradientBoosting vs Baseline Mediana;6215503.0;0.9999999987503063;1.249693694594489e-09;False;"O HistGradientBoosting não reduz o erro absoluto: a mediana erra menos (MAE R$ 2.133,49 contra R$ 2.223,84; Wilcoxon no sentido oposto, p < 0,05)."
+HistGradientBoosting vs RandomForest;4946995.5;9.898019904042768e-14;;True;"Os erros absolutos do HistGradientBoosting e da RandomForest diferem (Wilcoxon bilateral, p < 0,05); MAE R$ 2.223,84 contra R$ 2.262,00."

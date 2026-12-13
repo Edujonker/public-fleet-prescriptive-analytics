@@ -93,7 +93,7 @@
    "categoria": "Estatístico",
    "etapa": "Dados",
    "obj": "Dados da frota",
-   "prova": "Valores ausentes viram órgão \"PMSC - POLÍCIA MILITAR\", cidade \"FLORIANOPOLIS\" e ano \"2018\" (linhas 161–163); o valor venal é fixado por categoria, de R$ 28 mil a R$ 280 mil (linhas 166–172) em scripts/criar_tabela_veiculos_consolidada.py.",
+   "prova": "Valores ausentes viram órgão \"PMSC - POLÍCIA MILITAR\", cidade \"FLORIANOPOLIS\" e ano \"2018\" (linhas None–None); o valor venal é fixado por categoria, de R$ 28 mil a R$ 280 mil (linhas None–None) em scripts/criar_tabela_veiculos_consolidada.py.",
    "efeito": "Concentra registros sem informação num órgão, numa cidade e num ano, e distorce a razão gasto/valor venal usada no critério de antieconomicidade.",
    "mitigacao": "Marcar os registros imputados, usar valor FIPE real e refazer as contagens.",
    "situacao": "pendente"
@@ -143,10 +143,10 @@
    "categoria": "Humano",
    "etapa": "Uso",
    "obj": "Textos e saídas",
-   "prova": "O CSV de Wilcoxon registra p = 1,000000 e, na mesma linha, a conclusão \"HGB reduz erros absolutos com significância estatística extrema.\" (comparacao_regressao_wilcoxon.csv). A H2 não foi sustentada: o MAE do HistGradientBoosting é 8,7% maior que o do SVR-RBF (relatorio_h2_svr.json), mas o texto do TCC afirma que os ensembles \"superaram categoricamente\" o SVR-RBF.",
+   "prova": "O CSV de Wilcoxon registra p = 1,000000 e, na mesma linha, a conclusão \"O HistGradientBoosting não reduz o erro absoluto: a mediana erra menos (MAE R$ 2.133,49 contra R$ 2.223,84; Wilcoxon no sentido oposto, p < 0,05).\" (comparacao_regressao_wilcoxon.csv). A H2 não foi sustentada: o MAE do HistGradientBoosting é 8,7% maior que o do SVR-RBF (relatorio_h2_svr.json), e o texto do TCC já foi alinhado.",
    "efeito": "Frases fixas no código e no texto contradizem os resultados e favorecem a hipótese.",
    "mitigacao": "Gerar conclusões a partir dos valores; alinhar o TCC à tabela oficial.",
-   "situacao": "pendente"
+   "situacao": "mitigado"
   },
   {
    "tipo": "Automação e confiança na explicação",

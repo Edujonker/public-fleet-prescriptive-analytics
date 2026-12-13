@@ -1,0 +1,171 @@
+etapa;id;decisao_automatica;detalhe;t_CI1;t_CI2;t_CI3;t_CI4;Q1;Q2;Q3;Q4
+triagem;036e10-01425;excluir;excluído: CI2 (sem explicabilidade);1;0;1;0;;;;
+triagem;fbff08-00047;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;3436bd-00053;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;fbff08-00421;incluir;"segue para texto completo (sem resumo; XAI no título)";0;1;0;1;;;;
+triagem;fbff08-00519;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;c7d2c2-00366;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;036e10-01032;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;036e10-00537;excluir;excluído: CI2 (sem explicabilidade);0;0;0;1;;;;
+triagem;036e10-01411;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;e5873d-00091;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01214;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00569;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00221;incluir;segue para texto completo;1;1;0;1;;;;
+triagem;fbff08-00620;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;e5873d-00661;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01364;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00489;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00737;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;036e10-00846;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;036e10-00010;excluir;excluído: CI2 (sem explicabilidade);1;0;1;0;;;;
+triagem;fbff08-00165;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00582;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00418;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00125;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;fbff08-00171;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00736;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;fbff08-00543;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;e5873d-00608;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01204;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;fbff08-00646;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;fbff08-00361;incluir;segue para texto completo;1;1;0;1;;;;
+triagem;036e10-01550;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;036e10-01574;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;036e10-01228;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;036e10-01101;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00009;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00590;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01555;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01503;excluir;excluído: CI1 (sem analítica para decisão);0;1;1;0;;;;
+triagem;fbff08-00428;excluir;excluído: estudo secundário (contexto/snowballing);1;1;0;0;;;;
+triagem;036e10-00002;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00818;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;fbff08-00390;incluir;"segue para texto completo (sem resumo; XAI no título)";0;1;0;0;;;;
+triagem;036e10-00012;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00649;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;036e10-01031;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;036e10-01464;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;c7d2c2-00783;excluir;excluído: CI2 (sem explicabilidade);0;0;1;1;;;;
+triagem;e5873d-00372;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01569;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00081;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00417;incluir;"segue para texto completo (sem resumo; XAI no título)";1;1;0;0;;;;
+triagem;c7d2c2-00380;excluir;excluído: CI3/CI4 (sem governança nem contexto público);1;1;0;0;;;;
+triagem;036e10-01084;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00451;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;505671-00010;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;c7d2c2-00532;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;c7d2c2-00787;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01583;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;c7d2c2-00254;excluir;excluído: CI2 (sem explicabilidade);0;0;0;1;;;;
+triagem;fbff08-00585;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00485;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01585;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;036e10-01347;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;fbff08-00230;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00640;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;c7d2c2-00612;incluir;"segue para texto completo (sem resumo; XAI no título)";0;1;0;0;;;;
+triagem;fbff08-00170;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00533;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00097;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-00721;incluir;"segue para texto completo (sem resumo; XAI no título)";1;1;0;0;;;;
+triagem;036e10-01345;excluir;excluído: CI2 (sem explicabilidade);0;0;1;0;;;;
+triagem;e5873d-00581;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00427;incluir;"segue para texto completo (sem resumo; XAI no título)";1;1;0;0;;;;
+triagem;e5873d-00299;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;e5873d-00158;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01062;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;e5873d-00483;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;fbff08-00112;incluir;segue para texto completo;1;1;0;1;;;;
+triagem;036e10-01475;incluir;"segue para texto completo (sem resumo; XAI no título)";0;1;0;0;;;;
+triagem;3436bd-00016;excluir;excluído: CI3/CI4 (sem governança nem contexto público);1;1;0;0;;;;
+triagem;fbff08-00938;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00015;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01593;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;fbff08-00122;excluir;excluído: estudo secundário (contexto/snowballing);1;1;1;0;;;;
+triagem;fbff08-00756;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;fbff08-00747;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;036e10-01213;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01127;excluir;excluído: estudo secundário (contexto/snowballing);0;1;1;0;;;;
+triagem;036e10-01584;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;036e10-01453;excluir;excluído: CI2 (sem explicabilidade);0;0;0;0;;;;
+triagem;e5873d-00128;incluir;segue para texto completo;1;1;1;1;;;;
+triagem;fbff08-00135;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;c7d2c2-00922;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;c7d2c2-00560;excluir;excluído: CI1 (sem analítica para decisão);0;1;0;0;;;;
+triagem;036e10-00007;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;3436bd-00060;excluir;excluído: CI2 (sem explicabilidade);1;0;0;0;;;;
+triagem;e5873d-00561;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;e5873d-00457;incluir;segue para texto completo;1;1;1;0;;;;
+triagem;036e10-01304;incluir;segue para texto completo;1;1;1;1;;;;
+texto_completo;fbff08-00128;incluir;incluído;;;;;;;;
+texto_completo;505671-00053;incluir;incluído;;;;;;;;
+texto_completo;e5873d-00118;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;sb-W4322754167;incluir;incluído;;;;;;;;
+texto_completo;c7d2c2-00928;incluir;incluído;;;;;;;;
+texto_completo;sb-W3179695266;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;fbff08-00046;incluir;incluído;;;;;;;;
+texto_completo;e5873d-00627;incluir;incluído;;;;;;;;
+texto_completo;e5873d-00317;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;036e10-00825;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;fbff08-00214;incluir;incluído;;;;;;;;
+texto_completo;fbff08-00396;incluir;incluído;;;;;;;;
+texto_completo;sb-W4411624298;excluir;excluído: XAI incidental (menos de 5 menções);;;;;;;;
+texto_completo;sb-W4223932288;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;sb-W4412996832;excluir;excluído: estudo secundário;;;;;;;;
+texto_completo;sb-W4309689362;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;fbff08-00372;incluir;incluído;;;;;;;;
+texto_completo;sb-W7130428943;incluir;incluído;;;;;;;;
+texto_completo;sb-W2999615587;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;e5873d-00645;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;fbff08-00444;excluir;excluído: texto curto (resumo estendido ou extração falhou);;;;;;;;
+texto_completo;fbff08-00153;incluir;incluído;;;;;;;;
+texto_completo;036e10-00613;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;036e10-01497;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;fbff08-00087;incluir;incluído;;;;;;;;
+texto_completo;sb-W3093029790;incluir;incluído;;;;;;;;
+texto_completo;fbff08-00032;incluir;incluído;;;;;;;;
+texto_completo;e5873d-00050;excluir;excluído: XAI incidental (menos de 5 menções);;;;;;;;
+texto_completo;e5873d-00449;incluir;incluído;;;;;;;;
+texto_completo;sb-W4362634342;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;sb-W4401578495;excluir;excluído: XAI incidental (menos de 5 menções);;;;;;;;
+texto_completo;036e10-01383;incluir;incluído;;;;;;;;
+texto_completo;fbff08-00174;incluir;incluído;;;;;;;;
+texto_completo;036e10-01324;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;e5873d-00098;incluir;incluído;;;;;;;;
+texto_completo;036e10-01547;incluir;incluído;;;;;;;;
+texto_completo;c7d2c2-00500;incluir;incluído;;;;;;;;
+texto_completo;fbff08-00136;excluir;excluído: sem governança nem contexto público;;;;;;;;
+texto_completo;fbff08-00213;excluir;excluído: texto curto (resumo estendido ou extração falhou);;;;;;;;
+texto_completo;sb-W4283170759;excluir;excluído: sem governança nem contexto público;;;;;;;;
+qualidade;fbff08-00383;;Q_total=3;;;;;0;1;1;1
+qualidade;fbff08-00080;;Q_total=5;;;;;0;1;2;2
+qualidade;fbff08-00147;;Q_total=5;;;;;0;2;1;2
+qualidade;sb-W7135378209;;Q_total=5;;;;;0;2;1;2
+qualidade;036e10-01167;;Q_total=6;;;;;1;2;2;1
+qualidade;fbff08-00407;;Q_total=7;;;;;1;2;2;2
+qualidade;sb-W4413535001;;Q_total=6;;;;;2;2;2;0
+qualidade;fbff08-00110;;Q_total=7;;;;;2;2;2;1
+qualidade;sb-W7221602207;;Q_total=6;;;;;0;2;2;2
+qualidade;fbff08-00284;;Q_total=6;;;;;0;2;2;2
+qualidade;fbff08-00386;;Q_total=6;;;;;1;2;1;2
+qualidade;e5873d-00229;;Q_total=6;;;;;1;2;2;1
+qualidade;fbff08-00338;;Q_total=6;;;;;1;2;1;2
+qualidade;fbff08-00106;;Q_total=7;;;;;1;2;2;2
+qualidade;fbff08-00292;;Q_total=7;;;;;2;1;2;2
+qualidade;fbff08-00432;;Q_total=7;;;;;2;2;2;1
+qualidade;fbff08-00308;;Q_total=7;;;;;1;2;2;2
+qualidade;e5873d-00223;;Q_total=7;;;;;1;2;2;2
+qualidade;sb-W7161545954;;Q_total=8;;;;;2;2;2;2
+qualidade;fbff08-00395;;Q_total=8;;;;;2;2;2;2
+qualidade;sb-W4400415583;;Q_total=8;;;;;2;2;2;2
+qualidade;e5873d-00312;;Q_total=8;;;;;2;2;2;2
+qualidade;e5873d-00439;;Q_total=8;;;;;2;2;2;2
+qualidade;fbff08-00119;;Q_total=8;;;;;2;2;2;2
+qualidade;e5873d-00621;;Q_total=8;;;;;2;2;2;2
+qualidade;fbff08-00241;;Q_total=8;;;;;2;2;2;2
+qualidade;e5873d-00087;;Q_total=8;;;;;2;2;2;2
+qualidade;fbff08-00164;;Q_total=8;;;;;2;2;2;2
+qualidade;e5873d-00060;;Q_total=8;;;;;2;2;2;2
+qualidade;e5873d-00284;;Q_total=8;;;;;2;2;2;2

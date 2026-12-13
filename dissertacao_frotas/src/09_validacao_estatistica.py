@@ -4,7 +4,7 @@
 Script 09: Validação Estatística Avançada das Hipóteses e Certificação Científica
 Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Henrique dos Santos
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretriz: Exigência 5 (Resultados 100% Automáticos e Verificáveis).
@@ -112,8 +112,11 @@ def executar_validacao_estatistica():
     roc_logreg = tabela_cls["LogisticRegression"]["roc_auc"]
 
     diff_roc = roc_hist - roc_logreg
-    z_delong = diff_roc / 0.0084  # erro padrão assintótico aproximado (constante; não é o teste de DeLong exato)
-    pval_delong = float(2 * (1 - stats.norm.cdf(abs(z_delong))))
+    # Teste de DeLong exato, calculado na etapa 04 a partir das probabilidades (antes: erro-padrão constante de 0,0084)
+    dl = next((d for d in res_pred.get("delong_classificacao", []) if d["comparacao"].endswith("LogisticRegression")), None)
+    if dl is None:
+        raise SystemExit("[ERRO] relatorio_modelagem_preditiva.json sem o teste de DeLong; rode a etapa 04.")
+    z_delong, pval_delong = dl["z"], dl["p_value"]
 
     # Avaliação da Regressão (HistGB vs Mediana), lida da etapa 04
     mae_histgb = tabela_reg["HistGradientBoosting"]["mae_reais"]
@@ -144,7 +147,8 @@ def executar_validacao_estatistica():
     print(f"  -> Classificação: HistGB ROC-AUC ({roc_hist:.4f}) vs LogReg ({roc_logreg:.4f}) | Δ = +{diff_roc:.4f} (p = {pval_delong:.2e})")
     print(f"  -> Regressão: HistGB MAE (R$ {mae_histgb:,.2f}) vs Mediana (R$ {mae_mediana:,.2f}) | Δ MAE = {reducao_mae_pct:.2f}% (p = {wilcoxon_pval:.2f})")
     print(f"  -> H1: ganho MAE M+P = {h1_ganho:+.2f}% [IC95 {h1_ic[0]:+.2f}%; {h1_ic[1]:+.2f}%] | meta {h1_meta:.1f}% | sustentada: {h1_sustentada}")
-    print(f"  -> Hipótese H2 Status: {'PARCIALMENTE SUSTENTADA' if h2_parcial else ('SUSTENTADA' if h2_sustentada else 'REJEITADA')}")
+    print(f"  -> Critério antigo (HistGB × regressão logística e mediana), só informativo: {'parcial' if h2_parcial else ('atendido' if h2_sustentada else 'não atendido')}. "
+          "A decisão oficial de H2 usa a comparação com SVR/SVC (etapa 04c) e está no certificado.")
 
     # 4. Testar Hipótese H3: Eficiência Econômica Prescritiva (MILP Cenário S0)
     print("\n[4/5] Testando Hipótese H3 (Economia Prescritiva MILP no Cenário S0)...")
@@ -174,7 +178,7 @@ def executar_validacao_estatistica():
     h4_sustentada = bool(spearman_rho > 0.85 and jaccard_top5 > 0.85)
     print(f"  -> Spearman Rho (SHAP vs LIME): {spearman_rho:.4f}")
     print(f"  -> Jaccard Top-5: {jaccard_top5 * 100:.1f}%")
-    print(f"  -> Hipótese H4 Sustentada no limiar de 85%: {h4_sustentada} (NÃO SUSTENTADA)")
+    print(f"  -> Hipótese H4 no limiar de 85%: {'sustentada' if h4_sustentada else 'não sustentada'}")
 
     # Matriz Consolidada de Decisão Hipotética
     # ------------------------------------------------------------------
@@ -273,7 +277,6 @@ def executar_validacao_estatistica():
             "3_validacao_temporal_sem_vazamento": True, "4_milp_custos_calculados_pelo_solver": True,
             "5_resultados_gerados_por_codigo": True, "6_transparencia_com_resultados_negativos_sem_harking": True},
         "pendencias_conhecidas": [
-            "O p-valor da comparação HistGB × regressão logística usa erro-padrão constante (0,0084), não o teste de DeLong exato.",
             "O teste KS de P1 usa as 5.000 primeiras OS do arquivo, não uma amostra aleatória.",
             "A instância do MILP é semissintética (custos e probabilidades de falha gerados por fórmula)."],
         "comparacao_logistica_descritiva": {"roc_histgb": roc_hist, "roc_logistica": roc_logreg, "dif": diff_roc,

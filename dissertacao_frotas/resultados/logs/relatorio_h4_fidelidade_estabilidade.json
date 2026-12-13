@@ -1,6 +1,6 @@
 {
   "script": "07b_fidelidade_estabilidade_xai.py",
-  "gerado_em": "2026-12-07T09:38:09",
+  "gerado_em": "2026-12-13T08:50:19",
   "criterios_pre_definidos": {
     "registrado_em": "2026-11-15",
     "F1_shap_erro_aditivo_max": 0.001,

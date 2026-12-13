@@ -49,7 +49,7 @@ ROOT     = Path(__file__).resolve().parent.parent
 OUT      = ROOT / "SIC" / "SIC_final.pptx"
 TOTAL_SLIDES = 20
 IMG_H4   = str(ROOT / "SIC" / "img" / "h4_shap_lime_concordancia.png")
-LOGO_DIR = Path("/tmp/udesc_logos")
+LOGO_DIR = Path(__file__).resolve().parent.parent / "SIC" / "img" / "udesc_logos"  # extraídos do modelo oficial do SIC
 LOGO_HORIZ  = str(LOGO_DIR / "Imagem 20.png")   # logo UDESC horizontal 302×103
 LOGO_SYMBOL = str(LOGO_DIR / "Imagem 1.png")    # símbolo UDESC verde 1071×2111
 LOGO_BARRA  = str(LOGO_DIR / "Imagem 13.png")   # barra verde fina 51×723
@@ -438,7 +438,7 @@ contrib = [
     ("Empírica", "Base longitudinal com 350.737 itens em 77.867 OS;\nauditoria de 6.841 regressões de hodômetro;\ncorreção do campo de tipo de manutenção."),
     ("Metodológica", "Arquitetura completa auditoria → ML → XAI → MILP\ncom validação Rolling-Origin e testes estatísticos\npareados (Wilcoxon + Holm-Bonferroni)."),
     ("Compu-\ntacional", "Artefato reprodutível (repositório público);\nhomologado Linux × Windows 11 — resultados\nexatos ao centavo em 3 baterias independentes."),
-    ("XAI", "Mede quanto SHAP e LIME concordam\nem dados reais de frota pública:\nJaccard Top-5 = 45,48%; Spearman ρ = 0,2869."),
+    ("XAI", "Mede quanto SHAP e LIME concordam\nem dados reais de frota pública:\nJaccard Top-5 = 42,86%; Spearman ρ = 0,4481."),
 ]
 for i, (tipo, desc) in enumerate(contrib):
     t = 2.02 + i * 1.12
@@ -459,7 +459,7 @@ inovacoes = [
     ("🔗 Integração aplicada",
      "Conecta 3 fontes administrativas heterogêneas\n(manutenção + patrimônio + abastecimento)\nem uma base única por veículo e mês."),
     ("💰 Prescritiva orçamentária",
-     "Economia contrafactual no cenário S0:\nR$ 6.990.613,11 (13,66%) vs. linha de base.\nProjeção trienal 2027–29: R$ 40,09 mi.\n⚠ Resultado simulado — não é economia realizada."),
+     "Economia contrafactual no cenário S0:\nR$ 6.990.697,14 (13,66%) vs. linha de base.\nProjeção trienal 2027–29: R$ 40,09 mi.\n⚠ Resultado simulado — não é economia realizada."),
     ("🏛 Gestão pública",
      "242 veículos sinalizados para avaliação patrimonial.\n662 OS e 13.936 abastecimentos atípicos triados.\nFluxo: dados → análise → opções viáveis → gestor."),
     ("🔁 Reprodutibilidade",
@@ -555,7 +555,7 @@ adendo = [
      "pesaram em cada previsão do modelo. Esperávamos que as duas apontassem "
      "os mesmos fatores."),
     ("O QUE ENCONTRAMOS",
-     "Nos 5 fatores mais importantes, a coincidência foi de apenas 45,48% "
+     "Nos 5 fatores mais importantes, a coincidência foi de apenas 42,86% "
      "(índice de Jaccard). A concordância na ordem também foi fraca: 0,37, numa "
      "escala em que 1 seria concordância total."),
     ("POR QUE ISSO IMPORTA",
@@ -758,7 +758,7 @@ rows = [
      "Dados de SC; S0 é simulação,\nnão piloto operacional"),
     ("Explicabilidade",
      "Lundberg & Lee (2017): SHAP;\nRibeiro et al. (2016): LIME;\nRudin (2019): cautela em decisões",
-     "Compara SHAP e LIME com\nconcordância Jaccard: 45,48%",
+     "Compara SHAP e LIME com\nconcordância Jaccard: 42,86%",
      "Comparação não prova causalidade\nnem superioridade universal"),
     ("Validação e redes",
      "Bergmeir & Benítez (2012): validação\ntemporal; Blondel et al. (2008): Louvain;\nGarcia (2019): TCU",
@@ -972,8 +972,8 @@ bullet_col(s, "TEORIA DOS GRAFOS",
 bullet_col(s, "EXPLICABILIDADE XAI",
            ["SHAP TreeExplainer: valores de Shapley globais e locais",
             "LIME: surrogate local por perturbação sintética",
-            "Concordância Jaccard Top-5: 45,48%",
-            "Spearman ρ = 0,2869",
+            "Concordância Jaccard Top-5: 42,86%",
+            "Spearman ρ = 0,4481",
             "→ H4 NÃO SUSTENTADA: os dois métodos divergem",
             "⚠ Importância preditiva ≠ efeito causal"],
            8.68, 1.55, 4.30, 5.17, titulo_size=13, bullet_size=12)
@@ -1004,9 +1004,9 @@ for lft, wid, h in zip(ls, ws, hds):
         size=11, bold=True, color=BRANCO, align=PP_ALIGN.CENTER, font="Calibri")
 
 cen_rows = [
-    ("Prática reconstruída", "R$ 51.180.733,62", "100%", "R$ 6.990.613,11", "—", LARANJA),
+    ("Prática reconstruída", "R$ 51.180.733,62", "100%", "R$ 6.990.697,14", "—", LARANJA),
     ("Heurística gulosa", "R$ 44.190.884,80", "100%", "R$ 764,29", "6,99 mi", CINZA_ESC),
-    ("MILP (HiGHS) ★", "R$ 44.190.120,51", "100%", "—", "13,66%", VERDE),
+    ("MILP (HiGHS) ★", "R$ 44.190.036,47", "100%", "—", "13,66%", VERDE),
 ]
 for i, row_data in enumerate(cen_rows):
     vals = row_data[:-1]; cor = row_data[-1]
@@ -1076,7 +1076,7 @@ bullet_col(s, "PRINCIPAIS CONTRIBUIÇÕES",
            ["Empírica: base de 350.737 itens em 77.867 OS, com correção do tipo de manutenção",
             "Metodológica: auditoria → ML → XAI → MILP com validação temporal e Wilcoxon",
             "Computacional: artefato reprodutível, homologado Linux × Windows, exato ao centavo",
-            "XAI: SHAP e LIME concordaram só 45,48% no Top-5; usar os dois em conjunto",
+            "XAI: SHAP e LIME concordaram só 42,86% no Top-5; usar os dois em conjunto",
             "Gestão pública: política prescritiva R$ 6,99 mi (13,66%) no cenário S0, como simulação"],
            0.35, 1.55, 6.10, 4.70, titulo_size=13, bullet_size=12)
 

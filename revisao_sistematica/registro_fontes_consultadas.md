@@ -1,6 +1,6 @@
 # Registro das fontes consultadas
 
-Gerado por `scripts/rsl_prisma.py` em 25/11/2026. Data-limite do protocolo: 25/11/2026. Período coberto: 2020–2026.
+Gerado por `scripts/rsl_prisma.py` em 13/12/2026. Data-limite do protocolo: 25/11/2026. Período coberto: 2020–2026.
 
 ## 1. Bases de dados (PRISMA: *databases*)
 
@@ -22,7 +22,7 @@ Gerado por `scripts/rsl_prisma.py` em 25/11/2026. Data-limite do protocolo: 25/1
 | Periódicos CAPES (RIS) | documentos_academicos/Periodicos-CAPES-RIS (1).ris | 2026-11-01 16:44 | 30 | — |
 | Base de Dados Mestrado (BibTeX) | documentos_academicos/Base de Dados Mestrado.bib | 2026-11-01 16:44 | 60 | Base BibTeX do mestrado |
 | Base de Dados Mestrado (BibTeX) | documentos_academicos/Base.mestrado.bib | 2026-11-01 16:44 | — | — |
-| Referências da dissertação (Overleaf) | overleaf_dissertacao_udesc/referencias.bib | 2026-11-20 08:23 | 85 | Referências do texto da dissertação |
+| Referências da dissertação (Overleaf) | overleaf_dissertacao_udesc/referencias.bib | 2026-12-06 16:16 | 95 | Referências do texto da dissertação |
 | Busca OpenAlex + Semantic Scholar | artigos/resultados.csv | 2026-11-25 06:38 | 1000 | Busca complementar por API, 14/11/2026 (consulta diferente da do protocolo) |
 | Periódicos CAPES (BibTeX) | documentos_academicos/Periodicos-CAPES-BibTex (1).bib | 2026-11-01 16:44 | 30 | Buscas exploratórias no Portal CAPES |
 | Periódicos CAPES (BibTeX) | documentos_academicos/Periodicos-CAPES-BibTex (2).bib | 2026-11-01 16:44 | 30 | Buscas exploratórias no Portal CAPES |

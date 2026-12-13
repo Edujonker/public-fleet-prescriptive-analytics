@@ -181,6 +181,26 @@ def main():
              "e a SQ5, das evidências e dos requisitos para transferir essas abordagens a órgãos públicos, inclusive na gestão de frotas.")
 
     # ── resultados
+    set_text(achar(doc, r"^A busca identificou"),
+             f"A busca identificou {D['id_bases'] + D['id_outros']} registros. Desse total, {D['id_bases']} vieram de bases de dados e {D['id_outros']} de outros métodos. "
+             f"Após remoção de duplicidades dentro e entre grupos, restaram {D['uni_bases'] + D['uni_outros']} registros únicos. "
+             f"A triagem de critérios objetivos e a triagem por título e resumo reduziram o conjunto, e foram buscados {D['buscados']} textos completos. "
+             f"O snowballing identificou {D['sb_id']} novos registros ({D['sb_reg']} regressivos e {D['sb_prog']} progressivos). "
+             f"Ao final, {n} estudos compunham a revisão: {D['inc_bases']} de bases, {D['inc_outros']} de outros métodos e {D['sb_inc']} de snowballing.")
+    # Figura 3: funil gerado dos dados atuais (a figura anterior era de uma execução com 5.198 registros e 274 inclusões)
+    fig3 = achar(doc, r"^Figura 3 –")
+    if fig3 is not None:
+        set_text(fig3, f"Figura 3 – Funil PRISMA da busca principal, das {D['id_bases'] + D['id_outros']} identificações às inclusões; o snowballing completa os {n} estudos.")
+        el, img = fig3._p.getprevious(), ROOT / "revisao_sistematica/modelo_qualidade/fig_funil.png"
+        for _ in range(3):
+            if el is None:
+                break
+            blips = el.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}blip")
+            if blips and img.exists():
+                rid = blips[0].get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed")
+                doc.part.related_parts[rid]._blob = img.read_bytes()
+                break
+            el = el.getprevious()
     lim = D["limite"]
     set_text(achar(doc, r"^(O corpus inicial revela|Os estudos incluídos são recentes)"),
              f"Os estudos incluídos são recentes: {ano.get('2026', 0)} foram publicados em 2026, {ano.get('2025', 0)} em 2025 e {ano.get('2024', 0)} em 2024. "

@@ -4,7 +4,7 @@
 Script 02: Pré-processamento, Saneamento e Engenharia de Atributos com Rastreabilidade
 Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Henrique dos Santos
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretrizes:
@@ -68,7 +68,7 @@ def executar_preprocessamento():
     log_rastreabilidade = {
         "metadados": {
             "script": "02_preprocessamento.py",
-            "autor": "Eduardo Henrique dos Santos",
+            "autor": "Eduardo Lopes Jonker",
             "instituicao": "PPGCAP / CCT / UDESC",
             "timestamp_inicio": inicio_exec.isoformat(),
         },

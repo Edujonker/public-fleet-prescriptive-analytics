@@ -4,7 +4,7 @@
 Script 08: Otimização Prescritiva Estocástica MILP e Relaxação Linear Contínua
 Repositório: Public Fleet Prescriptive Analytics (GitHub: https://github.com/Edujonker/public-fleet-prescriptive-analytics)
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Lopes Jonker (Eduardo Henrique dos Santos)
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretriz: MILP Verificável (Função objetivo, restrições, parâmetros,

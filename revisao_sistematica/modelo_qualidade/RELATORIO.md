@@ -1,14 +1,14 @@
 # Modelo de avaliação da qualidade da PBS
 
-Gerado por `scripts/pbs_modelo_qualidade.py` em 06/12/2026, a partir de `revisao_sistematica/dados/`.
+Gerado por `scripts/pbs_modelo_qualidade.py` em 13/12/2026, a partir de `revisao_sistematica/dados/`.
 
 ## 1. Funil PRISMA
 
 | Etapa | Registros | Retenção |
 |---|---:|---:|
-| Identificados (bases e outros métodos) | 5.320 | – |
-| Únicos após duplicatas | 3.010 | 56,6% |
-| Aprovados nos critérios objetivos | 2.150 | 71,4% |
+| Identificados (bases e outros métodos) | 5.330 | – |
+| Únicos após duplicatas | 3.020 | 56,7% |
+| Aprovados nos critérios objetivos | 2.151 | 71,2% |
 | Mantidos na triagem por título e resumo | 855 | 39,8% |
 | Textos completos recuperados | 230 | 26,9% |
 | Incluídos (bases e outros métodos) | 190 | 82,6% |
@@ -43,6 +43,19 @@ Análise de sensibilidade (todos os incluídos x só qualidade alta, pesos iguai
 | contexto público | 17,1% (42/245) | 17,2% (36/209) | 0,1 |
 | proposta conceitual (sem avaliação) | 14,7% (36/245) | 8,1% (17/209) | -6,6 |
 | estudo de caso com dados reais | 11,8% (29/245) | 13,4% (28/209) | 1,6 |
+
+### Nota ajustada pelo tamanho do texto
+
+Método: densidade por mil palavras de Q1–Q3, cortada nos tercis do corpus; Q4 inalterada. Correlação de Spearman entre a nota ajustada e o tamanho do texto: ρ = 0,052 (p = 0,4207), contra ρ = 0,485 na nota original. Alfa de Cronbach: 0,395. Faixas: alta 83, média 101, baixa 61. Concordância de faixa com a nota original: 39,2%.
+
+| Indicador | Todos | Qualidade alta (nota ajustada) | Diferença (p.p.) |
+|---|---:|---:|---:|
+| sem validação da explicação (XAI) | 61,6% | 57,8% (48/83) | -3,8 |
+| validação com usuários | 20,4% | 18,1% (15/83) | -2,3 |
+| métricas de fidelidade ou estabilidade | 24,5% | 33,7% (28/83) | 9,2 |
+| contexto público | 17,1% | 14,5% (12/83) | -2,7 |
+| proposta conceitual (sem avaliação) | 14,7% | 4,8% (4/83) | -9,9 |
+| estudo de caso com dados reais | 11,8% | 9,6% (8/83) | -2,2 |
 
 ## 3. Confiabilidade da triagem automática
 

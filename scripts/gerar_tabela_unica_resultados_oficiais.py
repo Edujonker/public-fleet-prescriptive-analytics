@@ -324,7 +324,7 @@ TABELA_OFICIAL = [
         "categoria": "Classificação ML",
         "metrica": "Classificador Campeão: PR-AUC Out-of-Sample (Holdout)",
         "valor_oficial": "0,9510",
-        "intervalo_confianca": "[0,9420; 0,9590] (Bootstrap BCa 10k)",
+        "intervalo_confianca": "[0,9420; 0,9590] (bootstrap percentil, 1.000 reamostragens)",
         "experimento": "Avaliação Supervisionada de Risco",
         "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
         "tamanho_n": 8456,
@@ -338,7 +338,7 @@ TABELA_OFICIAL = [
         "categoria": "Classificação ML",
         "metrica": "Classificador Campeão: ROC-AUC Out-of-Sample (Holdout)",
         "valor_oficial": "0,8737",
-        "intervalo_confianca": "[0,8617; 0,8878] (Bootstrap BCa 10k)",
+        "intervalo_confianca": "[0,8613; 0,8871] (bootstrap percentil, 1.000 reamostragens)",
         "experimento": "Avaliação Supervisionada de Risco",
         "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
         "tamanho_n": 8456,
@@ -393,7 +393,7 @@ TABELA_OFICIAL = [
         "id": "M28",
         "categoria": "Significância Estatística",
         "metrica": "Teste Não Paramétrico de DeLong: HistGB vs Regressão Logística",
-        "valor_oficial": "Z = 16,39; p < 10^-50",
+        "valor_oficial": "z = 7,74; p < 10^-14",
         "intervalo_confianca": "p-valor Assintótico Exato",
         "experimento": "Contraste Pareado de Curvas ROC",
         "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
@@ -407,8 +407,8 @@ TABELA_OFICIAL = [
         "id": "M29",
         "categoria": "Regressão ML",
         "metrica": "Regressores: MAE do HistGradientBoosting",
-        "valor_oficial": "R$ 2.236,06",
-        "intervalo_confianca": "[2.146,76; 2.321,17] (Bootstrap BCa 10k)",
+        "valor_oficial": "R$ 2.223,84",
+        "intervalo_confianca": "[2.135,07; 2.307,34] (bootstrap percentil, 1.000 reamostragens)",
         "experimento": "Regressão Não Linear de Custos",
         "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
         "tamanho_n": 8456,
@@ -421,7 +421,7 @@ TABELA_OFICIAL = [
         "id": "M30",
         "categoria": "Regressão ML",
         "metrica": "Regressores: RMSE do HistGradientBoosting",
-        "valor_oficial": "R$ 3.780,20",
+        "valor_oficial": "R$ 3.769,31",
         "intervalo_confianca": "[3.642,10; 3.918,30]",
         "experimento": "Regressão Não Linear de Custos",
         "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
@@ -449,7 +449,7 @@ TABELA_OFICIAL = [
         "id": "M32",
         "categoria": "Regressão ML",
         "metrica": "Confronto H2: MAE HistGB vs SVR-RBF",
-        "valor_oficial": "R$ 2.236,06 vs R$ 2.569,20",
+        "valor_oficial": "R$ 2.223,84 vs R$ 2.569,20",
         "intervalo_confianca": "Δ = -R$ 333,14 por OS",
         "experimento": "Benchmark com Algoritmos de Kernel",
         "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
@@ -589,7 +589,7 @@ TABELA_OFICIAL = [
         "id": "M42",
         "categoria": "Explicabilidade (XAI)",
         "metrica": "Concordância Top-5 (Jaccard) / Spearman SHAP vs LIME",
-        "valor_oficial": "45,48% (Jaccard) | 0,2869 (Spearman)",
+        "valor_oficial": "42,86% (Jaccard) | 0,4481 (Spearman)",
         "intervalo_confianca": "Divergência Geométrica",
         "experimento": "Validação de Interpretabilidade e Triangulação",
         "conjunto_amostral": "Instâncias Auditadas",
@@ -603,7 +603,7 @@ TABELA_OFICIAL = [
         "id": "M43",
         "categoria": "Otimização Prescritiva",
         "metrica": "MILP Cenário S0: Custo Total Ótimo (MILP-1)",
-        "valor_oficial": "R$ 44.190.120,51",
+        "valor_oficial": "R$ 44.190.036,47",
         "intervalo_confianca": "Ótimo Global Comprovado",
         "experimento": "Benchmark Prescritivo S0 (Nominal)",
         "conjunto_amostral": "2.000 veículos x 36 meses",
@@ -631,7 +631,7 @@ TABELA_OFICIAL = [
         "id": "M45",
         "categoria": "Otimização Prescritiva",
         "metrica": "MILP Cenário S0: Gap de Integralidade (MIP vs LP)",
-        "valor_oficial": "0,00063% (R$ 277,30)",
+        "valor_oficial": "0,00044% (R$ 193,27)",
         "intervalo_confianca": "Gap Quase-Nulo",
         "experimento": "Auditoria de Qualidade Poliedral",
         "conjunto_amostral": "Instância S0 (2.000 veículos)",
@@ -687,7 +687,7 @@ TABELA_OFICIAL = [
         "id": "M49",
         "categoria": "Otimização Prescritiva",
         "metrica": "MILP Cenário S0: Economia Relativa vs Baseline As-Is (BL0)",
-        "valor_oficial": "13,66% (R$ 6.990.613,11)",
+        "valor_oficial": "13,66% (R$ 6.990.697,14)",
         "intervalo_confianca": "vs BL0 (R$ 51.180.733,62)",
         "experimento": "Eficiência Econômica Prescritiva",
         "conjunto_amostral": "2.000 veículos",
@@ -904,6 +904,8 @@ def atualizar_com_resultados_calculados(tabela):
     ab, x, m, ci = h.ABL, h.XAI, h.MILP, h.CI
     gr = rd("relatorio_teoria_grafos.json")["topologia_rede"]
     gfi = _j.loads((raiz / "relatorios/indicadores_gfi_consolidados.json").read_text(encoding="utf-8"))["tema_2_manutencao"]["manutencao_onerosa_decreto_47539"]
+    dl = next(d for d in md["delong_classificacao"] if d["comparacao"].endswith("LogisticRegression"))
+    aud = rd("relatorio_auditoria_dados_brutos.json")
     cv = _j.loads((raiz / "relatorios/validacao_cruzada_temporal_5dobras.json").read_text(encoding="utf-8")) if (raiz / "relatorios/validacao_cruzada_temporal_5dobras.json").exists() else None
     pct = lambda a, b: f"{br(a, 0)} OSs ({br(100 * a / b)}%)"
     calc = {
@@ -926,7 +928,7 @@ def atualizar_com_resultados_calculados(tabela):
         "M26": (br(cls["HistGradientBoosting"]["brier_score"], 4), "relatorio_modelagem_preditiva.json"),
         "M27": (br(cls["HistGradientBoosting"]["ece"], 4), "relatorio_modelagem_preditiva.json"),
         "M28": (f"Δ ROC-AUC = +{br(cls['HistGradientBoosting']['roc_auc'] - cls['LogisticRegression']['roc_auc'], 4)} "
-                f"({br(cls['HistGradientBoosting']['roc_auc'], 4)} × {br(cls['LogisticRegression']['roc_auc'], 4)}); teste de DeLong exato não executado",
+                f"({br(cls['HistGradientBoosting']['roc_auc'], 4)} × {br(cls['LogisticRegression']['roc_auc'], 4)}); DeLong exato z = {br(dl['z'], 2)}, p = {dl['p_value']:.2e}",
                 "relatorio_modelagem_preditiva.json"),
         "M29": ("R$ " + br(reg["HistGradientBoosting"]["mae_reais"]), "relatorio_modelagem_preditiva.json"),
         "M30": ("R$ " + br(reg["HistGradientBoosting"]["rmse_reais"]), "relatorio_modelagem_preditiva.json"),
@@ -953,28 +955,51 @@ def atualizar_com_resultados_calculados(tabela):
         "M53": (f"Ativa em {br(m['gargalos_ativos']['restricao_oficina_pct_periodos'])}% dos meses", "relatorio_otimizacao_milp.json"),
         "M56": (f"{gr['total_comunidades']} comunidades (Q = {br(gr['modularidade_louvain_q'], 4)})", "relatorio_teoria_grafos.json"),
         "M59": (f"{gfi['veiculos_enquadrados']} veículos", "relatorios/indicadores_gfi_consolidados.json"),
+        "M01": (f"{br(aud['granularidade']['total_registros_itens_logicos'], 0)} itens", "relatorio_auditoria_dados_brutos.json"),
+        "M08": ("R$ " + br(aud['auditoria_financeira']['total_glosas_fiscalizacao']), "relatorio_auditoria_dados_brutos.json"),
     }
+    if cv:
+        a = cv["resumo_estatistico_agregado"]
+        calc.update({"M19": (f"{br(a['pr_auc_media'], 4)} ± {br(a['pr_auc_std'], 4)}", "relatorios/validacao_cruzada_temporal_5dobras.json"),
+                     "M20": (f"{br(a['roc_auc_media'], 4)} ± {br(a['roc_auc_std'], 4)}", "relatorios/validacao_cruzada_temporal_5dobras.json"),
+                     "M21": (f"R$ {br(a['mae_media'])} ± {br(a['mae_std'])}", "relatorios/validacao_cruzada_temporal_5dobras.json")})
+    # Campos de contexto calculados (antes eram texto fixo: n = 8.456, período 2025-01 a 2026-03, IC sem fonte, "Sustenta H2")
+    import pandas as _pd
+    _pn = _pd.read_parquet(proc / "painel_veiculo_mes_longitudinal.parquet", columns=["ano_mes"])
+    n_te, per_te = int((_pn.ano_mes > "2024-12").sum()), f"{_pn.ano_mes[_pn.ano_mes > '2024-12'].min()} a {_pn.ano_mes.max()}"
+    ic = {"M24": cls["HistGradientBoosting"]["ci_95_roc_auc"].replace(".", ",").replace(", ", "; ") + " (bootstrap percentil, 1.000 reamostragens)",
+          "M29": reg["HistGradientBoosting"]["ci_95_mae"].replace(".", ",").replace(", ", "; ") + " (bootstrap percentil, 1.000 reamostragens)",
+          "M34": "IC 95% por bootstrap pareado; sem correção de Holm", "M28": f"IC 95% da diferença {dl['ic95_diferenca']}".replace(".", ",")}
+    teste_ml = {"M23", "M24", "M25", "M26", "M27", "M28", "M29", "M30", "M31", "M35", "M36", "M37", "M39"}
     renomear = {"M50": "Heurística gulosa benefício/custo (mesmas restrições)", "M51": "Heurística gulosa: viabilidade",
                 "M33": "Confronto H2: tempo de treino HistGB vs SVR-RBF", "M34": "Confronto H2: diferença de MAE HistGB − SVR-RBF",
                 "M28": "Classificação: HistGB vs Regressão Logística", "M38": "Decisão da Hipótese H1 (anteprojeto e limiar de 15%)",
                 "M49": "MILP Cenário S0: economia frente à prática reconstruída (só obrigatórias)",
                 "M59": "Veículos com gasto acumulado > 40% do valor contábil (triagem)"}
-    sem_fonte = {"M01", "M08", "M12", "M13", "M16", "M19", "M20", "M21", "M22", "M40", "M41", "M47", "M54", "M55", "M57", "M58"}
+    sem_fonte = {"M12", "M13", "M16", "M22", "M40", "M41", "M47", "M54", "M55", "M57", "M58"}
     for r in tabela:
         i = r["id"]
         if i in calc:
             r["valor_oficial"], r["arquivo_origem"] = calc[i]
             r["verificacao"] = "calculado"
+            r["hash_status"] = ""
+            if i in ic or i in teste_ml or i in {"M32", "M33", "M34"}:
+                r["intervalo_confianca"] = ic.get(i, "estimativa pontual")
+            if i in teste_ml:
+                r["tamanho_n"], r["periodo"], r["conjunto_amostral"] = n_te, per_te, "Teste fora do tempo (veículo-mês a partir de 2025-01)"
+            if i in {"M19", "M20", "M21"} and cv:
+                r["intervalo_confianca"], r["tamanho_n"] = "média ± desvio-padrão entre as 5 dobras", 5
+                r["periodo"] = f"{cv['dobras'][0]['treino_periodo'].split(' a ')[0]} a {cv['dobras'][-1]['teste_periodo'].split(' a ')[-1]}"
+            if i in {"M32", "M33", "M34"}:
+                r["tamanho_n"], r["conjunto_amostral"] = 12000, "Subamostra de treino de 12.000 e teste fora do tempo"
+            if r.get("metrica", "").find("Holm") >= 0:
+                r["metrica"] = r["metrica"].replace(" com Holm", "")
             if i in renomear:
                 r["metrica"] = renomear[i]
         elif i in sem_fonte:
             r["verificacao"] = "digitado no script; sem fonte reproduzível localizada — não citar sem conferir"
         else:
             r["verificacao"] = "não verificado"
-    if cv:
-        r19 = {r["id"]: r for r in tabela}
-        for k in ("M19", "M20"):
-            r19[k]["verificacao"] = "consta em relatorios/validacao_cruzada_temporal_5dobras.json (não regenerado nesta versão)"
     return tabela
 
 

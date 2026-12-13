@@ -1,9 +1,9 @@
 {
   "metadados": {
     "script": "04_modelos_preditivos.py",
-    "timestamp_inicio": "2026-12-07T09:36:01.730905",
-    "timestamp_fim": "2026-12-07T09:36:27.697625",
-    "duracao_segundos": 25.97,
+    "timestamp_inicio": "2026-12-13T08:47:31.485165",
+    "timestamp_fim": "2026-12-13T08:48:06.469288",
+    "duracao_segundos": 34.98,
     "status": "SUCESSO"
   },
   "metricas_classificacao": [
@@ -100,15 +100,70 @@
       "comparacao": "HistGradientBoosting vs Baseline Mediana",
       "w_statistic": 6215503.0,
       "p_value": 0.9999999987503063,
+      "p_value_sentido_oposto": 1.249693694594489e-09,
       "significativo_alpha_005": false,
-      "conclusao": "HGB reduz erros absolutos com significância estatística extrema."
+      "conclusao": "O HistGradientBoosting não reduz o erro absoluto: a mediana erra menos (MAE R$ 2.133,49 contra R$ 2.223,84; Wilcoxon no sentido oposto, p < 0,05)."
     },
     {
       "comparacao": "HistGradientBoosting vs RandomForest",
       "w_statistic": 4946995.5,
-      "p_value": 9.898019907935232e-14,
+      "p_value": 9.898019904042768e-14,
       "significativo_alpha_005": true,
-      "conclusao": "Diferença inferencial entre os dois principais ensembles."
+      "conclusao": "Os erros absolutos do HistGradientBoosting e da RandomForest diferem (Wilcoxon bilateral, p < 0,05); MAE R$ 2.223,84 contra R$ 2.262,00."
+    }
+  ],
+  "delong_classificacao": [
+    {
+      "comparacao": "HistGradientBoosting vs RandomForest",
+      "auc_1": 0.8737,
+      "auc_2": 0.8693,
+      "diferenca": 0.0044,
+      "erro_padrao": 0.002440302943620448,
+      "z": 1.818,
+      "p_value": 0.06901734965630016,
+      "ic95_diferenca": [
+        -0.0003,
+        0.0092
+      ]
+    },
+    {
+      "comparacao": "HistGradientBoosting vs ExtraTrees",
+      "auc_1": 0.8737,
+      "auc_2": 0.8585,
+      "diferenca": 0.0152,
+      "erro_padrao": 0.003448372175158527,
+      "z": 4.399,
+      "p_value": 1.0877875672304482e-05,
+      "ic95_diferenca": [
+        0.0084,
+        0.0219
+      ]
+    },
+    {
+      "comparacao": "HistGradientBoosting vs DecisionTree",
+      "auc_1": 0.8737,
+      "auc_2": 0.845,
+      "diferenca": 0.0287,
+      "erro_padrao": 0.004374765052857892,
+      "z": 6.567,
+      "p_value": 5.1263160452702606e-11,
+      "ic95_diferenca": [
+        0.0202,
+        0.0373
+      ]
+    },
+    {
+      "comparacao": "HistGradientBoosting vs LogisticRegression",
+      "auc_1": 0.8737,
+      "auc_2": 0.8292,
+      "diferenca": 0.0445,
+      "erro_padrao": 0.005749564135904155,
+      "z": 7.742,
+      "p_value": 9.812302075667253e-15,
+      "ic95_diferenca": [
+        0.0332,
+        0.0558
+      ]
     }
   ],
   "passing_bablok": {

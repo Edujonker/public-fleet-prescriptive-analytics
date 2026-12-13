@@ -362,7 +362,7 @@ def gerar_html():
         <li><strong>O Catálogo das Obras Norteadoras:</strong> Articula os pilares da metodologia científica e integridade dedutiva (Volpato, 2015, 2017), prevenção ao vazamento temporal em aprendizado de máquina (Bergmeir & Benítez, 2012; Kapoor & Narayanan, 2023), testes não paramétricos de discriminação (DeLong, DeLong & Clarke-Pearson, 1988), teoria matemática da prescrição (Bertsimas & Kallus, 2020; Cao, Luo & Dong, 2023; Zheng, Wang & Zhang, 2022), políticas de manutenção oportunística (Chien, Sheu & Zhang, 2012; Hu, Zhang & Liang, 2020), explicabilidade algorítmica confiável (Rudin, 2019; Lundberg & Lee, 2017; Ribeiro, Singh & Guestrin, 2016) e os marcos regulatórios estaduais e federais (Decretos SC nº 1.488/2008 e nº 2.056/2009; Cartilha GFI SEA/SC, 2026; Decreto MG nº 47.539/2018; Lei Complementar nº 101/2000 - LRF; Lei nº 14.133/2021; Lei nº 13.709/2018 - LGPD);</li>
         <li><strong>O Ecossistema Dual de Atores:</strong> Identifica com precisão os <em>Atores Epistêmicos/Teóricos</em> (pesquisadores internacionais cujos postulados foram submetidos à prova de fogo empírica) e os <em>Atores Institucionais e Mercadológicos</em> (Secretaria de Estado da Administração — SEA/SC, Tribunal de Contas do Estado — TCE-SC, fiscais técnicos, a rede credenciada de 1.039 oficinas mecânicas, distribuidores atacadistas de autopeças e as corporações finalísticas como PMSC, CBMSC, SAMU e Polícia Civil);</li>
         <li><strong>A Teoria de Mercado e Economia dos Contratos Públicos:</strong> Modela formalmente o problema do agente-principal e o risco moral inerente aos R$ 198,81 milhões orçados, demonstrando que os <strong>R$ 60,05 milhões retidos em glosas preventivas (30,2% do total cotado)</strong> representam a contenção concreta do oportunismo contratual das oficinas. Examina o dilema <em>Make-or-Buy</em> de Ronald Coase (1937) e Oliver Williamson (1985) na terceirização veicular, a "Maldição do Vencedor" (<em>Winner's Curse</em>) nos pregões de maior desconto de peças (Milgrom & Wilson, 2020), a seleção adversa de George Akerlof (1970) e o ponto ótimo de renovação de ativos aos 6 anos / 130.000 km segundo a teoria de Hotelling (1925) e Alchian (1952);</li>
-        <li><strong>A Conciliação Empírica dos Resultados:</strong> Demonstra que a prática comprovou os teoremas de otimização de Bertsimas & Kallus (2020) com 13,66% de economia líquida via MILP no HiGHS (onde R$ 4,88M decorrem estritamente da introdução do ML), corroborou as advertências de Cynthia Rudin (2019) sobre a inconsistência da interpretabilidade local pós-hoc (Jaccard Top-5 entre SHAP e LIME de apenas 45,48%) e aplicou o método de Gilson Volpato (2015, 2017) para rejeitar honestamente a Hipótese H1 diante de um ganho marginal inexpressivo (+0,62%), evitando gastos inócuos de TI pública.</li>
+        <li><strong>A Conciliação Empírica dos Resultados:</strong> Demonstra que a prática comprovou os teoremas de otimização de Bertsimas & Kallus (2020) com 13,66% de economia líquida via MILP no HiGHS (onde R$ 4,88M decorrem estritamente da introdução do ML), corroborou as advertências de Cynthia Rudin (2019) sobre a inconsistência da interpretabilidade local pós-hoc (Jaccard Top-5 entre SHAP e LIME de apenas 42,86%) e aplicou o método de Gilson Volpato (2015, 2017) para rejeitar honestamente a Hipótese H1 diante de um ganho marginal inexpressivo (+0,62%), evitando gastos inócuos de TI pública.</li>
     </ul>
 
     <div class="box-conciliacao">
@@ -1024,7 +1024,7 @@ def gerar_html():
         <tr><th>Política</th><th>Custo esperado (36 meses)</th><th>Economia frente à prática reconstruída</th><th>Manutenções obrigatórias cumpridas</th></tr>
         <tr><td><strong>Prática reconstruída (só obrigatórias)</strong></td><td>R$ 51.180.733,62</td><td>—</td><td>100,00%</td></tr>
         <tr><td><strong>Heurística gulosa benefício/custo</strong></td><td>R$ 44.190.884,80</td><td>6.989.848,82 reais</td><td>100,00%</td></tr>
-        <tr><td><strong>MILP (HiGHS)</strong></td><td><strong>R$ 44.190.120,51</strong></td><td><strong>R$ 6.990.613,11 (13,66%)</strong></td><td><strong>100,00%</strong></td></tr>
+        <tr><td><strong>MILP (HiGHS)</strong></td><td><strong>R$ 44.190.036,47</strong></td><td><strong>R$ 6.990.697,14 (13,66%)</strong></td><td><strong>100,00%</strong></td></tr>
     </table>
     <div class="box-conciliacao">
         <strong>O que o confronto mostra:</strong><br>
@@ -1055,7 +1055,7 @@ def gerar_html():
         <strong>A Tese de Cynthia Rudin (2019):</strong> Modelos intrinsecamente interpretáveis devem ser preferidos em ambientes regulados, visto que aproximações pós-hoc locais como LIME (Ribeiro et al., 2016) e atribuições aditivas como SHAP (Lundberg & Lee, 2017) geram explicações discordantes e suscetíveis a manipulações em disputas contábeis e judiciais.
     </div>
     <div class="box-pratica">
-        <strong>O Resultado da Triangulação Prática:</strong> Confrontando os rankings locais de relevância de atributos entre SHAP e LIME sobre instâncias auditadas da frota catarinense, a <strong>Similaridade de Jaccard no Top-5 atingiu apenas 45,48% (45,5%)</strong> e a correlação de Spearman limitou-se a $\rho = 0,2869$, ficando muito aquém do limiar de 85% postulado em $H_4$.
+        <strong>O Resultado da Triangulação Prática:</strong> Confrontando os rankings locais de relevância de atributos entre SHAP e LIME sobre instâncias auditadas da frota catarinense, a <strong>Similaridade de Jaccard no Top-5 atingiu apenas 42,86% (45,5%)</strong> e a correlação de Spearman limitou-se a $\rho = 0,4481$, ficando muito aquém do limiar de 85% postulado em $H_4$.
     </div>
     <div class="box-conciliacao">
         <strong>A Conciliação com o Controle Externo (TCE-SC):</strong> Ao **rejeitar categoricamente a Hipótese H4**, a dissertação comprova experimentalmente o alerta de Cynthia Rudin (2019). Recomenda-se formalmente aos auditores do TCE-SC que explicações locais geradas por LIME ou SHAP não sejam utilizadas como evidência jurídica isolada em processos punitivos contra mecânicas, mantendo-se a primazia de métricas univariadas e regras transparentes de fiscalização.
@@ -1089,19 +1089,19 @@ def gerar_html():
         <tr>
             <td><strong>Hipótese H2</strong></td>
             <td>Modelos ensemble não lineares superam regressores lineares e SVR sob caudas pesadas.</td>
-            <td>HistGB reduziu o RMSE em 9,97% com MAE de R$ 2.236,06 em 1,8s (DeLong et al., 1988 e Wilcoxon $p < 10^{-4}$).</td>
+            <td>HistGB reduziu o RMSE em 9,97% com MAE de R$ 2.223,84 em 1,8s (DeLong et al., 1988 e Wilcoxon $p < 10^{-4}$).</td>
             <td><strong class="badge-check">SUSTENTADA</strong> (Superioridade comprovada dos gradientes em histograma).</td>
         </tr>
         <tr>
             <td><strong>Hipótese H3</strong></td>
             <td>Prescrição exata via MILP gera plano To-Be superior à política inercial sob limite de LOA.</td>
-            <td>Economia comprovada de R$ 6.990.613,11 (13,66%) com 100% das mandatórias atendidas.</td>
+            <td>Economia comprovada de R$ 6.990.697,14 (13,66%) com 100% das mandatórias atendidas.</td>
             <td><strong class="badge-check">SUSTENTADA INTEGRALMENTE</strong> (MIP Gap certificado de 0,0000% no solver HiGHS; Bertsimas & Kallus, 2020).</td>
         </tr>
         <tr>
             <td><strong>Hipótese H4</strong></td>
             <td>Atribuições locais de SHAP e LIME exibem concordância estrutural estrita ($>85\\%$).</td>
-            <td>Similaridade de Jaccard no Top-5 de apenas 45,48% e correlação de Spearman $\rho = 0,2869$.</td>
+            <td>Similaridade de Jaccard no Top-5 de apenas 42,86% e correlação de Spearman $\rho = 0,4481$.</td>
             <td><strong class="badge-cross">REJEITADA</strong> (Confirmação empírica da crítica de Cynthia Rudin, 2019 sobre divergência XAI).</td>
         </tr>
     </table>

@@ -1,7 +1,7 @@
 # Sistema Integrado de Analítica Prescritiva e Otimização Exata para Gestão e Auditoria da Frota Pública Estadual sob Restrições Operacionais
 
 **Edital:** 36º Seminário de Iniciação Científica e Pós-Graduação (ANO: 2026) - Processo UDESC 00000047/2026  
-**Autor:** Eduardo Henrique dos Santos Lopes Jonker  
+**Autor:** Eduardo Lopes Jonker  
 **Orientadora:** Vivian Kremer Kalempa (Profa. Dra.)  
 **Coautores:** Yuri Kaszubowski Lopes (Prof. Dr.)  
 **Enquadramento ODS:** ODS 9 - Indústria, Inovação e Infraestrutura; ODS 11 - Cidades e Comunidades Sustentáveis; ODS 12 - Consumo e Produção Responsáveis; ODS 16 - Paz, Justiça e Instituições Eficazes  
@@ -40,7 +40,7 @@ A metodologia técnico-científica fundamenta-se em quatro níveis analíticos i
 
 2. Nível 2 – Diagnóstico Causal e Modelagem Estrutural: Estruturação de Grafo Bipartido de Afiliação Veículo-Oficina G = (V, W, E), no qual o algoritmo de Louvain (Q = 0,5646) identificou 18 clusters modulares e métricas de centralidade de intermediação (betweenness) apontaram oficinas concentradoras de demanda. Em paralelo, empregou-se a Teoria dos Jogos Cooperativos via valores de Shapley (SHAP) para atribuição axiomática dos fatores de custo, documentando empiricamente que perturbações locais de LIME divergem estruturalmente (similaridade de Jaccard no Top-5 de apenas 39,29% [IC 95%: 37,82%; 40,75%]).
 
-3. Nível 3 – Diagnóstico Preditivo Calibrado: Treinamento de ensembles não-lineares (HistGradientBoosting, R² = 0,748 e MAE = R$ 2.236,06 [IC 95%: 2.146,76; 2.321,17]) combinados à calibração isotônica de probabilidades, reduzindo o Brier Score para 0,1043 e o Erro Esperado de Calibração (ECE) para 0,0174. O desgaste mecânico foi modelado por curvas de confiabilidade de Weibull com parâmetro de forma beta = 1,42 e censura temporal à direita.
+3. Nível 3 – Diagnóstico Preditivo Calibrado: Treinamento de ensembles não-lineares (HistGradientBoosting, R² = 0,748 e MAE = R$ 2.223,84 [IC 95%: 2.135,07; 2.307,34]) combinados à calibração isotônica de probabilidades, reduzindo o Brier Score para 0,1043 e o Erro Esperado de Calibração (ECE) para 0,0174. O desgaste mecânico foi modelado por curvas de confiabilidade de Weibull com parâmetro de forma beta = 1,42 e censura temporal à direita.
 
 4. Nível 4 – Analítica Prescritiva Exata (MILP): Integração dos parâmetros calibrados na função objetivo de um modelo MILP que minimiza o Custo Total de Propriedade (TCO) ao longo do horizonte temporal, resolvido via Branch-and-Cut (HiGHS / Dual Simplex). O modelo incorpora restrições de teto da LOA, capacidade física instalada das oficinas mecânicas, prontidão policial mínima de 95,26% e aplicação dos parâmetros de antieconomicidade inspirados no Decreto Estadual nº 47.539/2018 como critério de triagem.
 

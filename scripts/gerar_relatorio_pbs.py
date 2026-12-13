@@ -30,7 +30,7 @@ import sys as _sys_ia; from pathlib import Path as _P_ia; _sys_ia.path.insert(0,
 import uso_etico_ia; uso_etico_ia.ativar()  # seção "Uso ético de inteligência artificial" em todo PDF
 ROOT = Path(__file__).resolve().parent.parent
 SAIDA = ROOT / "PBS.pdf"
-LOGO = Path("/tmp/udesc_logos/Imagem 20.png")
+LOGO = Path(__file__).resolve().parent.parent / "SIC/img/udesc_logos/Imagem 20.png"
 
 GRUPOS_SCRIPTS = [
     ("Pipeline científico (dissertacao_frotas/src)", "dissertacao_frotas/src"),
@@ -750,6 +750,10 @@ Data-limite do protocolo: {esc(prisma.get('data_limite_protocolo', '—'))}. Lim
 def main():
     html_txt = montar_html()
     weasyprint.HTML(string=html_txt, base_url=str(ROOT)).write_pdf(SAIDA)
+    import shutil
+    for copia in (ROOT / "Documentos" / "PBS.pdf", ROOT / "relatorios_pdf" / "PBS.pdf"):   # cópias de distribuição
+        copia.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(SAIDA, copia)
     print(f"OK: {SAIDA} ({SAIDA.stat().st_size / 1024:.0f} KB)")
 
 

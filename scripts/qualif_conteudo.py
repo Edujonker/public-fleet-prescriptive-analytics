@@ -208,7 +208,7 @@ def analise_critica() -> str:
     <p>Esta seção avalia, com espírito crítico, se a pesquisa é possível, onde ela se encontra com a literatura, em que ela se diferencia e o que pode, de fato, acrescentar à ciência.</p>
 
     <h3>3.6.1 Posição na literatura: o que a revisão sistemática indica</h3>
-    <p>A Pesquisa Bibliográfica Sistemática do projeto (método SSF, Ferenhof e Fernandes, 2016; relato PRISMA 2020, Page et al., 2021) identificou 5.320 registros e incluiu 245 estudos sobre analítica prescritiva, explicabilidade e governança.
+    <p>A Pesquisa Bibliográfica Sistemática do projeto (método SSF, Ferenhof e Fernandes, 2016; relato PRISMA 2020, Page et al., 2021) identificou 5.330 registros e incluiu 245 estudos sobre analítica prescritiva, explicabilidade e governança.
     Os números relevantes para o posicionamento são os seguintes. Eles são preliminares: a classificação foi assistida por computador e não houve segundo avaliador independente.</p>
     <ul>
         <li>Apenas 58 estudos (21,2%) têm contexto governamental ou público, e 40 tratam de transporte e frotas. A literatura concentra-se em saúde e finanças.</li>

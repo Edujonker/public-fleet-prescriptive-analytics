@@ -1,6 +1,6 @@
 # MATRIZ DE RASTREABILIDADE CIENTÍFICA INTEGRAL
 ## Dissertação de Mestrado — PPGCAP / CCT / UDESC
-**Autor:** Eduardo Henrique dos Santos (Eduardo Lopes Jonker)  
+**Autor:** Eduardo Lopes Jonker  
 **Orientador:** Profa. Dra. Vivian Kremer Kalempa  
 **Data de Emissão:** 21/10/2026  
 **Status de Auditoria:** 100% Auditado e Verificável (Código Fonte -> Dados Brutos -> Resultados)

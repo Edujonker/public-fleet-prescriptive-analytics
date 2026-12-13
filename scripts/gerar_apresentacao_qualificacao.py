@@ -50,7 +50,7 @@ OUT_DIR = ROOT / "apresentacao_qualificacao"
 OUT = OUT_DIR / "Qualificacao_Mestrado_UDESC_Eduardo_Jonker.pptx"
 FONTES_MD = OUT_DIR / "fontes_apresentacao.md"
 QUALIF_HTML = ROOT / "relatorios/qualificacao_pesquisa.html"
-LOGO = Path("/tmp/udesc_logos/Imagem 20.png")  # opcional; usado só se existir
+LOGO = Path(__file__).resolve().parent.parent / "SIC/img/udesc_logos/Imagem 20.png"  # opcional; usado só se existir
 
 # Paleta institucional UDESC
 VERDE_ESCURO = RGBColor(0, 77, 46)

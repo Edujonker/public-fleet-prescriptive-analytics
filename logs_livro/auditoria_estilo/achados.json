@@ -2,42 +2,34 @@
  {
   "documento": "TCC (PDF gerado por compilar_dissertacao_mestrado_completa.py)",
   "idioma": "pt",
-  "palavras": 17789,
+  "palavras": 18831,
   "resumo_encontrado": true,
-  "parenteses_por_mil": 18.2,
+  "parenteses_por_mil": 15.8,
   "parenteses_tipos": {
-   "sigla": 85,
-   "curto": 235,
-   "lista": 66,
-   "explicação longa": 18,
-   "exemplo": 5
+   "sigla": 78,
+   "curto": 219,
+   "lista": 61,
+   "explicação longa": 15,
+   "exemplo": 3
   },
-  "negrito_trechos_por_mil": 13.8,
+  "negrito_trechos_por_mil": 11.8,
   "contagens": {
    "resumo_numeros": 2,
-   "resumo_parenteses": 7,
-   "par_lista": 66,
-   "par_explicação longa": 18,
-   "par_exemplo": 5,
-   "ital_ingles_sem": 106,
-   "ital_portugues": 41,
+   "resumo_parenteses": 0,
+   "par_lista": 61,
+   "par_explicação longa": 15,
+   "par_exemplo": 3,
+   "ital_ingles_sem": 102,
+   "ital_portugues": 27,
    "neg_inicio_paragrafo": 80,
-   "neg_rotulo_meio": 13
+   "neg_rotulo_meio": 9
   },
   "exemplos": {
    "resumo_numeros": [
-    "10 números: 77.867, R$ 138,76, R$ 60,05, R$ 198,81, 13,66%, R$ 6,99, 100%, 0,62%",
-    "6 números: 77,867, 66%, 100%, 41%, 0%, 29%"
+    "7 números: 77.867, R$ 138,76, R$ 60,05, R$ 198,81, 13,66%, 42,86%, 40%",
+    "4 números: 77,867, 66%, 86%, 40%"
    ],
-   "resumo_parenteses": [
-    "(R$ 6,99 milhões)",
-    "(+0,62% no erro absoluto)",
-    "(15,0%)",
-    "(Jaccard Top-5 de 45,48%)",
-    "(BRL 9.30 million)",
-    "(+0.41% absolute error reduction)",
-    "(Top-5 Jaccard agreement of 39.29%)"
-   ],
+   "resumo_parenteses": [],
    "par_lista": [
     "(Error, Trend, Seasonal)",
     "(R$ 138,76 milhões aprovados e R$ 60,05 milhões em glosas técnicas)",
@@ -60,39 +52,25 @@
    ],
    "par_exemplo": [
     "(como estabelecido pelos protocolos PRISMA)",
-    "(por exemplo, 274 inclusões em vez de 245)",
     "(ex: retífica pesada ou blindagem)",
-    "(ex.: sensores IoT via CAN bus em alta frequência)",
     "(como Sintec e Audatex)"
    ],
    "ital_ingles_sem": [
     [
-     "solver",
-     12
-    ],
-    [
-     "benchmark",
-     11
+     "pipeline",
+     23
     ],
     [
      "isolation forest",
      10
     ],
     [
-     "score",
+     "benchmark",
+     10
+    ],
+    [
+     "solver",
      8
-    ],
-    [
-     "ensemble",
-     7
-    ],
-    [
-     "baseline",
-     5
-    ],
-    [
-     "framework",
-     5
     ],
     [
      "explainable",
@@ -103,15 +81,27 @@
      4
     ],
     [
-     "pipeline",
-     4
+     "framework",
+     3
+    ],
+    [
+     "ensemble",
+     3
     ],
     [
      "snowballing",
      3
     ],
     [
+     "score",
+     3
+    ],
+    [
      "fleet management",
+     2
+    ],
+    [
+     "logs",
      2
     ]
    ],
@@ -142,7 +132,7 @@
     "Hipótese H4 (Concordância e Auditabilidade da XAI):",
     "Hipótese H4 NÃO FOI SUSTENTADA sob o limiar a priori …",
     "Hipótese H-M1 (Eficiência Econômica): SUSTENTADA (no Cenário S0).",
-    "Hipótese H-M2 (Desempenho Operacional): SUSTENTADA (no Cenário S0).",
+    "Hipótese H-M2 (desempenho operacional).",
     "Hipótese H-M3 (Valor Incremental da Predição por ML): SUSTENTADA (no …"
    ]
   }
@@ -150,23 +140,23 @@
  {
   "documento": "TCC Overleaf (LaTeX)",
   "idioma": "pt",
-  "palavras": 7114,
+  "palavras": 8756,
   "resumo_encontrado": true,
-  "parenteses_por_mil": 19.5,
+  "parenteses_por_mil": 15.9,
   "parenteses_tipos": {
    "sigla": 28,
    "lista": 26,
-   "curto": 101,
+   "curto": 102,
    "explicação longa": 10,
-   "exemplo": 2
+   "exemplo": 1
   },
-  "negrito_trechos_por_mil": 12.1,
+  "negrito_trechos_por_mil": 9.8,
   "contagens": {
    "resumo_numeros": 1,
    "resumo_parenteses": 8,
    "par_lista": 26,
    "par_explicação longa": 10,
-   "par_exemplo": 2,
+   "par_exemplo": 1,
    "ital_ingles_sem": 37,
    "ital_portugues": 6,
    "neg_inicio_paragrafo": 40,
@@ -207,8 +197,7 @@
     "(\"explainable artificial intelligence\" OR \"explainable AI\" OR XAI OR \"interpretable machine learning\" OR \"algorithmic transparency\")"
    ],
    "par_exemplo": [
-    "(como Sintec e Audatex)",
-    "(por exemplo, 274 inclusões em vez de 245)"
+    "(como Sintec e Audatex)"
    ],
    "ital_ingles_sem": [
     [
@@ -290,24 +279,24 @@
  {
   "documento": "Qualificação (relatorios/qualificacao_pesquisa.html)",
   "idioma": "pt",
-  "palavras": 7427,
+  "palavras": 9106,
   "resumo_encontrado": false,
-  "parenteses_por_mil": 18.7,
+  "parenteses_por_mil": 17.9,
   "parenteses_tipos": {
-   "sigla": 45,
-   "curto": 119,
-   "lista": 16,
+   "sigla": 52,
+   "curto": 125,
+   "lista": 30,
    "exemplo": 3,
-   "explicação longa": 1
+   "explicação longa": 5
   },
-  "negrito_trechos_por_mil": 23.0,
+  "negrito_trechos_por_mil": 20.8,
   "contagens": {
-   "par_lista": 16,
+   "par_lista": 30,
    "par_exemplo": 3,
-   "par_explicação longa": 1,
+   "par_explicação longa": 5,
    "ital_portugues": 9,
-   "ital_ingles_sem": 22,
-   "neg_inicio_paragrafo": 111,
+   "ital_ingles_sem": 33,
+   "neg_inicio_paragrafo": 122,
    "neg_rotulo_meio": 7
   },
   "exemplos": {
@@ -327,6 +316,10 @@
     "(por exemplo, valores digitados no lugar de resultados e uma figura com valores simulados)"
    ],
    "par_explicação longa": [
+    "(\"prescriptive analytics\" OR \"predictive analytics\" OR \"decision support\" OR \"decision support system*\" OR \"process mining\" OR \"process optimization\" OR \"business process*\")",
+    "(\"explainable artificial intelligence\" OR \"explainable AI\" OR XAI OR \"interpretable machine learning\" OR \"algorithmic transparency\")",
+    "(\"data governance\" OR \"privacy by design\" OR \"data protection\" OR privacy OR accountability OR auditability OR \"public sector\" OR government OR \"public administration\")",
+    "(3.849 pelas referências dos incluídos e 1.602 pelos trabalhos que os citam)",
     "(avaliação empírica de um arranjo analítico-prescritivo para a manutenção da frota pública)"
    ],
    "ital_portugues": [
@@ -342,6 +335,10 @@
    "ital_ingles_sem": [
     [
      "download",
+     5
+    ],
+    [
+     "snowballing",
      4
     ],
     [
@@ -357,12 +354,16 @@
      3
     ],
     [
+     "machine learning",
+     2
+    ],
+    [
      "isolation forest",
      2
     ],
     [
-     "snowballing",
-     1
+     "explainable",
+     2
     ],
     [
      "baselines",
@@ -373,19 +374,11 @@
      1
     ],
     [
-     "machine learning",
+     "process mining",
      1
     ],
     [
-     "holdout",
-     1
-    ],
-    [
-     "ranking",
-     1
-    ],
-    [
-     "prompts",
+     "design",
      1
     ]
    ],
@@ -413,37 +406,41 @@
  {
   "documento": "Artigo da PBS (docx)",
   "idioma": "pt",
-  "palavras": 7163,
+  "palavras": 7991,
   "resumo_encontrado": true,
-  "parenteses_por_mil": 11.4,
+  "parenteses_por_mil": 10.1,
   "parenteses_tipos": {
-   "sigla": 17,
-   "lista": 16,
+   "sigla": 21,
+   "lista": 14,
    "explicação longa": 5,
-   "curto": 59,
+   "curto": 60,
    "exemplo": 2
   },
-  "negrito_trechos_por_mil": 0.1,
+  "negrito_trechos_por_mil": 0.4,
   "contagens": {
+   "resumo_numeros": 1,
    "resumo_parenteses": 0,
-   "par_lista": 16,
+   "par_lista": 14,
    "par_explicação longa": 5,
    "par_exemplo": 2,
    "ital_ingles_sem": 48,
-   "ital_portugues": 2,
-   "neg_inicio_paragrafo": 1
+   "ital_portugues": 1,
+   "neg_inicio_paragrafo": 2
   },
   "exemplos": {
+   "resumo_numeros": [
+    "1 números: 61,6%"
+   ],
    "resumo_parenteses": [],
    "par_lista": [
     "(problema, hipóteses, objetivos e justificativa)",
     "(experimentação, métricas, Qualis-CC e integridade editorial)",
-    "(51; 18,6%)",
-    "(39; 14,2%)",
-    "(36; 13,1%)",
-    "(32; 11,7%)",
-    "(164 estudos; 59,9%)",
-    "(143; 52,2%)"
+    "(χ² = 20,40; p < 0,001; V de Cramér = 0,13)",
+    "(ρ de Spearman = 0,48; p < 0,001)",
+    "(147 estudos; 60,0%)",
+    "(127; 51,8%)",
+    "(r\"^(https?://(dx\\.)?doi\\.org/|doi:\\s*)\", \"\", d)",
+    "(r\"[^a-z0-9]\", \"\", t)"
    ],
    "par_explicação longa": [
     "(periódicos e eventos A/B/C indexados no JCR/CiteSeer e patrocinados por IEEE/ACM/IFIP/SIAM)",
@@ -459,19 +456,19 @@
    "ital_ingles_sem": [
     [
      "snowballing",
-     7
+     8
     ],
     [
      "log",
      7
     ],
     [
-     "design",
+     "download",
      4
     ],
     [
-     "download",
-     4
+     "design",
+     3
     ],
     [
      "big data",
@@ -507,35 +504,35 @@
     ]
    ],
    "ital_portugues": [
-    "Figura 1 – Articulação Metodológica Quadripartite na Dissertação: Delineamento (",
-    "Figura 3 – Funil Metodológico de Seleção e Exclusão de Artigos: Rastreabilidade "
+    "Figura 1 – Articulação Metodológica Quadripartite na Dissertação: Delineamento ("
    ],
    "neg_inicio_paragrafo": [
-    "Eduardo Lopes Jonker"
+    "Eduardo Lopes Jonker",
+    "Resumo."
    ]
   }
  },
  {
   "documento": "Livro (logs_livro/livro.html)",
   "idioma": "pt",
-  "palavras": 37469,
+  "palavras": 37583,
   "resumo_encontrado": true,
-  "parenteses_por_mil": 16.2,
+  "parenteses_por_mil": 16.3,
   "parenteses_tipos": {
-   "sigla": 112,
-   "curto": 474,
+   "sigla": 111,
+   "curto": 478,
    "lista": 102,
    "exemplo": 19,
    "explicação longa": 12
   },
-  "negrito_trechos_por_mil": 26.9,
+  "negrito_trechos_por_mil": 26.8,
   "contagens": {
    "resumo_numeros": 2,
    "resumo_parenteses": 1,
    "par_lista": 102,
    "par_exemplo": 19,
    "par_explicação longa": 12,
-   "ital_ingles_sem": 145,
+   "ital_ingles_sem": 148,
    "ital_portugues": 44,
    "neg_inicio_paragrafo": 849,
    "neg_rotulo_meio": 1
@@ -580,16 +577,12 @@
    ],
    "ital_ingles_sem": [
     [
+     "pipeline",
+     19
+    ],
+    [
      "isolation forest",
      17
-    ],
-    [
-     "pipeline",
-     15
-    ],
-    [
-     "score",
-     9
     ],
     [
      "solver",
@@ -600,12 +593,16 @@
      8
     ],
     [
+     "random forest",
+     8
+    ],
+    [
      "gradient boosting",
      8
     ],
     [
-     "random forest",
-     7
+     "score",
+     8
     ],
     [
      "scores",
@@ -686,7 +683,7 @@
    "par_lista": [
     "(t = 1, ..., T)",
     "(DeLong, DeLong, & Clarke-Pearson, 1988)",
-    "(Z = 16,39; p < 10⁻⁵⁰)",
+    "(z = 7,74; p < 10⁻⁵⁰)",
     "(skewness = 4,82; kurtosis = 31,4)",
     "(1,8 s contra 184,6 s)",
     "(&beta; / &eta;)",
@@ -932,12 +929,12 @@
    ],
    "resumo_parenteses": [
     "(SHAP vs LIME)",
-    "(Jaccard Top-5 de apenas 45,48% e correlação de Spearman de rho = 0,2869)",
+    "(Jaccard Top-5 de apenas 45,48% e correlação de Spearman de rho = 0,4481)",
     "(veículos-oficinas)",
     "(modularidade de Louvain Q = 0,5646)"
    ],
    "par_lista": [
-    "(Jaccard Top-5 de apenas 45,48% e correlação de Spearman de rho = 0,2869)",
+    "(Jaccard Top-5 de apenas 45,48% e correlação de Spearman de rho = 0,4481)",
     "(Isolation Forest, ensembles, SVR/SVC, SHAP, LIME, Louvain, SARIMA)",
     "(Gemini Code Assist, GitHub Copilot, Kiro IDE e Google Antigravity IDE, no Overleaf e no Visual Studio Code)"
    ],
@@ -1346,17 +1343,17 @@
   },
   "exemplos": {
    "resumo_numeros": [
-    "21 números: 350.737, 77.867, 60.047.310,67, 34.280, 1.000.000, 2.236,06, 95%, 2.146,76"
+    "21 números: 350.737, 77.867, 60.047.310,67, 34.280, 1.000.000, 2.236,06, 95%, 2.135,07"
    ],
    "resumo_parenteses": [
     "(R 60.047.310,67 em glosas fiscais retidas)",
-    "(R 2.236,06 [IC 95% BCa: 2.146,76; 2.321,17])",
+    "(R 2.236,06 [IC 95% BCa: 2.135,07; 2.307,34])",
     "(reduzindo o Brier Score para 0,1043 e o erro esperado de calibração para 0,0174)",
     "(HiGHS / Simplex Dual)",
     "(95,26% [IC 95%: 94,90%; 95,60%])"
    ],
    "par_lista": [
-    "(R 2.236,06 [IC 95% BCa: 2.146,76; 2.321,17])",
+    "(R 2.236,06 [IC 95% BCa: 2.135,07; 2.307,34])",
     "(reduzindo o Brier Score para 0,1043 e o erro esperado de calibração para 0,0174)",
     "(95,26% [IC 95%: 94,90%; 95,60%])",
     "(DeLong, DeLong, & Clarke-Pearson, 1988)",
@@ -1486,18 +1483,18 @@
   },
   "exemplos": {
    "resumo_numeros": [
-    "19 números: 350,737, 77,867, 60,047,310, 34,280, 1,000,000, 2,236, 95%, 2,146"
+    "19 números: 350,737, 77,867, 60,047,310, 34,280, 1,000,000, 2,223, 95%, 2,146"
    ],
    "resumo_parenteses": [
     "(77,867 unique work orders, totaling R 60,047,310.67 in audit-glosed claims)",
-    "(R 2,236.06 [95% BCa CI: 2,146.76; 2,321.17])",
+    "(R 2,223.84 [95% BCa CI: 2,146.76; 2,321.17])",
     "(reducing Brier Score to 0.1043 and Expected Calibration Error to 0.0174)",
     "(HiGHS / Dual Simplex)",
     "(≥ 95.26% [95% CI: 94.90%; 95.60%])"
    ],
    "par_lista": [
     "(77,867 unique work orders, totaling R 60,047,310.67 in audit-glosed claims)",
-    "(R 2,236.06 [95% BCa CI: 2,146.76; 2,321.17])",
+    "(R 2,223.84 [95% BCa CI: 2,146.76; 2,321.17])",
     "(e.g., PMSC Special Operations, Regional Police Battalions)",
     "(Art. 5, Decree 47,539/2018)",
     "(W = 1,482,910, p < 10⁻¹⁵)"
@@ -1803,15 +1800,15 @@
  {
   "documento": "SIC/Resumo_Expandido_34_SIC_UDESC.tex",
   "idioma": "pt",
-  "palavras": 458,
+  "palavras": 455,
   "resumo_encontrado": false,
-  "parenteses_por_mil": 13.1,
+  "parenteses_por_mil": 13.2,
   "parenteses_tipos": {
    "sigla": 5,
    "curto": 5,
    "lista": 1
   },
-  "negrito_trechos_por_mil": 13.1,
+  "negrito_trechos_por_mil": 13.2,
   "contagens": {
    "par_lista": 1,
    "ital_ingles_sem": 1,

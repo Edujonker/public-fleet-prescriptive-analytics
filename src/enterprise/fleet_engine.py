@@ -527,8 +527,8 @@ class FleetManagementEngine:
         UPDATE veiculos_frota_consolidada
         SET gasto_manutencao = gasto_manutencao + ?,
             gasto_total = gasto_total + ?,
-            razao_gasto_venal = (gasto_manutencao + ?) / CASE WHEN valor_venal_fipe > 0 THEN valor_venal_fipe ELSE 1 END,
-            elegivel_leilao = CASE WHEN ((gasto_manutencao + ?) / CASE WHEN valor_venal_fipe > 0 THEN valor_venal_fipe ELSE 1 END) >= 0.40 THEN 1 ELSE 0 END,
+            razao_gasto_venal = CASE WHEN valor_venal_fipe > 0 THEN (gasto_manutencao + ?) / valor_venal_fipe ELSE NULL END,
+            elegivel_leilao = CASE WHEN valor_venal_fipe > 0 AND (gasto_manutencao + ?) / valor_venal_fipe >= 0.40 THEN 1 ELSE 0 END,
             status_operacional = 'EM_MANUTENCAO'
         WHERE placa = ?;
         """, (val_total, val_total, val_total, val_total, placa))

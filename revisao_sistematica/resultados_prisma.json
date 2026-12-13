@@ -1,5 +1,5 @@
 {
-  "data_execucao": "2026-11-25",
+  "data_execucao": "2026-12-13",
   "data_limite_protocolo": "2026-11-25",
   "max_textos": 10000,
   "inventario": [
@@ -167,10 +167,10 @@
       "fonte": "Referências da dissertação (Overleaf)",
       "grupo": "outros",
       "arquivo": "overleaf_dissertacao_udesc/referencias.bib",
-      "registros": 85,
+      "registros": 95,
       "observacao": "Referências do texto da dissertação",
-      "data_arquivo": "2026-11-20 08:23",
-      "md5": "6bf90beae563",
+      "data_arquivo": "2026-12-06 16:16",
+      "md5": "76a8cd1ca00b",
       "data_hora_busca": "",
       "consulta_submetida": "",
       "campos": "",
@@ -359,7 +359,7 @@
     "outros|Biblioteca exportada (export.ris)": 1334,
     "outros|Periódicos CAPES (RIS)": 220,
     "outros|Base de Dados Mestrado (BibTeX)": 60,
-    "outros|Referências da dissertação (Overleaf)": 85,
+    "outros|Referências da dissertação (Overleaf)": 95,
     "outros|Busca OpenAlex + Semantic Scholar": 1000,
     "outros|Periódicos CAPES (BibTeX)": 308
   },
@@ -371,7 +371,7 @@
   "sem_titulo": 0,
   "unicos": {
     "bases": 676,
-    "outros": 2334
+    "outros": 2344
   },
   "co": {
     "bases": {
@@ -384,8 +384,8 @@
     },
     "outros": {
       "CO4 estudo secundário": 65,
-      "aprovado": 1726,
-      "CO3 fora do período": 168,
+      "aprovado": 1727,
+      "CO3 fora do período": 177,
       "CO4 sem avaliação por pares": 71,
       "CO3 ano não informado": 6,
       "CO2 idioma": 10,
@@ -402,7 +402,7 @@
     },
     "outros": {
       "segue para texto completo": 338,
-      "excluído: CI2 (sem explicabilidade)": 912,
+      "excluído: CI2 (sem explicabilidade)": 913,
       "segue para texto completo (sem resumo; XAI no título)": 169,
       "excluído: estudo secundário (contexto/snowballing)": 154,
       "excluído: CI1 (sem analítica para decisão)": 89,

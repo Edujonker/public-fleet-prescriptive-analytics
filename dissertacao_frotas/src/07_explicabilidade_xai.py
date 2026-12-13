@@ -4,7 +4,7 @@
 Script 07: Explicabilidade Algorítmica Global e Local (XAI Auditável)
 Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
 Dissertação de Mestrado - PPGCAP / CCT / UDESC
-Autor: Eduardo Henrique dos Santos
+Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
 
 Diretriz: Exigência 5 (Resultados Automáticos e Verificáveis) e Hipótese H4.

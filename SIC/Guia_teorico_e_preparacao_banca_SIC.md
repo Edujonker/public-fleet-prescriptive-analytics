@@ -253,7 +253,7 @@ Essa explicação pode depender da definição de proximidade, das perturbaçõe
 - **Jaccard Top-5** compara a sobreposição dos cinco atributos mais importantes em dois rankings.
 - **Spearman ρ** compara a ordem dos rankings; ρ próximo de 1 significa ordenação semelhante, 0 pouca associação monotônica e -1 ordenação inversa.
 
-A dissertação informa concordância Top-5 de 45,48% e Spearman ρ = 0,2869 nas condições avaliadas. Isso sustenta a conclusão de que **a hipótese de alta concordância não foi sustentada nesse experimento**. Não sustenta que os métodos são universalmente incompatíveis, que SHAP é sempre superior ou que um deles seja legalmente válido por definição.
+A dissertação informa concordância Top-5 de 42,86% e Spearman ρ = 0,4481 nas condições avaliadas. Isso sustenta a conclusão de que **a hipótese de alta concordância não foi sustentada nesse experimento**. Não sustenta que os métodos são universalmente incompatíveis, que SHAP é sempre superior ou que um deles seja legalmente válido por definição.
 
 **Como dizer:** “A divergência é um resultado do estudo e um alerta metodológico. Recomenda comparar explicações, testar estabilidade e manter avaliação humana.”
 
@@ -313,7 +313,7 @@ HiGHS é um solver de otimização. Em problemas inteiros, métodos de branch-an
 Não confunda:
 
 - **MIP gap do solver:** diferença relativa entre a melhor solução inteira viável conhecida e o melhor limite global conhecido. Um gap reportado como 0,0000% indica convergência dentro da tolerância do solver para aquele modelo.
-- **Gap de integralidade LP–MIP:** diferença entre a solução do modelo inteiro e a solução da relaxação linear, onde uma variável binária pode assumir valores fracionários entre 0 e 1. Na dissertação, a diferença indicada é cerca de 0,00063%.
+- **Gap de integralidade LP–MIP:** diferença entre a solução do modelo inteiro e a solução da relaxação linear, onde uma variável binária pode assumir valores fracionários entre 0 e 1. Na dissertação, a diferença indicada é cerca de 0,00044%.
 
 Um ótimo computacional significa “ótimo para a formulação, parâmetros e dados fornecidos”, não “melhor decisão possível no mundo real”. O solver não corrige uma função objetivo inadequada, dados enviesados ou restrições incompletas.
 
@@ -397,7 +397,7 @@ A versão do 36º SIC tem 16 slides. Os Caps. 2 e 3 compõem a literatura passad
 
 ### Cap. 3 — Revisão de literatura | Slides 4–5
 
-“Os métodos usados — modelos preditivos, SHAP, LIME, grafos, Louvain e MILP — são conhecidos. A pesquisa se posiciona pela integração e avaliação desses métodos em dados administrativos de uma frota pública catarinense, com orçamento, capacidade e obrigações explícitas. A comparação de SHAP e LIME encontrou concordância Top-5 de 45,48%; isso descreve este teste, não uma superioridade universal.”
+“Os métodos usados — modelos preditivos, SHAP, LIME, grafos, Louvain e MILP — são conhecidos. A pesquisa se posiciona pela integração e avaliação desses métodos em dados administrativos de uma frota pública catarinense, com orçamento, capacidade e obrigações explícitas. A comparação de SHAP e LIME encontrou concordância Top-5 de 42,86%; isso descreve este teste, não uma superioridade universal.”
 
 ### Cap. 4 — Proposta | Slides 6–7
 
@@ -430,7 +430,7 @@ Use esta lista para revisar a fala e, idealmente, os slides antes da banca.
 | 5 | O slide pode dar a entender que a pesquisa inventou métodos de manutenção ou XAI. | Cite autores e diga que a contribuição é integração/aplicação e avaliação no recorte estudado. |
 | 6 | O trabalho do ISC/TCU pode ser apresentado como validação ou norma para frotas. | Chame-o de precedente acadêmico de grafos/Data Analytics em auditoria; deixe explícito que não estuda manutenção de frotas. |
 | 11 | “Por que LIME falha” e “SHAP garante devido processo” são afirmações universais. | Os métodos divergiram neste estudo; nenhum método, isoladamente, garante legalidade ou devido processo. |
-| 10 | `R² = 0,748` não coincide com o resultado de regressão no capítulo 6. | O capítulo 6 reporta `R² ajustado = 0,1139`, MAE de R$ 2.236,06 e RMSE de R$ 3.780,20. |
+| 10 | `R² = 0,748` não coincide com o resultado de regressão no capítulo 6. | O capítulo 6 reporta `R² ajustado = 0,1139`, MAE de R$ 2.223,84 e RMSE de R$ 3.769,31. |
 | 10 | Weibull `β = 1,42` diverge ligeiramente do `k = 1,458` do texto. | Confirmar fonte, variável e notação da figura. |
 | 12 | 95,26% aparece como piso obrigatório. | O capítulo 9 apresenta 95,26% como saída média do cenário S0; não confundir saída com restrição. |
 | 13 | “Economia direta” e projeção de R$ 40 milhões podem soar realizadas/garantidas. | Diga “potencial de redução de custos estimado pela análise teórica”. Diferencie a projeção nominal da análise Monte Carlo e informe premissas. |
@@ -508,7 +508,7 @@ Explique a definição exata do alvo, horizonte `t+1`, regra para identificar ev
 
 ### 15. O `R² = 0,748` do slide original é o resultado da regressão?
 
-**Resposta na versão revisada:** esse valor foi retirado porque não corresponde ao resultado principal do capítulo 6. “O capítulo de regressão reporta MAE de R$ 2.236,06, RMSE de R$ 3.780,20 e R² ajustado de 0,1139 no protocolo correspondente.”
+**Resposta na versão revisada:** esse valor foi retirado porque não corresponde ao resultado principal do capítulo 6. “O capítulo de regressão reporta MAE de R$ 2.223,84, RMSE de R$ 3.769,31 e R² ajustado de 0,1139 no protocolo correspondente.”
 
 Se a banca perguntar antes da correção, reconheça a divergência em vez de tentar justificá-la sem evidência.
 
@@ -520,7 +520,7 @@ Se a banca perguntar antes da correção, reconheça a divergência em vez de te
 
 “Significa que o solver provou que, para os dados, parâmetros, função objetivo e restrições codificados, nenhuma outra solução viável do modelo tem objetivo melhor dentro da tolerância reportada. Não significa que a formulação represente perfeitamente o mundo real.”
 
-### 18. O gap de 0,0000% é o mesmo que o gap LP–MIP de 0,00063%?
+### 18. O gap de 0,0000% é o mesmo que o gap LP–MIP de 0,00044%?
 
 “Não. O primeiro é o gap do solver entre o incumbente inteiro e o limite global durante a busca. O segundo compara a solução inteira com a relaxação linear que permite valores fracionários. São comparações diferentes.”
 
@@ -569,7 +569,7 @@ Uma resposta honesta e bem delimitada demonstra domínio científico. Não impro
 
 ### Antes da apresentação
 
-- [ ] Confirmar que a versão revisada apresenta MAE de R$ 2.236,06, RMSE de R$ 3.780,20 e R² ajustado de 0,1139 no slide de regressão.
+- [ ] Confirmar que a versão revisada apresenta MAE de R$ 2.223,84, RMSE de R$ 3.769,31 e R² ajustado de 0,1139 no slide de regressão.
 - [ ] Confirmar se o parâmetro Weibull correto é `β = 1,42` ou `k = 1,458`.
 - [ ] Conferir no slide 10 a distinção entre disponibilidade observada no cenário e restrição formal do MILP.
 - [ ] Diferenciar a projeção nominal de R$ 40,088 milhões da análise Monte Carlo de aproximadamente R$ 40,19 milhões; citar cada uma apenas com protocolo e premissas.
@@ -698,7 +698,7 @@ Brier combina aspectos de calibração e discriminação e depende da prevalênc
 - `Jaccard(A,B) = |A∩B| / |A∪B|`: concordância de conjuntos.
 - `Spearman ρ`: concordância da ordenação dos postos, não da magnitude das importâncias.
 
-Se o Jaccard Top-5 for 0,3929, a leitura é “há sobreposição limitada entre os conjuntos de cinco variáveis nas condições comparadas”. Não significa que 45,48% das explicações estão certas.
+Se o Jaccard Top-5 for 0,3929, a leitura é “há sobreposição limitada entre os conjuntos de cinco variáveis nas condições comparadas”. Não significa que 42,86% das explicações estão certas.
 
 ### 9.4 Calibração: o que dizer com rigor
 
@@ -871,15 +871,15 @@ Uma conclusão como “orçamento é o gargalo” vale para os parâmetros agreg
 
 Para explicar a diferença estimada de R$ 9,302 milhões entre os custos modelados, apresente a subtração e a referência:
 
-`R$ 51.180.733,62 (BL0) − R$ 44.190.120,51 (MILP-1) = R$ 6.990.613,11`.
+`R$ 51.180.733,62 (BL0) − R$ 44.190.036,47 (MILP-1) = R$ 6.990.697,14`.
 
-`R$ 6.990.613,11 / R$ 51.180.733,62 ≈ 13,66%`.
+`R$ 6.990.697,14 / R$ 51.180.733,62 ≈ 13,66%`.
 
 Em seguida, diga que a análise considera uma frota representativa de 2.000 veículos, horizonte de 36 meses e parâmetros do cenário S0. Isso é mais rigoroso do que falar “o Estado economizará 13,66%”. Uma formulação adequada é “sob as premissas do cenário, o modelo estima potencial de redução de custos de 13,66%”.
 
 O valor de R$ 4,881 milhões compara os custos de duas políticas de otimização sob as mesmas premissas do cenário reportado:
 
-`R$ 48.719.011,68 (MILP-0) − R$ 44.190.120,51 (MILP-1) = R$ 4.881.378,37`.
+`R$ 48.719.011,68 (MILP-0) − R$ 44.190.036,47 (MILP-1) = R$ 4.881.378,37`.
 
 É uma diferença de custo **entre políticas no modelo e na simulação**. Não isola causalmente o efeito do ML nem demonstra que a mesma diferença ocorreria em operação real.
 
@@ -890,7 +890,7 @@ O valor de R$ 4,881 milhões compara os custos de duas políticas de otimizaçã
 | H1 — integração multimodal melhora a predição em magnitude útil | Ganho estatístico, mas magnitude abaixo do critério prático definido; não sustentada pelo critério de relevância | “Detectamos ganho, mas ele foi pequeno frente ao limiar prático adotado; a integração precisa justificar seus custos.” |
 | H2 — modelos não lineares superam alternativas | Parcialmente sustentada; classificação e algumas métricas favorecem ensembles, mas baselines podem vencer em MAE | “Superioridade depende da tarefa e da métrica; não é uma vitória universal de um algoritmo.” |
 | H3 — MILP melhora a decisão sob restrições | Sustentada no cenário simulado S0 | “Há evidência computacional no cenário S0; falta validação prospectiva para demonstrar impacto operacional.” |
-| H4 — SHAP e LIME concordam fortemente | Não sustentada: 45,48% Top-5 e `ρ = 0,2869` | “As explicações divergiram nas condições avaliadas; isso recomenda triangulação e cautela.” |
+| H4 — SHAP e LIME concordam fortemente | Não sustentada: 42,86% Top-5 e `ρ = 0,4481` | “As explicações divergiram nas condições avaliadas; isso recomenda triangulação e cautela.” |
 
 A banca tende a valorizar uma hipótese não sustentada quando a conclusão é assumida com clareza. Não esconda resultados negativos nem os apresente como se fossem confirmação.
 

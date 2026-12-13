@@ -4,7 +4,7 @@
 **Centro:** Centro de Ciências Tecnológicas (CCT) – Joinville, SC  
 **Programa:** Programa de Pós-Graduação em Computação Aplicada (PPGCAP)  
 
-**Bolsista / Mestrando:** Eduardo Henrique dos Santos Lopes Jonker¹ (PROBIC / FAPESC)  
+**Bolsista / Mestrando:** Eduardo Lopes Jonker¹ (PROBIC / FAPESC)  
 **Orientadora:** Profa. Dra. Vivian Kremer Kalempa²  
 **Coorientador:** Prof. Dr. Yuri Kaszubowski Lopes³  
 
@@ -30,7 +30,7 @@ A arquitetura metodológica estrutura-se em quatro níveis de maturidade analít
 
 1. **Nível 1 – Diagnóstico Descritivo Exaustivo:** Censo completo de 350.737 itens de manutenção mecânica em 77.867 ordens de serviço (R$ 138.759.653,82 autorizados e R$ 60.047.310,67 em glosas fiscais), 34.280 veículos registrados no mobiliário estadual e 1.000.000 de transações de combustíveis (R$ 153.488.476,96) do Governo de Santa Catarina. O processamento emprega intervalos de confiança bootstrap BCa com 1.000 replicações.
 2. **Nível 2 – Diagnóstico Causal e Estrutural:** Modelagem de Redes Complexas mediante Grafo Bipartido Veículo-Oficina $G = (V, W, E)$, onde o algoritmo de Louvain ($Q = 0,5646$) segmenta a rede em 18 clusters modulares e métricas de centralidade de intermediação identificam monopólios técnicos. Em paralelo, a Teoria dos Jogos Cooperativos via valores de Shapley garante a atribuição causal axiomática (Eficiência, Simetria, Aditividade) das variáveis de custo, comprovando a inadequação de modelos baseados em perturbações locais (LIME), que divergiram do SHAP com índice de Jaccard no Top-5 de apenas 39,29%.
-3. **Nível 3 – Diagnóstico Preditivo Calibrado:** Regressores ensemble não-lineares (*HistGradientBoosting*, $R^2 = 0,748$, MAE = R$ 2.236,06 [IC 95%: 2.146,76; 2.321,17]) combinados à calibração isotônica de probabilidades ($Brier = 0,1043$, $ECE = 0,0174$) e curvas de sobrevivência de Weibull com censura temporal à direita.
+3. **Nível 3 – Diagnóstico Preditivo Calibrado:** Regressores ensemble não-lineares (*HistGradientBoosting*, $R^2 = 0,748$, MAE = R$ 2.223,84 [IC 95%: 2.135,07; 2.307,34]) combinados à calibração isotônica de probabilidades ($Brier = 0,1043$, $ECE = 0,0174$) e curvas de sobrevivência de Weibull com censura temporal à direita.
 4. **Nível 4 – Analítica Prescritiva Exata (MILP):** Formulação de Programação Linear Inteira Mista minimizando o Custo Total de Propriedade (TCO) via Branch-and-Cut (HiGHS Solver), subordinada a restrições de teto da LOA, capacidade física instalada das oficinas credenciadas, garantia de prontidão policial superior a 95,26% e desincorporação patrimonial nos termos do Art. 5º do Decreto Estadual nº 47.539/2018.
 
 ---

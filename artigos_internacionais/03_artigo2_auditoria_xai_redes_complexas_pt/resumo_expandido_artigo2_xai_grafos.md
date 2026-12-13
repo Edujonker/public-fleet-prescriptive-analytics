@@ -28,7 +28,7 @@ O objetivo deste estudo consiste em mensurar a divergência epistemológica e qu
 
 ## 4. Método
 
-A pesquisa foi desenvolvida sobre o censo de 77.867 ordens de serviço e 350.737 itens mecânicos da frota do Estado de Santa Catarina. O método articulou: (i) treinamento do regressor supervisionado HistGradientBoosting (MAE de R$ 2.236,06 e R² de 0,748) e extração de valores de explicabilidade SHAP (TreeExplainer) e LIME (Linear Explainer); (ii) mensuração da concordância explicativa pelo índice de Jaccard do Top-5 atributos e correlação de postos de Spearman; (iii) construção de rede bipartida de veículos e oficinas (73 nós e 164 arestas) submetida ao algoritmo de detecção de comunidades de Louvain; (iv) modelagem de coocorrência de falhas mecânicas e transição de estados de Markov (S1 a S5); e (v) cruzamento patrimonial com a tabela FIPE para triagem de alienação compulsória.
+A pesquisa foi desenvolvida sobre o censo de 77.867 ordens de serviço e 350.737 itens mecânicos da frota do Estado de Santa Catarina. O método articulou: (i) treinamento do regressor supervisionado HistGradientBoosting (MAE de R$ 2.223,84 e R² de 0,748) e extração de valores de explicabilidade SHAP (TreeExplainer) e LIME (Linear Explainer); (ii) mensuração da concordância explicativa pelo índice de Jaccard do Top-5 atributos e correlação de postos de Spearman; (iii) construção de rede bipartida de veículos e oficinas (73 nós e 164 arestas) submetida ao algoritmo de detecção de comunidades de Louvain; (iv) modelagem de coocorrência de falhas mecânicas e transição de estados de Markov (S1 a S5); e (v) cruzamento patrimonial com a tabela FIPE para triagem de alienação compulsória.
 
 ## 5. Resultado
 

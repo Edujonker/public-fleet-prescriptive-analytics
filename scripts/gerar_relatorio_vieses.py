@@ -349,7 +349,7 @@ def montar(A, B) -> str:
           "<li>Textos com extração ruim, como PDFs digitalizados, ficam sem identificação.</li>"
           "<li>A classificação do tratamento é feita no nível do artigo, não do viés.</li>"
           "<li>Na parte B, efeito e prioridade são julgamento do autor, apoiado nas provas citadas.</li>"
-          "<li>Achado lateral: <code>rastreabilidade_saneamento.json</code> registra como autor \"Eduardo Henrique dos Santos\", e não o autor da pesquisa.</li></ul>",
+          "<li>Achado lateral, já corrigido: <code>rastreabilidade_saneamento.json</code> e outros 43 arquivos registravam outro nome como autor; a autoria foi corrigida por <code>scripts/corrigir_autoria.py</code>.</li></ul>",
           "<h2>Referências</h2>",
           "<p>MEHRABI, N. et al. A survey on bias and fairness in machine learning. <b>ACM Computing Surveys</b>, v. 54, n. 6, p. 1–35, 2021. DOI: 10.1145/3457607.</p>",
           "<p>SCHWARTZ, R. et al. <b>Towards a standard for identifying and managing bias in artificial intelligence</b>. Gaithersburg: NIST, 2022. (NIST Special Publication 1270). DOI: 10.6028/NIST.SP.1270.</p>",

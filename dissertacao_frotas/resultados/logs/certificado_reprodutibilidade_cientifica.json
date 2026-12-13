@@ -1,8 +1,8 @@
 {
   "titulo": "Certificado de Reprodutibilidade e Integridade Técnico-Científica",
   "instituicao": "PPGCAP / CCT / UDESC",
-  "timestamp_emissao": "2026-12-07T09:38:21.252197",
-  "duracao_validacao_segundos": 0.28,
+  "timestamp_emissao": "2026-12-13T08:50:34.337779",
+  "duracao_validacao_segundos": 0.35,
   "status_geral_pesquisa": "VALIDAÇÃO AUTOMATIZADA; triagem e decisões finais dependem da revisão do autor",
   "regra_de_decisao": "Cada hipótese é avaliada pelo texto do anteprojeto (operacionalizado antes da execução nos scripts 04b, 04c, 07b e 08) e pelo limiar numérico pré-registrado na qualificação. SUSTENTADA = atende os dois; PARCIALMENTE = atende um; NÃO SUSTENTADA = nenhum. Quando só existe um critério, vale esse.",
   "principios_cientificos_atendidos": {
@@ -14,7 +14,6 @@
     "6_transparencia_com_resultados_negativos_sem_harking": true
   },
   "pendencias_conhecidas": [
-    "O p-valor da comparação HistGB × regressão logística usa erro-padrão constante (0,0084), não o teste de DeLong exato.",
     "O teste KS de P1 usa as 5.000 primeiras OS do arquivo, não uma amostra aleatória.",
     "A instância do MILP é semissintética (custos e probabilidades de falha gerados por fórmula)."
   ],

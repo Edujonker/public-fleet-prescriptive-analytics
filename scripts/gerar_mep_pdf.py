@@ -540,8 +540,8 @@ Parti&ccedil;&atilde;o de teste retido: per&iacute;odo 2025&ndash;2026.
 
 <h3>5.6 Explicabilidade XAI</h3>
 <div class="box-result">
-  <p class="noindent">Concord&acirc;ncia SHAP &times; LIME (Jaccard Top-5): <strong>45,48%</strong>
-  (Spearman &rho; = 0,2869). O SHAP &eacute; exato e est&aacute;vel entre modelos re-treinados (0,979); o LIME &eacute; est&aacute;vel entre sementes (1,000),
+  <p class="noindent">Concord&acirc;ncia SHAP &times; LIME (Jaccard Top-5): <strong>42,86%</strong>
+  (Spearman &rho; = 0,4481). O SHAP &eacute; exato e est&aacute;vel entre modelos re-treinados (0,979); o LIME &eacute; est&aacute;vel entre sementes (1,000),
   mas pouco fiel ao modelo (R&sup2; local 0,243). A <strong>H4 n&atilde;o foi sustentada</strong>.</p>
 </div>
 
@@ -549,9 +549,9 @@ Parti&ccedil;&atilde;o de teste retido: per&iacute;odo 2025&ndash;2026.
 <table>
   <thead><tr><th>Pol&iacute;tica</th><th>Custo esperado (36 meses)</th><th>Diferen&ccedil;a para o MILP</th></tr></thead>
   <tbody>
-    <tr><td>Pr&aacute;tica reconstru&iacute;da (s&oacute; obrigat&oacute;rias)</td><td class="num">R$ 51.180.733,62</td><td class="num">R$ 6.990.613,11 (13,66%)</td></tr>
+    <tr><td>Pr&aacute;tica reconstru&iacute;da (s&oacute; obrigat&oacute;rias)</td><td class="num">R$ 51.180.733,62</td><td class="num">R$ 6.990.697,14 (13,66%)</td></tr>
     <tr><td>Heur&iacute;stica gulosa benef&iacute;cio/custo</td><td class="num">R$ 44.190.884,80</td><td class="num">R$ 764,29</td></tr>
-    <tr><td class="hl">MILP (HiGHS)</td><td class="num hl">R$ 44.190.120,51</td><td class="num hl">&mdash;</td></tr>
+    <tr><td class="hl">MILP (HiGHS)</td><td class="num hl">R$ 44.190.036,47</td><td class="num hl">&mdash;</td></tr>
   </tbody>
 </table>
 <div class="box-result">
@@ -581,7 +581,7 @@ Parti&ccedil;&atilde;o de teste retido: per&iacute;odo 2025&ndash;2026.
       <td class="num hl">H3</td>
       <td>A pol&iacute;tica MILP reduz o custo frente &agrave; pr&aacute;tica reconstru&iacute;da e a heur&iacute;sticas</td>
       <td style="color:#00693e;text-align:center;font-weight:bold;">&#10003; Sustentada</td>
-      <td>economia 13,66% sobre a prática reconstruída (R$ 6.990.613,11); 0,00% sobre a heurística (R$ 764,29); instância semissintética</td>
+      <td>economia 13,66% sobre a prática reconstruída (R$ 6.990.697,14); 0,00% sobre a heurística (R$ 764,29); instância semissintética</td>
     </tr>
     <tr>
       <td class="num hl">H4</td>
@@ -618,7 +618,7 @@ n&atilde;o a instabilidade.</p>
     <li><strong>Emp&iacute;rica:</strong> Base anal&iacute;tica longitudinal com 350.737 OS, auditoria forense de 6.841 regress&otilde;es de hod&ocirc;metro e diagn&oacute;stico inédito da discrepância sem&acirc;ntica de tipos de OS na frota estadual de SC.</li>
     <li><strong>Metodol&oacute;gica:</strong> Arquitetura completa conectando auditoria &rarr; modelos preditivos &rarr; XAI &rarr; MILP prescritiva, com valida&ccedil;&atilde;o Rolling-Origin e testes estat&iacute;sticos pareados.</li>
     <li><strong>Computacional:</strong> Artefato reprodut&iacute;vel (sub-reposit&oacute;rio p&uacute;blico), homologado cross-platform (Linux e Windows 11), exato ao centavo em 3 baterias independentes.</li>
-    <li><strong>Gest&atilde;o P&uacute;blica:</strong> Pol&iacute;tica prescritiva com economia contrafactual de R$ 6.990.613,11 (13,66%) e proje&ccedil;&atilde;o trienal de R$ 40.088.374,00 (2027&ndash;2029).</li>
+    <li><strong>Gest&atilde;o P&uacute;blica:</strong> Pol&iacute;tica prescritiva com economia contrafactual de R$ 6.990.697,14 (13,66%) e proje&ccedil;&atilde;o trienal de R$ 40.088.374,00 (2027&ndash;2029).</li>
   </ul>
 </div>
 

@@ -165,9 +165,57 @@ def parte2() -> tuple[dict, pd.DataFrame]:
     rho, p = stats.spearmanr(d["Q_total"], d["palavras"])
     res["spearman_Q_palavras"] = dict(rho=r4(rho), p=r4(p))
     res["correlacao_itens"] = {a: {b: r4(stats.spearmanr(d[a], d[b])[0]) for b in ("Q1", "Q2", "Q3", "Q4")} for a in ("Q1", "Q2", "Q3", "Q4")}
+    res["ajustada_por_tamanho"], d = nota_por_densidade(d)
     todos, alta = indicadores(d), indicadores(d[d["faixa_iguais"] == "alta"])
     res["sensibilidade"] = {k: dict(todos=todos[k], alta=alta[k], diferenca_pp=r4(100 * ((alta[k]["p"] or 0) - (todos[k]["p"] or 0))))
                             for k in todos}
+    return res, d
+
+
+# Correção do viés de medição: as notas Q1–Q3 de scripts/rsl_prisma.py contam termos no texto inteiro, e textos longos
+# pontuam mais. A versão ajustada usa a densidade (ocorrências por mil palavras) e corta nos tercis do próprio corpus.
+_Q_TERMOS = {
+    "Q1": [r"\bdataset", r"\bdata set", r"\brecords\b", r"\bcollected", r"\bsample of", r"\bobservations\b"],
+    "Q2": [r"\bmethodology", r"\bframework", r"\barchitecture", r"\balgorithm", r"\bpipeline", r"\bprocedure"],
+    "Q3": [r"\baccuracy", r"\bprecision\b", r"\brecall\b", r"\bf1\b", r"\bauc\b", r"\brmse\b", r"\bmae\b", r"\bevaluat", r"\bvalidat"],
+}
+
+
+def nota_por_densidade(d: pd.DataFrame):
+    import re
+    txt_dir = ROOT / "revisao_sistematica" / "textos_completos" / "TXT"
+    pic = DADOS / "09b_picoc.csv"
+    if not pic.exists():
+        return {"situacao": "09b_picoc.csv ausente (rode scripts/pbs_picoc.py)"}, d
+    arq = dict(pd.read_csv(pic, sep=";", dtype=str)[["id", "texto"]].values)
+    dens = {q: [] for q in _Q_TERMOS}
+    for i in d["id"]:
+        f = txt_dir / str(arq.get(i, ""))
+        t = f.read_text(encoding="utf-8", errors="ignore").lower() if f.is_file() else ""
+        m = re.search(r"\n\s*(references|bibliography)\s*\n", t)
+        t = t[:m.start()] if m and m.start() > len(t) * 0.5 else t
+        n = max(len(t.split()), 1)
+        for q, pads in _Q_TERMOS.items():
+            dens[q].append(1000 * sum(len(re.findall(p, t)) for p in pads) / n if t else np.nan)
+    d = d.copy()
+    for q in _Q_TERMOS:
+        v = pd.Series(dens[q], index=d.index)
+        c1, c2 = v.quantile([1 / 3, 2 / 3])
+        d[f"{q}_adj"] = np.select([v >= c2, v >= c1], [2, 1], 0).astype(float)
+        d.loc[v.isna(), f"{q}_adj"] = np.nan
+    d["Q4_adj"] = d["Q4"]                                   # Q4 conta categorias de XAI e governança, não termos
+    d["Q_adj"] = d[[f"Q{k}_adj" for k in range(1, 5)]].sum(axis=1, min_count=4)
+    d["I_adj"] = d["Q_adj"] / 8
+    d["faixa_adj"] = d["I_adj"].map(lambda x: faixa(x) if pd.notna(x) else "sem texto")
+    ok = d["Q_adj"].notna()
+    rho, p = stats.spearmanr(d.loc[ok, "Q_adj"], d.loc[ok, "palavras"])
+    alta = d[d["faixa_adj"] == "alta"]
+    sens = indicadores(d[ok]), indicadores(alta)
+    res = dict(metodo="densidade por mil palavras de Q1–Q3, cortada nos tercis do corpus; Q4 inalterada", n=int(ok.sum()),
+               spearman_Q_palavras=dict(rho=r4(rho), p=r4(p)), alfa_cronbach=r4(cronbach(d.loc[ok, ["Q1_adj", "Q2_adj", "Q3_adj", "Q4_adj"]])),
+               media_Q=r4(d.loc[ok, "Q_adj"].mean()), faixas={f: int((d["faixa_adj"] == f).sum()) for _, f in FAIXAS},
+               concordancia_faixa_com_original=r4((d.loc[ok, "faixa_adj"] == d.loc[ok, "faixa_iguais"]).mean()),
+               sensibilidade={k: dict(todos=sens[0][k], alta=sens[1][k], diferenca_pp=r4(100 * ((sens[1][k]["p"] or 0) - (sens[0][k]["p"] or 0)))) for k in sens[0]})
     return res, d
 
 
@@ -435,6 +483,15 @@ def relatorio_md(p1: dict, p2: dict, p3: dict) -> str:
           "| Indicador | Todos | Qualidade alta | Diferença (p.p.) |", "|---|---:|---:|---:|"]
     for k, v in p2["sensibilidade"].items():
         L.append(f"| {k} | {pct(v['todos']['p'])} ({v['todos']['k']}/{v['todos']['n']}) | {pct(v['alta']['p'])} ({v['alta']['k']}/{v['alta']['n']}) | {br(v['diferenca_pp'])} |")
+    aj = p2.get("ajustada_por_tamanho", {})
+    if aj.get("n"):
+        L += ["", "### Nota ajustada pelo tamanho do texto", "",
+              f"Método: {aj['metodo']}. Correlação de Spearman entre a nota ajustada e o tamanho do texto: ρ = {br(aj['spearman_Q_palavras']['rho'], 3)} (p = {br(aj['spearman_Q_palavras']['p'], 4)}), "
+              f"contra ρ = {br(p2['spearman_Q_palavras']['rho'], 3)} na nota original. Alfa de Cronbach: {br(aj['alfa_cronbach'], 3)}. "
+              f"Faixas: alta {aj['faixas']['alta']}, média {aj['faixas']['média']}, baixa {aj['faixas']['baixa']}. "
+              f"Concordância de faixa com a nota original: {pct(aj['concordancia_faixa_com_original'])}.", "",
+              "| Indicador | Todos | Qualidade alta (nota ajustada) | Diferença (p.p.) |", "|---|---:|---:|---:|"]
+        L += [f"| {k} | {pct(v['todos']['p'])} | {pct(v['alta']['p'])} ({v['alta']['k']}/{v['alta']['n']}) | {br(v['diferenca_pp'])} |" for k, v in aj["sensibilidade"].items()]
     L += ["", "## 3. Confiabilidade da triagem automática", "", f"Situação: **{p3.get('situacao')}**.", "",
           "Tamanho de amostra para estimar o kappa (" + p3["premissas_tamanho"] + "): " + "; ".join(f"{k}: {v} registros" for k, v in p3["tamanho_amostra"].items()) + "."]
     for aba in ("Triagem", "TextoCompleto", "Qualidade"):

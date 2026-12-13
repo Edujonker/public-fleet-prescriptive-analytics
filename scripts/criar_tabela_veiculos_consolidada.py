@@ -6,6 +6,7 @@ PPGCAP/UDESC, Autor: Eduardo Lopes Jonker
 """
 
 import sqlite3
+import numpy as np
 import pandas as pd
 from datetime import datetime
 from pathlib import Path
@@ -154,29 +155,23 @@ def criar_tabelas():
     df_merged["quilometragem"] = df_merged["quilometragem"].combine_first(df_merged["km_manut"]).fillna(0.0)
     df_merged.drop(columns=["km_manut"], inplace=True)
 
-    # Preenchimento de atributos
-    df_merged["marca"] = df_merged["marca"].fillna("CHEVROLET")
-    df_merged["modelo"] = df_merged["modelo"].fillna("SPIN / DUSTER / GOL")
-    df_merged["categoria"] = df_merged["categoria"].fillna("VIATURA")
-    df_merged["orgao"] = df_merged["orgao"].fillna("PMSC - POLÍCIA MILITAR")
-    df_merged["cidade"] = df_merged["cidade"].fillna("FLORIANOPOLIS")
-    df_merged["ano_fabricacao"] = df_merged["ano_fabricacao"].fillna("2018")
-
-    # Estima valor venal FIPE quando zerado com base em categoria e ano
-    df_merged["valor_venal_fipe"] = 55000.0  # Linha de base média
-    mask_caminhao = df_merged["categoria"].str.contains("CAMINH|ONIBUS|TRAT", case=False, na=False)
-    mask_moto = df_merged["categoria"].str.contains("MOTO", case=False, na=False)
-    mask_suv = df_merged["categoria"].str.contains("SUV|AMBULANCIA", case=False, na=False)
-    df_merged.loc[mask_caminhao, "valor_venal_fipe"] = 280000.0
-    df_merged.loc[mask_moto, "valor_venal_fipe"] = 28000.0
-    df_merged.loc[mask_suv, "valor_venal_fipe"] = 95000.0
-
+    # Dados ausentes ficam marcados como ausentes (antes: órgão PMSC, cidade Florianópolis, ano 2018, marca Chevrolet
+    # e valor venal fixo por categoria, o que concentrava registros e inventava a razão gasto/valor venal).
+    NI = "NÃO INFORMADO"
+    campos = ["marca", "modelo", "categoria", "orgao", "cidade", "ano_fabricacao"]
+    df_merged["campos_ausentes"] = df_merged[campos].isna().apply(lambda r: "; ".join(c for c, v in r.items() if v), axis=1)
+    for c in campos:
+        df_merged[c] = df_merged[c].fillna(NI)
+    # Valor venal só quando auditado (veiculos_leilao); sem ele, a razão de antieconomicidade não é calculada
+    df_merged["valor_venal_fipe"] = np.nan
+    df_merged["origem_valor_venal"] = "ausente"
     # Sobrescreve com valores exatos auditados do leilão
     leilao_map = {row["placa"]: row for _, row in df_leilao.iterrows()}
     for placa, l_row in leilao_map.items():
         mask_p = df_merged["placa"] == placa
         if mask_p.any():
             df_merged.loc[mask_p, "valor_venal_fipe"] = l_row["valor_venal"]
+            df_merged.loc[mask_p, "origem_valor_venal"] = "leilão auditado (veiculos_leilao)"
             df_merged.loc[mask_p, "gasto_manutencao"] = l_row["gasto_manutencao"]
             df_merged.loc[mask_p, "modelo"] = l_row["modelo"]
             df_merged.loc[mask_p, "orgao"] = l_row["orgao"]
@@ -185,22 +180,25 @@ def criar_tabelas():
             new_row = {
                 "placa": placa,
                 "modelo": l_row["modelo"],
-                "marca": "VOLKSWAGEN / FORD / CHEVROLET",
+                "marca": NI,
                 "categoria": l_row["categoria"],
                 "orgao": l_row["orgao"],
-                "cidade": "FLORIANOPOLIS",
+                "cidade": NI,
                 "ano_fabricacao": str(2026 - int(l_row["idade_anos"])),
                 "quilometragem": float(l_row["quilometragem"]),
                 "valor_venal_fipe": float(l_row["valor_venal"]),
                 "gasto_manutencao": float(l_row["gasto_manutencao"]),
-                "gasto_combustivel": 15000.0,
-                "gasto_total": float(l_row["gasto_manutencao"]) + 15000.0
+                "gasto_combustivel": np.nan,                       # sem registro de abastecimento (antes: R$ 15.000 fixos)
+                "gasto_total": float(l_row["gasto_manutencao"]),
+                "origem_valor_venal": "leilão auditado (veiculos_leilao)",
+                "campos_ausentes": "marca; cidade; gasto_combustivel",
             }
             df_merged = pd.concat([df_merged, pd.DataFrame([new_row])], ignore_index=True)
 
-    df_merged["razao_gasto_venal"] = (df_merged["gasto_manutencao"] / df_merged["valor_venal_fipe"]).round(4)
+    venal_ok = df_merged["valor_venal_fipe"] > 0
+    df_merged["razao_gasto_venal"] = np.where(venal_ok, df_merged["gasto_manutencao"] / df_merged["valor_venal_fipe"], np.nan).round(4)
     df_merged["elegivel_leilao"] = (df_merged["razao_gasto_venal"] >= 0.40).astype(int)
-    df_merged["enquadramento_decreto"] = "CONFORME"
+    df_merged["enquadramento_decreto"] = np.where(venal_ok, "CONFORME", "NÃO AVALIADO (SEM VALOR VENAL AUDITADO)")
     df_merged.loc[df_merged["elegivel_leilao"] == 1, "enquadramento_decreto"] = "MANUTENÇÃO ONEROSA (>40% VENAL) • LEILÃO IMEDIATO"
     df_merged["status_operacional"] = "ATIVO"
     df_merged.loc[df_merged["elegivel_leilao"] == 1, "status_operacional"] = "LEILÃO_RECOMENDADO"
@@ -222,7 +220,8 @@ def criar_tabelas():
 
     print(f"✔ Tabela 'veiculos_frota_consolidada' criada com {len(df_merged):,} veículos cadastrados!")
     print(f"  - Veículos elegíveis para leilão (>40% venal): {(df_merged['elegivel_leilao'] == 1).sum():,}")
-    print(f"  - Veículos ativos normais: {(df_merged['elegivel_leilao'] == 0).sum():,}")
+    print(f"  - Veículos com valor venal auditado: {int(venal_ok.sum()):,}; sem valor venal (não avaliados): {int((~venal_ok).sum()):,}")
+    print(f"  - Veículos com algum atributo ausente: {int((df_merged['campos_ausentes'] != '').sum()):,}")
     print("=" * 80)
 
 if __name__ == "__main__":

@@ -239,7 +239,7 @@ O **HistGradientBoosting** é uma implementação de boosting por histogramas: v
 
 ### 6.5 Regressão: MAE, RMSE e R² ajustado
 
-O slide reporta, para o protocolo indicado no capítulo de regressão, MAE de **R$ 2.236,06**, RMSE de **R$ 3.780,20** e R² ajustado de **0,1139**. A leitura correta é condicionada ao alvo, à amostra e à partição usada.
+O slide reporta, para o protocolo indicado no capítulo de regressão, MAE de **R$ 2.223,84**, RMSE de **R$ 3.769,31** e R² ajustado de **0,1139**. A leitura correta é condicionada ao alvo, à amostra e à partição usada.
 
 - **MAE — Mean Absolute Error:** média do módulo entre valor previsto e observado. Tem a mesma unidade do alvo. MAE de R$ 2.236 não significa que cada previsão errou exatamente R$ 2.236.
 - **RMSE — Root Mean Squared Error:** raiz da média dos erros ao quadrado. Erros grandes pesam mais do que no MAE.
@@ -448,10 +448,10 @@ LIME é agnóstico ao modelo, mas depende de como perturba dados, define proximi
 
 Os métodos têm definições e premissas distintas. A pesquisa compara os atributos mais importantes em cada explicação:
 
-- **Jaccard Top-5 = 45,48%:** compara sobreposição entre conjuntos das cinco principais variáveis.
-- **Spearman ρ = 0,2869:** mede associação entre rankings, levando em conta posições.
+- **Jaccard Top-5 = 42,86%:** compara sobreposição entre conjuntos das cinco principais variáveis.
+- **Spearman ρ = 0,4481:** mede associação entre rankings, levando em conta posições.
 
-Um Jaccard baixo mostra pouca sobreposição dos conjuntos Top-5 na comparação realizada. Spearman de 0,2869 indica concordância positiva limitada/modesta entre ordenações, conforme amostra e procedimento reportados. Esses valores não demonstram superioridade universal de um método, não significam que 45,48% das explicações são verdadeiras e não constituem prova de causalidade.
+Um Jaccard baixo mostra pouca sobreposição dos conjuntos Top-5 na comparação realizada. Spearman de 0,4481 indica concordância positiva limitada/modesta entre ordenações, conforme amostra e procedimento reportados. Esses valores não demonstram superioridade universal de um método, não significam que 42,86% das explicações são verdadeiras e não constituem prova de causalidade.
 
 ### 10.5 Por que a comparação é importante?
 
@@ -551,7 +551,7 @@ O relatório da pesquisa cita HiGHS e branch-and-cut. A implementação específ
 
 ### 11.8 Gap de integralidade e tolerância
 
-O slide reporta cenário S0 com custo R$ 44.190.120,51 e MIP gap do solver de 0,0000%, além de gap LP–MIP de 0,00063%. Esses valores não são idênticos:
+O slide reporta cenário S0 com custo R$ 44.190.036,47 e MIP gap do solver de 0,0000%, além de gap LP–MIP de 0,00044%. Esses valores não são idênticos:
 
 - **MIP gap do solver** é a diferença relativa entre solução inteira incumbente e melhor limite conhecido segundo o solver e tolerâncias configuradas.
 - **Gap LP–MIP** compara valor da relaxação linear/limite dual e solução inteira reportados no material do estudo.
@@ -791,19 +791,19 @@ Para uma recomendação ser examinável, idealmente é possível recuperar:
 
 ### 18.2 Explicabilidade
 
-**Resultado do slide:** Jaccard Top-5 = 45,48%; Spearman ρ = 0,2869.
+**Resultado do slide:** Jaccard Top-5 = 42,86%; Spearman ρ = 0,4481.
 
 **Leitura cuidadosa:** a concordância entre rankings SHAP e LIME foi limitada segundo os indicadores e a configuração avaliados. A hipótese de alta concordância não foi sustentada nesse teste. Isso recomenda cautela com intercambialidade; não prova que um método seja sempre melhor.
 
 ### 18.3 Modelo preditivo
 
-**Resultado do slide:** regressão de custo reporta MAE R$ 2.236,06, RMSE R$ 3.780,20 e R² ajustado 0,1139; classificação reporta Brier 0,1043 e ECE 0,0174; sobrevivência de Weibull tem divergência de forma/notação a confirmar.
+**Resultado do slide:** regressão de custo reporta MAE R$ 2.223,84, RMSE R$ 3.769,31 e R² ajustado 0,1139; classificação reporta Brier 0,1043 e ECE 0,0174; sobrevivência de Weibull tem divergência de forma/notação a confirmar.
 
 **Leitura cuidadosa:** cada métrica corresponde a uma tarefa diferente. R² ajustado do regressor não é acurácia classificatória; Brier/ECE são sobre probabilidades. O valor de Weibull deve ser conferido antes da apresentação oral devido à inconsistência apontada.
 
 ### 18.4 Otimização e disponibilidade
 
-**Resultado do slide:** custo S0 R$ 44.190.120,51; MIP gap do solver 0,0000%; gap LP–MIP 0,00063%; disponibilidade média 95,26%.
+**Resultado do slide:** custo S0 R$ 44.190.036,47; MIP gap do solver 0,0000%; gap LP–MIP 0,00044%; disponibilidade média 95,26%.
 
 **Leitura cuidadosa:** o gap descreve a resolução da instância, não a validade dos dados. 95,26% é resultado de disponibilidade no cenário, não meta legal nem restrição formal, salvo evidência de codificação dessa meta.
 
