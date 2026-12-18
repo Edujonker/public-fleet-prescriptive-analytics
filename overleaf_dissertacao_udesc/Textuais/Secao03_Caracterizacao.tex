@@ -2,7 +2,7 @@
 
 \section{Caracterização da pesquisa}
 
-A pesquisa é classificada segundo os eixos de \citeonline{gil2002}, a tipologia de pesquisa em Computação de \citeonline{wazlawick2017} e a lógica de argumentação de \citeonline{volpato2017}. O quadro a seguir resume a classificação.
+A pesquisa é classificada segundo os eixos de \citeonline{gil2002}, a tipologia de pesquisa em Computação de \citeonline{wazlawick2014} e a lógica de argumentação de \citeonline{volpato2017}. O quadro a seguir resume a classificação.
 
 \begin{table}[H]
 \centering
@@ -19,10 +19,29 @@ Fonte dos dados & Secundária e documental & Registros administrativos de ordens
 Lógica & Hipotético-dedutiva & As hipóteses são refutáveis, e o critério de decisão de cada uma foi fixado antes dos testes. \\ \hline
 Tipo em Computação & Avaliação empírica de técnicas & Compara técnicas sob um protocolo definido e discute a validade dos resultados. \\ \hline
 \end{tabular}
-\fonte{Elaborado pelo autor (2026), com base em Gil (2002), Wazlawick (2017) e Volpato (2017).}
+\fonte{Elaborado pelo autor (2026), com base em Gil (2002), Wazlawick (2014) e Volpato (2017).}
 \end{table}
 
-O universo da pesquisa é a frota do Poder Executivo estadual atendida pela rede credenciada de manutenção gerida pela Secretaria de Estado da Administração. Como a pesquisa usa todas as ordens de serviço registradas de outubro de 2020 a agosto de 2026, não há amostragem: o estudo é censitário, com 77.867 ordens de serviço. O painel mensal usado na previsão acompanha 5.914 veículos. A otimização trabalha com um recorte, uma instância de 2.000 veículos sorteados da base em um horizonte de 36 meses.
+O universo da pesquisa corresponde aos registros administrativos disponibilizados pela Secretaria de Estado da Administração (SEA/SC) para a frota do Poder Executivo estadual atendida pela rede credenciada entre outubro de 2020 e agosto de 2026 (77.867 ordens de serviço, 350.737 itens e 34.280 registros patrimoniais). Essa base histórica é censitária exclusivamente em relação ao universo de registros disponibilizados para o estudo — não necessariamente a todos os eventos reais da frota —, e o termo censitário não se estende aos experimentos baseados em recortes ou instâncias simuladas, como o painel longitudinal (5.914 veículos) ou a instância semissintética de otimização S0 (2.000 veículos sorteados em horizonte de 36 meses).
+
+Para eliminar qualquer ambiguidade entre os experimentos, o quadro seguinte consolida a unidade de análise de cada frente empírica, diferenciando ainda a validação temporal fora do tempo (divisão treino/teste em períodos distintos da mesma administração) da validação externa institucional (em outra administração ou população, não realizada neste trabalho):
+
+\begin{table}[H]
+\centering
+\caption{Unidades de análise por experimento}
+\footnotesize
+\begin{tabular}{|p{0.18\textwidth}|p{0.27\textwidth}|p{0.47\textwidth}|}
+\hline
+\textbf{Experimento} & \textbf{Unidade de análise} & \textbf{Escopo e protocolo} \\ \hline
+Detecção de anomalias (Cap. 4) & Ordem de serviço (OS) & 77.867 OSs únicas (350.737 itens vinculados) \\ \hline
+Classificação preditiva (Cap. 5) & Veículo-mês (visita ativa) & 42.278 obs. (4.754 no holdout fora do tempo — Protocolo B); estabilidade complementar em nível de OS (Protocolo A) \\ \hline
+Regressão de custos (Cap. 6) & Observação de manutenção (veículo-mês) & 42.278 obs. (4.754 no holdout fora do tempo; subamostra de 12.000 no confronto SVR-RBF) \\ \hline
+Análise de redes (Cap. 10) & Relação veículo-oficina e co-ocorrência de subsistemas & 7.291 veículos × 1.039 oficinas (rede bipartida) e co-ocorrência de subsistemas em OSs \\ \hline
+Otimização prescritiva (Cap. 9) & Veículo-mês na instância S0 & Recorte semissintético de 2.000 veículos × 36 meses (72.000 variáveis binárias; eficácia nominal η = 1,0) \\ \hline
+Pesquisa bibliográfica preliminar (Seção 2.3) & Estudo científico & 245 registros incluídos por triagem automatizada preliminar (pendente de dupla conferência humana) \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (2026).}
+\end{table}
 
 Os dados foram obtidos por acesso autorizado aos sistemas da Secretaria, exportados e preservados em arquivo somente leitura, com resumo criptográfico SHA-256 para verificar a integridade. Não houve questionários, entrevistas nem coleta de dados com pessoas. Os dados pessoais foram pseudonimizados antes da análise, conforme o protocolo descrito neste capítulo.
 

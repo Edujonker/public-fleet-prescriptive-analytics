@@ -201,10 +201,13 @@ def main():
         </tr>
         """
 
-    # Tabela Bens Onerosos para Leilão
+    # Tabela Bens Sinalizados para Avaliação Patrimonial (>40% do valor contábil > R$ 0)
     tabela_leilao_html = ""
     if not df_leilao.empty:
-        for _, v in df_leilao.head(10).iterrows():
+        df_lv = df_leilao.copy()
+        if 'valor_ref' in df_lv.columns:
+            df_lv = df_lv[pd.to_numeric(df_lv['valor_ref'], errors='coerce').fillna(0.0) > 0.0]
+        for _, v in df_lv.head(10).iterrows():
             razao_pct = v['razao_gasto_venal'] * 100
             tabela_leilao_html += f"""
             <tr>
@@ -215,7 +218,7 @@ def main():
                 <td style="text-align: right; color: #b91c1c; font-weight: bold;">{fmt_moeda(v.get('Valor_Aprovado', 0))}</td>
                 <td style="text-align: right;">{fmt_moeda(v.get('valor_ref', 0))}</td>
                 <td style="text-align: center; color: #b91c1c; font-weight: bold;">{razao_pct:.1f}%</td>
-                <td style="text-align: center;"><span class="badge-status badge-crit">LEILÃO IMEDIATO</span></td>
+                <td style="text-align: center;"><span class="badge-status badge-warn">AVALIAÇÃO PATRIMONIAL</span></td>
             </tr>
             """
 
@@ -224,7 +227,7 @@ def main():
         {"ano": "2025", "as_is": 156340000.00, "to_be": 147500000.00, "eco": 8840000.00, "status": "Homologação Inicial da Plataforma Preditiva"},
         {"ano": "2026", "as_is": 165845472.00, "to_be": 154200000.00, "eco": 11645472.00, "status": "Plena Adesão aos 38 Indicadores GFI / SEA"},
         {"ano": "2027", "as_is": 175928876.00, "to_be": 163574000.00, "eco": 12354876.00, "status": "Execução da Prescrição MILP sob Inflação 6,08%"},
-        {"ano": "2028", "as_is": 186625352.00, "to_be": 173519000.00, "eco": 13106352.00, "status": "Desincorporação de 313 Veículos Onerosos"},
+        {"ano": "2028", "as_is": 186625352.00, "to_be": 173519000.00, "eco": 13106352.00, "status": "Avaliação Patrimonial dos 242 Veículos Sinalizados"},
         {"ano": "2029", "as_is": 197972173.00, "to_be": 183345027.00, "eco": 14627146.00, "status": "Estabilidade Dinâmica e Contratos com SLA Rígido"}
     ]
     tabela_projecao_html = ""
@@ -533,7 +536,7 @@ def main():
             <div class="kpi-card vermelho">
                 <div class="kpi-rotulo">Gasto em OSs Atípicas</div>
                 <div class="kpi-valor" style="color: #b91c1c;">R$ 25,35 M</div>
-                <div class="kpi-sub">2.336 OSs atípicas auditadas</div>
+                <div class="kpi-sub">662 OSs anômalas (0,85% de 77.867 OSs)</div>
             </div>
             <div class="kpi-card verde">
                 <div class="kpi-rotulo">Glosa Técnica SEA</div>
@@ -553,7 +556,7 @@ def main():
             </div>
             <div class="kpi-card cinza">
                 <div class="kpi-rotulo">Combustíveis (Consumo)</div>
-                <div class="kpi-valor" style="color: #334155;">R$ 184,25 M</div>
+                <div class="kpi-valor" style="color: #334155;">R$ 153,49 M</div>
                 <div class="kpi-sub">32,84 M Litros • 9,4 km/L médio</div>
             </div>
             <div class="kpi-card vermelho">
@@ -639,7 +642,7 @@ def main():
             'Apenas 1.516 veículos (20% da frota ativa com ordens de serviço) são responsáveis por R$ 111,01 milhões dos gastos, equivalentes a 80% do montante total do contrato.',
             'Existência de viaturas "cronicamente deficitárias" que frequentam oficinas mensalmente sem atingir prontidão operacional perene.',
             'Focalizar a gestão no decil mais oneroso gera economia potencial imediata de até R$ 22,2 milhões com a eliminação de retrabalhos.',
-            'Priorizar a substituição imediata ou leilão desses 1.516 veículos, começando pelos 313 bens que já superam 40% do seu valor venal contábil.'
+            'Priorizar a avaliação patrimonial desses veículos pela comissão competente (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020), começando pelos 242 bens com valor contábil positivo que superam o parâmetro comparativo de 40%.'
         )}
 
         <!-- SEÇÃO 3: AUDITORIA FISCAL, ORÇADO VS APROVADO E HODÔMETROS -->
@@ -701,15 +704,15 @@ def main():
         <!-- SEÇÃO 4: AUDITORIA DE ANOMALIAS E PADRÕES ATÍPICOS -->
         <div class="secao-titulo">4. AUDITORIA DE ANOMALIAS E PADRÕES ATÍPICOS (FIGURAS 91, 21 E 43)</div>
         <p style="font-size: 7.1pt; color: #475569; margin-top: 1px; margin-bottom: 5px;">
-            A identificação algorítmica (Isolation Forest) e os critérios da Cartilha GFI revelam desvios severos em 2.336 ordens de serviço:
+            A identificação algorítmica (Isolation Forest, &nu; = 0,0085, Jaccard = 0,8055) e os critérios da Cartilha GFI sinalizam desvios multivariados em 662 ordens de serviço (0,85% das 77.867 OSs) para triagem de auditoria humana:
         </p>
 
         {render_bloco_grafico(
-            'c91', '91', 'Estratificação das 2.336 Ordens de Serviço Anômalas por Tipologia',
-            'Mostra que as anomalias concentram-se em: Sobrepreço Crítico (38,2%), Repetição Atípica de Serviços em menos de 30 dias (26,5%), Downtime Excessivo >60 dias (21,1%) e Incompatibilidade Hodômetro/Peça (14,2%).',
+            'c91', '91', 'Estratificação das 662 Ordens de Serviço Anômalas (0,85% da Base) por Tipologia',
+            'Mostra que as anomalias concentram-se em: Sobrepreço / Divergência de Valor, Repetição Atípica de Serviços, Downtime Excessivo e Incompatibilidade de Hodômetro.',
             'Falta de trava sistêmica para peças com garantia legal (90 dias pelo CDC) e falta de conferência obrigatória da quilometragem no ato da entrada.',
-            'As 2.336 OSs atípicas drenaram R$ 25,35 milhões em pagamentos, sendo que ao menos R$ 9,8 milhões são classificados como risco grave de dano ao erário.',
-            'Bloquear automaticamente abertura de OS para o mesmo subsistema mecânico se a OS anterior tiver menos de 90 dias ou 5.000 km rodados.'
+            'As 662 OSs anômalas somam R$ 16,58 milhões aprovados (84,3% / 558 OSs sem glosa fiscal prévia), constituindo fila prioritária de auditoria humana (não prova automática de fraude).',
+            'Sinalizar para conferência humana prévia (proposta para avaliação em piloto, sem bloqueio automático) a abertura de OS para o mesmo subsistema mecânico se a OS anterior tiver menos de 90 dias ou 5.000 km rodados.'
         )}
 
         {render_bloco_grafico(
@@ -790,7 +793,7 @@ def main():
         <div class="secao-titulo">6. BENS COM MANUTENÇÃO ONEROSA (>40% VENAL) • ART. 5º DECRETO 47.539/2018 (FIGURAS 92, 59, 27 E 82)</div>
         <div class="box-aviso">
             <strong>Critério Normativo do Decreto Estadual nº 47.539/2018 (Art. 5º) e Lei nº 14.133/2021:</strong><br>
-            Veículos cuja despesa acumulada de manutenção supera 40% do valor venal contábil são oficialmente classificados como <strong>antieconômicos</strong>. Foram identificados <strong>242 veículos em estado crítico</strong>, acumulando <strong>R$ 11.689.836,17</strong> em despesas improdutivas.
+            Veículos cuja despesa acumulada de manutenção supera o parâmetro comparativo de 40% do valor venal contábil (&gt; R$ 0,00) são sinalizados para avaliação patrimonial pela comissão competente (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020). Foram sinalizados <strong>242 veículos</strong>, acumulando <strong>R$ 11.689.836,17</strong> em despesas históricas de manutenção.
         </div>
 
         <table>
@@ -816,7 +819,7 @@ def main():
             'Mapeia a razão Gasto Acumulado / Valor Venal contra a idade dos bens: 242 veículos cruzaram a linha vermelha dos 40%, atingindo picos alarmantes de até 280% do valor do bem.',
             'Manutenção reiterada de viaturas antigas que deveriam ter sido baixadas, com realização de retífica de motor e troca de câmbio que custam mais que o próprio carro.',
             'O Estado despendeu R$ 11,69 milhões nesses 242 veículos, enquanto o valor de mercado somado de todos eles não atinge R$ 5,2 milhões.',
-            'Determinar a imediata suspensão de abastecimento e bloqueio de novas OSs para esses 242 veículos, encaminhando-os para leilão em lote único.'
+            'Proposta para avaliação futura: submeter os 242 veículos sinalizados a laudo técnico e deliberação da comissão patrimonial da SEA/SC (sem bloqueio automático ou determinação imediata de leilão).'
         )}
 
         <div class="quebra-pagina"></div>
@@ -848,7 +851,7 @@ def main():
         <!-- SEÇÃO 7: TCO, ABASTECIMENTO E EFICIÊNCIA ENERGÉTICA -->
         <div class="secao-titulo">7. OPERAÇÃO, TCO, ABASTECIMENTO E EFICIÊNCIA ENERGÉTICA (FIGURAS 81, 72, 60 E 54)</div>
         <p style="font-size: 7.1pt; color: #475569; margin-top: 1px; margin-bottom: 5px;">
-            A integração entre dados de abastecimento (32,84M litros / R$ 184,25M) e ordens de serviço viabiliza o controle do Custo por Km (CPK):
+            A integração entre dados de abastecimento (34,31M litros / R$ 153,49M, jan/2019–fev/2022) e ordens de serviço viabiliza análises exploratórias do Custo por Km (CPK):
         </p>
 
         {render_bloco_grafico(
@@ -1048,7 +1051,7 @@ def main():
         <div class="box-destaque">
             <strong>Síntese das 6 Ações Imediatas de Auditoria e Governança Governamental:</strong>
             <ol style="margin: 2px 0 0 16px; padding: 0; font-size: 7.1pt; line-height: 1.3;">
-                <li><strong>Desincorporação e Leilão Imediato dos 313 Veículos Onerosos:</strong> A alienação pública desses bens (conforme o Art. 5º do Decreto 47.539/2018) estanca R$ 11,69 milhões em manutenções que superam 40% do valor venal dos carros.</li>
+                <li><strong>Avaliação Patrimonial dos 242 Veículos Sinalizados (&gt;40% do valor contábil):</strong> Submissão à comissão patrimonial competente (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020; parâmetro comparativo MG 47.539/2018 sem força normativa em SC), priorizando bens que somam R$ 11,69 milhões em manutenções históricas.</li>
                 <li><strong>Parametrização Estrita dos Cartões de Abastecimento:</strong> Bloqueio automático de transações com intervalo inferior a 2 horas, odômetro estritamente monótono crescente, volume limitado à capacidade física do tanque (+5%) e uso restrito a dias úteis e horário de expediente (salvo escala operacional formalizada).</li>
                 <li><strong>Instituição de SLA Contratual Rígido para Oficinas Credenciadas:</strong> Estabelecer prazo máximo de 48h para envio de orçamento e teto de 15 dias úteis para entrega da viatura reparada, eliminando o downtime médio atual de 23,5 dias.</li>
                 <li><strong>Registro de Preços Centralizado dos 20 Itens da Curva ABC:</strong> Compras centralizadas com desconto compulsório de atacado de 18% a 25% para os 20 itens que concentram 78,4% dos custos da frota estadual.</li>

@@ -1,8 +1,8 @@
 {
   "titulo": "Certificado de Reprodutibilidade e Integridade Técnico-Científica",
   "instituicao": "PPGCAP / CCT / UDESC",
-  "timestamp_emissao": "2026-12-13T15:46:32.760834",
-  "duracao_validacao_segundos": 0.47,
+  "timestamp_emissao": "2026-12-18T10:00:26.865693",
+  "duracao_validacao_segundos": 0.37,
   "status_geral_pesquisa": "VALIDAÇÃO AUTOMATIZADA; triagem e decisões finais dependem da revisão do autor",
   "regra_de_decisao": "Cada hipótese é avaliada pelo texto do anteprojeto (operacionalizado antes da execução nos scripts 04b, 04c, 07b e 08) e pelo limiar numérico pré-registrado na qualificação. SUSTENTADA = atende os dois; PARCIALMENTE = atende um; NÃO SUSTENTADA = nenhum. Quando só existe um critério, vale esse.",
   "principios_cientificos_atendidos": {
@@ -37,8 +37,8 @@
       "decisao": "PARCIALMENTE SUSTENTADA",
       "atende_anteprojeto": true,
       "atende_limiar": false,
-      "evidencia": "ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]",
-      "ressalva": "O ganho existe na classificação, mas é pequeno; no MAE o efeito não é distinguível de zero."
+      "evidencia": "M vs. M+P (sem abastecimento por ausência de sobreposição temporal com 2025–2026): ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]",
+      "ressalva": "Avaliação restrita a M versus M+P (o abastecimento não entrou no holdout por falta de sobreposição temporal com 2025–2026; a integração multimodal completa M+P+A não foi testada). Ganho pequeno na classificação (+0,0095 AUC); na regressão, o ganho médio relativo do MAE (+0,62%) apresenta IC 95% cruzando zero [−0,26%; +1,52%] e fica muito abaixo da meta de 15%."
     },
     "H2": {
       "decisao": "NÃO SUSTENTADA",
@@ -48,18 +48,18 @@
       "ressalva": "Os ensembles superam o SVC-RBF na classificação, mas erram mais que o SVR-RBF na regressão."
     },
     "H3": {
-      "decisao": "SUSTENTADA",
+      "decisao": "RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0",
       "atende_anteprojeto": true,
       "atende_limiar": true,
-      "evidencia": "economia 13,66% sobre a prática reconstruída (R$ 6.990.697,14); 0,00% sobre a heurística (R$ 848,32); instância semissintética",
-      "ressalva": "A heurística gulosa chega praticamente ao mesmo custo do MILP; a instância é semissintética."
+      "evidencia": "economia contrafactual simulada de 13,66% (R$ 6.990.697,14) frente à prática reconstruída que executa apenas manutenções obrigatórias; aprox. 0,000% (R$ 848,32) sobre a heurística gulosa viável (soluções praticamente equivalentes em termos econômicos na instância S0); sem piloto operacional",
+      "ressalva": "Sustentada exclusivamente na instância semissintética S0 frente à prática reconstruída (apenas manutenções obrigatórias), sem piloto operacional real; sob as mesmas restrições, a heurística gulosa viável atinge custo praticamente idêntico (diferença de R$ 848,32 / 0,002%)."
     },
     "H4": {
       "decisao": "NÃO SUSTENTADA",
       "atende_anteprojeto": false,
       "atende_limiar": false,
       "evidencia": "fidelidade LIME R² = 0,243 (mín. 0,50); estabilidade LIME 1,000; SHAP 0,979; concordância Spearman 0,448, Jaccard 42,9%",
-      "ressalva": "O SHAP é exato e estável; o LIME é estável, mas pouco fiel ao modelo (R² local baixo)."
+      "ressalva": "O SHAP apresentou estabilidade superior à observada para o LIME nas métricas utilizadas, mantendo as propriedades de atribuição aditiva definidas pelo método; o LIME mostrou baixa fidelidade local (R² = 0,243). Esse resultado não implica, isoladamente, validação substantiva das explicações ou comprovação de sua utilidade para gestores humanos."
     }
   },
   "matriz_hipoteses": [
@@ -76,14 +76,14 @@
     },
     {
       "id": "H1",
-      "hipotese": "Hipótese H1: Fusão de manutenção e patrimônio (M+P)",
+      "hipotese": "Hipótese H1: Fusão parcial de manutenção e patrimônio (M vs. M+P; abastecimento não testado)",
       "criterio_anteprojeto": "M+P melhora ao menos uma métrica principal (IC95 exclui zero)",
       "atende_anteprojeto": "sim",
       "criterio_limiar": "ganho no MAE >= 15%",
       "atende_limiar": "não",
-      "estatistica_teste": "ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]",
+      "estatistica_teste": "M vs. M+P (sem abastecimento por ausência de sobreposição temporal com 2025–2026): ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]",
       "decisao": "PARCIALMENTE SUSTENTADA",
-      "ressalva": "O ganho existe na classificação, mas é pequeno; no MAE o efeito não é distinguível de zero."
+      "ressalva": "Avaliação restrita a M versus M+P (o abastecimento não entrou no holdout por falta de sobreposição temporal com 2025–2026; a integração multimodal completa M+P+A não foi testada). Ganho pequeno na classificação (+0,0095 AUC); na regressão, o ganho médio relativo do MAE (+0,62%) apresenta IC 95% cruzando zero [−0,26%; +1,52%] e fica muito abaixo da meta de 15%."
     },
     {
       "id": "H2",
@@ -98,14 +98,14 @@
     },
     {
       "id": "H3",
-      "hipotese": "Hipótese H3: Política MILP reduz o custo esperado",
-      "criterio_anteprojeto": "custo MILP < prática reconstruída e < heurística",
+      "hipotese": "Hipótese H3: Política MILP reduz o custo esperado (Cenário S0)",
+      "criterio_anteprojeto": "custo MILP < prática reconstruída (só obrigatórias) e < heurística",
       "atende_anteprojeto": "sim",
-      "criterio_limiar": "economia > 10% sobre a prática reconstruída",
+      "criterio_limiar": "economia contrafactual > 10% sobre prática reconstruída",
       "atende_limiar": "sim",
-      "estatistica_teste": "economia 13,66% sobre a prática reconstruída (R$ 6.990.697,14); 0,00% sobre a heurística (R$ 848,32); instância semissintética",
-      "decisao": "SUSTENTADA",
-      "ressalva": "A heurística gulosa chega praticamente ao mesmo custo do MILP; a instância é semissintética."
+      "estatistica_teste": "economia contrafactual simulada de 13,66% (R$ 6.990.697,14) frente à prática reconstruída que executa apenas manutenções obrigatórias; aprox. 0,000% (R$ 848,32) sobre a heurística gulosa viável (soluções praticamente equivalentes em termos econômicos na instância S0); sem piloto operacional",
+      "decisao": "RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0",
+      "ressalva": "Sustentada exclusivamente na instância semissintética S0 frente à prática reconstruída (apenas manutenções obrigatórias), sem piloto operacional real; sob as mesmas restrições, a heurística gulosa viável atinge custo praticamente idêntico (diferença de R$ 848,32 / 0,002%)."
     },
     {
       "id": "H4",
@@ -116,8 +116,8 @@
       "atende_limiar": "não",
       "estatistica_teste": "fidelidade LIME R² = 0,243 (mín. 0,50); estabilidade LIME 1,000; SHAP 0,979; concordância Spearman 0,448, Jaccard 42,9%",
       "decisao": "NÃO SUSTENTADA",
-      "ressalva": "O SHAP é exato e estável; o LIME é estável, mas pouco fiel ao modelo (R² local baixo)."
+      "ressalva": "O SHAP apresentou estabilidade superior à observada para o LIME nas métricas utilizadas, mantendo as propriedades de atribuição aditiva definidas pelo método; o LIME mostrou baixa fidelidade local (R² = 0,243). Esse resultado não implica, isoladamente, validação substantiva das explicações ou comprovação de sua utilidade para gestores humanos."
     }
   ],
-  "conclusao": "P1 sustentada (KS = 0,2905 (p < 1e-15); assimetria 9,83; curtose 228,75). H1 parcialmente sustentada (ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]). H2 não sustentada (HistGB × SVR: MAE 8,65% [IC95 6,83%; 10,52%]; AUC +0,0463 [IC95 0,0342; 0,0595]). H3 sustentada (economia 13,66% sobre a prática reconstruída (R$ 6.990.697,14); 0,00% sobre a heurística (R$ 848,32); instância semissintética). H4 não sustentada (fidelidade LIME R² = 0,243 (mín. 0,50); estabilidade LIME 1,000; SHAP 0,979; concordância Spearman 0,448, Jaccard 42,9%)."
+  "conclusao": "P1 sustentada (KS = 0,2905 (p < 1e-15); assimetria 9,83; curtose 228,75). H1 parcialmente sustentada (M vs. M+P (sem abastecimento por ausência de sobreposição temporal com 2025–2026): ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]). H2 não sustentada (HistGB × SVR: MAE 8,65% [IC95 6,83%; 10,52%]; AUC +0,0463 [IC95 0,0342; 0,0595]). H3 resultado favorável apenas sob as premissas simuladas de s0 (economia contrafactual simulada de 13,66% (R$ 6.990.697,14) frente à prática reconstruída que executa apenas manutenções obrigatórias; aprox. 0,000% (R$ 848,32) sobre a heurística gulosa viável (soluções praticamente equivalentes em termos econômicos na instância S0); sem piloto operacional). H4 não sustentada (fidelidade LIME R² = 0,243 (mín. 0,50); estabilidade LIME 1,000; SHAP 0,979; concordância Spearman 0,448, Jaccard 42,9%)."
 }

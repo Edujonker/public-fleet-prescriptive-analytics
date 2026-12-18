@@ -1,41 +1,106 @@
-# Analítica Prescritiva e Inteligência Artificial Explicável para a Gestão de Frota Veicular no Setor Público
+# Analítica Prescritiva, Teoria dos Grafos e Inteligência Artificial Explicável para a Gestão de Frotas Veiculares no Setor Público
 
-**Programa de Pós-Graduação em Computação Aplicada (PPGCAP / CCT / UDESC)**  
-Linha de Pesquisa: Metodologia e Técnicas de Computação (MTC)  
-Florianópolis — SC, 2026
+**Subtítulo:** Estudo Aplicado com Dados de Manutenção, Patrimônio e Abastecimento  
+**Autor / Mestrando:** Eduardo Lopes Jonker  
+**Orientadores:** Profa. Dra. Vivian Kremer Kalempa e Prof. Dr. Yuri Kaszubowski Lopes  
+**Programa:** Programa de Pós-Graduação em Computação Aplicada (PPGCAP / CCT / UDESC)  
+**Linha de Pesquisa:** Metodologia e Técnicas de Computação (MTC)  
+**Versão Atual:** `v6.1` — Atualizado em **18/12/2026** (Dissertação final auditada — 253 págs. PDF / 252 contadas ABNT/UDESC 11ª ed., 56/56 métricas verificadas, `pytest 20/20`)  
+Joinville — SC, 2026
 
 ---
 
 ## 📌 Visão Geral do Projeto
 
-Este repositório contém a infraestrutura computacional, auditoria de dados, modelos de Aprendizado de Máquina e formulação prescritiva de suporte à decisão para a dissertação de mestrado sobre gestão de frotas públicas com dados reais de manutenção e patrimônio do Estado de Santa Catarina.
+Este repositório reúne toda a infraestrutura computacional, auditoria forense de dados, revisão sistemática (PBS/PRISMA 2020 + Biblio-Now + Protocolo SIGMA), modelos de Aprendizado de Máquina, análise de redes complexas (Neo4j), otimização prescritiva (MILP), explicabilidade (XAI/SHAP), sistema web/desktop e acervo de relatórios, livros e apresentações da dissertação de mestrado sobre gestão de frotas públicas com dados reais da **Secretaria de Estado da Administração de Santa Catarina (SEA/SC, 2020–2026)**.
 
-O projeto implementa rigorosamente o delineamento estabelecido no **Anteprojeto de Pesquisa**:
-1. **Auditoria Estrutural de Dados:** Tratamento de **350.737 registros de OS** (outubro/2020 a agosto/2026), diagnóstico de 6.841 regressões de hodômetro e resolução da discrepância semântica entre tipos de manutenção.
-2. **Estudo de Estabilidade do Isolation Forest:** Avaliação de estabilidade estocástica via Índice de Similaridade de Jaccard e teste de hipótese contra reprovações administrativas reais (evitando a falácia de usar *scores* não supervisionados como *ground truth*).
-3. **Modelagem Preditiva com Validação Temporal (*Rolling-Origin*):**
-   * **Classificação de Risco ($y_{i, t+1} \in \{0, 1\}$):** Predição de ocorrência de manutenção corretiva registrada no horizonte $t+1$ avaliada por PR-AUC, ROC-AUC, Brier Score e Calibração (ECE).
-   * **Regressão de Custos ($y_{i, t+1} \in \mathbb{R}_{\ge 0}$):** Modelos estritamente não lineares (conforme anteprojeto) avaliados por MAE, RMSE e $R^2$ fora da amostra frente à mediana histórica de classe.
-4. **Estudo de Ablação de Fontes:** Mensuração do ganho preditivo de integrar dados patrimoniais ($M$ vs $M+P$).
-5. **Comparações Estatísticas Pareadas:** Teste de postos sinalizados de Wilcoxon com correção de Holm-Bonferroni para comparações múltiplas.
-6. **Analítica Prescritiva e Otimização:** Formulação de Programação Inteira Mista (MILP) e simulação contrafactual de políticas de manutenção preventiva sob limites de orçamento ($B_t$) e horas de oficina ($H_t$).
-7. **Inteligência Artificial Explicável (XAI):** Importância de atributos por permutação e análise de fatores de risco operacional.
+### Panorama Executivo Verificado em Disco (18/12/2026 — `v6.1`)
+
+| Dimensão do Projeto | Indicador Auditado | Fonte / Artefato |
+| :--- | :--- | :--- |
+| **Base Administrativa SEA/SC** | **350.737 itens** em **77.867 OSs** (out/2020–ago/2026); **34.280 registros patrimoniais**; **7.291 veículos** e **1.039 oficinas** (Neo4j) | `dissertacao_frotas/dados/processados/` |
+| **Fechamento Contábil Real** | **R$ 198.806.964,49 orçados** = **R$ 60.047.310,67 glosas (30,20%)** + **R$ 138.759.653,82 aprovados (69,80%)** (**R$ 131,51M** `COBRADAS` + **R$ 7,25M** não cobradas) | `certificado_reprodutibilidade_cientifica.json` |
+| **Detecção de Anomalias (IForest)** | **662 OSs anômalas** (**12.508 itens vinculados**; $\nu = 0,0085$; Jaccard **0,8055** em 50 sementes); **R$ 16,58M** aprovados em fila de triagem amostral humana | `os_anomalias_detectadas.parquet` |
+| **Classificação & XAI (SHAP)** | **HistGradientBoosting** (próxima visita mensal ativa): ROC-AUC **0,8737** (vs. RF DeLong $p = 0,069$), PR-AUC **0,9510** (base 0,7838), F1 **0,9111**, Brier **0,1046**, ECE **0,0189**; SHAP estabilidade **0,979**; LIME reprovado ($R^2 = 0,243$) | `relatorio_modelagem_preditiva.json` · `relatorio_h4_fidelidade_estabilidade.json` |
+| **Prescrição MILP (HiGHS)** | Redução contrafactual simulada **13,66% (R$ 6,99M)** no cenário semissintético **S0** (2.000 veículos, 36 meses, $\eta = 1,0$, gap $4,37 \times 10^{-6}$, dif. vs. heurística gulosa **aprox. 0,002% / R$ 848,32**) + **242 veículos** (>40% valor contábil) para avaliação patrimonial | `relatorio_otimizacao_milp.json` |
+| **Rede de Oficinas (Neo4j)** | **18 comunidades Louvain** ($Q = 0,5646$, $z = 39,9$ vs. 30 redes nulas) + **3 comunidades associativas** de subsistemas ($Q = 0,3891$, sem inferência causal) | `relatorio_analise_grafos_neo4j.json` · `analise_grafos_redes_complexas.json` |
+| **Tabela Única & PBS Preliminar** | **56/56 métricas calculadas e verificadas** (0 sem fonte); **PBS preliminar PRISMA 2020** (`5.330 − 2.310 = 3.020` únicos → `245` incluídos por triagem automatizada, pendente de dupla conferência humana) | `tabela_unica_resultados_oficiais.json` · `resultados_prisma.json` |
+| **Dissertação & Engenharia** | **253 págs. PDF / 252 contadas** (ABNT/UDESC 11ª ed., 0 págs. em branco, 1.040 links válidos, PDF/DOCX/EPUB/Overleaf sincronizados); `pytest 20/20` aprovado | `relatorios/principais/tcc_eduardo.pdf` |
+
+### Veredito Consolidado das Hipóteses Científicas (Protocolo Interno Versionado — `v6.1`, 18/12/2026)
+
+| Hipótese | Decisão | Evidência Auditada |
+| :---: | :---: | :--- |
+| **P1** | ✅ **SUSTENTADA** | Não normalidade e cauda pesada severa: KS = 0,2905 ($p < 10^{-15}$), assimetria 9,83, curtose 228,75. |
+| **H1** | ⚠️ **PARCIALMENTE SUSTENTADA** | Avaliada parcialmente em $M$ vs. $M+P$ (abastecimento 2019–2022 sem sobreposição com 2025–2026): ROC-AUC +0,0095 [IC95: 0,0045; 0,0146], mas ganho no MAE (+0,62% [IC95: -0,26%; 1,52%]) abaixo do limiar de 15%. |
+| **H2** | ❌ **NÃO SUSTENTADA** | Classificação: HistGB supera SVC-RBF (+0,0463 AUC) e LogReg, sem diferir de RF (DeLong $p = 0,069$). Regressão: HistGB perde em MAE para SVR-RBF (+8,65%) e mediana (R$ 2.223,84 vs. R$ 2.133,49). |
+| **H3** | ⚠️ **RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0** | Ótimo matemático na instância semissintética S0 ($\eta = 1,0$): redução contrafactual simulada de **13,66% (R$ 6.990.697,14)** frente à prática reconstruída (só obrigatórias), mas diferença de **aprox. 0,002% (R$ 848,32)** vs. heurística gulosa viável; sem piloto operacional real. |
+| **H4** | ❌ **NÃO SUSTENTADA** | SHAP manteve estabilidade (0,979) e atribuição aditiva, mas LIME reprovou em fidelidade local ($R^2 = 0,243 < 0,50$; Spearman 0,448; Jaccard 42,9%), sem implicar validação com usuários humanos. |
 
 ---
 
-## 📚 Revisão Sistemática da Literatura (PRISMA 2020) — Atualização 2026-11-25
+## 🕰️ Histórico Completo de Versões e Modificações (Desde o Início do Programa)
 
-Pipeline completo de revisão sistemática implementado em [`scripts/rsl_prisma.py`](file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/scripts/rsl_prisma.py) com **data-limite em 25/11/2026**:
+Todas as versões, marcos científicos, correções metodológicas e entregáveis produzidos desde o primeiro commit em **01/11/2026** até a versão atual **v6.1 (18/12/2026)**:
+
+| Versão | Período | Commits-Chave | Principais Marcos, Funcionalidades e Modificações |
+| :---: | :---: | :---: | :--- |
+| **`v6.1`** | **17–18/12/2026** | Auditoria Final UDESC + Rigor Inferencial | Novo título uniforme sem *"Governança Governamental"*; conformidade integral ao Manual UDESC 11ª ed. (253 págs. PDF / 252 contadas sem capa, piso 10 pt, 0 cortes horizontais, 28 tabelas + Quadro 3.2 de unidades de análise, 0 págs. em branco, 1.040 links válidos); Tabela Única 56/56 100% calculada; PRISMA reconciliado (`5.330 − 2.310 = 3.020`) e PBS rotulada preliminar; distinção pseudonimização LGPD (HMAC-SHA256) vs. anonimização; remoção de inferências causais e de prontidão/disponibilidade não medida nas figuras do Apêndice D (incluindo Figs. 1–96); inclusão das 5 referências técnicas (`ERGO-CODE/HiGHS`, `Huangfu & Hall 2018`, `Liu et al. 2008`, `Lundberg et al. 2020`, `Pedregosa et al. 2011`); sincronização de 19 PDFs, 16 DOCX, 4 EPUB, 2 Overleaf ZIP e Google Drive. |
+| :---: | :---: | :--- | :--- |
+| **v1.0** | 01/11/2026 | `0c236a8`, `0129ab6`, `93216e2`, `9949d60` | **Fundação do programa e núcleo científico:** auditoria dos 350.737 registros SEA/SC, pipeline científico (`01–09`), 4 artigos formatados no padrão **SBC / Revista Sociedade Científica** (DOCX, PDF e LaTeX `sbc-template.sty`), API FastAPI hardened, sistema operacional de frotas, 36–97 figuras 300 DPI, versão congelada SHA-256 e homologação multiplataforma Linux × Windows 11. |
+| **v2.0** | 14–18/11/2026 | `ae893ce`, `5f55d4a`, `3905d05`, `af73f80`, `59ede47`, `06c0b95` | **PRISMA, Neo4j, Robustez 1.000× e Biblio-Now:** revisão sistemática PRISMA 2020; grafo bipartido **Neo4j** (7.291 veículos / 1.039 oficinas); hipóteses com critério duplo pré-registrado (`P1`, `H1–H4`, `E1–E3`); análise **LOA/PCA 2026**; **estudo de robustez com 1.000 repetições bootstrap** (pré-registro SHA-256); correções em `07/08/09`; criação e expansão do **Biblio-Now** (buscas separadas, operador `OU`, sugestão de termos, pasta `relatorios/`, **Protocolo SIGMA** com cadeia SHA-256) e módulo oficial `uso_etico_ia.py` (Guia UDESC 2025). |
+| **v3.0** | 23–25/11/2026 | `a435cd4`, `92ecd8d` | **Consolidação documental, TCO, BPM e Scopus:** consolidação dos relatórios Biblio-Now, TCO quinquenal, análise PCA 2025/2026, qualificação de pesquisa (`qualificacao_de_pesquisa.pdf`), mapeamento 100% BPM dos processos (`mapeamento_de_pesquisa.pdf`), integração da **API Elsevier/Scopus** (`biblio_now/.env`), declaração formal de uso de IA (`declaraçãode uso de ia.pdf`) e apresentação/artigo inicial da PBS. |
+| **v4.0** | 03–07/12/2026 | `874162e`, `bfc029a`, `a435c49`, `7792ecf`, `0630167`, `5f858ac`, `8e7a9ab`, `15da087`, `b27b0a2`, `2ed3e10`, `71f80d2` | **Livro, tradução local PT-BR, modelo matemático da PBS e auditoria NIST:** publicação do **livro sobre gestão de frotas em tempos de IA** (PDF + EPUB); pipeline de **tradução local para português** (`arquivos_traduzidos/pdf/` e `epub/`) com isolamento por subprocesso contra segfault em `find_tables`; **modelo matemático de qualidade da PBS** (índice ponderado, sensibilidade, Kappa), **análise PICOC** completa, atualização de `PBS.pdf` e artigo da PBS (245 inclusões, 100% DOIs, metodologia tripartite Gil/Volpato/Ferenhof SSF+IA 2025); auditoria de estilo; **relatório `vieses.pdf`** (1.304 artigos na taxonomia **NIST SP 1270** + autoavaliação de 14 vieses); reexecução completa (`01–22` e 28 geradores) e arquivamento de 18 figuras obsoletas. |
+| **v5.0** | 12–13/12/2026 | `6c2c30b`, `665929f`, `ea85566` + pacote de 13/12 | **Saneamento estatístico, organização da raiz e pacote dos orientadores:** 41 obras seminais conferidas no OpenAlex; correção de vieses (**DeLong exato**, conclusões calculadas dinamicamente, imputação, tabelas do TCC geradas direto dos logs); PRISMA reexecutado (**5.330 → 245 inclusões**); organização estrutural da raiz (15 etapas verdes, `pytest 20/20`); **Pacote dos Orientadores**: `orientadores.pdf` (19 págs., ABNT NBR 10719), `orientadores.pptx` (40 slides autoexplicativos, 23 figuras reais, notas privadas 40/40) e `manual_apresentacao_orientadores.pdf` (30 págs. com 40 miniaturas). |
+| **v6.0** | 13–14/12/2026 | *Entregáveis atuais (13–14/12)* | **Comunicação didática de anomalias, manual do apresentador e revisão global de autoria:** criação de `apresentacao_anomalias_didatica.pptx` (22 slides em 5 Atos para leigos, 4 gráficos inéditos `fig_didatica_*.png`, **6 casos reais anonimizados LGPD**, campo privado de observações em 22/22 slides); criação de `manual_apresentacao_anomalias.pdf` (19 págs., 22 miniaturas reais, tradutor de termos técnicos e FAQ blindado); revisão global de autoria (**Eduardo Lopes Jonker**) em códigos, PPTX, DOCX e PDFs ativos (incluindo SIC e `resultado.pdf`); atualização integral deste `README.md` e geração oficial do `README.pdf`. |
+
+<details>
+<summary><b>Ver lista completa dos 26 commits Git cronológicos (01/11/2026 → 13/12/2026)</b></summary>
+
+1. `0c236a8` (01/11/2026) — Initial commit
+2. `0129ab6` (01/11/2026) — `feat`: initial commit of public fleet prescriptive analytics dissertation, articles, and SBC papers
+3. `93216e2` (01/11/2026) — `feat`: add 4 complete articles formatted for SBC / Revista Sociedade Científica
+4. `9949d60` (01/11/2026) — `feat`: add LaTeX (`.tex`) versions and `sbc-template.sty` for all SBC articles
+5. `ae893ce` (14/11/2026) — `feat`: revisão sistemática PRISMA, buscas de literatura, Neo4j, SIC final e MEP
+6. `5f55d4a` (15/11/2026) — `feat`: hipóteses com critério duplo, LOA/PCA 2026 com execução, grafos e reorganização
+7. `3905d05` (17/11/2026) — `feat`: estudo de robustez pré-registrado, correções em `07/08/09`, busca de artigos e PBS
+8. `af73f80` (17/11/2026) — Biblio-now, estudo de robustez (1.000 repetições), uso ético da IA e atualizações
+9. `59ede47` (17/11/2026) — Biblio-now: pasta `relatorios/` e matriz estatística da baixa no Protocolo SIGMA
+10. `06c0b95` (18/11/2026) — Biblio-now: pesquisas separadas, rastreabilidade, OU entre blocos e sugestão de palavras-chave
+11. `a435cd4` (23/11/2026) — Atualizações de metodologia, gráficos de PBS e apresentações
+12. `92ecd8d` (25/11/2026) — `feat(biblionow, pca, qualificacao)`: consolidar relatórios BiblioNow, TCO quinquenal e PCA 2025/2026
+13. `874162e` (03/12/2026) — `feat(livro, qualificacao, artigos, epub)`: livro sobre gestão de frotas em tempos de IA, qualificação revista e EPUB
+14. `bfc029a` (05/12/2026) — `feat(traducao)`: tradução local dos artigos em PDF para o português (PDF e EPUB por eixo)
+15. `a435c49` (05/12/2026) — `fix(traducao)`: leitura de cada PDF em processo separado contra segfault em `find_tables`
+16. `7792ecf` (06/12/2026) — `refactor(traducao)`: separação em `arquivos_traduzidos/pdf/` e `arquivos_traduzidos/epub/`
+17. `0630167` (06/12/2026) — PBS: modelo matemático de avaliação da qualidade (funil PRISMA, índice ponderado, sensibilidade, Kappa)
+18. `5f858ac` (06/12/2026) — Auditoria de estilo dos documentos (resumo, parênteses, itálico, negrito)
+19. `8e7a9ab` (07/12/2026) — PBS: análise PICOC na qualificação, TCC e Overleaf; revisão estrutural do TCC
+20. `15da087` (07/12/2026) — Artigo da PBS: números atuais (245 inclusões), PICOC, modelo de qualidade e dupla avaliação
+21. `b27b0a2` (07/12/2026) — `PBS.pdf`: funil atual (`5.320 → 245`), PICOC, modelo de qualidade e retirada do funil antigo
+22. `2ed3e10` (07/12/2026) — Atualização completa (`pipeline 01–22` e 28 geradores); arquivamento de 18 figuras obsoletas
+23. `71f80d2` (07/12/2026) — `vieses.pdf`: taxonomia NIST SP 1270 sobre 1.304 artigos e autoavaliação de 14 vieses da pesquisa
+24. `6c2c30b` (12/12/2026) — Obras seminais por eixo: 41 conferidas no OpenAlex, 13 baixadas em acesso aberto, 28 listadas para CAFe
+25. `665929f` (13/12/2026) — Atualização completa (14 etapas), correção de vieses (DeLong exato), autoria corrigida, PRISMA (`5.330 → 245`)
+26. `ea85566` (13/12/2026) — Organização da raiz, caminhos reescritos nos geradores, atualização completa (15 etapas), `pytest 20/20`
+
+</details>
+
+---
+
+## 📚 Revisão Sistemática da Literatura (PRISMA 2020) — Atualização 13/12/2026
+
+Pipeline completo de revisão sistemática implementado em [`scripts/rsl_prisma.py`](scripts/rsl_prisma.py) (data-limite do protocolo `25/11/2026`, reexecutado e auditado em **13/12/2026**):
 
 | Etapa PRISMA | Registros | Critério / Observação |
 | :--- | :---: | :--- |
-| **Identificação** | 5.320 | 691 de bases (Scopus, IEEE, ACM, Web of Science, CSCD, CNKI, Wanfang) + 4.629 de outros métodos (Paperpile, exportações CAPES, OpenAlex+S2) |
-| **Deduplicação (CO1)** | 4.982 únicos | Por DOI normalizado → título normalizado |
-| **Critérios Objetivos (CO2–CO4)** | 3.247 aprovados | CO2: Inglês/Português; CO3: 2020–2026; CO4: Artigos de periódicos/conferências (exclui reviews, editoriais, livros, preprints) |
-| **Triagem Título/Resumo (CI1∧CI2∧(CI3∨CI4))** | 1.182 seguem | CI1: Analítica para decisão; CI2: Explicabilidade (XAI); CI3: Governança; CI4: Contexto público |
-| **Texto Completo (CO5)** | 855 recuperados | 98,7% via Open Access (OpenAlex, Unpaywall, repositórios) + PDFs manuais CAFe |
-| **Elegibilidade no Texto Completo** | 172 incluídos | XAI não incidental (≥5 menções CI2), analítica para decisão (≥3 CI1), governança/público (≥3 CI3/CI4) |
-| **Snowballing (1 iteração)** | 245 incluídos finais | 56 de bases + 134 de outros + 55 por snowballing (3.735 refs regressivas, 1.718 citações progressivas) |
+| **Identificação** | **5.330** | 691 de bases (Scopus: 666, IEEE Xplore: 25) + 4.639 de outros métodos (Paperpile, exportações CAPES, OpenAlex+S2, Overleaf) |
+| **Deduplicação (CO1)** | **3.020 únicos** | 676 de bases + 2.344 de outros métodos (por DOI normalizado → título normalizado) |
+| **Critérios Objetivos (CO2–CO4)** | **2.151 aprovados** | 424 bases + 1.727 outros (CO2: Inglês/Português; CO3: 2020–2026; CO4: artigos revisados por pares) |
+| **Triagem Título/Resumo (CI1∧CI2∧(CI3∨CI4))** | **855 seguem** | 348 bases + 507 outros (CI1: Analítica para decisão; CI2: XAI; CI3: Governança; CI4: Contexto público) |
+| **Texto Completo Recuperado (CO5)** | **230 recuperados** | 65 de bases + 165 de outros métodos (Open Access + PDFs locais) |
+| **Elegibilidade no Texto Completo** | **190 incluídos diretos** | 56 bases + 134 outros (XAI ≥ 5 menções; decisão ≥ 3; governança/público ≥ 3) |
+| **Snowballing (1 iteração)** | **245 incluídos finais** | 56 de bases + 134 de outros + 55 por snowballing + análise **PICOC** e modelo matemático de qualidade (`Q1–Q4`) |
 
 **Critérios de Qualidade (Q1–Q4):** Extraídos dos 245 incluídos com codificação por 7 categorias (domínio, problema, técnica ML, técnica XAI, público, validação XAI, governança, evidência).
 
@@ -1063,18 +1128,21 @@ Após a execução completa do pipeline, os seguintes artefatos são produzidos:
 | `fig21–fig32` | Anomalias, composição de custos, Pareto, sazonalidade e diagnósticos |
 | `fig76–fig79` | Pipeline estatístico: normalidade, hipóteses, Poisson/Markov, ETS vs ARIMA |
 
-### Documentos PDF (`relatorios_pdf/`)
+### Documentos PDF e Apresentações Principais (Raiz e `relatorios_pdf/` — Atualizado em 14/12/2026)
 
-| Documento | Descrição |
-|:---|:---|
-| `relatorio_dissertacao_completo.pdf` | Dissertação completa com figuras inline |
-| `relatorio_gerencial_frotas.pdf` | Relatório executivo de gestão |
-| `relatorio_auditoria.pdf` | Laudo forense de auditoria científica |
-| `relatorio_seguranca_normas.pdf` | Conformidade DevSecOps / OWASP / ISO |
-| `artigos_internacionais.pdf` | 4 artigos Qualis A1 (PT e EN) |
-| `relatorio_anomalias_detalhado.pdf` | Anomalias por secretaria estadual |
-| `dicionario_dados.pdf` | Dicionário de dados do banco |
-| `relatorio_abastecimentos.pdf` | Análise de combustíveis e fraudes |
+| Documento / Apresentação | Localização | Descrição |
+| :--- | :--- | :--- |
+| **README Completo em PDF** | `README.pdf` · `relatorios_pdf/README.pdf` | Documentação completa do projeto + histórico cronológico `v1.0` a `v6.0` |
+| **Apresentação Didática de Anomalias** | `apresentacao_anomalias_didatica.pptx` | 22 slides em linguagem simples para leigos, 6 casos reais LGPD e notas privadas |
+| **Manual da Apresentação de Anomalias** | `manual_apresentacao_anomalias.pdf` | 19 págs., 22 miniaturas reais, tradutor de jargões, FAQ blindado e checklist |
+| **Relatório de Acompanhamento aos Orientadores** | `orientadores.pdf` | 19 págs. no padrão ABNT NBR 10719 (avanço, hipóteses, pendências e plano) |
+| **Apresentação Executiva aos Orientadores** | `orientadores.pptx` | 40 slides autoexplicativos, 23 figuras reais, 0 overflows e notas privadas |
+| **Manual da Apresentação aos Orientadores** | `manual_apresentacao_orientadores.pdf` | 30 págs. com 40 miniaturas reais, cronograma e preparação de banca |
+| **Pesquisa Bibliográfica Sistemática (PBS)** | `relatorios_pdf/PBS.pdf` · `Metodologia de Pesquisa/artigo_pbs_*.pdf` | Funil PRISMA (`5.330 → 245`), PICOC, modelo de qualidade e 100% DOIs |
+| **Protocolo SIGMA e Declaração de IA** | `relatorios_pdf/protocolo_sigma_base_artigos.pdf` · `relatorios_pdf/declaracao_de_uso_de_ia.pdf` | Cadeia de hashes SHA-256 e conformidade integral ao Guia UDESC (2025) |
+| **Qualificação, BPM e Conciliação Teórica** | `relatorios_pdf/qualificacao_de_pesquisa.pdf` · `mapeamento_de_pesquisa.pdf` · `conciliacao_teorico_pratica.pdf` | Qualificação revisada, processos 100% BPM e conciliação de 40 obras seminais |
+| **Dissertação, Livro, Vieses e LOA/PCA** | `relatorios_pdf/relatorio_dissertacao_completo.pdf` · `relatorios/principais/livro de frotas.pdf` · `relatorios_pdf/relatorio_loa_pca_2026.pdf` | Dissertação compilada, livro (+ EPUB), taxonomia NIST SP 1270 (`vieses.pdf`) e LOA/PCA 2026 |
+| **Relatórios Técnicos e Forenses** | `relatorios_pdf/auditoria.pdf` · `relatorio_de_anomalias_detalhado.pdf` · `relatorio_consistencia_seguranca_normas_e_patches.pdf` | Laudo forense, anomalias por secretaria, segurança DevSecOps/OWASP e dicionário de dados |
 
 ---
 
@@ -1176,7 +1244,7 @@ Se este repositório foi útil para sua pesquisa, por favor cite:
 
 ---
 
-*Documentação técnica gerada automaticamente a partir da análise do código-fonte. Última atualização: novembro de 2026.*
+*Documentação técnica consolidada e auditada a partir do histórico Git, código-fonte e logs oficiais do projeto. Autor: **Eduardo Lopes Jonker** (PPGCAP / CCT / UDESC). Versão `v6.0` — última atualização: **14 de dezembro de 2026**.*
 
 <!-- inicio-uso-etico-ia -->
 ## Uso ético de inteligência artificial

@@ -29,14 +29,16 @@ from src.enterprise.i18n import i18n_global
 
 def test_iam_authentication_and_rbac():
     """Testa autenticação, geração de JWT e controle de acesso RBAC/ABAC."""
-    ts = int(time.time() * 1000) % 1000000
-    cpf_teste = f"111.{ts % 900 + 100:03d}.{ts % 800 + 100:03d}-44"
-    email_teste = f"operador.{ts}@sea.sc.gov.br"
+    import uuid
+    uid = uuid.uuid4().hex[:8]
+    num = int(uid, 16)
+    cpf_teste = f"{num % 899 + 100:03d}.{(num >> 10) % 899 + 100:03d}.{(num >> 20) % 899 + 100:03d}-44"
+    email_teste = f"operador.{uid}@sea.sc.gov.br"
 
     # Cadastra usuário de teste sem MFA
     novo = iam_global.cadastrar_usuario({
         "cpf": cpf_teste,
-        "matricula": f"TEST-{ts}",
+        "matricula": f"TEST-{uid}",
         "nome": "Operador de Testes",
         "email": email_teste,
         "cargo": "Analista de Frotas",

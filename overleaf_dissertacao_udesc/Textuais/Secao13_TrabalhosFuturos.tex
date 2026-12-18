@@ -2,17 +2,14 @@
 
 \section{Limitações e trabalhos futuros}
 
-O trabalho tem quatro limitações principais. A economia estimada vem de uma simulação contrafactual e só pode ser confirmada em uma implantação real. Os dados vêm de um único ente federativo e de registros administrativos digitados nas oficinas, sem telemetria dos veículos. A avaliação das explicações usou medidas computacionais, sem teste com gestores ou auditores. Na pesquisa bibliográfica sistemática, a triagem foi feita por regras automáticas e ainda não passou por dupla avaliação humana.
+O trabalho apresenta quatro limitações centrais que delimitam o alcance de suas conclusões. Primeiro, a economia estimada pelo MILP provém de uma simulação contrafactual em instância semissintética (S0), sem mensuração direta de disponibilidade operacional nem validação prospectiva em campo. Segundo, os dados provêm de um único ente federativo e de registros administrativos digitados em oficinas (sem telemetria veicular e sem sobreposição temporal do abastecimento com o holdout 2025--2026). Terceiro, a avaliação das explicações SHAP e LIME foi exclusivamente computacional, sem estudo empírico de utilidade com gestores ou auditores. Quarto, na pesquisa bibliográfica sistemática, a triagem foi executada por protocolo automatizado auditável e ainda requer dupla avaliação humana independente com cálculo de concordância.
 
-Essas limitações orientam os trabalhos futuros:
+Essas limitações estruturam uma agenda de trabalhos futuros organizada em quatro frentes, conectando cada lacuna a um desenho de estudo e a métricas objetivas de sucesso:
 
 \begin{itemize}
-  \item Testar as hipóteses exploratórias E1 a E3, já pré-registradas, com os dados de 2026.
-  \item Implantar a política prescritiva de forma piloto em um órgão e medir a economia efetiva.
-  \item Avaliar as explicações com gestores e auditores, em um estudo com usuários.
-  \item Incorporar dados de telemetria e verificar se o ganho de integrar fontes aumenta.
-  \item Integrar a mineração de processos ao modelo de decisão, lacuna apontada pela revisão sistemática.
-  \item Replicar a arquitetura em outros entes federativos com bases administrativas compatíveis.
-  \item Concluir a dupla avaliação humana da revisão sistemática e calcular a concordância entre os avaliadores.
+  \item Validação prospectiva da política prescritiva (piloto controlado): implantar a política de agendamento em piloto controlado em órgão ou subfrota selecionada, com grupo de comparação sob prática vigente e medição pré-registrada de custo realizado por veículo-mês, proporção de manutenções corretivas, tempo real de indisponibilidade, cumprimento das revisões obrigatórias e adesão dos gestores.
+  \item Validação externa, telemetria e integração temporal completa (M+P+A): incorporar telemetria embarcada e extrair séries contemporâneas de abastecimento (2025--2026) para reavaliar H1 em configuração completa (M+P+A), além de replicar a arquitetura em outros órgãos ou entes federativos separando validação temporal de validação externa institucional (incluindo o teste confirmatório das hipóteses exploratórias E1 a E3 com os dados de 2026).
+  \item Calibração operacional e robustez do modelo MILP: substituir gradualmente os parâmetros semissintéticos de S0 por custos, tempos de indisponibilidade, capacidades regionais de oficina e eficácia preventiva (η) estimados da operação real, avaliando cenários de sensibilidade e confrontando o MILP com políticas vigentes e heurísticas viáveis em custo, risco residual e tempo de solução.
+  \item Avaliação de XAI com usuários, mineração de processos e dupla triagem da PBS: conduzir estudo controlado com gestores de frota e auditores sobre casos reais anonimizados — medindo acurácia na identificação de risco, tempo de análise, consistência interavaliadores e confiança calibrada —, integrar mineração de processos ao fluxo decisório e concluir a dupla triagem humana independente na revisão sistemática com cálculo do kappa de Cohen (COHEN, 1960) ou alfa de Krippendorff.
 \end{itemize}
 

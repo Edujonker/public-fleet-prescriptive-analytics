@@ -1,9 +1,9 @@
 {
   "metadados": {
     "script": "05_deteccao_anomalias.py",
-    "timestamp_inicio": "2026-12-13T15:45:30.580135",
-    "timestamp_fim": "2026-12-13T15:45:47.614883",
-    "duracao_segundos": 17.03,
+    "timestamp_inicio": "2026-12-13T21:47:41.978421",
+    "timestamp_fim": "2026-12-13T21:48:03.282185",
+    "duracao_segundos": 21.3,
     "status": "SUCESSO"
   },
   "estabilidade_sementes": [

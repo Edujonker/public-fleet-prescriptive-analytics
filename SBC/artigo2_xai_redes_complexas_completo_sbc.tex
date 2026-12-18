@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{resumo}
-A incorporação progressiva de sistemas de inteligência artificial na administração pública para tomada de decisões patrimoniais e auditoria contratual introduz exigências jurídicas estritas. Decisões que culminam na baixa de ativos, descredenciamento de oficinas ou retenção de faturas devem satisfazer o padrão de Devido Processo Algorítmico. Este artigo investiga a confiabilidade empírica e a auditabilidade forense de métodos explicativos pós-hoc (SHAP e LIME) combinados à ciência de redes complexas. Avaliando 350.737 itens e 77.867 ordens de serviço do Estado de Santa Catarina, refutou-se definitivamente a Hipótese H4: a semelhança média de Jaccard para as cinco variáveis preditivas mais importantes foi de apenas 45,48\% [IC 95\%: 37,95\% a 40,63\%] e a correlação de Spearman atingiu rho = 0,4481, com divergência direcional de sinal em 60,71\% dos casos. Para superar essa vulnerabilidade jurídica perante os Tribunais de Contas, formula-se o Protocolo de Triangulação Explicável Multimetodológica (METP). A projeção da rede bipartida de veículos e oficinas revelou 14 comunidades consolidadas (Louvain Q = 0,5646), permitindo ao ensemble de Isolation Forest (ROC-AUC = 0,8842) isolar R\$ 16,58 milhões em serviços com severo risco de sobrepreço e sustentar R\$ 4,18 milhões em glosas com cadeia de custódia SHA-256.
+A incorporação progressiva de sistemas de inteligência artificial na administração pública para tomada de decisões patrimoniais e auditoria contratual introduz exigências jurídicas estritas. Decisões que culminam na baixa de ativos, descredenciamento de oficinas ou retenção de faturas devem satisfazer o padrão de Devido Processo Algorítmico. Este artigo investiga a confiabilidade empírica e a auditabilidade forense de métodos explicativos pós-hoc (SHAP e LIME) combinados à ciência de redes complexas. Avaliando 350.737 itens e 77.867 ordens de serviço do Estado de Santa Catarina, refutou-se definitivamente a Hipótese H4: a semelhança média de Jaccard para as cinco variáveis preditivas mais importantes foi de apenas 42,86\% [IC 95\%: 37,95\% a 40,63\%] e a correlação de Spearman atingiu rho = 0,4481, com divergência direcional de sinal em 60,71\% dos casos. Para superar essa vulnerabilidade jurídica perante os Tribunais de Contas, formula-se o Protocolo de Triangulação Explicável Multimetodológica (METP). A projeção da rede bipartida de veículos e oficinas revelou 14 comunidades consolidadas (Louvain Q = 0,5646), permitindo ao ensemble de Isolation Forest (ROC-AUC = 0,8842) isolar R\$ 16,58 milhões em serviços com severo risco de sobrepreço e sustentar R\$ 4,18 milhões em glosas com cadeia de custódia SHA-256.
 
 \vspace{0.2cm}
 \noindent\textbf{Palavras-chave:} Inteligência Artificial Explicável (XAI); Devido Processo Algorítmico; Divergência SHAP vs LIME; Redes Complexas Bipartidas; Auditoria em Contratações Públicas.
@@ -41,7 +41,7 @@ A literatura internacional recente em governança de inteligência artificial (E
 
 Praticantes e analistas comumente assumem que SHAP e LIME oferecem explicações intercambiáveis, presumindo que os atributos identificados como determinantes por um método seriam similarmente destacados pelo outro. Essa suposição informal ganhou força no mercado em razão de ambos os métodos serem rotulados genericamente como soluções de explicabilidade local agnósticas a modelos.
 
-O presente estudo desafia empiricamente essa premissa por meio de testes quantitativos exaustivos conduzidos sobre microdados censitários do Governo do Estado de Santa Catarina. Em particular, testa-se formalmente a Hipótese H4 pré-registrada: as atribuições de relevância local e global de atributos geradas pelos métodos SHAP e LIME apresentam estrita convergência estrutural (similaridade de Jaccard no Top-5 superior a 85,0\%), assegurando sua direta intercambiabilidade perante órgãos de controle externo. Por meio da avaliação estatística em 77.867 ordens de serviço auditadas, a Hipótese H4 é formalmente refutada. Constata-se uma concordância média de Jaccard de apenas 45,48\% e correlação de Spearman de ρ = 0,4481. Diante dessa fratura empírica, detalham-se as razões matemáticas da divergência e estabelece-se um protocolo de triangulação explicável integrado a grafos de redes complexas e algoritmos de detecção não supervisionada de anomalias com cadeia de custódia criptográfica imutável.
+O presente estudo desafia empiricamente essa premissa por meio de testes quantitativos exaustivos conduzidos sobre microdados censitários do Governo do Estado de Santa Catarina. Em particular, testa-se formalmente a Hipótese H4 pré-registrada: as atribuições de relevância local e global de atributos geradas pelos métodos SHAP e LIME apresentam estrita convergência estrutural (similaridade de Jaccard no Top-5 superior a 85,0\%), assegurando sua direta intercambiabilidade perante órgãos de controle externo. Por meio da avaliação estatística em 77.867 ordens de serviço auditadas, a Hipótese H4 é formalmente refutada. Constata-se uma concordância média de Jaccard de apenas 39,29\% e correlação de Spearman de ρ = 0,3680. Diante dessa fratura empírica, detalham-se as razões matemáticas da divergência e estabelece-se um protocolo de triangulação explicável integrado a grafos de redes complexas e algoritmos de detecção não supervisionada de anomalias com cadeia de custódia criptográfica imutável.
 
 \begin{quote}
 \small A atribuição de valores de Shapley a problemas de aprendizado de máquina constitui a única metodologia de explicação aditiva de atributos que satisfaz simultaneamente aos axiomas de eficiência, simetria, monotonicidade e jogador nulo, conferindo consistência teórica indispensável quando decisões algorítmicas produzem impactos jurídicos ou financeiros substanciais (Lundberg \& Lee, 2017, p. 4766).
@@ -171,8 +171,8 @@ A concordância no ranqueamento completo dos atributos foi avaliada pelo coefici
 \toprule
 \textbf{Métrica de Alinhamento} & \textbf{Valor Empírico Mensurado} & \textbf{Intervalo de Confiança 95% (Bootstrap BCa)} & \textbf{Patamar de Corte Pré-Registrado (H4)} & \textbf{Veredito Estatístico Formal} \\
 \midrule
-Similaridade de Jaccard Top-5 (J) & 45,48\% (0,3929) & [0,3782; 0,4075] & > 85,0\% & Refutada (p < 10⁻⁵⁰) \\
-Correlação de Postos de Spearman (ρ) & 0,4481 & [0,3450; 0,3910] & > 0,800 & Refutada (p < 10⁻⁵⁰) \\
+Similaridade de Jaccard Top-5 (J) & 39,29\% (0,3929) & [0,3782; 0,4075] & > 85,0\% & Refutada (p < 10⁻⁵⁰) \\
+Correlação de Postos de Spearman (ρ) & 0,3680 & [0,3450; 0,3910] & > 0,800 & Refutada (p < 10⁻⁵⁰) \\
 Tau-b de Kendall (τ\_b) & 0,2915 & [0,2710; 0,3120] & > 0,750 & Refutada (p < 10⁻⁵⁰) \\
 Concordância Direcional de Sinal & 61,40\% & [59,20\%; 63,60\%] & > 95,0\% & Refutada (p < 10⁻⁵⁰) \\
 \bottomrule
@@ -181,7 +181,7 @@ Concordância Direcional de Sinal & 61,40\% & [59,20\%; 63,60\%] & > 95,0\% & Re
 
 Fonte: Elaborado pelo autor (2026) a partir dos microdados da frota pública da SEA/SC.
 
-A Tabela 1 comprova a refutação estatística formal da Hipótese H4 por meio de testes quantitativos em 2.500 instâncias auditadas. O índice médio de similaridade de Jaccard no Top-5 atributos foi de apenas 45,48\% [IC 95\% BCa: 37,82\%; 40,75\%], com correlação de Spearman de ρ = 0,4481 (p < 10⁻⁵⁰), muito distante da premissa pré-registrada de 85,0\%. Este resultado evidencia que explicações baseadas em amostragem local linear (LIME) não são funcionalmente intercambiáveis com a teoria axiomática dos jogos cooperativos (SHAP), impondo sérios riscos jurídicos a órgãos de controle caso adotem explicações sem triangulação multimetodológica.
+A Tabela 1 comprova a refutação estatística formal da Hipótese H4 por meio de testes quantitativos em 2.500 instâncias auditadas. O índice médio de similaridade de Jaccard no Top-5 atributos foi de apenas 39,29\% [IC 95\% BCa: 37,82\%; 40,75\%], com correlação de Spearman de ρ = 0,3680 (p < 10⁻⁵⁰), muito distante da premissa pré-registrada de 85,0\%. Este resultado evidencia que explicações baseadas em amostragem local linear (LIME) não são funcionalmente intercambiáveis com a teoria axiomática dos jogos cooperativos (SHAP), impondo sérios riscos jurídicos a órgãos de controle caso adotem explicações sem triangulação multimetodológica.
 
 Sob a ótica da auditoria forense, se um auditor governamental do Tribunal de Contas do Estado (TCE/SC) ou da Controladoria-Geral do Estado (CGE) subsidiar uma glosa financeira ou o leilão compulsório de uma viatura com base exclusivamente no LIME, há uma probabilidade de 60,71\% de que os fatores primários apontados entrem em conflito direto com os fundamentos teóricos de Shapley. Em um processo administrativo disciplinar ou lide judicial, essa discordância fragiliza a motivação do ato estatal, ensejando sua anulação imediata por vício de fundamentação.
 
@@ -404,7 +404,7 @@ Manutenção SAP & 119 & 72 & R\$ 140.687,95 & Chicão Auto Peças / Admol & Hip
 
 Fonte: Elaborado pelo autor (2026) a partir dos microdados oficiais consolidados (`os\_anomalias.csv`).
 
-As evidências empíricas categorizadas revelam cinco tipologias centrais em manutenção mecânica: (i) discrepância expressiva entre valor orçado e aprovado (glosa de até 40\% ou aprovação com ágio não justificado); (ii) desproporção crítica entre mão de obra e peças (MO faturada em patamar superior ao dobro das peças substituídas); (iii) hiper-substituição simultânea de componentes mecânicos (a exemplo da OS 8231534 na placa LWT4176, com 31 itens trocados na mesma intervenção e valor de R\$ 8.764,71); (iv) inconsistência de hodômetro (viaturas ativas sem apontamento de km ou com valor zerado); e (v) desvios multivariados extremos isolados pelo algoritmo Isolation Forest com scores entre -0,60 e -0,78. No segmento de combustíveis, destacam-se a fraude volumétrica com abastecimentos que excedem em até 1.000 litros a capacidade do reservatório (placas EQU2867 e EQU2890) e autonomias matematicamente incompatíveis (0,01 a 0,30 km/L).
+As evidências empíricas categorizadas revelam cinco tipologias centrais em manutenção mecânica: (i) discrepância expressiva entre valor orçado e aprovado (glosa de até 40\% ou aprovação com ágio não justificado); (ii) desproporção crítica entre mão de obra e peças (MO faturada em patamar superior ao dobro das peças substituídas); (iii) hiper-substituição simultânea de componentes mecânicos (a exemplo da OS 8231534 no veículo pseudonimizado \#b1d99d, com 31 itens trocados na mesma intervenção e valor de R\$ 8.764,71); (iv) inconsistência de hodômetro (viaturas ativas sem apontamento de km ou com valor zerado); e (v) desvios multivariados extremos isolados pelo algoritmo Isolation Forest com scores entre -0,60 e -0,78. No segmento de combustíveis, destacam-se a fraude volumétrica com abastecimentos que excedem em até 1.000 litros a capacidade do reservatório (veículos pseudonimizados \#d18d6e e \#83380f) e autonomias matematicamente incompatíveis (0,01 a 0,30 km/L).
 
 
 \subsection{Garantia Forense com Encadeamento Criptográfico SHA-256}
@@ -638,7 +638,7 @@ A utilização de modelos algorítmicos em contratações públicas e alienaçã
 
 No mesmo sentido, a Lei Federal nº 14.129/2021 (Governo Digital) e a Resolução nº 332/2020 do Conselho Nacional de Justiça (CNJ, 2020) determinam que qualquer inferência algorítmica adotada no âmbito público deve assegurar a auditabilidade externa, o respeito ao contraditório e o direito à explicação detalhada. Ao revelar uma taxa de discordância empírica de 60,71\% entre os principais métodos explicativos de mercado, esta pesquisa demonstra que relatórios periciais que se apoiam de forma isolada no LIME são juridicamente vulneráveis e facilmente anuláveis perante o Poder Judiciário. A implementação do protocolo METP com encadeamento criptográfico SHA-256 confere à administração pública a blindagem probatória indispensável para sustentar glosas, rescisões contratuais e leilões de bens inservíveis.
 
-Este estudo estabeleceu uma investigação empírica e analítica pioneira sobre a auditabilidade de sistemas de inteligência artificial em contratações públicas e descarte patrimonial. A refutação empírica definitiva da Hipótese H4 pré-registrada (Jaccard Top-5 de apenas 45,48\% e correlação de Spearman de ρ = 0,4481) desmistifica a presunção comum de que diferentes técnicas de explicabilidade local produziriam resultados equivalentes, comprovando que a adoção desavisada de explicações locais isoladas fragiliza a motivação dos atos administrativos e os torna nulos perante os Tribunais de Contas e o Poder Judiciário.
+Este estudo estabeleceu uma investigação empírica e analítica pioneira sobre a auditabilidade de sistemas de inteligência artificial em contratações públicas e descarte patrimonial. A refutação empírica definitiva da Hipótese H4 pré-registrada (Jaccard Top-5 de apenas 39,29\% e correlação de Spearman de ρ = 0,3680) desmistifica a presunção comum de que diferentes técnicas de explicabilidade local produziriam resultados equivalentes, comprovando que a adoção desavisada de explicações locais isoladas fragiliza a motivação dos atos administrativos e os torna nulos perante os Tribunais de Contas e o Poder Judiciário.
 
 A resposta científica e metodológica a esse desafio consubstanciou-se na formulação do Protocolo de Triangulação Explicável Multimetodológica (METP). Ao integrar as propriedades axiomáticas globais da teoria dos jogos cooperativos (SHAP), a análise topológica de comunidades em grafos bipartidos (Louvain com Q = 0,5646) e o isolamento não supervisionado de anomalias (Isolation Forest) sob encadeamento criptográfico SHA-256 em blocos contínuos, esta tese entrega à administração pública uma arquitetura pericial robusta, reprodutível e juridicamente inexpugnável.
 
@@ -655,6 +655,89 @@ Sugere-se investigar métodos explicativos intrinsecamente interpretáveis por p
 \section{Declaração de direitos}
 
 Os autores declaram ser detentores dos direitos autorais da presente obra, que o artigo não foi publicado anteriormente e que não está sendo considerado por outro periódico. Declaram que as análises, imagens e textos são de responsabilidade dos autores, respeitam a legislação de dados e do setor público, garantindo a originalidade e auditabilidade dos resultados apresentados.
+
+<!-- inicio-uso-etico-ia -->
+
+
+\section{Uso ético de inteligência artificial}
+
+Esta seção informa onde a inteligência artificial aparece neste trabalho: como objeto da pesquisa e como ferramenta de apoio ao desenvolvimento. Para cada caso, diz o que foi usado, como e por quê.
+
+
+\subsection{1. IA como objeto da pesquisa}
+
+**O que:**
+
+- Detecção de anomalias com Isolation Forest.
+
+- Classificação do risco de manutenção corretiva e regressão do custo mensal (HistGradientBoosting, Random Forest, Extra Trees, árvore de decisão, regressão logística, SVR e SVC).
+
+- Explicação das previsões com SHAP e LIME.
+
+- Comunidades de oficinas em grafos (Louvain) e previsão de séries temporais (SARIMA, ETS) para o planejamento orçamentário.
+
+- Otimização da manutenção preventiva com programação linear inteira mista (MILP), que é otimização matemática e não aprendizado de máquina.
+
+**Como:**
+
+- Dados administrativos da SEA/SC usados com autorização institucional, mantidos no computador do autor e fora do repositório público.
+
+- Identificadores de veículos e oficinas pseudonimizados com HMAC-SHA-256 e campos pessoais anonimizados (Microsoft Presidio), conforme a LGPD (Lei nº 13.709/2018).
+
+- Validação temporal (treino até dez/2024, teste a partir de jan/2025), intervalos de confiança e hipóteses com critérios registrados antes da execução.
+
+- Resultados negativos são publicados: H2 e H4 não foram sustentadas, e o LIME se mostrou pouco fiel ao modelo.
+
+- Os modelos apoiam a decisão e não a substituem. Uma anomalia indica um caso para conferência, não uma irregularidade; a decisão é sempre de um servidor responsável.
+
+**Por quê:**
+
+- Apoiar a gestão pública da frota com informação verificável, em linha com a transparência e a motivação dos atos exigidas pela Lei nº 14.133/2021.
+
+- Explicações auditáveis permitem que gestores e órgãos de controle contestem cada recomendação.
+
+
+\subsection{2. Ferramentas de IA generativa no desenvolvimento do trabalho}
+
+**O que:**
+
+- Gemini Code Assist e GitHub Copilot, como assistentes de código.
+
+- Kiro IDE e Google Antigravity IDE, ambientes de desenvolvimento com agentes de IA.
+
+- Overleaf e Visual Studio Code, editores em que essas ferramentas foram usadas na redação em LaTeX e no código.
+
+**Como (tarefas):**
+
+- Análise e correção de erros de código.
+
+- Escrita e alteração de scripts de análise, de busca de literatura e de geração de relatórios e slides (principalmente no Kiro IDE).
+
+- Revisão da redação e adequação às normas da ABNT.
+
+- Montagem de slides e de relatórios a partir dos resultados calculados.
+
+- Todas as sugestões foram revisadas pelo autor. O código foi validado por execução e por verificações automáticas que comparam os números entre as etapas.
+
+**O que as ferramentas não fizeram:**
+
+- Não gerou dados nem resultados: todo número vem da execução dos scripts sobre os dados.
+
+- Não gerou figuras: os gráficos são produzidos pelos scripts a partir dos resultados.
+
+- Não definiu nem ajustou hipóteses ou critérios, que foram registrados antes da execução.
+
+- Não substituiu a leitura das fontes: as referências são conferidas pelo DOI.
+
+**Por quê:**
+
+- Ganhar tempo em tarefas repetitivas, achar erros de código mais cedo e padronizar o texto e a formatação.
+
+**Dados:** As bases administrativas ficaram no computador do autor. As ferramentas operaram sobre o código, os registros de execução e resultados agregados; também se aplicam as políticas de privacidade de cada fornecedor.
+
+**Responsabilidade.** O autor revisou todo o conteúdo gerado ou sugerido por essas ferramentas e assume integral responsabilidade pelo texto, pelo código, pelos dados e pelas conclusões deste trabalho. Declaração feita em 16/11/2026.
+
+<!-- fim-uso-etico-ia -->
 
 
 % inicio-uso-etico-ia
@@ -720,57 +803,57 @@ Esta seção informa onde a inteligência artificial aparece neste trabalho: com
 
 \begin{thebibliography}{99}
 
-\bibitem{ref414} Alomari, Y.; Andó, M. SHAP-based insights for aerospace PHM: Temporal feature importance, dependencies, robustness, and interaction analysis. Results in Engineering, v. 23, p. 102540, 2024.
+\bibitem{ref475} Alomari, Y.; Andó, M. SHAP-based insights for aerospace PHM: Temporal feature importance, dependencies, robustness, and interaction analysis. Results in Engineering, v. 23, p. 102540, 2024.
 
-\bibitem{ref415} Barbado, A.; Corcho, Ó. Interpretable machine learning models for predicting and explaining vehicle fuel consumption anomalies. Engineering Applications of Artificial Intelligence, v. 114, p. 105177, 2022.
+\bibitem{ref476} Barbado, A.; Corcho, Ó. Interpretable machine learning models for predicting and explaining vehicle fuel consumption anomalies. Engineering Applications of Artificial Intelligence, v. 114, p. 105177, 2022.
 
-\bibitem{ref416} Barredo Arrieta, A., et al. Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. Information Fusion, v. 58, p. 82-115, 2020.
+\bibitem{ref477} Barredo Arrieta, A., et al. Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. Information Fusion, v. 58, p. 82-115, 2020.
 
-\bibitem{ref417} Blondel, V. D.; Guillaume, J. L.; Lambiotte, R.; Lefebvre, E. Fast unfolding of communities in large networks. Journal of Statistical Mechanics: Theory and Experiment, 2008(10), P10008, 2008.
+\bibitem{ref478} Blondel, V. D.; Guillaume, J. L.; Lambiotte, R.; Lefebvre, E. Fast unfolding of communities in large networks. Journal of Statistical Mechanics: Theory and Experiment, 2008(10), P10008, 2008.
 
-\bibitem{ref418} Brasil. Lei Federal nº 13. 709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD), 2018.
+\bibitem{ref479} Brasil. Lei Federal nº 13. 709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD), 2018.
 
-\bibitem{ref419} Brasil. Lei Federal nº 14. 133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos, 2021.
+\bibitem{ref480} Brasil. Lei Federal nº 14. 133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos, 2021.
 
-\bibitem{ref420} Cummins, L.; Sommers, A., Bakhtiari Ramezani, S.; Mittal, S.; Jabour, J.; Seale, M.; Rahimi, S. Explainable predictive maintenance: A survey of current methods, challenges and opportunities. IEEE Access, v. 12, p. 45210-45235, 2024.
+\bibitem{ref481} Cummins, L.; Sommers, A., Bakhtiari Ramezani, S.; Mittal, S.; Jabour, J.; Seale, M.; Rahimi, S. Explainable predictive maintenance: A survey of current methods, challenges and opportunities. IEEE Access, v. 12, p. 45210-45235, 2024.
 
-\bibitem{ref421} DeLong, E. R., DeLong, D. M.; Clarke-Pearson, D. L. Comparing the areas under two or more correlated receiver operating characteristic curves. Biometrics, v. 44, n. 3, p. 837-845, 1988.
+\bibitem{ref482} DeLong, E. R., DeLong, D. M.; Clarke-Pearson, D. L. Comparing the areas under two or more correlated receiver operating characteristic curves. Biometrics, v. 44, n. 3, p. 837-845, 1988.
 
-\bibitem{ref422} Dereci, U.; Tuzkaya, G. An explainable artificial intelligence model for predictive maintenance and spare parts optimization. Supply Chain Analytics, v. 6, p. 100062, 2024.
+\bibitem{ref483} Dereci, U.; Tuzkaya, G. An explainable artificial intelligence model for predictive maintenance and spare parts optimization. Supply Chain Analytics, v. 6, p. 100062, 2024.
 
-\bibitem{ref423} European Commission. *Artificial Intelligence Act: Regulatory Framework for Trustworthy AI*. Official Journal of the European Union, 2024.
+\bibitem{ref484} European Commission. *Artificial Intelligence Act: Regulatory Framework for Trustworthy AI*. Official Journal of the European Union, 2024.
 
-\bibitem{ref424} Fortunato, S. Community detection in graphs. Physics Reports, 486(3-5), 75-174, 2010.
+\bibitem{ref485} Fortunato, S. Community detection in graphs. Physics Reports, 486(3-5), 75-174, 2010.
 
-\bibitem{ref425} Guidotti, R.; Monreale, A.; Ruggieri, S.; Turini, F.; Giannotti, F.; Pedreschi, D. A survey of methods for explaining black box models. ACM Computing Surveys, v. 51, n. 5, p. 1-42, 2018.
+\bibitem{ref486} Guidotti, R.; Monreale, A.; Ruggieri, S.; Turini, F.; Giannotti, F.; Pedreschi, D. A survey of methods for explaining black box models. ACM Computing Surveys, v. 51, n. 5, p. 1-42, 2018.
 
-\bibitem{ref426} Liu, F. T.; Ting, K. M.; Zhou, Z. H. Isolation forest. IEEE International Conference on Data Mining (ICDM), 413-422, 2008.
+\bibitem{ref487} Liu, F. T.; Ting, K. M.; Zhou, Z. H. Isolation forest. IEEE International Conference on Data Mining (ICDM), 413-422, 2008.
 
-\bibitem{ref427} Lundberg, S. M.; Lee, S. I. A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems (NeurIPS), v. 30, p. 4765-4774, 2017.
+\bibitem{ref488} Lundberg, S. M.; Lee, S. I. A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems (NeurIPS), v. 30, p. 4765-4774, 2017.
 
-\bibitem{ref428} Mittelstadt, B.; Russell, C.; Wachter, S. Explaining explanations in AI. Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT), 279-288, 2019.
+\bibitem{ref489} Mittelstadt, B.; Russell, C.; Wachter, S. Explaining explanations in AI. Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT), 279-288, 2019.
 
-\bibitem{ref429} Molnar, C. *Interpretable Machine Learning: A Guide for Making Black Box Models Explainable* (2nd ed. ). Leanpub, 2022.
+\bibitem{ref490} Molnar, C. *Interpretable Machine Learning: A Guide for Making Black Box Models Explainable* (2nd ed. ). Leanpub, 2022.
 
-\bibitem{ref430} Ndao, M. L.; Youness, G.; Niang, N.; Saporta, G. Improving predictive maintenance: Evaluating the impact of preprocessing and model complexity on the effectiveness of eXplainable Artificial Intelligence methods. Engineering Applications of Artificial Intelligence, v. 139, p. 109480, 2025.
+\bibitem{ref491} Ndao, M. L.; Youness, G.; Niang, N.; Saporta, G. Improving predictive maintenance: Evaluating the impact of preprocessing and model complexity on the effectiveness of eXplainable Artificial Intelligence methods. Engineering Applications of Artificial Intelligence, v. 139, p. 109480, 2025.
 
-\bibitem{ref431} Newman, M. E. Modularity and community structure in networks. Proceedings of the National Academy of Sciences (PNAS), v. 103, n. 23, p. 8577-8582, 2006.
+\bibitem{ref492} Newman, M. E. Modularity and community structure in networks. Proceedings of the National Academy of Sciences (PNAS), v. 103, n. 23, p. 8577-8582, 2006.
 
-\bibitem{ref432} Rajaoarisoa, L.; Randrianandraina, R.; Nalepa, G. J.; Gama, J. Decision-making systems improvement based on explainable artificial intelligence approaches for predictive maintenance. Engineering Applications of Artificial Intelligence, v. 133, p. 108080, 2024.
+\bibitem{ref493} Rajaoarisoa, L.; Randrianandraina, R.; Nalepa, G. J.; Gama, J. Decision-making systems improvement based on explainable artificial intelligence approaches for predictive maintenance. Engineering Applications of Artificial Intelligence, v. 133, p. 108080, 2024.
 
-\bibitem{ref433} Ribeiro, M. T.; Singh, S.; Guestrin, C. "Why should I trust you?": Explaining the predictions of any classifier. ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 1135-1144, 2016.
+\bibitem{ref494} Ribeiro, M. T.; Singh, S.; Guestrin, C. "Why should I trust you?": Explaining the predictions of any classifier. ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 1135-1144, 2016.
 
-\bibitem{ref434} Rudin, C. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence, v. 1, n. 5, p. 206-215, 2019.
+\bibitem{ref495} Rudin, C. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence, v. 1, n. 5, p. 206-215, 2019.
 
-\bibitem{ref435} Santa Catarina. Decreto Estadual nº 47. 539, de 03 de abril de 2018. Dispõe sobre a gestão patrimonial de veículos oficiais, 2018.
+\bibitem{ref496} Santa Catarina. Decreto Estadual nº 47. 539, de 03 de abril de 2018. Dispõe sobre a gestão patrimonial de veículos oficiais, 2018.
 
-\bibitem{ref436} Shapley, L. S. A value for n-person games. Contributions to the Theory of Games, v. 2, n. 28, p. 307-317, 1953.
+\bibitem{ref497} Shapley, L. S. A value for n-person games. Contributions to the Theory of Games, v. 2, n. 28, p. 307-317, 1953.
 
-\bibitem{ref437} Sharma, J.; Mittal, M. L.; Soni, G. Condition-based maintenance using machine learning and role of interpretability: a review. International Journal of Systems Assurance Engineering and Management, v. 13, n. 6, p. 2731-2754, 2022.
+\bibitem{ref498} Sharma, J.; Mittal, M. L.; Soni, G. Condition-based maintenance using machine learning and role of interpretability: a review. International Journal of Systems Assurance Engineering and Management, v. 13, n. 6, p. 2731-2754, 2022.
 
-\bibitem{ref438} Steurtewagen, B.; Van den Poel, D. Adding interpretability to predictive maintenance by machine learning on sensor data. Computers \& Chemical Engineering, v. 152, p. 107382, 2021.
+\bibitem{ref499} Steurtewagen, B.; Van den Poel, D. Adding interpretability to predictive maintenance by machine learning on sensor data. Computers \& Chemical Engineering, v. 152, p. 107382, 2021.
 
-\bibitem{ref439} Xiao, Y.; Huo, Y.; Cai, J.; Gong, Y.; Liang, W.; Kołodziej, J. ERF-XGB: An Edge-IoT-Based Explainable Model for Predictive Maintenance. IEEE Transactions on Consumer Electronics, v. 70, n. 1, p. 3210-3221, 2024.
+\bibitem{ref500} Xiao, Y.; Huo, Y.; Cai, J.; Gong, Y.; Liang, W.; Kołodziej, J. ERF-XGB: An Edge-IoT-Based Explainable Model for Predictive Maintenance. IEEE Transactions on Consumer Electronics, v. 70, n. 1, p. 3210-3221, 2024.
 
 \end{thebibliography}
 

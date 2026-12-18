@@ -112,3 +112,14 @@ logs_atualizacao_completa/.lock
 instaladores/
 logs/*.log
 documentos_recebidos/
+
+# Espelho compartilhado Google Drive (sincronizado via rclone; evita duplicação no GitHub)
+Mestrado_2026_2028/
+relatorio_orientadores/
+backup_arquivos_desatualizados/
+
+# Proteção LGPD: nunca versionar CSVs administrativos brutos no GitHub
+Geral_de_OS_*.csv
+RelatorioVeiculos*.csv
+abastecimento*.csv
+logs/.*.lock

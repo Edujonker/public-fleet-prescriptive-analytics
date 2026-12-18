@@ -62,12 +62,13 @@ def executar_otimizacao_milp():
 
     # Parâmetros calibrados para a instância canônica S0 (Nominal, 36 meses)
     T = 36  # Horizonte trienal 2027-2029 (36 meses)
+    ETA_EFICACIA_NOMINAL = 1.0  # Eficácia nominal unitária sobre a parcela evitável (r_it = eta * p_it * C_emergencial)
     km_base = df_sub.groupby("veiculo_id")["nr_quilometragem"].max().to_dict()
     custo_base = df_sub.groupby("veiculo_id")["vl_aprovado_total"].mean().to_dict()
     custo_medio_geral = float(np.median([v for v in custo_base.values() if v > 0])) if custo_base else 850.0
 
     c_it = np.zeros((n_veiculos, T))  # Custo direto de manutenção preventiva
-    r_it = np.zeros((n_veiculos, T))  # Redução estocástica esperada no custo de falha corretiva
+    r_it = np.zeros((n_veiculos, T))  # Redução estocástica esperada no custo de falha corretiva (eta * p_it * C_corr)
     h_it = np.zeros((n_veiculos, T))  # Consumo de capacidade operacional de oficina (horas)
     m_it = np.zeros((n_veiculos, T), dtype=int)  # Intervenções mandatórias regulatórias
 
@@ -83,7 +84,7 @@ def executar_otimizacao_milp():
 
             prob_falha = min(0.60, 0.05 + (t % 12) * 0.035 + (v_km / 200000.0) * 0.15)
             custo_emergencial = c_it[i, t] * 2.1 + 520.0
-            r_it[i, t] = float(prob_falha * custo_emergencial)
+            r_it[i, t] = float(ETA_EFICACIA_NOMINAL * prob_falha * custo_emergencial)
             h_it[i, t] = max(1.5, float(c_it[i, t] / 180.0))
 
             if (t + (i % 6)) % 12 == 0:
@@ -208,14 +209,48 @@ def executar_otimizacao_milp():
     ])
     df_auditoria_milp.to_csv(res_metricas / "auditoria_poliedral_milp.csv", index=False)
 
+    # Auditoria de representatividade da amostra S0 (2.000) vs frota mantida completa (7.580)
+    from scipy import stats as _sp_stats
+    pop_v = df_os.groupby("veiculo_id").agg(
+        custo_med=("vl_aprovado_total", "mean"),
+        km_max=("nr_quilometragem", "max"),
+        idade_max=("idade_veiculo", "max"),
+    ).dropna()
+    amostra_mask = pop_v.index.isin(veiculos_selecionados)
+    am_v = pop_v[amostra_mask]
+    rest_v = pop_v[~amostra_mask]
+    def _smd(a, b):
+        sd_pool = float(np.sqrt(0.5 * (np.var(a, ddof=1) + np.var(b, ddof=1))))
+        return round(float((np.mean(a) - np.mean(b)) / sd_pool), 4) if sd_pool > 0 else 0.0
+
+    rep_s0 = {
+        "metodo_selecao": "amostragem aleatória simples sem reposição (seed=42) sobre veículos únicos com OSs",
+        "populacao_veiculos_com_os": int(len(veiculos_unicos)),
+        "amostra_s0_veiculos": int(n_veiculos),
+        "fracao_amostral_pct": round(100.0 * n_veiculos / max(1, len(veiculos_unicos)), 2),
+        "parametro_eficacia_eta_nominal": ETA_EFICACIA_NOMINAL,
+        "nota_inferencial": "Testes não significativos e |SMD| baixos indicam compatibilidade distributiva nas variáveis avaliadas, não prova formal de equivalência nem generalização para características não testadas (como órgão, classe veicular ou severidade operacional).",
+        "comparacao_amostra_vs_restante_mannwhitney": {
+            col: {
+                "mediana_amostra_s0": round(float(am_v[col].median()), 2),
+                "mediana_restante_frota": round(float(rest_v[col].median()), 2),
+                "diferenca_medianas": round(float(am_v[col].median() - rest_v[col].median()), 2),
+                "smd_diferenca_media_padronizada": _smd(am_v[col].values, rest_v[col].values),
+                "p_valor_mannwhitney": round(float(_sp_stats.mannwhitneyu(am_v[col], rest_v[col]).pvalue), 4),
+            }
+            for col in ("custo_med", "km_max", "idade_max")
+        },
+    }
+
     duracao = (datetime.now() - inicio_exec).total_seconds()
     relatorio = {
         "timestamp": datetime.now().isoformat(),
         "duracao_segundos": round(duracao, 2),
         "cenario": "Cenário de Referência S0 (Nominal, 36 meses)",
-        "natureza_da_instancia": ("Semissintética: 2.000 veículos reais sorteados (semente 42); custos, probabilidades de falha "
-                                  "e calendário de obrigatórias gerados por fórmulas com fatores aleatórios (seed 42). "
-                                  "Resultado é contrafactual simulado, não economia observada."),
+        "natureza_da_instancia": ("Semissintética: 2.000 veículos reais sorteados sem reposição (semente 42) dentre 7.580 com histórico de OSs; "
+                                  "custos, probabilidades de falha e calendário de obrigatórias gerados por fórmulas paramétricas com eficácia nominal eta=1,0 (seed 42). "
+                                  "Resultado é contrafactual simulado, não economia observada nem extrapolável linearmente para os 34.280 bens patrimoniais."),
+        "representatividade_amostra_s0": rep_s0,
         "solver": "HiGHS via scipy.optimize.milp (36 problemas mensais independentes)",
         "dimensoes": {"veiculos": n_veiculos, "periodos_meses": T, "total_variaveis_decisao": int(n_veiculos * T)},
         "solucao_inteira_mip_brl": round(custo_total_mip, 2),
@@ -237,6 +272,15 @@ def executar_otimizacao_milp():
             "economia_pct": round(pct_economia, 2),
             "economia_vs_heuristica_brl": round(economia_vs_heur, 2),
             "economia_vs_heuristica_pct": round(pct_economia_heur, 2),
+        },
+        "precisao_completa_float64": {
+            "nota": "Valores com 6 casas decimais para conferência exata de arredondamento (R$ 0,01) entre parcelas exibidas e diferenças.",
+            "solucao_inteira_mip_brl_exato": round(custo_total_mip, 6),
+            "relaxacao_linear_lp_brl_exato": round(custo_total_lp, 6),
+            "custo_inercial_as_is_brl_exato": round(custo_bl0, 6),
+            "custo_heuristica_gulosa_brl_exato": round(custo_heur, 6),
+            "economia_prescritiva_brl_exato": round(economia_gerada, 6),
+            "economia_vs_heuristica_brl_exato": round(economia_vs_heur, 6),
         },
         "criterio_h3": {"anteprojeto": "custo MILP < BL0 e < heurística, sob as mesmas restrições",
                         "limiar_pre_registrado": "economia > 10% sobre BL0"},

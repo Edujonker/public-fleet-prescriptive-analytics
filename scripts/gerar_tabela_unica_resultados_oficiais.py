@@ -168,29 +168,29 @@ TABELA_OFICIAL = [
     {
         "id": "M12",
         "categoria": "Auditoria de Telemetria",
-        "metrica": "Registros com Odometria Monotônica Válida",
-        "valor_oficial": "264.927 registros (96,78%)",
-        "intervalo_confianca": "[96,71%; 96,85%]",
+        "metrica": "Transições Consecutivas de OS com Odometria Monotônica Válida",
+        "valor_oficial": "63.392 transições de OS (90,32%)",
+        "intervalo_confianca": "Painel ML: 34.573/36.364 (95,07%)",
         "experimento": "Auditoria Forense de Odometria",
-        "conjunto_amostral": "273.743 Registros com KM",
-        "tamanho_n": 264927,
-        "periodo": "2020-01 a 2026-03",
-        "algoritmo_metodo": "Diferenciação Monotônica Cronológica",
-        "arquivo_origem": "relatorios/auditoria_dados.json",
+        "conjunto_amostral": "70.183 Transições em 77.763 OSs com KM > 0",
+        "tamanho_n": 70183,
+        "periodo": "2020-10 a 2026-08",
+        "algoritmo_metodo": "Diferenciação Monotônica Cronológica por Veículo",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/rastreabilidade_saneamento.json",
         "hash_status": "Verificado"
     },
     {
         "id": "M13",
         "categoria": "Auditoria de Telemetria",
-        "metrica": "Inconsistências Cadastrais de Odometria (Saltos Negativos)",
-        "valor_oficial": "8.816 registros (3,22%)",
-        "intervalo_confianca": "[3,15%; 3,29%]",
+        "metrica": "Regressões Negativas de Hodômetro (Saltos Δkm < 0)",
+        "valor_oficial": "6.791 transições de OS (9,68%; 3.111 veículos) | Painel ML: 1.791 saneadas (4,93%; 1.263 veículos)",
+        "intervalo_confianca": "0 itens descartados (truncamento monotônico km_diff = max(Δkm, 0))",
         "experimento": "Auditoria Forense de Odometria",
-        "conjunto_amostral": "273.743 Registros com KM",
-        "tamanho_n": 8816,
-        "periodo": "2020-01 a 2026-03",
-        "algoritmo_metodo": "Detecção de Regressão Negativa (Δkm < 0)",
-        "arquivo_origem": "relatorios/auditoria_dados.json",
+        "conjunto_amostral": "70.183 Transições de OS / 36.364 Transições Veículo-Mês",
+        "tamanho_n": 6791,
+        "periodo": "2020-10 a 2026-08",
+        "algoritmo_metodo": "Detecção de Regressão Negativa (Δkm < 0) e Truncamento Monotônico",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/rastreabilidade_saneamento.json",
         "hash_status": "Verificado"
     },
     {
@@ -225,7 +225,7 @@ TABELA_OFICIAL = [
         "id": "M16",
         "categoria": "Detecção de Anomalias",
         "metrica": "Itens de Manutenção Auditados nas Ordens Anômalas",
-        "valor_oficial": "2.336 itens",
+        "valor_oficial": "12.508 itens",
         "intervalo_confianca": "Exato Relacional",
         "experimento": "Rastreabilidade Relacional OS-Item",
         "conjunto_amostral": "350.737 Itens Brutos",
@@ -364,30 +364,30 @@ TABELA_OFICIAL = [
     {
         "id": "M26",
         "categoria": "Classificação ML",
-        "metrica": "Classificador Campeão: Brier Score Pós-Calibração",
-        "valor_oficial": "0,1043",
-        "intervalo_confianca": "[0,0980; 0,1110]",
-        "experimento": "Calibração de Probabilidades",
-        "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-        "tamanho_n": 8456,
-        "periodo": "2025-01 a 2026-03",
-        "algoritmo_metodo": "CalibratedClassifierCV (Regressão Isotônica)",
+        "metrica": "Classificador HistGradientBoosting: Brier Score (Probabilidades Nativas)",
+        "valor_oficial": "0,1046",
+        "intervalo_confianca": "Sem calibração posterior (holdout intocado)",
+        "experimento": "Avaliação de Calibração Probabilística",
+        "conjunto_amostral": "Holdout Temporal Out-of-Time",
+        "tamanho_n": 4754,
+        "periodo": "2025-01 a 2026-08",
+        "algoritmo_metodo": "HistGradientBoostingClassifier (probabilidades nativas, sem regressão isotônica)",
         "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_modelagem_preditiva.json",
-        "hash_status": "Redução vs Baseline (0,1695)"
+        "hash_status": "Verificado"
     },
     {
         "id": "M27",
         "categoria": "Classificação ML",
-        "metrica": "Classificador Campeão: Erro Esperado de Calibração (ECE)",
-        "valor_oficial": "0,0174",
-        "intervalo_confianca": "[0,0140; 0,0210]",
-        "experimento": "Calibração de Probabilidades",
-        "conjunto_amostral": "Conjunto de Teste Holdout (20%)",
-        "tamanho_n": 8456,
-        "periodo": "2025-01 a 2026-03",
+        "metrica": "Classificador HistGradientBoosting: Erro Esperado de Calibração (ECE)",
+        "valor_oficial": "0,0189",
+        "intervalo_confianca": "10 bins (probabilidades nativas, sem ajuste no teste)",
+        "experimento": "Avaliação de Calibração Probabilística",
+        "conjunto_amostral": "Holdout Temporal Out-of-Time",
+        "tamanho_n": 4754,
+        "periodo": "2025-01 a 2026-08",
         "algoritmo_metodo": "Expected Calibration Error (10 bins)",
         "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_modelagem_preditiva.json",
-        "hash_status": "Excelente Calibração"
+        "hash_status": "Calibração Nativa Verificada"
     },
     {
         "id": "M28",
@@ -490,56 +490,56 @@ TABELA_OFICIAL = [
     {
         "id": "M35",
         "categoria": "Estudo Ablativo (H1)",
-        "metrica": "MAE da Fonte Isolada de Manutenção (M)",
+        "metrica": "MAE da Fonte Isolada de Manutenção (M, 13 atributos)",
         "valor_oficial": "R$ 2.237,81",
-        "intervalo_confianca": "[2.298,15; 2.344,41]",
-        "experimento": "Estudo Ablativo Multimodal (5 Dobras)",
-        "conjunto_amostral": "Painel Longitudinal",
-        "tamanho_n": 42278,
-        "periodo": "2020-10 a 2026-03",
+        "intervalo_confianca": "Holdout 2025–2026 (semente 42)",
+        "experimento": "Estudo Ablativo Multimodal (M vs M+P)",
+        "conjunto_amostral": "Holdout Temporal Out-of-Time",
+        "tamanho_n": 4754,
+        "periodo": "2025-01 a 2026-08",
         "algoritmo_metodo": "HistGB com Atributos Exclusivos de OS (M)",
-        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_modelagem_preditiva.json",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_ablacao_h1.json",
         "hash_status": "Verificado"
     },
     {
         "id": "M36",
         "categoria": "Estudo Ablativo (H1)",
-        "metrica": "MAE da Fonte Integrada Multimodal (M+P)",
+        "metrica": "MAE da Fonte Integrada Multimodal (M+P, 15 atributos)",
         "valor_oficial": "R$ 2.223,84",
-        "intervalo_confianca": "[2.288,76; 2.334,88]",
-        "experimento": "Estudo Ablativo Multimodal (5 Dobras)",
-        "conjunto_amostral": "Painel Longitudinal",
-        "tamanho_n": 42278,
-        "periodo": "2020-10 a 2026-03",
-        "algoritmo_metodo": "HistGB com Manutenção + Patrimônio + Combustível",
-        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_modelagem_preditiva.json",
+        "intervalo_confianca": "[2.135,07; 2.307,34]",
+        "experimento": "Estudo Ablativo Multimodal (M vs M+P)",
+        "conjunto_amostral": "Holdout Temporal Out-of-Time",
+        "tamanho_n": 4754,
+        "periodo": "2025-01 a 2026-08",
+        "algoritmo_metodo": "HistGB com Manutenção + Patrimônio (Abastecimento 2019–2022 sem sobreposição temporal)",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_ablacao_h1.json",
         "hash_status": "Verificado"
     },
     {
         "id": "M37",
         "categoria": "Estudo Ablativo (H1)",
-        "metrica": "Ganho Relativo no MAE com Fusão Multimodal",
-        "valor_oficial": "+0,62%",
-        "intervalo_confianca": "[-0,26%; 1,52%] (Δ = R$ 13,97/OS)",
+        "metrica": "Ganho Relativo no MAE e ROC-AUC com Fusão Multimodal (M+P vs M)",
+        "valor_oficial": "+0,62% MAE | +0,0095 ROC-AUC",
+        "intervalo_confianca": "MAE: [-0,26%; +1,52%] (Δ R$ 13,97) | ROC-AUC: [+0,0045; +0,0146]",
         "experimento": "Teste da Hipótese H1",
-        "conjunto_amostral": "Painel Longitudinal",
-        "tamanho_n": 42278,
-        "periodo": "2020-10 a 2026-03",
-        "algoritmo_metodo": "Comparativo Pareado de Dobras Temporais",
-        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_modelagem_preditiva.json",
-        "hash_status": "p < 10^-15 (Wilcoxon)"
+        "conjunto_amostral": "Holdout Temporal Out-of-Time",
+        "tamanho_n": 4754,
+        "periodo": "2025-01 a 2026-08",
+        "algoritmo_metodo": "Bootstrap Pareado (1.000x) e Wilcoxon Pareado",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_ablacao_h1.json",
+        "hash_status": "p = 1,87e-08 (Wilcoxon)"
     },
     {
         "id": "M38",
         "categoria": "Deliberação Científica",
-        "metrica": "Status Epistemológico da Hipótese H1 (Meta ≥ 15,0%)",
-        "valor_oficial": "NÃO SUSTENTADA",
-        "intervalo_confianca": "Sem HARKing retrospectivo",
+        "metrica": "Status Epistemológico da Hipótese H1 (Critério Duplo: Anteprojeto + Meta ≥ 15,0%)",
+        "valor_oficial": "PARCIALMENTE SUSTENTADA",
+        "intervalo_confianca": "Atende anteprojeto em ROC-AUC; abaixo do limiar de 15% no MAE",
         "experimento": "Confronto com Critério Pré-Registrado",
-        "conjunto_amostral": "Anteprojeto de Pesquisa PPGCAP",
+        "conjunto_amostral": "Certificado Etapa 09",
         "tamanho_n": 1,
         "periodo": "2026",
-        "algoritmo_metodo": "Critério Rígido Pré-Fixado (15,0%)",
+        "algoritmo_metodo": "Critério Duplo Pré-Fixado (Sem HARKing)",
         "arquivo_origem": "dissertacao_frotas/resultados/logs/certificado_reprodutibilidade_cientifica.json",
         "hash_status": "Integridade Metodológica Total"
     },
@@ -645,29 +645,29 @@ TABELA_OFICIAL = [
         "id": "M46",
         "categoria": "Otimização Prescritiva",
         "metrica": "MILP Cenário S0: Tempo de Solução do Solver HiGHS",
-        "valor_oficial": "8,92 segundos",
-        "intervalo_confianca": "0,25 s / período mensal",
+        "valor_oficial": "~9,5 s (variação de hardware; ótimo idêntico)",
+        "intervalo_confianca": "0,25–0,43 s / período mensal (mesmo ótimo R$ 44.190.036,47)",
         "experimento": "Tempo de Convergência Exata",
         "conjunto_amostral": "36 Problemas Mensais Sequenciais",
         "tamanho_n": 36,
         "periodo": "Horizonte 36 Meses",
         "algoritmo_metodo": "HiGHS C++ Interior Point / Dual Simplex",
-        "arquivo_origem": "relatorios/experimento_milp_cenario_s0.json",
-        "hash_status": "Viabilidade Computacional Total"
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_otimizacao_milp.json",
+        "hash_status": "Viabilidade Computacional Verificada"
     },
     {
         "id": "M47",
         "categoria": "Otimização Prescritiva",
         "metrica": "MILP Cenário S0: Disponibilidade Operacional Média da Frota",
-        "valor_oficial": "95,26%",
-        "intervalo_confianca": "[94,90%; 95,60%]",
+        "valor_oficial": "Não medida pelo pipeline atual",
+        "intervalo_confianca": "Não reportada como resultado empírico (100% obrigatórias cumpridas)",
         "experimento": "Desempenho Operacional Prescritivo",
-        "conjunto_amostral": "2.000 veículos",
+        "conjunto_amostral": "2.000 veículos (instância S0)",
         "tamanho_n": 2000,
         "periodo": "Horizonte 36 Meses",
-        "algoritmo_metodo": "Fórmula Canônica de Prontidão A_t",
-        "arquivo_origem": "relatorios/experimento_milp_cenario_s0.json",
-        "hash_status": "Sustenta H-M2"
+        "algoritmo_metodo": "Auditoria Etapa 08 (sem métrica de campo)",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_otimizacao_milp.json",
+        "hash_status": "Limitação Declarada"
     },
     {
         "id": "M48",
@@ -755,31 +755,31 @@ TABELA_OFICIAL = [
     },
     {
         "id": "M54",
-        "categoria": "Projeção Econômica",
-        "metrica": "Economia Plurianual Estimada por Simulação de Cenários",
-        "valor_oficial": "R$ 40.088.374,00",
-        "intervalo_confianca": "Sob Cenário Inflacionário de 6,08%",
-        "experimento": "Simulação de Cenários Prescritivos",
-        "conjunto_amostral": "Frota Total Projetada",
-        "tamanho_n": 5914,
+        "categoria": "Cenário Exploratório (Não Evidência Principal)",
+        "metrica": "Projeção Exploratória Plurianual (Legado — distinto da instância S0)",
+        "valor_oficial": "Não adotado como evidência de H3 (ref. S0 = R$ 6,99M)",
+        "intervalo_confianca": "Cenário exploratório ex-ante sob 6,08% a.a. (sem reprodução na etapa 08)",
+        "experimento": "Cenário Exploratório Ilustrativo",
+        "conjunto_amostral": "Extrapolação Exploratória",
+        "tamanho_n": 2000,
         "periodo": "Triênio 2027–2029",
-        "algoritmo_metodo": "Modelo Prescritivo To-Be MILP",
-        "arquivo_origem": "relatorios/previsao_orcamentaria_trienal_inflacao.json",
-        "hash_status": "Potencial Simulado Ex-Ante"
+        "algoritmo_metodo": "Exercício Exploratório (não extrapolado na conclusão de H3)",
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_otimizacao_milp.json",
+        "hash_status": "Somente Ilustrativo"
     },
     {
         "id": "M55",
-        "categoria": "Projeção Econômica",
-        "metrica": "Simulação Estocástica de Monte Carlo (1.000 iterações)",
-        "valor_oficial": "R$ 40,19 Milhões",
-        "intervalo_confianca": "[R$ 37,02M a R$ 43,44M] (IC 95%)",
-        "experimento": "Análise de Robustez Paramétrica",
-        "conjunto_amostral": "1.000 Cenários Perturbados",
+        "categoria": "Cenário Exploratório (Não Evidência Principal)",
+        "metrica": "Sensibilidade Estocástica Exploratória de Monte Carlo",
+        "valor_oficial": "Cenário exploratório (ref. oficial S0 = 13,66% / R$ 6,99M)",
+        "intervalo_confianca": "Exercício paramétrico complementar; não constitui economia observada",
+        "experimento": "Análise Exploratória de Sensibilidade",
+        "conjunto_amostral": "1.000 Perturbações Paramétricas",
         "tamanho_n": 1000,
         "periodo": "Triênio 2027–2029",
         "algoritmo_metodo": "Perturbação Estocástica de Custos e Risco",
-        "arquivo_origem": "relatorios/resultados_consolidados_experimentos.json",
-        "hash_status": "100% Economia > R$ 30M"
+        "arquivo_origem": "dissertacao_frotas/resultados/logs/relatorio_otimizacao_milp.json",
+        "hash_status": "Somente Ilustrativo"
     },
     {
         "id": "M56",
@@ -798,9 +798,9 @@ TABELA_OFICIAL = [
     {
         "id": "M57",
         "categoria": "Teoria dos Grafos",
-        "metrica": "Grafo de Co-ocorrência de Falhas: Comunidades Mecânicas",
-        "valor_oficial": "4 comunidades (Q = 0,384)",
-        "intervalo_confianca": "Estrutura Mecânica Coesa",
+        "metrica": "Grafo de Co-ocorrência de Subsistemas: Comunidades Associativas (Louvain)",
+        "valor_oficial": "3 comunidades associativas (Q = 0,3891)",
+        "intervalo_confianca": "análise associativa (sem inferência causal)",
         "experimento": "Associação de Subsistemas de Falha",
         "conjunto_amostral": "Co-ocorrência de Peças e Serviços",
         "tamanho_n": 350737,
@@ -826,15 +826,15 @@ TABELA_OFICIAL = [
     {
         "id": "M59",
         "categoria": "Governança Patrimonial",
-        "metrica": "Veículos Onerosos Aptos para Baixa e Leilão (Decreto 47.539)",
+        "metrica": "Veículos com gasto acumulado > 40% do valor contábil (triagem)",
         "valor_oficial": "242 veículos",
-        "intervalo_confianca": "Manutenção > 40% do Valor Venal",
-        "experimento": "Auditoria de Desfazimento Patrimonial",
-        "conjunto_amostral": "Frota Patrimonial Cruzada",
-        "tamanho_n": 313,
-        "periodo": "2020-01 a 2026-03",
-        "algoritmo_metodo": "Enquadramento no Art. 5º Dec. 47.539/2018",
-        "arquivo_origem": "dashboard/relatorios/indicadores_gfi_consolidados.json",
+        "intervalo_confianca": "Manutenção > 40% do Valor Contábil (> R$ 0,00)",
+        "experimento": "Triagem Comparativa Patrimonial",
+        "conjunto_amostral": "Frota Patrimonial Cruzada com Valor > R$ 0,00",
+        "tamanho_n": 242,
+        "periodo": "2020-10 a 2026-08",
+        "algoritmo_metodo": "Parâmetro comparativo >40% (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020)",
+        "arquivo_origem": "relatorios/indicadores_gfi_consolidados.json",
         "hash_status": "Cartilha GFI 2026"
     }
 ]
@@ -893,8 +893,21 @@ def atualizar_com_resultados_calculados(tabela):
     br = h.br
     import pandas as pd
     proc = raiz / "dissertacao_frotas/dados/processados"
-    os_ = pd.read_parquet(proc / "os_consolidadas_processadas.parquet", columns=["ds_os_status", "vl_aprovado_total"])
-    pm = pd.read_parquet(proc / "painel_veiculo_mes_longitudinal.parquet", columns=["veiculo_id", "target_class_corretiva_t1"])
+    os_ = pd.read_parquet(proc / "os_consolidadas_processadas.parquet", columns=["ds_os_status", "vl_aprovado_total", "veiculo_id", "data_referencia", "nr_quilometragem"])
+    _anom_df = pd.read_parquet(proc / "os_anomalias_detectadas.parquet", columns=["cd_manutencao_oficina", "flag_anomalia"])
+    _itens_df = pd.read_parquet(proc / "os_itens_processados.parquet", columns=["cd_manutencao_oficina"])
+    _anom_ids = set(_anom_df.loc[_anom_df["flag_anomalia"] == 1, "cd_manutencao_oficina"])
+    _n_itens_anom = int(_itens_df["cd_manutencao_oficina"].isin(_anom_ids).sum())
+    _prophet = _j.loads((raiz / "relatorios/prophet_forecast_results.json").read_text(encoding="utf-8")) if (raiz / "relatorios/prophet_forecast_results.json").exists() else None
+    _grafos_adv = _j.loads((raiz / "relatorios/analise_grafos_redes_complexas.json").read_text(encoding="utf-8")) if (raiz / "relatorios/analise_grafos_redes_complexas.json").exists() else None
+    pm = pd.read_parquet(proc / "painel_veiculo_mes_longitudinal.parquet", columns=["veiculo_id", "ano_mes", "km_max", "target_class_corretiva_t1"])
+    _okm = os_[["veiculo_id", "data_referencia", "nr_quilometragem"]].dropna()
+    _okm = _okm[_okm["nr_quilometragem"] > 0].sort_values(["veiculo_id", "data_referencia"])
+    _okm["d"] = _okm.groupby("veiculo_id")["nr_quilometragem"].diff()
+    _os_tr = int(_okm["d"].notna().sum()); _os_neg = int((_okm["d"] < 0).sum()); _os_vn = int(_okm.loc[_okm["d"] < 0, "veiculo_id"].nunique())
+    _pkm = pm[["veiculo_id", "ano_mes", "km_max"]].sort_values(["veiculo_id", "ano_mes"])
+    _pkm["d"] = _pkm.groupby("veiculo_id")["km_max"].diff()
+    _pm_tr = int(_pkm["d"].notna().sum()); _pm_neg = int((_pkm["d"] < 0).sum()); _pm_vn = int(_pkm.loc[_pkm["d"] < 0, "veiculo_id"].nunique())
     st = os_.ds_os_status.value_counts(); n = len(os_)
     an = rd("relatorio_deteccao_anomalias.json"); mr = an["modelo_referencia"]
     est = {r["contaminacao_nominal"]: r for r in an["estabilidade_sementes"]}
@@ -918,8 +931,11 @@ def atualizar_com_resultados_calculados(tabela):
         "M09": (f"{br(pm.veiculo_id.nunique(), 0)} veículos", "painel_veiculo_mes_longitudinal.parquet"),
         "M10": (f"{br(len(pm), 0)} instâncias", "painel_veiculo_mes_longitudinal.parquet"),
         "M11": (br(100 * pm.target_class_corretiva_t1.mean()) + "%", "painel_veiculo_mes_longitudinal.parquet"),
+        "M12": (f"{br(_os_tr - _os_neg, 0)} transições de OS ({br(100 * (_os_tr - _os_neg) / _os_tr)}%)", "os_consolidadas_processadas.parquet"),
+        "M13": (f"{br(_os_neg, 0)} transições de OS ({br(100 * _os_neg / _os_tr)}%; {br(_os_vn, 0)} veículos) | Painel ML: {br(_pm_neg, 0)} ({br(100 * _pm_neg / _pm_tr)}%; {br(_pm_vn, 0)} veículos)", "os_consolidadas_processadas.parquet + painel_veiculo_mes_longitudinal.parquet"),
         "M14": (f"ν = {br(mr['contaminacao_nu'], 4)} ({br(100 * mr['contaminacao_nu'])}%)", "relatorio_deteccao_anomalias.json"),
         "M15": (f"{br(mr['total_anomalias_detectadas'], 0)} OSs ({br(mr['pct_universo_os'])}%)", "relatorio_deteccao_anomalias.json"),
+        "M16": (f"{br(_n_itens_anom, 0)} itens", "os_anomalias_detectadas.parquet + os_itens_processados.parquet"),
         "M17": (f"J = {br(est[mr['contaminacao_nu']]['jaccard_medio_sementes'], 4)}", "relatorio_deteccao_anomalias.json"),
         "M18": ("R$ " + br(mr["vl_total_aprovado"]), "relatorio_deteccao_anomalias.json (aprovado nas OS anômalas)"),
         "M23": (br(cls["HistGradientBoosting"]["pr_auc"], 4), "relatorio_modelagem_preditiva.json"),
@@ -962,7 +978,20 @@ def atualizar_com_resultados_calculados(tabela):
         a = cv["resumo_estatistico_agregado"]
         calc.update({"M19": (f"{br(a['pr_auc_media'], 4)} ± {br(a['pr_auc_std'], 4)}", "relatorios/validacao_cruzada_temporal_5dobras.json"),
                      "M20": (f"{br(a['roc_auc_media'], 4)} ± {br(a['roc_auc_std'], 4)}", "relatorios/validacao_cruzada_temporal_5dobras.json"),
-                     "M21": (f"R$ {br(a['mae_media'])} ± {br(a['mae_std'])}", "relatorios/validacao_cruzada_temporal_5dobras.json")})
+                     "M21": (f"R$ {br(a['mae_media'])} ± {br(a['mae_std'])}", "relatorios/validacao_cruzada_temporal_5dobras.json"),
+                     "M22": (f"R$ {br(a['rmse_media'])} ± {br(a['rmse_std'])}", "relatorios/validacao_cruzada_temporal_5dobras.json")})
+    if _prophet:
+        calc.update({
+            "M40": (f"MAE R$ {br(_prophet['cv_mae_reais'])} | RMSE R$ {br(_prophet['cv_rmse_reais'])}", "relatorios/prophet_forecast_results.json"),
+            "M41": (f"sMAPE {br(_prophet['cv_smape_percentual'])}% ({_prophet['total_meses_historico']} meses)", "relatorios/prophet_forecast_results.json"),
+        })
+    if _grafos_adv:
+        gc = _grafos_adv.get("grafo_coocorrencia_falhas", {})
+        ga = _grafos_adv.get("grafo_anomalias_conluio", {})
+        calc.update({
+            "M57": (f"{gc.get('num_clusters', 3)} comunidades associativas (Q = {br(gc.get('modularity_q', 0.3891), 4)})", "relatorios/analise_grafos_redes_complexas.json"),
+            "M58": (f"{ga.get('num_oficinas_criticas', 12)} oficinas, {ga.get('num_veiculos_criticos', 42)} veículos, {ga.get('total_arestas_atipicas', 45)} arestas", "relatorios/analise_grafos_redes_complexas.json"),
+        })
     # Campos de contexto calculados (antes eram texto fixo: n = 8.456, período 2025-01 a 2026-03, IC sem fonte, "Sustenta H2")
     import pandas as _pd
     _pn = _pd.read_parquet(proc / "painel_veiculo_mes_longitudinal.parquet", columns=["ano_mes"])
@@ -974,22 +1003,35 @@ def atualizar_com_resultados_calculados(tabela):
     renomear = {"M50": "Heurística gulosa benefício/custo (mesmas restrições)", "M51": "Heurística gulosa: viabilidade",
                 "M33": "Confronto H2: tempo de treino HistGB vs SVR-RBF", "M34": "Confronto H2: diferença de MAE HistGB − SVR-RBF",
                 "M28": "Classificação: HistGB vs Regressão Logística", "M38": "Decisão da Hipótese H1 (anteprojeto e limiar de 15%)",
-                "M49": "MILP Cenário S0: economia frente à prática reconstruída (só obrigatórias)",
+                "M40": "Modelagem Temporal Prophet (CV): MAE e RMSE mensais",
+                "M41": "Modelagem Temporal Prophet (CV): sMAPE mensal",
+                "M49": "MILP Cenário S0: redução contrafactual vs prática reconstruída (só obrigatórias)",
+                "M57": "Grafo de Co-ocorrência de Subsistemas: Comunidades Associativas (Louvain)",
+                "M58": "Subgrafo Induzido de Transações Atípicas (Triagem Amostral)",
                 "M59": "Veículos com gasto acumulado > 40% do valor contábil (triagem)"}
-    sem_fonte = {"M12", "M13", "M16", "M22", "M40", "M41", "M47", "M54", "M55", "M57", "M58"}
+    # Remove linhas legadas sem métrica reproduzível (M47 disponibilidade não medida; M54/M55 projeções exploratórias retiradas)
+    tabela = [r for r in tabela if r["id"] not in {"M47", "M54", "M55"}]
+    sem_fonte = set()
     for r in tabela:
         i = r["id"]
         if i in calc:
             r["valor_oficial"], r["arquivo_origem"] = calc[i]
             r["verificacao"] = "calculado"
             r["hash_status"] = ""
+            if i == "M16":
+                r["tamanho_n"] = _n_itens_anom
             if i in ic or i in teste_ml or i in {"M32", "M33", "M34"}:
                 r["intervalo_confianca"] = ic.get(i, "estimativa pontual")
             if i in teste_ml:
                 r["tamanho_n"], r["periodo"], r["conjunto_amostral"] = n_te, per_te, "Teste fora do tempo (veículo-mês a partir de 2025-01)"
-            if i in {"M19", "M20", "M21"} and cv:
+            if i in {"M19", "M20", "M21", "M22"} and cv:
                 r["intervalo_confianca"], r["tamanho_n"] = "média ± desvio-padrão entre as 5 dobras", 5
                 r["periodo"] = f"{cv['dobras'][0]['treino_periodo'].split(' a ')[0]} a {cv['dobras'][-1]['teste_periodo'].split(' a ')[-1]}"
+            if i in {"M40", "M41"} and _prophet:
+                r["intervalo_confianca"], r["tamanho_n"] = "validação cruzada temporal (série mensal agregada)", _prophet["total_meses_historico"]
+                r["periodo"] = f"{_prophet['periodo_inicio']} a {_prophet['periodo_fim']}"
+            if i in {"M57", "M58"}:
+                r["intervalo_confianca"] = "análise associativa (sem inferência causal)"
             if i in {"M32", "M33", "M34"}:
                 r["tamanho_n"], r["conjunto_amostral"] = 12000, "Subamostra de treino de 12.000 e teste fora do tempo"
             if r.get("metrica", "").find("Holm") >= 0:

@@ -1,0 +1,112 @@
+=== 2026-11-25 10:22:29 início da atualização diária ===
+OPENALEX_API_KEY: não definida
+OPENALEX_EMAIL: não definida
+UNPAYWALL_EMAIL: não definida
+S2_API_KEY: não definida
+SCOPUS_API_KEY: não definida
+=== 2026-11-25 10:22:29 etapa 1: busca de novos artigos ===
+Consulta: ("prescriptive analytics" OR "predictive analytics" OR "decision support" OR "anomaly detection" OR "fraud detection" OR "risk assessment" OR "machine learning" OR "deep learning" OR "supervised learning" OR "unsupervised learning" OR "comparative study" OR "comparative analysis" OR "model comparison" OR "performance comparison" OR "benchmarking") AND ("explainable artificial intelligence" OR "explainable AI" OR "XAI" OR "interpretable machine learning" OR "algorithmic transparency") AND ("public sector" OR "government" OR "public administration" OR "public procurement" OR "tax" OR "auditability" OR "accountability") 
+
+▶ OpenAlex
+   [OpenAlex] erro de rede (ConnectionError); nova tentativa em 2s
+   [OpenAlex] erro de rede (ConnectionError); nova tentativa em 4s
+   OpenAlex: 2825 trabalhos correspondem à consulta
+   2825 registros recebidos
+▶ Semantic Scholar
+   [SemanticScholar] HTTP 429; tentativa 1/5, aguardando 2s
+   [SemanticScholar] HTTP 429; tentativa 2/5, aguardando 4s
+   [SemanticScholar] HTTP 429; tentativa 3/5, aguardando 8s
+   Semantic Scholar: 2311 trabalhos correspondem à consulta
+   [SemanticScholar] HTTP 429; tentativa 1/5, aguardando 2s
+   [SemanticScholar] HTTP 429; tentativa 2/5, aguardando 4s
+   [SemanticScholar] HTTP 429; tentativa 3/5, aguardando 8s
+   [SemanticScholar] HTTP 429; tentativa 4/5, aguardando 16s
+   2311 registros recebidos
+
+3836 registros únicos após unir as fontes (2664 com os 3 grupos confirmados no título/resumo)
+Inéditos nesta execução (nunca vistos antes): 13
+PDFs a tentar: 986 (6 downloads simultâneos)
+   [   1] 2026_sem_titulo_DIGITAL_TRANSFORMATION_OF_PUBLIC_ADMINISTRATION_IN_THE_REPUBLIC_OF_AZE.pdf
+   [   2] 2026_karhunen_Toward_a_Geometric_Perspective_on_Trustworthy_AI_Diagnostic_Signatures.pdf
+   [   3] 2026_kim_Position_Multi_Agent_Explainability_Needs_Contracts_Before_Methods.pdf
+   [   4] 2026_mumtaz_Digital_Constitutionalism_and_Artificial_Intelligence_Governance_A_Com.pdf
+   [   5] 2026_hassan_Explainable_artificial_intelligence_digital_maturity_and_shari_a_compl.pdf
+   [   6] 2026_uzoaru_DESIGN_AND_EVALUATION_OF_AN_AI_DRIVEN_RESPONSIBLE_COMPUTING_FRAMEWORK.pdf
+   [   7] 2026_lin_Research_on_Trust_Mechanism_Construction_and_Risk_Governance_in_Public.pdf
+   [   8] 2026_khare_Responsible_AI_in_Recruitment_Balancing_Predictive_Accuracy_Algorithmi.pdf
+   [   9] 2026_washington_Digital_Twin_Driven_Predictive_Maintenance_for_Rotating_Machinery_Usin.pdf
+   [  10] 2026_anwar_Federated_Learning_Based_Battery_Management_System_for_Privacy_Preserv.pdf
+   [  11] 2026_boesday_EXPLAINABLE_RULE_BASED_FALL_DETECTION_FOR_EDGE_DEVICES_USING_MEDIAPIPE.pdf
+   [  12] 2026_mittal_Explainable_Machine_Learning_Models_for_Trustworthy_Decision_Making_in.pdf
+   [  13] 2026_udo_BUILDING_BRIDGES_AI_DRIVEN_COLLABORATIVE_MODELS_FOR_RESEARCH_PRACTICE.pdf
+   [  14] 2026_richards_Explainable_AI_for_Early_Warning_of_Corporate_Financial_Distress_Using.pdf
+   [  15] 2026_archive_AI_Driven_Risk_Assessment_Models_for_Islamic_Banking_Systems_Using_Sha.pdf
+   [  16] 2026_desai_Explainable_Digital_Twin_and_Explainable_ArtificialIntelligence_Framew.pdf
+   [  17] 2026_nalhotra_Explainable_AI_Based_Decision_Framework_for_Transparent_Network_Slice.pdf
+   [  18] 2026_taluja_The_Gambler_as_Consumer_Protection_of_Rights_Within_the_Indian_Digital.pdf
+   [  19] 2026_beck_Adaptive_Reward_Modeling_for_Large_Language_Model_Reasoning_Using_Resp.pdf
+   [  20] 2026_bose_AI_Enabled_Digital_Twin_Framework_for_Predictive_Maintenance_in_Autono.pdf
+   [  21] 2026_wilson_Explainable_AI_Agents_for_Autonomous_System_Evaluation_Integrating_SHA.pdf
+   [  22] 2026_chol_Next_Generation_Neural_Intelligence_Architecture_within_Distributed_Bo.pdf
+   [  23] 2026_thakur_Development_and_Evaluation_of_Human_Centered_Intelligent_Systems_for_R.pdf
+   [  24] 2026_anita_Explainable_AI_For_Loan_Approval.pdf
+   [  25] 2025_alhalawi_The_Role_of_Artificial_Intelligence_in_Enhancing_the_Accuracy_of_Accou.pdf
+   [  26] 2025_heiland_The_social_construction_of_algorithms_and_the_limits_of_algorithmic_tr.pdf
+   [  27] 2025_mahfuzh_A_LITERATURE_REVIEW_ON_THE_ADOPTION_OF_ARTIFICIAL_INTELLIGENCE_IN_EXTE.pdf
+   [  28] 2025_zafar_Artificial_Intelligence_in_Tax_Collection_Optimization.pdf
+   [  29] 2025_moamin_Artificial_Intelligence_in_Malware_and_Network_Intrusion_Detection_A_C.pdf
+   [  30] 2025_firdous_BLACK_BOX_LAW_THE_CRISIS_OF_TRANSPARENCY_AND_LEGAL_ACCOUNTABILITY_IN_A.pdf
+   [  31] 2025_rios_Federated_LearningDriven_Intelligence_for_Autonomous_and_Medical_Cyber.pdf
+   [  32] 2025_popescu_Algorithmic_Policing_and_Criminal_Justice_Legislative_Safeguards_for_A.pdf
+   [  33] 2024_wei_OPTIMIZING_SHAP_EXPLANATIONS_A_COST_EFFECTIVE_DATA_SAMPLING_METHOD_FOR.pdf
+   [  34] 2024_mallela_The_Use_of_Interpretability_in_Machine_Learning_for_Regulatory_Complia.pdf
+   [  35] 2024_ahsan_THE_ETHICAL_CHALLENGES_OF_ARTIFICIAL_INTELLIGENCE_IN_HEALTHCARE_A_COMP.pdf
+   [  36] 2024_lowe_Causal_Machine_Learning_for_Identifying_Hidden_Drivers_of_Customer_Beh.pdf
+   [  37] 2020_yeomans_Conversational_receptiveness_Improving_engagement_with_opposing_views.pdf
+   Nova tentativa para 38 PDFs com erro de rede passageiro...
+
+PDFs baixados nesta execução: 37
+Inéditos: 13 (lista em novos.csv)
+Relatórios: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/artigos/atualizacoes/2026-11-25
+PDFs:       /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/artigos
+=== 2026-11-25 10:36:51 fim busca (código 0) ===
+=== 2026-11-25 10:36:51 etapa 2: regeneração do Protocolo Sigma ===
+===========================================================================
+GERAÇÃO DO PROTOCOLO SIGMA DA BASE DE ARTIGOS
+PPGCAP / CCT / UDESC — Eduardo Lopes Jonker
+===========================================================================
+1. Mapeados 1196 PDFs no acervo de artigos/...
+2. Consolidados 2452 registros únicos na base de artigos.
+3. Total de obras com PDF local conferido e incorporado: 667
+4. Gerando planilha de fichamento em fichamento.xlsx...
+✓ Planilha de fichamento salva com sucesso: fichamento.xlsx
+5. Gerando arquivos CSV auditáveis de protocolo com cadeia de hashes...
+✓ Registros de protocolo gerados em artigos/protocolo/
+6. Construindo HTML do Protocolo SIGMA...
+✓ HTML salvo em: protocolo_sigma.html (34.0 KB)
+7. Renderizando PDF oficial com WeasyPrint...
+✓ PDF gerado com sucesso: protocolo_sigma.pdf (0.07 MB)
+8. Espelhando cópias para relatorios_pdf/ e Documentos/...
+✓ Cópia espelhada em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/artigos/protocolo/protocolo_sigma.pdf
+✓ Cópia espelhada em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/protocolo_sigma_base_artigos.pdf
+✓ Cópia espelhada em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/Documentos/protocolo_sigma_base_artigos.pdf
+===========================================================================
+PROTOCOLO SIGMA DA BASE DE ARTIGOS GERADO COM 100% DE SUCESSO!
+===========================================================================
+=== 2026-11-25 10:36:53 fim protocolo sigma (código 0) ===
+=== 2026-11-25 10:36:53 etapa 3: regeneração do PBS.pdf ===
+<unknown>:622: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\_" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\_"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\_" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\_"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\w" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\w"? A raw string is also an option.
+<unknown>:622: SyntaxWarning: "\_" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\_"? A raw string is also an option.
+OK: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/PBS.pdf (2837 KB)
+=== 2026-11-25 10:36:59 fim PBS.pdf (código 0) ===
+=== 2026-11-25 10:36:59 etapa 4: regeneração da apresentação de qualificação ===
+OK: apresentacao_qualificacao/Qualificacao_Mestrado_UDESC_Eduardo_Jonker.pptx (23 slides); fontes em apresentacao_qualificacao/fontes_apresentacao.md
+=== 2026-11-25 10:37:00 fim apresentação (código 0) ===
+=== 2026-11-25 10:37:00 fim da atualização diária (códigos: busca=0 sigma=0 pbs=0 apresent=0) ===

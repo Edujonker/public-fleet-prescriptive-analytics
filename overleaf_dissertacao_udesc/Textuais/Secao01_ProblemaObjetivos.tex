@@ -7,12 +7,12 @@ Na frota do Poder Executivo de Santa Catarina, a decisão de manutenção ainda 
 O problema de pesquisa é a falta de um método que transforme esses registros em recomendações de manutenção que respeitem o orçamento e possam ser explicadas a gestores e a órgãos de controle. Delimitado desse modo, o problema leva à seguinte pergunta de pesquisa:
 
 \begin{quote}
-``Como conceber, validar e avaliar uma arquitetura computacional analítico-prescritiva orientada por dados empíricos censitários que integre aprendizado de máquina calibrado, inteligência artificial explicável, teoria dos grafos e otimização inteira mista, de modo a antecipar falhas críticas, minimizar custos de manutenção sob restrições fiscais estritas e fornecer suporte à decisão auditável para a gestão de frotas no setor público?''
+``Como conceber, validar e avaliar uma arquitetura computacional analítico-prescritiva orientada por dados administrativos disponibilizados que integre aprendizado de máquina probabilístico, inteligência artificial explicável, teoria dos grafos e otimização inteira mista, de modo a estimar condicionalmente a probabilidade de ocorrência de manutenção corretiva na próxima visita mensal ativa à oficina (definição operacional única, distinta da previsão no próximo mês-calendário) e seu custo esperado, avaliar políticas contrafactuais em cenário simulado sob restrições fiscais e fornecer suporte computacional à priorização e à revisão humana na gestão de frotas no setor público?''
 \end{quote}
 
 \section{Justificativa}
 
-A justificativa tem três dimensões. A primeira é econômica. Entre outubro de 2020 e agosto de 2026, a base reúne 77.867 ordens de serviço e R\$ 138,76 milhões liquidados em manutenção. Com esse volume, decisões tomadas sem previsão pesam diretamente no orçamento, e mesmo ganhos percentuais pequenos têm valor absoluto relevante.
+A justificativa tem três dimensões. A primeira é econômica. Entre outubro de 2020 e agosto de 2026, a base reúne 77.867 ordens de serviço e R\$ 138,76 milhões aprovados em manutenção (dos quais R\$ 131,51 milhões efetivamente liquidados/faturados em 60.114 OSs COBRADAS e R\$ 7,25 milhões em 17.753 OSs substituídas, canceladas, reprovadas ou bloqueadas). Com esse volume, decisões tomadas sem previsão pesam diretamente no orçamento, e mesmo ganhos percentuais pequenos têm valor absoluto relevante.
 
 A segunda dimensão é jurídica e de governança. A Lei Complementar nº 101/2000 exige planejamento e controle da despesa, e a Lei nº 14.133/2021 inclui o planejamento, a eficiência e a economicidade entre os princípios das contratações públicas. Um modelo que apoie essas decisões precisa ser auditável. A Lei nº 13.709/2018, no art. 20, garante ao titular dos dados o direito de pedir a revisão de decisões tomadas apenas com base em tratamento automatizado, o que reforça a exigência de explicação e de decisão humana final.
 
@@ -22,17 +22,17 @@ A terceira dimensão é científica. A pesquisa bibliográfica sistemática do c
 
 \subsection{Objetivo geral}
 
-Desenvolver, calibrar, avaliar e documentar uma arquitetura computacional analítico-prescritiva de apoio à decisão para a manutenção da frota veicular do setor público, com base em dados longitudinais do Estado de Santa Catarina, integrando detecção de anomalias, previsão calibrada de risco e de custo, explicabilidade algorítmica, análise de redes e otimização inteira mista sob restrições de orçamento e de capacidade.
+Desenvolver, avaliar e documentar uma arquitetura computacional analítico-prescritiva de apoio à decisão para a manutenção da frota veicular do setor público, com base em dados longitudinais do Estado de Santa Catarina, integrando detecção de anomalias, previsão probabilística de ocorrência de manutenção corretiva no próximo mês ativo e de seu custo esperado, explicabilidade algorítmica, análise de redes e otimização inteira mista em cenário contrafactual sob restrições de orçamento e de capacidade.
 
 \subsection{Objetivos específicos}
 
 \begin{itemize}
   \item[a)] Auditar e sanear a base de ordens de serviço, patrimônio e abastecimento, corrigindo hodômetros inconsistentes e classificações de manutenção divergentes.
   \item[b)] Avaliar a estabilidade do detector de anomalias \textit{Isolation Forest} entre sementes aleatórias e sua aderência às glosas da fiscalização.
-  \item[c)] Treinar, calibrar e comparar modelos de aprendizado de máquina que preveem o risco de falha e o custo da manutenção, sob validação temporal.
-  \item[d)] Medir o ganho preditivo de integrar o cadastro patrimonial e o abastecimento às ordens de serviço.
+  \item[c)] Treinar, avaliar a calibração e comparar modelos de aprendizado de máquina que preveem condicionalmente a ocorrência de manutenção corretiva na próxima visita mensal ativa à oficina (não equivalente ao próximo mês-calendário) e o custo esperado, sob validação temporal fora do tempo (Protocolo B), complementada por análise de estabilidade em nível de OS (Protocolo A).
+  \item[d)] Medir o ganho preditivo de integrar o cadastro patrimonial às ordens de serviço (M vs. M+P) e documentar a restrição temporal que impediu incluir o abastecimento no holdout 2025--2026.
   \item[e)] Comparar as explicações de SHAP e LIME quanto à fidelidade, à estabilidade e à concordância entre os dois métodos.
-  \item[f)] Formular e resolver um modelo de programação linear inteira mista que planeje as intervenções sob limites de orçamento e de capacidade das oficinas.
+  \item[f)] Formular e resolver um modelo de programação linear inteira mista (MILP) em instância contrafactual simulada (S0) que planeje as intervenções sob limites de orçamento e de capacidade das oficinas.
   \item[g)] Mapear a rede entre veículos e oficinas credenciadas e identificar comunidades e concentração de mercado.
 \end{itemize}
 

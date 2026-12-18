@@ -1,7 +1,7 @@
 # Relatório de Rastreabilidade e Saneamento dos Dados (Script 02)
 
-**Executado em:** 13/12/2026 15:42:58  
-**Duração:** 15.90 segundos  
+**Executado em:** 14/12/2026 08:54:57  
+**Duração:** 12.43 segundos  
 **Conformidade:** Exigência 1 (Imutabilidade) e Exigência 2 (Rastreabilidade Estrita)  
 
 ---

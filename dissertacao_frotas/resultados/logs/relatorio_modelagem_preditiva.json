@@ -1,16 +1,31 @@
 {
   "metadados": {
     "script": "04_modelos_preditivos.py",
-    "timestamp_inicio": "2026-12-13T15:43:19.463372",
-    "timestamp_fim": "2026-12-13T15:44:01.144942",
-    "duracao_segundos": 41.68,
+    "timestamp_inicio": "2026-12-17T08:09:56.184425",
+    "timestamp_fim": "2026-12-17T08:10:34.113694",
+    "duracao_segundos": 37.93,
     "status": "SUCESSO"
+  },
+  "protocolo_validacao_e_alvo": {
+    "unidade_analise": "veiculo-mes ativo (i, t) derivado de OSs COBRADAS",
+    "definicao_alvo_classificacao": "y=1 se o veiculo i registrar ao menos uma manutencao corretiva no proximo mes ativo t+1; y=0 caso contrario",
+    "definicao_alvo_regressao": "custo total aprovado em manutencao (R$) do veiculo i no proximo mes ativo t+1",
+    "corte_temporal": "treino <= 2024-12; teste holdout intocado >= 2025-01",
+    "n_treino": 37524,
+    "n_teste": 4754,
+    "veiculos_unicos_teste": 2272,
+    "prevalencia_positiva_teste": 0.7838,
+    "prevalencia_positiva_painel": 0.8378,
+    "hiperparametros_fixados_a_priori": true,
+    "calibracao_ajustada_no_teste": false,
+    "bootstrap_conglomerado_veiculo": true
   },
   "metricas_classificacao": [
     {
       "modelo": "HistGradientBoosting",
       "roc_auc": 0.8737,
       "ci_95_roc_auc": "[0.8613, 0.8871]",
+      "ci_95_roc_auc_cluster_veiculo": "[0.8585, 0.8891]",
       "pr_auc": 0.951,
       "f1_score": 0.9111,
       "brier_score": 0.1046,
@@ -20,6 +35,7 @@
       "modelo": "RandomForest",
       "roc_auc": 0.8693,
       "ci_95_roc_auc": "[0.8556, 0.8829]",
+      "ci_95_roc_auc_cluster_veiculo": "[0.8526, 0.8849]",
       "pr_auc": 0.9489,
       "f1_score": 0.9096,
       "brier_score": 0.1085,
@@ -29,6 +45,7 @@
       "modelo": "ExtraTrees",
       "roc_auc": 0.8585,
       "ci_95_roc_auc": "[0.8451, 0.8735]",
+      "ci_95_roc_auc_cluster_veiculo": "[0.8422, 0.8736]",
       "pr_auc": 0.9456,
       "f1_score": 0.882,
       "brier_score": 0.1287,
@@ -38,6 +55,7 @@
       "modelo": "DecisionTree",
       "roc_auc": 0.845,
       "ci_95_roc_auc": "[0.8301, 0.8603]",
+      "ci_95_roc_auc_cluster_veiculo": "[0.8260, 0.8630]",
       "pr_auc": 0.9443,
       "f1_score": 0.9084,
       "brier_score": 0.1107,
@@ -47,12 +65,148 @@
       "modelo": "LogisticRegression",
       "roc_auc": 0.8292,
       "ci_95_roc_auc": "[0.8150, 0.8452]",
+      "ci_95_roc_auc_cluster_veiculo": "[0.8107, 0.8464]",
       "pr_auc": 0.9323,
       "f1_score": 0.8944,
       "brier_score": 0.1238,
       "ece": 0.0484
     }
   ],
+  "analise_decisao_operacional": {
+    "modelo_referencia": "HistGradientBoosting",
+    "prevalencia_positiva_teste": 0.7838,
+    "baseline_pr_auc_aleatorio": 0.7838,
+    "pr_auc_modelo": 0.951,
+    "ganho_pr_auc_absoluto_vs_prevalencia": 0.1672,
+    "ganho_pr_auc_relativo_pct": 21.34,
+    "custo_total_corretivo_observado_holdout_brl": 11164204.34,
+    "metricas_por_limiar": [
+      {
+        "limiar": 0.5,
+        "sinalizados_n": 3981,
+        "taxa_sinalizacao_pct": 83.74,
+        "tp": 3511,
+        "fp": 470,
+        "tn": 558,
+        "fn": 215,
+        "precisao": 0.8819,
+        "sensibilidade_recall": 0.9423,
+        "especificidade": 0.5428,
+        "f1_score": 0.9111,
+        "custo_observado_fn_brl": 547870.25,
+        "pct_custo_corretivo_capturado": 95.09,
+        "beneficio_liquido_modelo": 0.6397,
+        "beneficio_liquido_tratar_todos": 0.5675,
+        "ganho_beneficio_liquido_vs_todos": 0.0721
+      },
+      {
+        "limiar": 0.6,
+        "sinalizados_n": 3810,
+        "taxa_sinalizacao_pct": 80.14,
+        "tp": 3424,
+        "fp": 386,
+        "tn": 642,
+        "fn": 302,
+        "precisao": 0.8987,
+        "sensibilidade_recall": 0.9189,
+        "especificidade": 0.6245,
+        "f1_score": 0.9087,
+        "custo_observado_fn_brl": 778659.27,
+        "pct_custo_corretivo_capturado": 93.03,
+        "beneficio_liquido_modelo": 0.5984,
+        "beneficio_liquido_tratar_todos": 0.4594,
+        "ganho_beneficio_liquido_vs_todos": 0.139
+      },
+      {
+        "limiar": 0.7,
+        "sinalizados_n": 3576,
+        "taxa_sinalizacao_pct": 75.22,
+        "tp": 3280,
+        "fp": 296,
+        "tn": 732,
+        "fn": 446,
+        "precisao": 0.9172,
+        "sensibilidade_recall": 0.8803,
+        "especificidade": 0.7121,
+        "f1_score": 0.8984,
+        "custo_observado_fn_brl": 1195752.2,
+        "pct_custo_corretivo_capturado": 89.29,
+        "beneficio_liquido_modelo": 0.5447,
+        "beneficio_liquido_tratar_todos": 0.2792,
+        "ganho_beneficio_liquido_vs_todos": 0.2655
+      },
+      {
+        "limiar": 0.8,
+        "sinalizados_n": 3264,
+        "taxa_sinalizacao_pct": 68.66,
+        "tp": 3053,
+        "fp": 211,
+        "tn": 817,
+        "fn": 673,
+        "precisao": 0.9354,
+        "sensibilidade_recall": 0.8194,
+        "especificidade": 0.7947,
+        "f1_score": 0.8735,
+        "custo_observado_fn_brl": 1764648.76,
+        "pct_custo_corretivo_capturado": 84.19,
+        "beneficio_liquido_modelo": 0.4647,
+        "beneficio_liquido_tratar_todos": -0.0812,
+        "ganho_beneficio_liquido_vs_todos": 0.5459
+      },
+      {
+        "limiar": 0.9,
+        "sinalizados_n": 2785,
+        "taxa_sinalizacao_pct": 58.58,
+        "tp": 2663,
+        "fp": 122,
+        "tn": 906,
+        "fn": 1063,
+        "precisao": 0.9562,
+        "sensibilidade_recall": 0.7147,
+        "especificidade": 0.8813,
+        "f1_score": 0.818,
+        "custo_observado_fn_brl": 2732291.7,
+        "pct_custo_corretivo_capturado": 75.53,
+        "beneficio_liquido_modelo": 0.3292,
+        "beneficio_liquido_tratar_todos": -1.1624,
+        "ganho_beneficio_liquido_vs_todos": 1.4916
+      }
+    ],
+    "priorizacao_top_k": [
+      {
+        "top_pct": 10,
+        "n_casos": 475,
+        "precisao_priorizados": 0.9663,
+        "lift_vs_prevalencia": 1.2329,
+        "custo_corretivo_capturado_brl": 1771383.72,
+        "pct_custo_corretivo_capturado": 15.87
+      },
+      {
+        "top_pct": 20,
+        "n_casos": 951,
+        "precisao_priorizados": 0.9611,
+        "lift_vs_prevalencia": 1.2263,
+        "custo_corretivo_capturado_brl": 3266736.92,
+        "pct_custo_corretivo_capturado": 29.26
+      },
+      {
+        "top_pct": 30,
+        "n_casos": 1426,
+        "precisao_priorizados": 0.9656,
+        "lift_vs_prevalencia": 1.2321,
+        "custo_corretivo_capturado_brl": 4790643.95,
+        "pct_custo_corretivo_capturado": 42.91
+      },
+      {
+        "top_pct": 50,
+        "n_casos": 2377,
+        "precisao_priorizados": 0.9626,
+        "lift_vs_prevalencia": 1.2281,
+        "custo_corretivo_capturado_brl": 7421742.63,
+        "pct_custo_corretivo_capturado": 66.48
+      }
+    ]
+  },
   "metricas_regressao": [
     {
       "modelo": "Baseline Mediana",
@@ -66,6 +220,7 @@
       "modelo": "HistGradientBoosting",
       "mae_reais": 2223.84,
       "ci_95_mae": "[2135.07, 2307.34]",
+      "ci_95_mae_cluster_veiculo": "[2120.90, 2324.71]",
       "rmse_reais": 3769.31,
       "r2_score": 0.119,
       "reducao_mae_pct": -4.23
@@ -74,6 +229,7 @@
       "modelo": "ExtraTrees",
       "mae_reais": 2260.16,
       "ci_95_mae": "[2171.81, 2348.99]",
+      "ci_95_mae_cluster_veiculo": "[2158.95, 2357.97]",
       "rmse_reais": 3818.92,
       "r2_score": 0.0957,
       "reducao_mae_pct": -5.94
@@ -82,6 +238,7 @@
       "modelo": "RandomForest",
       "mae_reais": 2262.0,
       "ci_95_mae": "[2172.18, 2348.67]",
+      "ci_95_mae_cluster_veiculo": "[2158.42, 2359.36]",
       "rmse_reais": 3816.26,
       "r2_score": 0.0969,
       "reducao_mae_pct": -6.02
@@ -90,6 +247,7 @@
       "modelo": "DecisionTree",
       "mae_reais": 2320.85,
       "ci_95_mae": "[2231.72, 2412.00]",
+      "ci_95_mae_cluster_veiculo": "[2220.93, 2421.94]",
       "rmse_reais": 3877.24,
       "r2_score": 0.0678,
       "reducao_mae_pct": -8.78
@@ -107,7 +265,7 @@
     {
       "comparacao": "HistGradientBoosting vs RandomForest",
       "w_statistic": 4946995.5,
-      "p_value": 9.898019904042768e-14,
+      "p_value": 9.898019907935232e-14,
       "significativo_alpha_005": true,
       "conclusao": "Os erros absolutos do HistGradientBoosting e da RandomForest diferem (Wilcoxon bilateral, p < 0,05); MAE R$ 2.223,84 contra R$ 2.262,00."
     }

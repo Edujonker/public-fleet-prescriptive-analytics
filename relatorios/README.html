@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>README Oficial (v6.0) — Eduardo Lopes Jonker · PPGCAP/UDESC</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 16mm 13mm 16mm 13mm;
+    @top-left {
+        content: "README Oficial v6.0 · Analítica Prescritiva & XAI (SEA/SC · PPGCAP/UDESC)";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.1pt;
+        color: #64748b;
+    }
+    @top-right {
+        content: "Eduardo Lopes Jonker";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.1pt;
+        color: #64748b;
+    }
+    @bottom-left {
+        content: "Documentação Técnica e Histórico Completo de Versões (v1.0 → v6.0)";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.1pt;
+        color: #64748b;
+    }
+    @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.3pt;
+        font-weight: bold;
+        color: #0f385a;
+    }
+}
+@page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+}
+body {
+    font-family: 'DejaVu Sans', sans-serif;
+    font-size: 8.3pt;
+    line-height: 1.44;
+    color: #1e293b;
+    margin: 0;
+}
+.capa {
+    page-break-after: always;
+    background: linear-gradient(155deg, #0f385a 0%, #004d2c 55%, #00693e 100%);
+    color: #ffffff;
+    min-height: 297mm;
+    padding: 24mm 18mm 18mm 18mm;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.capa-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1pt solid rgba(255,255,255,0.45);
+    padding: 3.5pt 11pt;
+    border-radius: 12pt;
+    font-size: 8.3pt;
+    font-weight: bold;
+    letter-spacing: 0.6pt;
+    text-transform: uppercase;
+    color: #ffe082;
+    margin-bottom: 6mm;
+}
+.capa h1 {
+    font-size: 22.5pt;
+    line-height: 1.24;
+    margin: 0 0 5mm 0;
+    color: #ffffff;
+    border: none;
+    padding: 0;
+}
+.capa h2 {
+    font-size: 11pt;
+    font-weight: normal;
+    line-height: 1.5;
+    color: #e6f4ee;
+    margin: 0 0 8mm 0;
+    border: none;
+}
+.capa-stats {
+    display: flex;
+    gap: 8pt;
+    margin: 6mm 0;
+}
+.capa-stat {
+    flex: 1;
+    background: rgba(255,255,255,0.12);
+    border: 0.8pt solid rgba(255,255,255,0.3);
+    border-radius: 4pt;
+    padding: 7.5pt 9pt;
+}
+.capa-stat b {
+    display: block;
+    font-size: 13.5pt;
+    color: #ffe082;
+}
+.capa-stat span {
+    font-size: 7.5pt;
+    color: #f0fdf4;
+}
+.capa-timeline {
+    background: rgba(255,255,255,0.10);
+    border: 0.8pt solid rgba(255,255,255,0.28);
+    border-radius: 4pt;
+    padding: 8pt 11pt;
+    margin: 4mm 0;
+    font-size: 8.2pt;
+    line-height: 1.55;
+    color: #f1f5f9;
+}
+.capa-timeline b { color: #ffe082; }
+.capa-box {
+    background: rgba(0,0,0,0.26);
+    border-left: 3.5pt solid #ffe082;
+    padding: 10pt 13pt;
+    border-radius: 0 4pt 4pt 0;
+    font-size: 8.8pt;
+    line-height: 1.58;
+}
+h1 {
+    font-size: 13pt;
+    color: #004d2c;
+    border-bottom: 1.6pt solid #00693e;
+    padding-bottom: 3pt;
+    margin: 12pt 0 6pt 0;
+    page-break-after: avoid;
+}
+h2 {
+    font-size: 11pt;
+    color: #0f385a;
+    border-bottom: 1pt solid #cbd5e1;
+    padding-bottom: 2.5pt;
+    margin: 11pt 0 5pt 0;
+    page-break-after: avoid;
+}
+h3 {
+    font-size: 9.4pt;
+    color: #00693e;
+    margin: 8pt 0 3.5pt 0;
+    page-break-after: avoid;
+}
+h4 {
+    font-size: 8.6pt;
+    color: #0f385a;
+    margin: 6pt 0 2.5pt 0;
+    page-break-after: avoid;
+}
+p {
+    margin: 0 0 5pt 0;
+    text-align: justify;
+}
+ul, ol {
+    margin: 3pt 0 6pt 0;
+    padding-left: 16pt;
+}
+li {
+    margin-bottom: 2.2pt;
+}
+hr {
+    border: none;
+    border-top: 0.7pt solid #cbd5e1;
+    margin: 9pt 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5pt 0 8pt 0;
+    font-size: 7.4pt;
+    table-layout: auto;
+}
+th {
+    background: #0f385a;
+    color: #ffffff;
+    text-align: left;
+    padding: 4pt 5pt;
+    border: 0.5pt solid #0c2d48;
+    font-weight: bold;
+}
+td {
+    border: 0.5pt solid #cbd5e1;
+    padding: 3.5pt 5pt;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+tr:nth-child(even) td {
+    background: #f8fafc;
+}
+blockquote {
+    background: #f0fdf4;
+    border-left: 3pt solid #00693e;
+    padding: 6pt 9pt;
+    margin: 6pt 0;
+    font-size: 8pt;
+    border-radius: 0 3pt 3pt 0;
+}
+code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 7.1pt;
+    background: #eef3f0;
+    padding: 0.5pt 2.5pt;
+    border-radius: 2pt;
+    color: #0f3d29;
+    word-break: break-word;
+}
+pre {
+    background: #f1f5f9;
+    border: 0.7pt solid #cbd5e1;
+    border-left: 3pt solid #0f385a;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+    margin: 5pt 0 8pt 0;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 6.5pt;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+}
+pre code {
+    background: transparent;
+    padding: 0;
+    color: #0f172a;
+    font-size: 6.5pt;
+}
+a {
+    color: #0f385a;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <div>
+    <div class="capa-tag">Documentação Técnica Oficial · Versão v6.0 · Histórico Completo</div>
+    <h1>Analítica Prescritiva e Inteligência Artificial Explicável para a Gestão de Frota Veicular no Setor Público</h1>
+    <h2>Manual de referência do repositório, resultados científicos auditados, arquitetura de software e linha do tempo integral de versões e modificações (<code>v1.0</code> a <code>v6.0</code>) desde o início do programa.</h2>
+
+    <div class="capa-stats">
+      <div class="capa-stat"><b>v1.0 → v6.0</b><span>26 commits rastreados + entregas de 14/12/2026</span></div>
+      <div class="capa-stat"><b>216 scripts</b><span>81.573 linhas (.py/.R/.sh) · 112 rotas FastAPI</span></div>
+      <div class="capa-stat"><b>77.867 OSs</b><span>350.737 itens · R$ 198,81M orçados (SEA/SC)</span></div>
+      <div class="capa-stat"><b>20/20 testes</b><span>Pytest + Robustez 1.000× + 100% LGPD</span></div>
+    </div>
+
+    <div class="capa-timeline">
+      <b>Evolução do Programa:</b><br>
+      <b>v1.0 (01/11/2026):</b> Núcleo científico 01–09, 4 artigos SBC, FastAPI e homologação Linux×Windows.<br>
+      <b>v2.0 (14–18/11/2026):</b> PRISMA 2020, Neo4j, hipóteses pré-registradas, robustez 1.000×, Biblio-Now e SIGMA.<br>
+      <b>v3.0 (23–25/11/2026):</b> TCO quinquenal, PCA 2025/2026, BPM 100%, Qualificação e API Elsevier/Scopus.<br>
+      <b>v4.0 (03–07/12/2026):</b> Livro + EPUB, tradução PT-BR local, modelo matemático PBS/PICOC e Vieses NIST SP 1270.<br>
+      <b>v5.0 (12–13/12/2026):</b> Obras seminais OpenAlex, DeLong exato, PRISMA 5.330→245 e Pacote dos Orientadores.<br>
+      <b>v6.0 (13–14/12/2026):</b> Apresentação Didática de Anomalias (22 slides + 6 casos LGPD), Manual e README PDF.
+    </div>
+  </div>
+
+  <div class="capa-box">
+    <b>Autor / Mestrando:</b> Eduardo Lopes Jonker<br>
+    <b>Orientadores:</b> Profa. Dra. Vivian Kremer Kalempa e Prof. Dr. Yuri Kaszubowski Lopes<br>
+    <b>Programa:</b> Mestrado em Computação Aplicada (PPGCAP / CCT / UDESC) · Linha MTC<br>
+    <b>Base Empírica:</b> Secretaria de Estado da Administração de Santa Catarina (SEA/SC · 2020–2026)<br>
+    <b>Data de Emissão:</b> 18/12/2026 · <b>Fonte Sincronizada:</b> <code>README.md</code>
+  </div>
+</section>
+
+<p><strong>Subtítulo:</strong> Estudo Aplicado com Dados de Manutenção, Patrimônio e Abastecimento<br />
+<strong>Autor / Mestrando:</strong> Eduardo Lopes Jonker<br />
+<strong>Orientadores:</strong> Profa. Dra. Vivian Kremer Kalempa e Prof. Dr. Yuri Kaszubowski Lopes<br />
+<strong>Programa:</strong> Programa de Pós-Graduação em Computação Aplicada (PPGCAP / CCT / UDESC)<br />
+<strong>Linha de Pesquisa:</strong> Metodologia e Técnicas de Computação (MTC)<br />
+<strong>Versão Atual:</strong> <code>v6.1</code> — Atualizado em <strong>18/12/2026</strong> (Dissertação final auditada — 253 págs. PDF / 252 contadas ABNT/UDESC 11ª ed., 56/56 métricas verificadas, <code>pytest 20/20</code>)<br />
+Joinville — SC, 2026</p>
+<hr />
+<h2>Visão Geral do Projeto</h2>
+<p>Este repositório reúne toda a infraestrutura computacional, auditoria forense de dados, revisão sistemática (PBS/PRISMA 2020 + Biblio-Now + Protocolo SIGMA), modelos de Aprendizado de Máquina, análise de redes complexas (Neo4j), otimização prescritiva (MILP), explicabilidade (XAI/SHAP), sistema web/desktop e acervo de relatórios, livros e apresentações da dissertação de mestrado sobre gestão de frotas públicas com dados reais da <strong>Secretaria de Estado da Administração de Santa Catarina (SEA/SC, 2020–2026)</strong>.</p>
+<h3>Panorama Executivo Verificado em Disco (18/12/2026 — <code>v6.1</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimensão do Projeto</th>
+<th style="text-align: left;">Indicador Auditado</th>
+<th style="text-align: left;">Fonte / Artefato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Base Administrativa SEA/SC</strong></td>
+<td style="text-align: left;"><strong>350.737 itens</strong> em <strong>77.867 OSs</strong> (out/2020–ago/2026); <strong>34.280 registros patrimoniais</strong>; <strong>7.291 veículos</strong> e <strong>1.039 oficinas</strong> (Neo4j)</td>
+<td style="text-align: left;"><code>dissertacao_frotas/dados/processados/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fechamento Contábil Real</strong></td>
+<td style="text-align: left;"><strong>R$ 198.806.964,49 orçados</strong> = <strong>R$ 60.047.310,67 glosas (30,20%)</strong> + <strong>R$ 138.759.653,82 aprovados (69,80%)</strong> (<strong>R$ 131,51M</strong> <code>COBRADAS</code> + <strong>R$ 7,25M</strong> não cobradas)</td>
+<td style="text-align: left;"><code>certificado_reprodutibilidade_cientifica.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Detecção de Anomalias (IForest)</strong></td>
+<td style="text-align: left;"><strong>662 OSs anômalas</strong> (<strong>12.508 itens vinculados</strong>; ν = 0,0085; Jaccard <strong>0,8055</strong> em 50 sementes); <strong>R$ 16,58M</strong> aprovados em fila de triagem amostral humana</td>
+<td style="text-align: left;"><code>os_anomalias_detectadas.parquet</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Classificação &amp; XAI (SHAP)</strong></td>
+<td style="text-align: left;"><strong>HistGradientBoosting</strong> (próxima visita mensal ativa): ROC-AUC <strong>0,8737</strong> (vs. RF DeLong p = 0,069), PR-AUC <strong>0,9510</strong> (base 0,7838), F1 <strong>0,9111</strong>, Brier <strong>0,1046</strong>, ECE <strong>0,0189</strong>; SHAP estabilidade <strong>0,979</strong>; LIME reprovado (<i>R</i>² = 0,243)</td>
+<td style="text-align: left;"><code>relatorio_modelagem_preditiva.json</code> · <code>relatorio_h4_fidelidade_estabilidade.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prescrição MILP (HiGHS)</strong></td>
+<td style="text-align: left;">Redução contrafactual simulada <strong>13,66% (R$ 6,99M)</strong> no cenário semissintético <strong>S0</strong> (2.000 veículos, 36 meses, \eta = 1,0, gap 4,37 × 10⁻⁶, dif. vs. heurística gulosa <strong>aprox. 0,002% / R$ 848,32</strong>) + <strong>242 veículos</strong> (&gt;40% valor contábil) para avaliação patrimonial</td>
+<td style="text-align: left;"><code>relatorio_otimizacao_milp.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rede de Oficinas (Neo4j)</strong></td>
+<td style="text-align: left;"><strong>18 comunidades Louvain</strong> (<i>Q</i> = 0,5646, z = 39,9 vs. 30 redes nulas) + <strong>3 comunidades associativas</strong> de subsistemas (Q = 0,3891, sem inferência causal)</td>
+<td style="text-align: left;"><code>relatorio_analise_grafos_neo4j.json</code> · <code>analise_grafos_redes_complexas.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tabela Única &amp; PBS Preliminar</strong></td>
+<td style="text-align: left;"><strong>56/56 métricas calculadas e verificadas</strong> (0 sem fonte); <strong>PBS preliminar PRISMA 2020</strong> (<code>5.330 − 2.310 = 3.020</code> únicos → <code>245</code> incluídos por triagem automatizada, pendente de dupla conferência humana)</td>
+<td style="text-align: left;"><code>tabela_unica_resultados_oficiais.json</code> · <code>resultados_prisma.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dissertação &amp; Engenharia</strong></td>
+<td style="text-align: left;"><strong>253 págs. PDF / 252 contadas</strong> (ABNT/UDESC 11ª ed., 0 págs. em branco, 1.040 links válidos, PDF/DOCX/EPUB/Overleaf sincronizados); <code>pytest 20/20</code> aprovado</td>
+<td style="text-align: left;"><code>relatorios/principais/tcc_eduardo.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Veredito Consolidado das Hipóteses Científicas (Protocolo Interno Versionado — <code>v6.1</code>, 18/12/2026)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Hipótese</th>
+<th style="text-align: center;">Decisão</th>
+<th style="text-align: left;">Evidência Auditada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>P1</strong></td>
+<td style="text-align: center;">[OK] <strong>SUSTENTADA</strong></td>
+<td style="text-align: left;">Não normalidade e cauda pesada severa: KS = 0,2905 (<i>p</i> &lt; 10⁻¹⁵), assimetria 9,83, curtose 228,75.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>H1</strong></td>
+<td style="text-align: center;">[PARCIAL] <strong>PARCIALMENTE SUSTENTADA</strong></td>
+<td style="text-align: left;">Avaliada parcialmente em <i>M</i> vs. <i>M+P</i> (abastecimento 2019–2022 sem sobreposição com 2025–2026): ROC-AUC +0,0095 [IC95: 0,0045; 0,0146], mas ganho no MAE (+0,62% [IC95: -0,26%; 1,52%]) abaixo do limiar de 15%.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>H2</strong></td>
+<td style="text-align: center;">[NÃO] <strong>NÃO SUSTENTADA</strong></td>
+<td style="text-align: left;">Classificação: HistGB supera SVC-RBF (+0,0463 AUC) e LogReg, sem diferir de RF (DeLong p = 0,069). Regressão: HistGB perde em MAE para SVR-RBF (+8,65%) e mediana (R$ 2.223,84 vs. R$ 2.133,49).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>H3</strong></td>
+<td style="text-align: center;">[PARCIAL] <strong>RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0</strong></td>
+<td style="text-align: left;">Ótimo matemático na instância semissintética S0 (\eta = 1,0): redução contrafactual simulada de <strong>13,66% (R$ 6.990.697,14)</strong> frente à prática reconstruída (só obrigatórias), mas diferença de <strong>aprox. 0,002% (R$ 848,32)</strong> vs. heurística gulosa viável; sem piloto operacional real.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>H4</strong></td>
+<td style="text-align: center;">[NÃO] <strong>NÃO SUSTENTADA</strong></td>
+<td style="text-align: left;">SHAP manteve estabilidade (0,979) e atribuição aditiva, mas LIME reprovou em fidelidade local (<i>R</i>² = 0,243 &lt; 0,50; Spearman 0,448; Jaccard 42,9%), sem implicar validação com usuários humanos.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Histórico Completo de Versões e Modificações (Desde o Início do Programa)</h2>
+<p>Todas as versões, marcos científicos, correções metodológicas e entregáveis produzidos desde o primeiro commit em <strong>01/11/2026</strong> até a versão atual <strong>v6.1 (18/12/2026)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Versão</th>
+<th style="text-align: center;">Período</th>
+<th style="text-align: center;">Commits-Chave</th>
+<th style="text-align: left;">Principais Marcos, Funcionalidades e Modificações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong><code>v6.1</code></strong></td>
+<td style="text-align: center;"><strong>17–18/12/2026</strong></td>
+<td style="text-align: center;">Auditoria Final UDESC + Rigor Inferencial</td>
+<td style="text-align: left;">Novo título uniforme sem <em>"Governança Governamental"</em>; conformidade integral ao Manual UDESC 11ª ed. (253 págs. PDF / 252 contadas sem capa, piso 10 pt, 0 cortes horizontais, 28 tabelas + Quadro 3.2 de unidades de análise, 0 págs. em branco, 1.040 links válidos); Tabela Única 56/56 100% calculada; PRISMA reconciliado (<code>5.330 − 2.310 = 3.020</code>) e PBS rotulada preliminar; distinção pseudonimização LGPD (HMAC-SHA256) vs. anonimização; remoção de inferências causais e de prontidão/disponibilidade não medida nas figuras do Apêndice D (incluindo Figs. 1–96); inclusão das 5 referências técnicas (<code>ERGO-CODE/HiGHS</code>, <code>Huangfu &amp; Hall 2018</code>, <code>Liu et al. 2008</code>, <code>Lundberg et al. 2020</code>, <code>Pedregosa et al. 2011</code>); sincronização de 19 PDFs, 16 DOCX, 4 EPUB, 2 Overleaf ZIP e Google Drive.</td>
+</tr>
+<tr>
+<td style="text-align: center;">:---:</td>
+<td style="text-align: center;">:---:</td>
+<td style="text-align: center;">:---</td>
+<td style="text-align: left;">:---</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>v1.0</strong></td>
+<td style="text-align: center;">01/11/2026</td>
+<td style="text-align: center;"><code>0c236a8</code>, <code>0129ab6</code>, <code>93216e2</code>, <code>9949d60</code></td>
+<td style="text-align: left;"><strong>Fundação do programa e núcleo científico:</strong> auditoria dos 350.737 registros SEA/SC, pipeline científico (<code>01–09</code>), 4 artigos formatados no padrão <strong>SBC / Revista Sociedade Científica</strong> (DOCX, PDF e LaTeX <code>sbc-template.sty</code>), API FastAPI hardened, sistema operacional de frotas, 36–97 figuras 300 DPI, versão congelada SHA-256 e homologação multiplataforma Linux × Windows 11.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>v2.0</strong></td>
+<td style="text-align: center;">14–18/11/2026</td>
+<td style="text-align: center;"><code>ae893ce</code>, <code>5f55d4a</code>, <code>3905d05</code>, <code>af73f80</code>, <code>59ede47</code>, <code>06c0b95</code></td>
+<td style="text-align: left;"><strong>PRISMA, Neo4j, Robustez 1.000× e Biblio-Now:</strong> revisão sistemática PRISMA 2020; grafo bipartido <strong>Neo4j</strong> (7.291 veículos / 1.039 oficinas); hipóteses com critério duplo pré-registrado (<code>P1</code>, <code>H1–H4</code>, <code>E1–E3</code>); análise <strong>LOA/PCA 2026</strong>; <strong>estudo de robustez com 1.000 repetições bootstrap</strong> (pré-registro SHA-256); correções em <code>07/08/09</code>; criação e expansão do <strong>Biblio-Now</strong> (buscas separadas, operador <code>OU</code>, sugestão de termos, pasta <code>relatorios/</code>, <strong>Protocolo SIGMA</strong> com cadeia SHA-256) e módulo oficial <code>uso_etico_ia.py</code> (Guia UDESC 2025).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>v3.0</strong></td>
+<td style="text-align: center;">23–25/11/2026</td>
+<td style="text-align: center;"><code>a435cd4</code>, <code>92ecd8d</code></td>
+<td style="text-align: left;"><strong>Consolidação documental, TCO, BPM e Scopus:</strong> consolidação dos relatórios Biblio-Now, TCO quinquenal, análise PCA 2025/2026, qualificação de pesquisa (<code>qualificacao_de_pesquisa.pdf</code>), mapeamento 100% BPM dos processos (<code>mapeamento_de_pesquisa.pdf</code>), integração da <strong>API Elsevier/Scopus</strong> (<code>biblio_now/.env</code>), declaração formal de uso de IA (<code>declaraçãode uso de ia.pdf</code>) e apresentação/artigo inicial da PBS.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>v4.0</strong></td>
+<td style="text-align: center;">03–07/12/2026</td>
+<td style="text-align: center;"><code>874162e</code>, <code>bfc029a</code>, <code>a435c49</code>, <code>7792ecf</code>, <code>0630167</code>, <code>5f858ac</code>, <code>8e7a9ab</code>, <code>15da087</code>, <code>b27b0a2</code>, <code>2ed3e10</code>, <code>71f80d2</code></td>
+<td style="text-align: left;"><strong>Livro, tradução local PT-BR, modelo matemático da PBS e auditoria NIST:</strong> publicação do <strong>livro sobre gestão de frotas em tempos de IA</strong> (PDF + EPUB); pipeline de <strong>tradução local para português</strong> (<code>arquivos_traduzidos/pdf/</code> e <code>epub/</code>) com isolamento por subprocesso contra segfault em <code>find_tables</code>; <strong>modelo matemático de qualidade da PBS</strong> (índice ponderado, sensibilidade, Kappa), <strong>análise PICOC</strong> completa, atualização de <code>PBS.pdf</code> e artigo da PBS (245 inclusões, 100% DOIs, metodologia tripartite Gil/Volpato/Ferenhof SSF+IA 2025); auditoria de estilo; <strong>relatório <code>vieses.pdf</code></strong> (1.304 artigos na taxonomia <strong>NIST SP 1270</strong> + autoavaliação de 14 vieses); reexecução completa (<code>01–22</code> e 28 geradores) e arquivamento de 18 figuras obsoletas.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>v5.0</strong></td>
+<td style="text-align: center;">12–13/12/2026</td>
+<td style="text-align: center;"><code>6c2c30b</code>, <code>665929f</code>, <code>ea85566</code> + pacote de 13/12</td>
+<td style="text-align: left;"><strong>Saneamento estatístico, organização da raiz e pacote dos orientadores:</strong> 41 obras seminais conferidas no OpenAlex; correção de vieses (<strong>DeLong exato</strong>, conclusões calculadas dinamicamente, imputação, tabelas do TCC geradas direto dos logs); PRISMA reexecutado (<strong>5.330 → 245 inclusões</strong>); organização estrutural da raiz (15 etapas verdes, <code>pytest 20/20</code>); <strong>Pacote dos Orientadores</strong>: <code>orientadores.pdf</code> (19 págs., ABNT NBR 10719), <code>orientadores.pptx</code> (40 slides autoexplicativos, 23 figuras reais, notas privadas 40/40) e <code>manual_apresentacao_orientadores.pdf</code> (30 págs. com 40 miniaturas).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>v6.0</strong></td>
+<td style="text-align: center;">13–14/12/2026</td>
+<td style="text-align: center;"><em>Entregáveis atuais (13–14/12)</em></td>
+<td style="text-align: left;"><strong>Comunicação didática de anomalias, manual do apresentador e revisão global de autoria:</strong> criação de <code>apresentacao_anomalias_didatica.pptx</code> (22 slides em 5 Atos para leigos, 4 gráficos inéditos <code>fig_didatica_*.png</code>, <strong>6 casos reais anonimizados LGPD</strong>, campo privado de observações em 22/22 slides); criação de <code>manual_apresentacao_anomalias.pdf</code> (19 págs., 22 miniaturas reais, tradutor de termos técnicos e FAQ blindado); revisão global de autoria (<strong>Eduardo Lopes Jonker</strong>) em códigos, PPTX, DOCX e PDFs ativos (incluindo SIC e <code>resultado.pdf</code>); atualização integral deste <code>README.md</code> e geração oficial do <code>README.pdf</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>Ver lista completa dos 26 commits Git cronológicos (01/11/2026 → 13/12/2026)</h3>
+<ol>
+<li><code>0c236a8</code> (01/11/2026) — Initial commit</li>
+<li><code>0129ab6</code> (01/11/2026) — <code>feat</code>: initial commit of public fleet prescriptive analytics dissertation, articles, and SBC papers</li>
+<li><code>93216e2</code> (01/11/2026) — <code>feat</code>: add 4 complete articles formatted for SBC / Revista Sociedade Científica</li>
+<li><code>9949d60</code> (01/11/2026) — <code>feat</code>: add LaTeX (<code>.tex</code>) versions and <code>sbc-template.sty</code> for all SBC articles</li>
+<li><code>ae893ce</code> (14/11/2026) — <code>feat</code>: revisão sistemática PRISMA, buscas de literatura, Neo4j, SIC final e MEP</li>
+<li><code>5f55d4a</code> (15/11/2026) — <code>feat</code>: hipóteses com critério duplo, LOA/PCA 2026 com execução, grafos e reorganização</li>
+<li><code>3905d05</code> (17/11/2026) — <code>feat</code>: estudo de robustez pré-registrado, correções em <code>07/08/09</code>, busca de artigos e PBS</li>
+<li><code>af73f80</code> (17/11/2026) — Biblio-now, estudo de robustez (1.000 repetições), uso ético da IA e atualizações</li>
+<li><code>59ede47</code> (17/11/2026) — Biblio-now: pasta <code>relatorios/</code> e matriz estatística da baixa no Protocolo SIGMA</li>
+<li><code>06c0b95</code> (18/11/2026) — Biblio-now: pesquisas separadas, rastreabilidade, OU entre blocos e sugestão de palavras-chave</li>
+<li><code>a435cd4</code> (23/11/2026) — Atualizações de metodologia, gráficos de PBS e apresentações</li>
+<li><code>92ecd8d</code> (25/11/2026) — <code>feat(biblionow, pca, qualificacao)</code>: consolidar relatórios BiblioNow, TCO quinquenal e PCA 2025/2026</li>
+<li><code>874162e</code> (03/12/2026) — <code>feat(livro, qualificacao, artigos, epub)</code>: livro sobre gestão de frotas em tempos de IA, qualificação revista e EPUB</li>
+<li><code>bfc029a</code> (05/12/2026) — <code>feat(traducao)</code>: tradução local dos artigos em PDF para o português (PDF e EPUB por eixo)</li>
+<li><code>a435c49</code> (05/12/2026) — <code>fix(traducao)</code>: leitura de cada PDF em processo separado contra segfault em <code>find_tables</code></li>
+<li><code>7792ecf</code> (06/12/2026) — <code>refactor(traducao)</code>: separação em <code>arquivos_traduzidos/pdf/</code> e <code>arquivos_traduzidos/epub/</code></li>
+<li><code>0630167</code> (06/12/2026) — PBS: modelo matemático de avaliação da qualidade (funil PRISMA, índice ponderado, sensibilidade, Kappa)</li>
+<li><code>5f858ac</code> (06/12/2026) — Auditoria de estilo dos documentos (resumo, parênteses, itálico, negrito)</li>
+<li><code>8e7a9ab</code> (07/12/2026) — PBS: análise PICOC na qualificação, TCC e Overleaf; revisão estrutural do TCC</li>
+<li><code>15da087</code> (07/12/2026) — Artigo da PBS: números atuais (245 inclusões), PICOC, modelo de qualidade e dupla avaliação</li>
+<li><code>b27b0a2</code> (07/12/2026) — <code>PBS.pdf</code>: funil atual (<code>5.320 → 245</code>), PICOC, modelo de qualidade e retirada do funil antigo</li>
+<li><code>2ed3e10</code> (07/12/2026) — Atualização completa (<code>pipeline 01–22</code> e 28 geradores); arquivamento de 18 figuras obsoletas</li>
+<li><code>71f80d2</code> (07/12/2026) — <code>vieses.pdf</code>: taxonomia NIST SP 1270 sobre 1.304 artigos e autoavaliação de 14 vieses da pesquisa</li>
+<li><code>6c2c30b</code> (12/12/2026) — Obras seminais por eixo: 41 conferidas no OpenAlex, 13 baixadas em acesso aberto, 28 listadas para CAFe</li>
+<li><code>665929f</code> (13/12/2026) — Atualização completa (14 etapas), correção de vieses (DeLong exato), autoria corrigida, PRISMA (<code>5.330 → 245</code>)</li>
+<li><code>ea85566</code> (13/12/2026) — Organização da raiz, caminhos reescritos nos geradores, atualização completa (15 etapas), <code>pytest 20/20</code></li>
+</ol>
+<hr />
+<h2>Revisão Sistemática da Literatura (PRISMA 2020) — Atualização 13/12/2026</h2>
+<p>Pipeline completo de revisão sistemática implementado em <a href="scripts/rsl_prisma.py"><code>scripts/rsl_prisma.py</code></a> (data-limite do protocolo <code>25/11/2026</code>, reexecutado e auditado em <strong>13/12/2026</strong>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Etapa PRISMA</th>
+<th style="text-align: center;">Registros</th>
+<th style="text-align: left;">Critério / Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Identificação</strong></td>
+<td style="text-align: center;"><strong>5.330</strong></td>
+<td style="text-align: left;">691 de bases (Scopus: 666, IEEE Xplore: 25) + 4.639 de outros métodos (Paperpile, exportações CAPES, OpenAlex+S2, Overleaf)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deduplicação (CO1)</strong></td>
+<td style="text-align: center;"><strong>3.020 únicos</strong></td>
+<td style="text-align: left;">676 de bases + 2.344 de outros métodos (por DOI normalizado → título normalizado)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Critérios Objetivos (CO2–CO4)</strong></td>
+<td style="text-align: center;"><strong>2.151 aprovados</strong></td>
+<td style="text-align: left;">424 bases + 1.727 outros (CO2: Inglês/Português; CO3: 2020–2026; CO4: artigos revisados por pares)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Triagem Título/Resumo (CI1∧CI2∧(CI3∨CI4))</strong></td>
+<td style="text-align: center;"><strong>855 seguem</strong></td>
+<td style="text-align: left;">348 bases + 507 outros (CI1: Analítica para decisão; CI2: XAI; CI3: Governança; CI4: Contexto público)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Texto Completo Recuperado (CO5)</strong></td>
+<td style="text-align: center;"><strong>230 recuperados</strong></td>
+<td style="text-align: left;">65 de bases + 165 de outros métodos (Open Access + PDFs locais)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Elegibilidade no Texto Completo</strong></td>
+<td style="text-align: center;"><strong>190 incluídos diretos</strong></td>
+<td style="text-align: left;">56 bases + 134 outros (XAI ≥ 5 menções; decisão ≥ 3; governança/público ≥ 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Snowballing (1 iteração)</strong></td>
+<td style="text-align: center;"><strong>245 incluídos finais</strong></td>
+<td style="text-align: left;">56 de bases + 134 de outros + 55 por snowballing + análise <strong>PICOC</strong> e modelo matemático de qualidade (<code>Q1–Q4</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critérios de Qualidade (Q1–Q4):</strong> Extraídos dos 245 incluídos com codificação por 7 categorias (domínio, problema, técnica ML, técnica XAI, público, validação XAI, governança, evidência).</p>
+<p><strong>Figura PRISMA:</strong> <a href="revisao_sistematica/modelo_qualidade/fig_funil.png"><code>revisao_sistematica/modelo_qualidade/fig_funil.png</code></a> — funil PRISMA 2020 gerado dos dados atuais por <code>scripts/pbs_modelo_qualidade.py</code>. O funil antigo (5.198 registros e 274 inclusões) foi movido para <code>backup_arquivos_desatualizados/arquivados_20261207/figuras_desatualizadas/</code>.</p>
+<hr />
+<h2>Protocolo SIGMA da Base de Artigos — Atualização 2026-11-25</h2>
+<p>Gerado por <code>scripts/gerar_protocolo_sigma_artigos.py</code> com cadeia de hashes SHA-256 auditável:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Métrica</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Obras únicas consolidadas</strong></td>
+<td style="text-align: left;">2.452</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Obras com PDF local conferido</strong></td>
+<td style="text-align: left;">667 (27,2%)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total de bytes (PDFs)</strong></td>
+<td style="text-align: left;">~1,4 GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Buscas registradas no protocolo</strong></td>
+<td style="text-align: left;">7 execuções (base 14/11 + 6 atualizações diárias 14–25/11)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Taxa de sucesso de download (Wilson 95%)</strong></td>
+<td style="text-align: left;">99,1% [98,5% – 99,5%]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Arquivos gerados</strong></td>
+<td style="text-align: left;"><code>fichamento.xlsx</code>, <code>protocolo_sigma.html</code>, <code>protocolo_sigma.pdf</code>, <code>registro_buscas.csv</code>, <code>registro_incorporacoes.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>PDF Oficial:</strong> <code>relatorios_pdf/protocolo_sigma_base_artigos.pdf</code></p>
+<hr />
+<h2>Busca Bibliográfica Complementar (OpenAlex + arXiv + Crossref) — 2026-11-25</h2>
+<p>Executada via <code>scripts/buscar_artigos.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parâmetro</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Fontes</strong></td>
+<td style="text-align: left;">OpenAlex, arXiv, Crossref</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ano mínimo</strong></td>
+<td style="text-align: left;">2020</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Registros únicos encontrados</strong></td>
+<td style="text-align: left;">1.000 (441 com os 3 grupos semânticos confirmados)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Inéditos (nunca vistos antes)</strong></td>
+<td style="text-align: left;">500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PDFs baixados (acesso aberto)</strong></td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total de PDFs no acervo artigos/</strong></td>
+<td style="text-align: left;">1.159</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Principais Resultados Empíricos</h2>
+<h3>1. Auditoria Estrutural da Base</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimensão Auditada</th>
+<th style="text-align: left;">Valor Observado</th>
+<th style="text-align: left;">Implicação Metodológica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Total de Registros de OS</strong></td>
+<td style="text-align: left;">350.737</td>
+<td style="text-align: left;">Cobertura longitudinal de 71 meses (out/2020 a ago/2026).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Veículos Únicos na Frota</strong></td>
+<td style="text-align: left;">7.580 placas</td>
+<td style="text-align: left;">Unidade de análise estruturada em painel <strong>veículo-mês</strong> (51.244 instâncias).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gasto Total Aprovado</strong></td>
+<td style="text-align: left;">R$ 138.759.653,82</td>
+<td style="text-align: left;">Base econômica real para calibração dos cenários de otimização.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Saltos Negativos de Hodômetro</strong></td>
+<td style="text-align: left;">6.841 ocorrências em 3.116 veículos</td>
+<td style="text-align: left;">Inconsistência de preenchimento/troca de painel; exige validação monotônica.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Discrepância de Tipos de OS</strong></td>
+<td style="text-align: left;">270.510 Corretivas / 37.897 Preventivas</td>
+<td style="text-align: left;">O campo <code>TRIM(ds_codigo_manutencao)</code> recupera o sinal real (o campo <code>tipo_manutencao_oficina</code> traz viés de sistema).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Status Real das Ordens</strong></td>
+<td style="text-align: left;">267.358 Cobradas / 55.259 Reprovadas</td>
+<td style="text-align: left;">Permite validação cruzada independente com glosas da fiscalização estadual.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2. Estabilidade do Isolation Forest e Validação Cruzada</h3>
+<p>Conforme deliberado no trabalho, algoritmos não supervisionados não medem precisão sem validação externa. Avaliou-se a <strong>estabilidade paramétrica por Jaccard</strong> entre sementes aleatórias (<i>s</i> ∈ {42, 123, 999}) e a concordância com ordens reprovadas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Contaminação (ν)</th>
+<th style="text-align: center;">Anomalias Sinalizadas</th>
+<th style="text-align: center;">Proporção</th>
+<th style="text-align: center;">Similaridade Jaccard Média (<i>J</i>)</th>
+<th style="text-align: center;">Nível de Estabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1%</strong></td>
+<td style="text-align: center;">779 OS</td>
+<td style="text-align: center;">1,0%</td>
+<td style="text-align: center;">0,8641</td>
+<td style="text-align: center;">Moderada / Alta</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2%</strong></td>
+<td style="text-align: center;">1.557 OS</td>
+<td style="text-align: center;">2,0%</td>
+<td style="text-align: center;">0,8678</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5%</strong></td>
+<td style="text-align: center;">3.894 OS</td>
+<td style="text-align: center;">5,0%</td>
+<td style="text-align: center;">0,8725</td>
+<td style="text-align: center;">Excelente</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>10%</strong></td>
+<td style="text-align: center;">7.787 OS</td>
+<td style="text-align: center;">10,0%</td>
+<td style="text-align: center;">0,8811</td>
+<td style="text-align: center;">Excelente</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Teste t de Concordância com Reprovações Reais:</strong> <i>t</i> = 3,52, <i>p</i> = 0,000426. As ordens reprovadas pelo gestor público apresentam escores significativamente mais anômalos que as aprovadas, confirmando aderência operacional.</li>
+</ul>
+<hr />
+<h3>3. Classificação de Risco de Manutenção Corretiva (Teste Retido 2025–2026)</h3>
+<p><em>Prevalência da classe positiva em <i>t</i>+1: 78,77%</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Modelo Candidato</th>
+<th style="text-align: center;">PR-AUC ★</th>
+<th style="text-align: center;">ROC-AUC</th>
+<th style="text-align: center;">Brier Score</th>
+<th style="text-align: center;">ECE (Calibração)</th>
+<th style="text-align: center;">F1-Score Máx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>HistGradientBoosting</strong></td>
+<td style="text-align: center;"><strong>0,9099</strong></td>
+<td style="text-align: center;"><strong>0,8064</strong></td>
+<td style="text-align: center;"><strong>0,1334</strong></td>
+<td style="text-align: center;"><strong>0,0238</strong></td>
+<td style="text-align: center;"><strong>0,8884</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Random Forest</strong></td>
+<td style="text-align: center;">0,9081</td>
+<td style="text-align: center;">0,8016</td>
+<td style="text-align: center;">0,1362</td>
+<td style="text-align: center;">0,0660</td>
+<td style="text-align: center;">0,8873</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Árvore de Decisão</strong></td>
+<td style="text-align: center;">0,9041</td>
+<td style="text-align: center;">0,7905</td>
+<td style="text-align: center;">0,1378</td>
+<td style="text-align: center;">0,1303</td>
+<td style="text-align: center;">0,8837</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Extra Trees</strong></td>
+<td style="text-align: center;">0,8796</td>
+<td style="text-align: center;">0,7631</td>
+<td style="text-align: center;">0,1710</td>
+<td style="text-align: center;">0,2381</td>
+<td style="text-align: center;">0,8777</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regressão Logística</strong></td>
+<td style="text-align: center;">0,8660</td>
+<td style="text-align: center;">0,8292</td>
+<td style="text-align: center;">0,1673</td>
+<td style="text-align: center;">0,2258</td>
+<td style="text-align: center;">0,8750</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Baseline Ingênuo</em></td>
+<td style="text-align: center;">0,7924</td>
+<td style="text-align: center;">0,5000</td>
+<td style="text-align: center;">0,1873</td>
+<td style="text-align: center;">0,0390</td>
+<td style="text-align: center;">0,0000</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>4. Regressão Não Linear de Custo de Manutenção (R$/Mês)</h3>
+<p><em>Excluída a regressão linear conforme Seção 5.3 do Anteprojeto</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Modelo Não Linear</th>
+<th style="text-align: center;">MAE (R$) ★</th>
+<th style="text-align: center;">RMSE (R$)</th>
+<th style="text-align: center;"><i>R</i>² Fora da Amostra</th>
+<th style="text-align: center;">sMAPE (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>HistGradientBoosting</strong></td>
+<td style="text-align: center;"><strong>R$ 2.223,84</strong></td>
+<td style="text-align: center;"><strong>R$ 4.363,75</strong></td>
+<td style="text-align: center;"><strong>0,0994</strong></td>
+<td style="text-align: center;"><strong>98,51%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Random Forest</strong></td>
+<td style="text-align: center;">R$ 2.353,31</td>
+<td style="text-align: center;">R$ 4.426,50</td>
+<td style="text-align: center;">0,0734</td>
+<td style="text-align: center;">99,87%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Extra Trees</strong></td>
+<td style="text-align: center;">R$ 2.354,89</td>
+<td style="text-align: center;">R$ 4.441,20</td>
+<td style="text-align: center;">0,0672</td>
+<td style="text-align: center;">100,96%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Árvore de Regressão</strong></td>
+<td style="text-align: center;">R$ 2.407,47</td>
+<td style="text-align: center;">R$ 4.566,07</td>
+<td style="text-align: center;">0,0140</td>
+<td style="text-align: center;">101,13%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Mediana Histórica (Baseline)</em></td>
+<td style="text-align: center;">R$ 2.209,02</td>
+<td style="text-align: center;">R$ 4.811,12</td>
+<td style="text-align: center;">-0,0947</td>
+<td style="text-align: center;">104,13%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>5. Estudo de Ablação (Fontes <i>M</i> vs <i>M+P</i>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tarefa</th>
+<th style="text-align: center;">Métrica</th>
+<th style="text-align: center;">Espaço <i>M</i> (Manutenção)</th>
+<th style="text-align: center;">Espaço <i>M+P</i> (Integrado)</th>
+<th style="text-align: center;">Ganho Marginal (Δ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Classificação de Risco</strong></td>
+<td style="text-align: center;">PR-AUC</td>
+<td style="text-align: center;">0,9060</td>
+<td style="text-align: center;"><strong>0,9099</strong></td>
+<td style="text-align: center;"><strong>+0,43%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regressão de Custos</strong></td>
+<td style="text-align: center;">MAE (R$)</td>
+<td style="text-align: center;">R$ 2.237,81</td>
+<td style="text-align: center;"><strong>R$ 2.223,84</strong></td>
+<td style="text-align: center;"><strong>-R$ 13,97/mês (+0,62%)</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>6. Testes Estatísticos Pareados (Wilcoxon com Correção de Holm)</h3>
+<p>Comparação entre o modelo campeão (<em>HistGradientBoosting</em>) e os demais concorrentes sobre os mesmos resíduos temporais:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Comparação Par a Par</th>
+<th style="text-align: center;">Estatística <i>W</i></th>
+<th style="text-align: center;">P-valor Bruto</th>
+<th style="text-align: center;">P-valor Ajustado (Holm)</th>
+<th style="text-align: center;">Significância a 5%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>HistGB vs Árvore de Regressão</strong></td>
+<td style="text-align: center;">833.682,5</td>
+<td style="text-align: center;">1,06 × 10⁻¹⁰</td>
+<td style="text-align: center;"><strong>3,17 × 10⁻¹⁰</strong></td>
+<td style="text-align: center;">[OK] Sim</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HistGB vs Extra Trees</strong></td>
+<td style="text-align: center;">885.268,5</td>
+<td style="text-align: center;">8,15 × 10⁻⁶</td>
+<td style="text-align: center;"><strong>1,63 × 10⁻⁵</strong></td>
+<td style="text-align: center;">[OK] Sim</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HistGB vs Random Forest</strong></td>
+<td style="text-align: center;">886.668,0</td>
+<td style="text-align: center;">1,05 × 10⁻⁵</td>
+<td style="text-align: center;"><strong>1,05 × 10⁻⁵</strong></td>
+<td style="text-align: center;">[OK] Sim</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>7. Simulação Prescritiva sob Restrições Orçamentárias (MILP)</h3>
+<p>Simulação da política de intervenção preventiva no período de teste retido (6.099 instâncias):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Cenário de Orçamento</th>
+<th style="text-align: center;">Orçamento <i>B</i><sub>t</sub></th>
+<th style="text-align: center;">Ações Recomendadas</th>
+<th style="text-align: center;">Custo Total Esperado</th>
+<th style="text-align: center;">Risco Residual Médio</th>
+<th style="text-align: center;">Economia Contrafactual (Δ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>50% do Cenário Base</strong></td>
+<td style="text-align: center;">R$ 137.227,50</td>
+<td style="text-align: center;">304 veículos</td>
+<td style="text-align: center;">R$ 8.330.655,73</td>
+<td style="text-align: center;">72,62%</td>
+<td style="text-align: center;"><strong>2,18%</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>75% do Cenário Base</strong></td>
+<td style="text-align: center;">R$ 205.841,25</td>
+<td style="text-align: center;">457 veículos</td>
+<td style="text-align: center;">R$ 8.240.844,99</td>
+<td style="text-align: center;">71,21%</td>
+<td style="text-align: center;"><strong>3,23%</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>100% (Cenário Base)</strong></td>
+<td style="text-align: center;">R$ 274.455,00</td>
+<td style="text-align: center;">609 veículos</td>
+<td style="text-align: center;">R$ 8.152.969,01</td>
+<td style="text-align: center;">69,83%</td>
+<td style="text-align: center;"><strong>4,26%</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>125% do Cenário Base</strong></td>
+<td style="text-align: center;">R$ 343.068,75</td>
+<td style="text-align: center;">762 veículos</td>
+<td style="text-align: center;">R$ 8.065.409,17</td>
+<td style="text-align: center;">68,44%</td>
+<td style="text-align: center;"><strong>5,29%</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>150% do Cenário Base</strong></td>
+<td style="text-align: center;">R$ 411.682,50</td>
+<td style="text-align: center;">914 veículos</td>
+<td style="text-align: center;">R$ 7.979.175,35</td>
+<td style="text-align: center;">67,07%</td>
+<td style="text-align: center;"><strong>6,31%</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><em>Status Quo (Histórico)</em></td>
+<td style="text-align: center;">R$ 0,00</td>
+<td style="text-align: center;">0 veículos</td>
+<td style="text-align: center;">R$ 8.516.150,42</td>
+<td style="text-align: center;">78,77%</td>
+<td style="text-align: center;"><em>0,00% (Referência)</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>8. Homologação e Reprodutibilidade Multiplataforma (Linux vs Windows 11)</h3>
+<p>A integridade metodológica e o fechamento numérico exato ao centavo foram certificados através de <strong>três baterias independentes de execução</strong>, comparando Linux Ubuntu (Série Contínua V1 e Operação Limpa V2) com Windows 11 Pro (Máquina Externa N-0781):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimensão Auditada</th>
+<th style="text-align: center;">Linux V1 (Série Contínua)</th>
+<th style="text-align: center;">Linux V2 (Operação Limpa)</th>
+<th style="text-align: center;">Windows 11 (Máquina Externa N-0781)</th>
+<th style="text-align: center;">Variação Numérica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ID da Execução</strong></td>
+<td style="text-align: center;"><code>RUN-20261022-092850-V1</code></td>
+<td style="text-align: center;"><code>RUN-20261022-093629-V2</code></td>
+<td style="text-align: center;"><code>RUN-20261022-105340-V1</code></td>
+<td style="text-align: center;">Rastreabilidade Estrita</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sistema Operacional</strong></td>
+<td style="text-align: center;">Linux 7.0 (x86_64)</td>
+<td style="text-align: center;">Linux 7.0 (x86_64)</td>
+<td style="text-align: center;">Windows 11 Pro (AMD64)</td>
+<td style="text-align: center;">Cross-Platform</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Interpretador Python</strong></td>
+<td style="text-align: center;">Python 3.14.4</td>
+<td style="text-align: center;">Python 3.14.4</td>
+<td style="text-align: center;">Python 3.15.1</td>
+<td style="text-align: center;">Multi-Versão</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Economia Prescritiva E5</strong></td>
+<td style="text-align: center;"><strong>R$ 6.990.697,14</strong></td>
+<td style="text-align: center;"><strong>R$ 6.990.697,14</strong></td>
+<td style="text-align: center;"><strong>R$ 6.990.697,14</strong></td>
+<td style="text-align: center;"><strong>R$ 0,00 (Exato ao Centavo)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Percentual de Economia</strong></td>
+<td style="text-align: center;"><strong>13,66%</strong></td>
+<td style="text-align: center;"><strong>13,66%</strong></td>
+<td style="text-align: center;"><strong>13,66%</strong></td>
+<td style="text-align: center;"><strong>0,0000%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Solução Inteira MIP (E5)</strong></td>
+<td style="text-align: center;">R$ 44.190.036,47</td>
+<td style="text-align: center;">R$ 44.190.036,47</td>
+<td style="text-align: center;">R$ 44.190.036,47</td>
+<td style="text-align: center;"><strong>R$ 0,00 (Exato)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Limite Dual (Relaxação LP)</strong></td>
+<td style="text-align: center;">R$ 44.189.843,21</td>
+<td style="text-align: center;">R$ 44.189.843,21</td>
+<td style="text-align: center;">R$ 44.189.843,21</td>
+<td style="text-align: center;"><strong>R$ 0,00 (Exato)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gap Poliedral (MIP - LP)</strong></td>
+<td style="text-align: center;">0,00044% (R$ 193,27)</td>
+<td style="text-align: center;">0,00044% (R$ 193,27)</td>
+<td style="text-align: center;">0,00044% (R$ 193,27)</td>
+<td style="text-align: center;"><strong>0,0000%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Solver Gap HiGHS</strong></td>
+<td style="text-align: center;">0,0000%</td>
+<td style="text-align: center;">0,0000%</td>
+<td style="text-align: center;">0,0000%</td>
+<td style="text-align: center;"><strong>0,0000%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regras Mandatórias</strong></td>
+<td style="text-align: center;">100,00%</td>
+<td style="text-align: center;">100,00%</td>
+<td style="text-align: center;">100,00%</td>
+<td style="text-align: center;"><strong>0,00%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HistGB ROC-AUC / PR-AUC</strong></td>
+<td style="text-align: center;">0,8737 / 0,9510</td>
+<td style="text-align: center;">0,8737 / 0,9510</td>
+<td style="text-align: center;">0,8737 / 0,9510</td>
+<td style="text-align: center;"><strong>0,0000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Louvain <i>Q</i> (Rede Oficinas)</strong></td>
+<td style="text-align: center;">0,5646 (18 comunidades)</td>
+<td style="text-align: center;">0,5646 (18 comunidades)</td>
+<td style="text-align: center;">0,5646 (18 comunidades)</td>
+<td style="text-align: center;"><strong>0,0000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>XAI Jaccard Top-5 / ρ</strong></td>
+<td style="text-align: center;">42,86% / 0,4481</td>
+<td style="text-align: center;">42,86% / 0,4481</td>
+<td style="text-align: center;">42,86% / 0,4481</td>
+<td style="text-align: center;"><strong>0,0000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Checkpoints Validados</strong></td>
+<td style="text-align: center;"><strong>20 de 20 (100% PASS)</strong></td>
+<td style="text-align: center;"><strong>20 de 20 (100% PASS)</strong></td>
+<td style="text-align: center;"><strong>20 de 20 (100% PASS)</strong></td>
+<td style="text-align: center;"><strong>100% PASS (Zero Drift)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Testes Unitários Pytest</strong></td>
+<td style="text-align: center;">7/7 PASSED (0.55s)</td>
+<td style="text-align: center;">7/7 PASSED (0.49s)</td>
+<td style="text-align: center;">7/7 PASSED (0.66s)</td>
+<td style="text-align: center;"><strong>100% PASSED</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>Nota de Conformidade LGPD:</em> A ocorrência de status no Script 01 na máquina Windows 11 deve-se à exclusão da base crua .csv do pacote externo para resguardar dados pessoais conforme a Lei 13.709/2018. Todos os dados processados Parquet permaneceram perfeitamente íntegros e auditados. Detalhes em <code>public-fleet-prescriptive-analytics/docs/comparativo_multiplataforma_replicacao.md</code>.</p>
+</blockquote>
+<hr />
+<h2>Galeria Completa de Gráficos de Alta Resolução (32 Figuras Acadêmicas a 300 DPI)</h2>
+<p>Todos os gráficos foram renderizados nas pastas <code>graficos/</code> e <code>charts/</code>:</p>
+<ol>
+<li><strong><code>fig01_status_distribuicao.png</code>:</strong> Distribuição das ordens de serviço por status administrativo contratual.</li>
+<li><strong><code>fig02_tipos_manutencao.png</code>:</strong> Detalhamento operacional das manutenções (código real: 270.510 corretivas vs 37.897 preventivas).</li>
+<li><strong><code>fig03_evolucao_temporal_os.png</code>:</strong> Densidade e volume mensal de OS ao longo de 2020–2026.</li>
+<li><strong><code>fig04_auditoria_hodometro.png</code>:</strong> Top 10 veículos com maior número de saltos negativos de hodômetro.</li>
+<li><strong><code>fig05_iforest_estabilidade_jaccard.png</code>:</strong> Estabilidade estocástica do Isolation Forest por taxa de contaminação.</li>
+<li><strong><code>fig06_iforest_scores_vs_reprovadas.png</code>:</strong> Densidade de Anomaly Score cruzado com status real de reprovação da OS (t = 3,52, p = 0,0004).</li>
+<li><strong><code>fig07_classificacao_pr_curves.png</code>:</strong> Curvas Precisão-Recall (PR-AUC) na partição de teste retida (2025–2026).</li>
+<li><strong><code>fig08_classificacao_roc_curves.png</code>:</strong> Curvas ROC dos modelos de classificação de risco.</li>
+<li><strong><code>fig09_calibracao_probabilidades.png</code>:</strong> Diagrama de confiabilidade e calibração de probabilidade (ECE).</li>
+<li><strong><code>fig10_regressao_comparativo_mae_rmse.png</code>:</strong> Comparativo de MAE e RMSE entre os modelos de regressão não linear.</li>
+<li><strong><code>fig11_regressao_previsto_vs_real.png</code>:</strong> Dispersão Custo Previsto vs Custo Observado (HistGradientBoosting).</li>
+<li><strong><code>fig12_ablativo_fontes_m_vs_mp.png</code>:</strong> Ganho preditivo da integração do cadastro de patrimônio (<i>M</i> vs <i>M+P</i>).</li>
+<li><strong><code>fig13_importancia_atributos_xai.png</code>:</strong> Importância dos atributos por permutação no modelo campeão de risco.</li>
+<li><strong><code>fig14_otimizacao_sensibilidade_orcamento.png</code>:</strong> Sensibilidade do custo esperado ao orçamento disponível (MILP).</li>
+<li><strong><code>fig15_politicas_decisao_fronteira.png</code>:</strong> Fronteira eficiente entre custo esperado e risco residual das políticas.</li>
+<li><strong><code>fig16_distribuicao_custo_classes_veiculos.png</code>:</strong> Distribuição de custos aprovados por família de veículo.</li>
+<li><strong><code>fig17_matriz_correlacao_features.png</code>:</strong> Matriz de correlação de Spearman entre os atributos integrados.</li>
+<li><strong><code>fig18_prophet_previsao_gastos.png</code>:</strong> Projeção de dispêndio mensal de manutenção com incerteza de 95% (Prophet).</li>
+<li><strong><code>fig19_prophet_componentes.png</code>:</strong> Decomposição em tendência e sazonalidade mensal dos gastos (Prophet).</li>
+<li><strong><code>fig20_prophet_demanda_os.png</code>:</strong> Projeção de demanda mensal em quantidade de ordens de serviço (Prophet).</li>
+<li><strong><code>fig21_iforest_distribuicao_anomalias.png</code>:</strong> Dispersão multivariada de custos e tempo com sinalização de anomalias (IForest).</li>
+<li><strong><code>fig22_prophet_com_vs_sem_anomalias.png</code>:</strong> Impacto orçamentário do controle de anomalias na projeção do Prophet (-19,19%).</li>
+<li><strong><code>fig23_matrizes_confusao.png</code>:</strong> Painel comparativo das matrizes de confusão dos 5 modelos de classificação de risco.</li>
+<li><strong><code>fig24_distribuicao_tempo_reparo.png</code>:</strong> Distribuição do tempo de oficina (dias de indisponibilidade: Preventiva vs Corretiva).</li>
+<li><strong><code>fig25_composicao_custos_peca_vs_mo.png</code>:</strong> Decomposição de custos entre Peças e Mão de Obra por família de veículo.</li>
+<li><strong><code>fig26_curva_pareto_gastos_veiculos.png</code>:</strong> Curva de concentração de Pareto dos gastos de manutenção (Princípio 80/20).</li>
+<li><strong><code>fig27_custo_por_idade_veiculo.png</code>:</strong> Curva de custo médio de manutenção por idade do veículo (degradação patrimonial).</li>
+<li><strong><code>fig28_sazonalidade_mensal_historica.png</code>:</strong> Perfil sazonal do dispêndio mensal médio histórico e variabilidade interanual.</li>
+<li><strong><code>fig29_distribuicao_residuos_regressao.png</code>:</strong> Diagnóstico de resíduos da regressão não linear (Histograma e Q-Q Plot Normal).</li>
+<li><strong><code>fig30_tradeoff_limiar_decisao.png</code>:</strong> Trade-off de limiares operacionais de decisão (&tau;): Precisão, Sensibilidade e F1-Score.</li>
+<li><strong><code>fig31_xai_importancia_regressao.png</code>:</strong> Importância dos atributos por permutação na regressão de custos em reais (XAI).</li>
+<li><strong><code>fig32_comparativo_economia_politicas.png</code>:</strong> Comparativo de economia contrafactual (%) por cenário orçamentário (MILP vs Heurística).</li>
+<li><strong><code>fig76_pipeline_normalidade_qqplots.png</code>:</strong> Diagnóstico Formal de Normalidade (Shapiro-Wilk vs. Lilliefors) e Q-Q Plots dos indicadores operacionais.</li>
+<li><strong><code>fig77_testes_hipoteses_subgrupos.png</code>:</strong> Testes de Hipóteses Condicionais à Normalidade (Mann-Whitney U, Kruskal-Wallis H e Qui-Quadrado).</li>
+<li><strong><code>fig78_processos_estocasticos_poisson_markov.png</code>:</strong> Modelagem Estocástica de Falhas por Poisson (com teste de dispersão) e Cadeia de Markov de Estados Operacionais.</li>
+<li><strong><code>fig79_series_temporais_ets_vs_arima.png</code>:</strong> Comparativo de Séries Temporais ETS vs. ARIMA(p, d, q) com Teste ADF e métricas preditivas.</li>
+</ol>
+<hr />
+<h2>Pipeline Metodológico Estatístico e Passo a Passo Técnico</h2>
+<p>Para estruturar a dissertação de forma robusta e academicamente defensável, implementou-se o seguinte fluxo em <code>scripts/pipeline_metodologico_estatistico.py</code>:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│ 1. Validação Preliminar e Testes de Normalidade                             │
+│    n &lt; 2000: Shapiro-Wilk (W) │ n ≥ 2000: Kolmogorov-Smirnov/Lilliefors (D) │
+│    Inspeção Visual: Q-Q Plots e Histogramas com Gaussiana Teórica            │
+│    Critério: p &gt; 0.05 (Aceita H0: Normal) │ p ≤ 0.05 (Rejeita H0: Não Normal)│
+└──────────────────────────────────────┬──────────────────────────────────────┘
+                                       │
+            ┌──────────────────────────┴──────────────────────────┐
+            ▼                                                     ▼
+┌───────────────────────────────┐     ┌───────────────────────────────────────┐
+│ SE NORMAL (PARAMÉTRICO)       │     │ SE NÃO NORMAL (NÃO PARAMÉTRICO)       │
+│ • 2 Grupos: Teste t (Student/ │     │ • 2 Grupos: Teste U de Mann-Whitney   │
+│   Welch se heterocedástico)   │     │ • 3+ Grupos: Teste de Kruskal-Wallis H│
+│ • 3+ Grupos: Levene + ANOVA   │     │                                       │
+└───────────────────────────────┘     └───────────────────────────────────────┘
+                                       │
+            ┌──────────────────────────┴──────────────────────────┐
+            │ Associação Categórica: Teste do Qui-Quadrado (χ²)   │
+            │ com Graus de Liberdade e V de Cramér                │
+            └──────────────────────────┬──────────────────────────┘
+                                       │
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 3. Modelagem de Processos Estocásticos e Séries Temporais                    │
+│    • Eventos Discretos de Falha: Processo de Poisson homogêneo (taxa λ)     │
+│      + Teste de Dispersão de Fisher (VMR = s²/x̄) para sobredispersão       │
+│    • Estados Operacionais (Trânsito, Ocioso, Manutenção): Cadeias de Markov  │
+│      de Tempo Discreto (Matriz P, Vetor Estacionário π, Holding Time)       │
+│    • Previsão Temporal: Teste ADF (Estacionariedade) + ETS vs ARIMA(p, d, q)│
+│      com seleção por AIC, BIC, RMSE, MAE e MAPE                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>Resultados do Pipeline na Base da Dissertação (40.000 OS auditadas)</h3>
+<ul>
+<li><strong>Passo 1 (Normalidade):</strong> Todas as dimensões operacionais (Custos: p = 0,0010, Odômetro: p = 0,0010, Consumo: p = 0,0010, Ociosidade: p = 0,0010) <strong>rejeitaram categoricamente H_0</strong> no teste de Lilliefors (p &lt; 10<sup>-16</sup>, curtose até +134,2), fundamentando o veto aos modelos lineares e gaussianos.</li>
+<li><strong>Passo 2 (Testes de Hipóteses):</strong></li>
+<li><em>2 Grupos (Leves vs Comerciais):</em> Teste U de Mann-Whitney (U = 95.741.081, p = 1,60 × 10<sup>-129</sup>, efeito r = 0,121).</li>
+<li><em>3+ Grupos (Categorias da Frota):</em> Teste de Kruskal-Wallis (H = 568,94, p = 5,46 × 10<sup>-123</sup>, ε<sup>2</sup> = 0,0162).</li>
+<li><em>Associação Categórica (Família × Fabricante de Peça):</em> Qui-Quadrado (χ<sup>2</sup> = 103,16, gl = 6, p = 5,49 × 10<sup>-20</sup>, V = 0,1175).</li>
+<li><strong>Passo 3 (Processos Estocásticos):</strong></li>
+<li><em>Poisson:</em> \lambda = 20,46 falhas/dia. Teste de dispersão indicou VMR = 1.760,27 \gg 1,0 (p &lt; 10<sup>-16</sup>), diagnosticando sobredispersão severa e refutando Poisson puro para estoque crítico.</li>
+<li><em>Markov:</em> Distribuição estacionária de longo prazo: <strong>62,27%</strong> Em Trânsito (permanência de 5,11 dias), <strong>22,42%</strong> Ocioso (2,41 dias) e <strong>15,31%</strong> Em Manutenção (3,53 dias).</li>
+<li><em>Séries Temporais (Custos de Manutenção):</em> Teste ADF confirmou estacionariedade (ADF = -5,600, p &lt; 0,0001). O modelo <strong>ETS (Holt-Winters)</strong> superou o <strong>ARIMA(1,0,1)</strong> no conjunto de validação out-of-sample (RMSE = \text{R} 132.063,45$ vs $\text{R} 159.948,98, AIC = 1.293,9 vs 1.434,6).</li>
+</ul>
+<hr />
+<h2>Relatório Técnico Completo em PDF e Markdown</h2>
+<ul>
+<li>Documento Acadêmico Dedicado: <code>relatorios/relatorio_metodologico_estatistico.md</code></li>
+<li>Relatório JSON Estruturado de Auditoria: <code>relatorios/pipeline_metodologico_estatistico.json</code></li>
+<li>Relatório Oficial em PDF (UDESC/PPGCAP): <code>relatorios_pdf/relatorio_dissertacao_completo.pdf</code></li>
+</ul>
+<hr />
+<h2>Como Executar, Testar e Verificar os Novos Parâmetros</h2>
+<h3>1. Execução do Pipeline Estatístico</h3>
+<p>Para rodar o script e recalcular todos os testes, tabelas e gráficos:</p>
+<pre><code class="language-bash"># 1. Ative o ambiente virtual
+source .venv/bin/activate
+
+# 2. Execute o pipeline estatístico completo
+python3 scripts/pipeline_metodologico_estatistico.py
+</code></pre>
+<h3>2. Como Verificar os Novos Parâmetros Adicionados</h3>
+<p>Os seguintes parâmetros e componentes podem ser verificados e customizados diretamente em <code>scripts/pipeline_metodologico_estatistico.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parâmetro / Módulo</th>
+<th style="text-align: left;">Linha / Classe</th>
+<th style="text-align: left;">Descrição e Critério de Verificação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>alpha = 0.05</code></strong></td>
+<td style="text-align: left;"><code>NormalityValidator</code>, <code>HypothesisTestingEngine</code></td>
+<td style="text-align: left;">Nível de significância estatística (\alpha). Define o limiar de rejeição de H_0 (p ≤ \alpha).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Limiar n = 2000</strong></td>
+<td style="text-align: left;"><code>NormalityValidator.test_series</code></td>
+<td style="text-align: left;">Ponto de corte amostral que chaveia automaticamente entre Shapiro-Wilk (n &lt; 2000) e Lilliefors (n ≥ 2000).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>test_horizon = 6</code></strong></td>
+<td style="text-align: left;"><code>TimeSeriesForecastingEngine.train_and_evaluate</code></td>
+<td style="text-align: left;">Janela de passos temporais mantida oculta para validação cruzada out-of-sample de ETS e ARIMA.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ordens ARIMA (p, d, q)</strong></td>
+<td style="text-align: left;"><code>candidate_orders</code> em <code>train_and_evaluate</code></td>
+<td style="text-align: left;">Grade de busca explorada para seleção de ordem do ARIMA minimizando o critério AIC.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Estados de Markov</strong></td>
+<td style="text-align: left;"><code>states = ['Em Trânsito', 'Ocioso', 'Em Manutenção']</code></td>
+<td style="text-align: left;">Vetor de estados da frota modelado para cálculo da matriz P e do vetor estacionário \boldsymbol{\pi}.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Teste de Dispersão</strong></td>
+<td style="text-align: left;"><code>StochasticProcessModeler.model_poisson_process</code></td>
+<td style="text-align: left;">Avalia equidispersão vs sobredispersão através de VMR = \frac{s<sup>2</sup>}{\bar{x}} e teste qui-quadrado de Fisher.</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Compilação do PDF Acadêmico e Servidores Web (FastAPI Hardened)</h3>
+<pre><code class="language-bash"># Compilar relatório final completo em PDF (WeasyPrint 300 DPI)
+python3 scripts/04_compilar_relatorio_pdf.py
+
+# Iniciar servidor corporativo FastAPI com Segurança Hardened (Porta 8080)
+python3 run_fastapi.py
+# Acesse no navegador:
+# - Dashboard Interativo: http://localhost:8080/dashboard/
+# - Documentação Swagger: http://localhost:8080/docs
+# - Auditoria &amp; Status:   http://localhost:8080/api/status
+
+# Ou servidor lightweight com handler seguro:
+python3 run_dashboard.py
+</code></pre>
+<hr />
+<h2>Cofre de Senhas, BiblioNow e Coleta Automatizada de Artigos</h2>
+<h3>Cofre de Senhas (<code>cofre_senhas/</code>)</h3>
+<p>Cofre local e offline para armazenar credenciais de API (OpenAlex, Semantic Scholar, Scopus, emails) cifrado com <strong>PBKDF2-HMAC-SHA256</strong> (480.000 iterações) + <strong>Fernet</strong> (AES-128-CBC + HMAC-SHA256). Nenhuma chave fica em texto claro no <code>.env</code> ou no código-fonte.</p>
+<pre><code class="language-bash"># Criar um novo cofre (define a senha mestra)
+python3 -m cofre_senhas init cofre_senhas/credenciais_api.bin
+
+# Adicionar uma credencial
+python3 -m cofre_senhas add cofre_senhas/credenciais_api.bin --site OpenAlex --usuario OPENALEX_API_KEY --senha &quot;SUA_CHAVE&quot;
+
+# Listar entradas (exige senha mestra)
+python3 -m cofre_senhas list cofre_senhas/credenciais_api.bin
+
+# Revelar senha de uma entrada
+python3 -m cofre_senhas show cofre_senhas/credenciais_api.bin &lt;ID&gt;
+
+# Alterar a senha mestra (re-cifra todo o cofre)
+python3 -m cofre_senhas trocar-senha cofre_senhas/credenciais_api.bin
+</code></pre>
+<h3>BiblioNow (<code>biblio_now/</code>)</h3>
+<p>Ferramenta desenvolvida para a revisão sistemática da dissertação, implementando o ciclo completo de coleta bibliográfica em uma única execução: <strong>consulta booleana registrada → busca em bases abertas via API → download em lote de texto completo (acesso aberto) → TXT e BibTeX por obra → fichamento → Protocolo Sigma auditável → atualização agendada</strong>.</p>
+<p>Executa localmente, sem conta nem nuvem. Usa OpenAlex, Semantic Scholar, Scopus e Unpaywall (gratuitos). Interface em português.</p>
+<h3>Busca de Artigos (<code>scripts/buscar_artigos.py</code>)</h3>
+<pre><code class="language-bash"># Busca com credenciais do cofre
+export COFRE_SENHA='SUA_SENHA_MESTRA'
+python3 scripts/buscar_artigos.py --senha-mestra &quot;$COFRE_SENHA&quot; --fontes openalex,s2,scopus --max-resultados 1000 --max-pdfs 1000
+</code></pre>
+<h3>Protocolo Sigma (<code>scripts/gerar_protocolo_sigma_artigos.py</code>)</h3>
+<p>Gera registro à prova de adulteração (cadeia de hashes SHA-256) de cada execução de busca, com HTML e PDF oficiais para anexo à dissertação, além de planilha de fichamento e catálogo de PDFs com hashes MD5/SHA-256.</p>
+<h3>Atualização Diária Automatizada</h3>
+<p>O timer systemd <code>busca-artigos.timer</code> executa diariamente às 08:00 (<code>Persistent=true</code>):<br />
+1. Busca novos artigos em OpenAlex, Semantic Scholar e Scopus<br />
+2. Regenera o Protocolo Sigma<br />
+3. Regenera o PBS.pdf<br />
+4. Regenera a apresentação de qualificação</p>
+<pre><code class="language-bash">systemctl --user status busca-artigos.timer
+systemctl --user list-timers busca-artigos.timer
+</code></pre>
+<hr />
+<h2>Assistente de IA via Prompt e Copiloto Interativo</h2>
+<p>O sistema conta com um assistente de Inteligência Artificial para responder dúvidas diretamente via <strong>prompt de linha de comando (CLI)</strong>, <strong>aplicativo desktop (PyQt6)</strong> e <strong>dashboard web</strong>:</p>
+<h3>Regras Mandatórias de Operação do Assistente:</h3>
+<ol>
+<li><strong>Foco Estrito:</strong> Responde apenas perguntas relacionadas aos dados e métricas do sistema e da dissertação.</li>
+<li><strong>Fora de Contexto:</strong> Se o usuário perguntar sobre tópicos não relacionados (ex: receitas de culinária, futebol, piadas, opiniões gerais), responde <strong>exatamente</strong>:  <blockquote>
+<p><em>"Desculpe, só posso responder dúvidas sobre os dados do seu sistema."</em></p>
+</blockquote>
+</li>
+<li><strong>Sem Alucinações:</strong> Não inventa informações. Se os dados fornecidos não forem suficientes ou não estiverem registrados no sistema, informa formalmente que a informação não está disponível.</li>
+</ol>
+<h3>Como Executar o Assistente via Prompt:</h3>
+<pre><code class="language-bash"># Modo Interativo Contínuo (digite perguntas e comandos no terminal)
+./assistente_ia.sh
+
+# Ou diretamente com o script Python:
+python3 scripts/assistente_ia_prompt.py
+
+# Modo Direto (pergunta única via linha de comando):
+./assistente_ia.sh &quot;Os custos de manutenção seguem distribuição normal?&quot;
+./assistente_ia.sh &quot;Qual foi o modelo campeão de séries temporais e por quê?&quot;
+./assistente_ia.sh &quot;Qual é a taxa de falhas diárias por Poisson e há sobredispersão?&quot;
+</code></pre>
+<hr />
+<h2>Aplicativo Desktop Profissional (PyQt6) e Botões do Dashboard</h2>
+<h3>1. Aplicativo Desktop Nativo (PyQt6):</h3>
+<p>Para abrir o dashboard nativo de alto desempenho com tema Dark Moderno:</p>
+<pre><code class="language-bash">./iniciar_gui.sh
+</code></pre>
+<ul>
+<li>Recursos: Visualizador científico com zoom, abas de auditoria e anteprojeto, Copiloto de IA integrado, execução não bloqueante em background via <code>QThread</code>.</li>
+</ul>
+<h3>2. Botões Interativos no Dashboard Web (<code>http://localhost:8080/dashboard/</code>):</h3>
+<ul>
+<li><strong>⚡ Atualizar Gráficos:</strong> Reexecuta o pipeline estatístico (<code>pipeline_metodologico_estatistico.py</code>), recalcula todos os testes e renova o cache das Figuras 76 a 79 sem recarregar a página.</li>
+<li><strong>Gerar Relatório (PDF):</strong> Dispara a diagramação formal do relatório de 18MB via WeasyPrint e abre o PDF gerado diretamente no navegador.</li>
+<li><strong>Recarregar:</strong> Força atualização imediata do cache de todas as 64 figuras acadêmicas.</li>
+<li><strong>Copiloto de IA:</strong> Abre a gaveta lateral de chat inteligente para diálogo em linguagem natural, acionamento por chips de sugestão e comandos de voz/texto.</li>
+<li><strong>⚡ Aplicar &amp; Recalcular Testes (Aba 10):</strong> Permite alterar nível de significância (\alpha), frequência temporal (Mensal, Semanal, Diária) e horizonte prospectivo em tempo real.</li>
+</ul>
+<hr />
+<hr />
+<h1>Documentação Técnica do Sistema</h1>
+<blockquote>
+<p>Esta seção documenta a arquitetura, os módulos, as interfaces, os dados e os procedimentos técnicos do repositório. Ela é destinada a desenvolvedores, pesquisadores e auditores que necessitam compreender, reproduzir ou estender o sistema.</p>
+</blockquote>
+<hr />
+<h2>Estrutura Completa do Repositório</h2>
+<pre><code>Geral_de_OS_23439885_202609110934/
+│
+├── .env                                    # Variáveis de ambiente (segredos — nunca versionar)
+├── .env.example                            # Template de configuração para novos ambientes
+├── .gitignore                              # Arquivos/pastas excluídos do controle de versão
+├── pytest.ini                              # Configuração global dos testes (pytest)
+├── requirements.txt                        # Dependências raiz (ciência de dados + LGPD)
+├── README.md                               # Este documento
+├── relatorios/principais/                  # PDFs e DOCX gerados (PBS, TCC, qualificação, vieses, livro...)
+├── documentos_recebidos/                   # Documentos recebidos (aulas, PCA-E 2026, e-mails, modelos)
+├── data_CSV/                               # CSVs que estavam soltos na raiz
+├── logs/                                   # Logs de execução (inclui organizar_raiz_mapa.tsv)
+├── registros/                              # Registro de comunicação
+├── instaladores/                           # Instaladores locais (fora do Git)
+├── scripts/executar_todos_os_scripts.py    # Orquestrador principal — pipeline completo de ponta a ponta
+├── scripts/executar_tudo.sh                # Alternativa em shell script para Linux
+│
+├── dados/                                  # Dados brutos, intermediários e finais
+│   ├── Geral_de_OS_23439885_202609110934.csv          # Base bruta de OS (350.737 registros)
+│   ├── Cruzamento_Patrimonio_Manutencao.csv           # Cadastro patrimonial (dados M+P)
+│   ├── os_dataset_limpo.csv                           # Dataset saneado pelo Script 02
+│   ├── abastecimentos_processados.parquet             # Abastecimentos em formato colunar
+│   ├── resultados_dissertacao.db                      # SQLite com todos os resultados analíticos
+│   ├── sistema_seguro.db                              # SQLite da API FastAPI (usuários, auditoria)
+│   ├── trilha_auditoria_ledger.jsonl                  # Ledger append-only de auditoria imutável
+│   ├── dicionario_de_dados_banco.md                   # Dicionário formal dos campos e tabelas
+│   ├── os_anomalias.csv                               # Anomalias detectadas pelo Isolation Forest
+│   ├── anomalias_consolidadas_manutencao_e_combustivel.csv
+│   ├── abastecimentos_kpis.json                       # KPIs de abastecimento
+│   ├── abastecimentos_ml_analise.json                 # Resultados ML de abastecimentos
+│   ├── backups_dr/                                    # Backups de recuperação de desastre
+│   ├── nosql_store/                                   # Armazenamento NoSQL (Mongita)
+│   └── object_store/                                  # Armazenamento de objetos binários
+│
+├── src/                                    # Código-fonte principal
+│   ├── api/                                # API REST FastAPI (porta 8080)
+│   │   ├── main.py                         # Instância FastAPI, middlewares, rotas e assets estáticos
+│   │   ├── config.py                       # Configurações via Pydantic Settings V2 (.env)
+│   │   ├── database.py                     # SQLAlchemy 2.0 Async + inicialização de banco e seed
+│   │   ├── models.py                       # Modelos ORM: User, AuditLog, QueryRecord
+│   │   ├── schemas.py                      # Schemas Pydantic V2 de entrada/saída
+│   │   ├── security.py                     # JWT HS256, OAuth2, Argon2id, RBAC (RequireRole)
+│   │   ├── middlewares.py                  # SecurityHeadersMiddleware, LimitUploadSizeMiddleware
+│   │   └── routes/
+│   │       ├── auth.py                     # Endpoints de autenticação (token, login, register, me)
+│   │       └── assistant.py               # Endpoints do Copiloto de IA e pipeline analítico
+│   ├── enterprise/                         # Camada de infraestrutura corporativa
+│   │   ├── fleet_engine.py                 # Motor CRUD SQLite WAL para gestão operacional
+│   │   ├── iam.py                          # Identity &amp; Access Management
+│   │   ├── audit_trail.py                  # Trilha de auditoria imutável
+│   │   ├── compliance.py                   # Conformidade LGPD / ISO 27001 / ISO 25010
+│   │   ├── gateway.py                      # API Gateway
+│   │   ├── reporting_bi.py                 # Business Intelligence e relatórios analíticos
+│   │   ├── observability.py                # Observabilidade, métricas e monitoramento
+│   │   ├── messaging.py                    # Mensageria assíncrona
+│   │   ├── storage.py                      # Abstração de armazenamento (local/object store)
+│   │   └── i18n.py                         # Internacionalização (PT-BR / EN)
+│   ├── ai_assistant.py                     # Motor do Copiloto de IA (FleetAIAssistant)
+│   ├── anonimizacao_lgpd.py               # Anonimização de PII via Microsoft Presidio
+│   ├── indicadores_gfi.py                  # Indicadores GFI (Gestão de Frotas e Indicadores)
+│   └── analises_comerciais.py              # Análises comerciais (TCO, CPK, Pareto ABC, ROI)
+│
+├── dissertacao_frotas/                     # Pipeline científico da dissertação
+│   ├── requirements.txt                    # Dependências específicas do pipeline científico
+│   ├── main.py                             # Ponto de entrada alternativo do pipeline
+│   └── src/
+│       ├── 01_auditoria_dados.py           # Auditoria forense SHA-256 e validação de integridade
+│       ├── 02_preprocessamento.py          # Saneamento, exclusões rastreáveis e feature engineering
+│       ├── 03_analise_descritiva.py        # Estatística descritiva e testes não paramétricos
+│       ├── 04_modelos_preditivos.py        # ML supervisionado com validação temporal Rolling-Origin
+│       ├── 05_deteccao_anomalias.py        # Isolation Forest com estabilidade Jaccard
+│       ├── 06_teoria_grafos.py             # Redes bipartidas e comunidades Louvain
+│       ├── 07_explicabilidade_xai.py       # SHAP TreeExplainer + LIME + importância por permutação
+│       ├── 08_otimizacao_milp.py           # MILP (PuLP + HiGHS) — 5 cenários orçamentários
+│       └── 09_validacao_estatistica.py     # Wilcoxon + DeLong + Holm-Bonferroni
+│
+├── sistema_gestao_frotas/                  # Sistema operacional completo de gestão de frotas
+│   ├── executar_sistema.py                 # Inicializador do sistema operacional
+│   ├── simulador_e_teste_completo_frota.py # Simulador end-to-end com 20 testes de integração
+│   ├── testar_sistema.py                   # Suite de testes unitários (15 testes)
+│   ├── iniciar_linux.sh / iniciar_windows.bat
+│   ├── backend/
+│   │   └── app/
+│   │       ├── main.py                     # FastAPI v2.0.0 com 10 routers e middlewares
+│   │       ├── config.py                   # Configurações do sistema operacional
+│   │       ├── database.py                 # Persistência via Mongita (MongoDB-compatible)
+│   │       ├── seed_data.py                # Dados de demonstração para validação
+│   │       ├── routes/                     # 10 routers: auth, assets, telemetry, maintenance,
+│   │       │                               #   fuel, trip, compliance, report, ai, contract_sc
+│   │       ├── services/                   # Camada de serviço por domínio funcional
+│   │       └── models/schemas.py           # Schemas Pydantic dos domínios operacionais
+│   └── frontend/
+│       ├── index.html                      # SPA principal do sistema operacional
+│       ├── js/ (api.js, app.js, map.js)    # Client da API, lógica e geolocalização
+│       └── css/                            # Estilos da interface
+│
+├── public-fleet-prescriptive-analytics/   # Sub-repositório git público e replicável
+│   ├── src/
+│   │   ├── anomaly/                        # Módulo de detecção de anomalias (Isolation Forest)
+│   │   ├── explainability/                 # XAI (SHAP + LIME)
+│   │   ├── graphs/                         # Teoria dos grafos (NetworkX + Louvain)
+│   │   ├── optimization/                   # Otimização MILP (PuLP + HiGHS)
+│   │   ├── predictive/                     # Modelos preditivos supervisionados
+│   │   └── preprocessing/                  # Pré-processamento e feature engineering
+│   ├── scripts/                            # Scripts 01–11 numerados e executáveis
+│   ├── config/                             # Configurações YAML do pipeline
+│   ├── requirements.txt                    # Dependências completas do sub-repositório
+│   ├── environment.yml                     # Ambiente Conda
+│   ├── CITATION.cff                        # Metadados de citação científica
+│   └── executar_tudo.py / .sh / .bat / .ps1
+│
+├── scripts/                                # Scripts auxiliares (40+ arquivos)
+│   ├── pipeline_metodologico_estatistico.py  # Pipeline estatístico completo
+│   ├── compilar_dissertacao_mestrado_completa.py
+│   ├── compilar_artigos_internacionais_pdf.py
+│   ├── gerar_relatorio_auditoria_pdf.py
+│   ├── gerar_relatorio_abastecimentos_pdf.py
+│   ├── auditoria_seguranca_devsecops.py
+│   ├── criar_tabela_veiculos_consolidada.py
+│   ├── gerar_dicionario_dados.py
+│   ├── processar_abastecimentos.py
+│   └── ...
+│
+├── charts/                                 # 36+ gráficos científicos (PNG, 300 DPI)
+├── dashboard/                              # Dashboard web estático (HTML/CSS/JS)
+├── relatorios/                             # Relatórios Markdown e JSON
+├── relatorios_pdf/                         # PDFs gerados (dissertação, artigos, auditoria)
+├── docs/                                   # Documentação complementar
+├── tests/                                  # Testes pytest do módulo enterprise
+│   └── test_enterprise_platform.py
+├── resultados/                             # Outputs analíticos dos scripts
+├── resultados_modelagem/                   # Outputs dos modelos ML e MILP
+└── versao_final_congelada/                 # Snapshot imutável da versão final da dissertação
+</code></pre>
+<hr />
+<h2>Arquitetura do Sistema</h2>
+<p>O sistema é composto por <strong>quatro camadas arquiteturais</strong> independentes que compartilham a mesma base de dados e infraestrutura:</p>
+<pre><code>┌──────────────────────────────────────────────────────────────────────────────┐
+│                   CAMADA 1 — PIPELINE CIENTÍFICO                             │
+│         dissertacao_frotas/src/01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09  │
+│   CSV Brutos → Auditoria → ML → Anomalias → Grafos → MILP → XAI → Validação │
+│                              ↓ gera                                          │
+│           Parquet · SQLite · CSVs · JSONs · Figuras PNG 300 DPI              │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │ lê resultados
+┌──────────────────────────────────▼───────────────────────────────────────────┐
+│               CAMADA 2 — API FASTAPI DE PESQUISA (src/api/)                  │
+│     OAuth2/JWT · RBAC · Copiloto IA · Dashboard Estático · Porta 8080        │
+│       GET /api/status  POST /api/chat  POST /api/atualizar-graficos          │
+│       POST /api/gerar-relatorio  GET /api/relatorio/download                │
+│       POST /api/auth/token  POST /api/auth/login  GET /api/auth/me          │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │ compartilha dados
+┌──────────────────────────────────▼───────────────────────────────────────────┐
+│         CAMADA 3 — SISTEMA OPERACIONAL DE FROTAS (sistema_gestao_frotas/)    │
+│     10 Routers FastAPI · MongoDB-compatible · Frontend HTML/JS · Porta 8000  │
+│   /api/assets  /api/maintenance  /api/fuel  /api/telemetry  /api/compliance  │
+│   /api/trip  /api/report  /api/ai  /api/contract_sc  /api/auth               │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │ serviços transversais
+┌──────────────────────────────────▼───────────────────────────────────────────┐
+│              CAMADA 4 — MÓDULO ENTERPRISE (src/enterprise/)                  │
+│   FleetEngine · IAM · AuditTrail · Compliance · Gateway · BI · Observability │
+└──────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2>Módulos e Componentes Detalhados</h2>
+<h3>Camada 1 — Pipeline Científico (<code>dissertacao_frotas/src/</code>)</h3>
+<p>Cada script é <strong>autossuficiente</strong>, <strong>idempotente</strong> e produz artefatos rastreáveis em <code>dados/</code> e <code>charts/</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">Descrição</th>
+<th style="text-align: left;">Principais Saídas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>01_auditoria_dados.py</code></td>
+<td style="text-align: left;">Verificação de integridade SHA-256 da base bruta, diagnóstico de 6.841 regressões de hodômetro, estatísticas de completude e geração de relatório forense</td>
+<td style="text-align: left;"><code>dados/os_dataset_limpo.csv</code>, relatório de auditoria</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>02_preprocessamento.py</code></td>
+<td style="text-align: left;">Saneamento de valores nulos, outliers e inconsistências semânticas; construção do painel veículo-mês (51.244 instâncias); feature engineering (hodômetro acumulado, razão peça/MO, etc.)</td>
+<td style="text-align: left;"><code>dados/os_dataset_limpo.csv</code> enriquecido, Parquet intermediários</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>03_analise_descritiva.py</code></td>
+<td style="text-align: left;">Estatística descritiva completa, testes de normalidade (Shapiro-Wilk / Lilliefors), diagnóstico de não-gaussianidade e fundação para modelos não-lineares</td>
+<td style="text-align: left;">Figuras <code>fig01–fig04</code>, tabelas de distribuição</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>04_modelos_preditivos.py</code></td>
+<td style="text-align: left;">Validação temporal Rolling-Origin; Classificação de Risco (HistGB, RF, ET, DT, LR) com PR-AUC / ROC-AUC / Brier / ECE; Regressão de Custo não-linear com MAE / RMSE / R²; Estudo de ablação M vs M+P</td>
+<td style="text-align: left;">Modelos serializados, tabelas comparativas, Figuras <code>fig07–fig12</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>05_deteccao_anomalias.py</code></td>
+<td style="text-align: left;">Isolation Forest calibrado com 3 sementes; Índice de Jaccard por taxa de contaminação (1%–10%); teste t de concordância com reprovações reais</td>
+<td style="text-align: left;"><code>dados/os_anomalias.csv</code>, Figuras <code>fig05–fig06</code>, <code>fig21</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>06_teoria_grafos.py</code></td>
+<td style="text-align: left;">Rede bipartida veículos ↔ oficinas (NetworkX); algoritmo de Louvain para detecção de comunidades (Q=0,5646, 18 comunidades); centralidade de grau e betweenness</td>
+<td style="text-align: left;">Grafo serializado, <code>fig22</code> equivalente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>07_explicabilidade_xai.py</code></td>
+<td style="text-align: left;">SHAP TreeExplainer (valores globais e locais); LIME (explicações por perturbação local); importância por permutação em classificação e regressão</td>
+<td style="text-align: left;">Figuras <code>fig13</code>, <code>fig31</code>, relatório XAI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>08_otimizacao_milp.py</code></td>
+<td style="text-align: left;">Formulação MILP via PuLP; solver HiGHS (Dual Simplex + B&amp;B); 5 cenários orçamentários (50%–150% do cenário base); preços-sombra e análise de sensibilidade</td>
+<td style="text-align: left;">Figuras <code>fig14–fig15</code>, <code>fig32</code>, relatório prescritivo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>09_validacao_estatistica.py</code></td>
+<td style="text-align: left;">Teste de Wilcoxon por pares (HistGB vs outros modelos); correção de Holm-Bonferroni; teste DeLong para comparação de AUCs; significância estatística a 5%</td>
+<td style="text-align: left;">Tabela de p-valores ajustados, relatório de hipóteses</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Camada 2 — API FastAPI de Pesquisa (<code>src/api/</code>)</h3>
+<p><strong>Porta padrão:</strong> <code>8080</code><br />
+<strong>Framework:</strong> FastAPI 0.100+ com Pydantic V2 e SQLAlchemy 2.0 Async<br />
+<strong>Banco de dados:</strong> SQLite assíncrono (<code>dados/sistema_seguro.db</code>)</p>
+<h4>Endpoints Disponíveis</h4>
+<p><strong>Autenticação</strong> (<code>/api/auth/</code>)</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Método</th>
+<th style="text-align: left;">Rota</th>
+<th style="text-align: center;">Autenticação</th>
+<th style="text-align: center;">Papel Mínimo</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/auth/token</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">OAuth2 Password Flow — retorna JWT</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/auth/login</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Login via JSON estrito (Pydantic V2)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/auth/register</code></td>
+<td style="text-align: center;">[OK] Bearer</td>
+<td style="text-align: center;"><code>admin</code></td>
+<td style="text-align: left;">Cadastra novo usuário</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/auth/me</code></td>
+<td style="text-align: center;">[OK] Bearer</td>
+<td style="text-align: center;">qualquer</td>
+<td style="text-align: left;">Retorna dados do usuário autenticado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Copiloto e Análises</strong> (<code>/api/</code>)</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Método</th>
+<th style="text-align: left;">Rota</th>
+<th style="text-align: center;">Autenticação</th>
+<th style="text-align: center;">Papel Mínimo</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/status</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Status operacional da API e do motor de IA</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/chat</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Consulta em linguagem natural ao Copiloto de IA</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/atualizar-graficos</code></td>
+<td style="text-align: center;">[OK] Bearer</td>
+<td style="text-align: center;"><code>pesquisador</code></td>
+<td style="text-align: left;">Recalcula pipeline estatístico com parâmetros customizados</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/gerar-relatorio</code></td>
+<td style="text-align: center;">[OK] Bearer</td>
+<td style="text-align: center;"><code>auditor</code></td>
+<td style="text-align: left;">Compila dissertação em PDF via WeasyPrint</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/relatorio/download</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Download do PDF compilado (proteção CWE-22)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/comercial/resumo</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">KPIs comerciais consolidados (TCO, ABC, ROI)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/comercial/detalhes</code></td>
+<td style="text-align: center;">[NÃO] Público</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">Payload completo das análises comerciais</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interfaces Web (StaticFiles)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">URL</th>
+<th style="text-align: left;">Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8080/dashboard/</code></td>
+<td style="text-align: left;">Dashboard interativo (HTML/CSS/JS)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8080/charts/</code></td>
+<td style="text-align: left;">Galeria de 36+ figuras científicas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8080/graficos/</code></td>
+<td style="text-align: left;">Figuras alternativas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8080/relatorios_pdf/</code></td>
+<td style="text-align: left;">PDFs gerados</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8080/docs</code></td>
+<td style="text-align: left;">Swagger UI (OpenAPI 3.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8080/redoc</code></td>
+<td style="text-align: left;">ReDoc (documentação alternativa)</td>
+</tr>
+</tbody>
+</table>
+<h4>Modelos de Dados ORM</h4>
+<pre><code class="language-python"># usuarios_seguros
+User(id, username, email, hashed_password, role, is_active, created_at)
+# role ∈ {&quot;admin&quot;, &quot;auditor&quot;, &quot;pesquisador&quot;}
+
+# trilha_auditoria
+AuditLog(id, username, action, details, ip_address, timestamp)
+
+# historico_consultas_ia
+QueryRecord(id, username, pergunta, categoria, sucesso, timestamp)
+</code></pre>
+<hr />
+<h3>Camada 3 — Sistema Operacional de Frotas (<code>sistema_gestao_frotas/</code>)</h3>
+<p><strong>Porta padrão:</strong> <code>8000</code><br />
+<strong>Framework:</strong> FastAPI 2.0.0<br />
+<strong>Banco de dados:</strong> Mongita (MongoDB-compatible, sem servidor externo)</p>
+<h4>Routers Disponíveis</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Router</th>
+<th style="text-align: left;">Prefixo</th>
+<th style="text-align: left;">Domínio Funcional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>auth_router</code></td>
+<td style="text-align: left;"><code>/api/auth</code></td>
+<td style="text-align: left;">Autenticação e gestão de usuários do sistema operacional</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>assets_router</code></td>
+<td style="text-align: left;"><code>/api/assets</code></td>
+<td style="text-align: left;">CRUD de ativos veiculares (patrimônio, ficha cadastral, ciclo de vida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>telemetry_router</code></td>
+<td style="text-align: left;"><code>/api/telemetry</code></td>
+<td style="text-align: left;">Rastreamento GPS e telemetria IoT em tempo real</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>maintenance_router</code></td>
+<td style="text-align: left;"><code>/api/maintenance</code></td>
+<td style="text-align: left;">Ordens de serviço (preventiva, corretiva, preditiva)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fuel_router</code></td>
+<td style="text-align: left;"><code>/api/fuel</code></td>
+<td style="text-align: left;">Controle de abastecimentos e detecção de fraudes em cartão combustível</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>trip_router</code></td>
+<td style="text-align: left;"><code>/api/trip</code></td>
+<td style="text-align: left;">Despacho de viagens, checklist pré/pós e diário de bordo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compliance_router</code></td>
+<td style="text-align: left;"><code>/api/compliance</code></td>
+<td style="text-align: left;">Conformidade legal (Decreto Estadual nº 47.539/2018)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>report_router</code></td>
+<td style="text-align: left;"><code>/api/report</code></td>
+<td style="text-align: left;">Geração de relatórios gerenciais e executivos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ai_router</code></td>
+<td style="text-align: left;"><code>/api/ai</code></td>
+<td style="text-align: left;">Analítica prescritiva e recomendações de manutenção com IA</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_sc_router</code></td>
+<td style="text-align: left;"><code>/api/contract_sc</code></td>
+<td style="text-align: left;">Contratos de manutenção do Estado de Santa Catarina</td>
+</tr>
+</tbody>
+</table>
+<h4>Dashboards do Sistema Operacional</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">URL</th>
+<th style="text-align: left;">Painel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/</code></td>
+<td style="text-align: left;">SPA principal do sistema de gestão</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/dashboard/</code></td>
+<td style="text-align: left;">Painel analítico de frotas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/anomalias</code></td>
+<td style="text-align: left;">Painel executivo de triagem de anomalias</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/dashboard/abastecimentos</code></td>
+<td style="text-align: left;">Relatório interativo de combustíveis</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/simulador</code></td>
+<td style="text-align: left;">Ambiente de testes e simulação da frota</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/slides</code></td>
+<td style="text-align: left;">Apresentação SIC (slides HTML)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/api/health</code></td>
+<td style="text-align: left;">Liveness/readiness check</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>http://localhost:8000/api/docs</code></td>
+<td style="text-align: left;">Swagger UI do sistema operacional</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Camada 4 — Módulo Enterprise (<code>src/enterprise/</code>)</h3>
+<p>Infraestrutura corporativa transversal, consumida tanto pela API FastAPI quanto pelo sistema operacional.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Módulo</th>
+<th style="text-align: left;">Classe / Função Principal</th>
+<th style="text-align: left;">Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>fleet_engine.py</code></td>
+<td style="text-align: left;"><code>FleetManagementEngine</code></td>
+<td style="text-align: left;">CRUD de veículos, motoristas, viagens, OS e abastecimentos via SQLite WAL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>iam.py</code></td>
+<td style="text-align: left;"><code>IdentityAccessManager</code></td>
+<td style="text-align: left;">Controle de acesso baseado em papéis (RBAC), sessões e permissões granulares</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>audit_trail.py</code></td>
+<td style="text-align: left;"><code>AuditTrailManager</code></td>
+<td style="text-align: left;">Ledger JSONL append-only para rastreabilidade de todas as operações críticas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compliance.py</code></td>
+<td style="text-align: left;"><code>ComplianceEngine</code></td>
+<td style="text-align: left;">Verificações LGPD (Lei 13.709/2018), ISO 27001 e ISO 25010</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gateway.py</code></td>
+<td style="text-align: left;"><code>APIGateway</code></td>
+<td style="text-align: left;">Rate limiting, roteamento e interceptação de requisições</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>reporting_bi.py</code></td>
+<td style="text-align: left;"><code>BIReportingEngine</code></td>
+<td style="text-align: left;">Geração de relatórios analíticos, KPIs e exportações Excel/PDF</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>observability.py</code></td>
+<td style="text-align: left;"><code>ObservabilityModule</code></td>
+<td style="text-align: left;">Métricas de performance, alertas e monitoramento operacional</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>messaging.py</code></td>
+<td style="text-align: left;"><code>MessagingBus</code></td>
+<td style="text-align: left;">Mensageria assíncrona entre módulos (evento/observador)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage.py</code></td>
+<td style="text-align: left;"><code>StorageAdapter</code></td>
+<td style="text-align: left;">Abstração de armazenamento (local, object store, NoSQL)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>i18n.py</code></td>
+<td style="text-align: left;"><code>I18nManager</code></td>
+<td style="text-align: left;">Internacionalização PT-BR / EN para textos e relatórios</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Segurança — Security-by-Design</h2>
+<p>O sistema implementa um modelo de segurança em profundidade com conformidade explícita a <strong>OWASP Top 10</strong> e <strong>CWE</strong>.</p>
+<h3>Autenticação e Autorização</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mecanismo</th>
+<th style="text-align: left;">Implementação</th>
+<th style="text-align: left;">Referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Hash de senhas</td>
+<td style="text-align: left;">Argon2id (<code>argon2-cffi</code>: time_cost=3, memory_cost=64MB, parallelism=4)</td>
+<td style="text-align: left;">OWASP A02</td>
+</tr>
+<tr>
+<td style="text-align: left;">Token de acesso</td>
+<td style="text-align: left;">JWT HS256 com <code>exp</code>, <code>iat</code>, <code>nbf</code> e <code>sub</code></td>
+<td style="text-align: left;">OWASP A07</td>
+</tr>
+<tr>
+<td style="text-align: left;">Controle de acesso</td>
+<td style="text-align: left;">RBAC com <code>RequireRole</code> injetável via <code>Depends()</code></td>
+<td style="text-align: left;">OWASP A01</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fluxo OAuth2</td>
+<td style="text-align: left;">OAuth2 Password Bearer compatível com Swagger UI</td>
+<td style="text-align: left;">RFC 6749</td>
+</tr>
+<tr>
+<td style="text-align: left;">Consultas SQL</td>
+<td style="text-align: left;">SQLAlchemy 2.0 com bind parameters — nunca concatenação</td>
+<td style="text-align: left;">CWE-89</td>
+</tr>
+</tbody>
+</table>
+<h3>Papéis e Permissões (RBAC)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Papel</th>
+<th style="text-align: left;">Permissões</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>admin</code></td>
+<td style="text-align: left;">Acesso total: criação de usuários, geração de relatórios, execução de pipelines, auditoria</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>auditor</code></td>
+<td style="text-align: left;">Geração de relatórios PDF, leitura de trilhas de auditoria, consultas analíticas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pesquisador</code></td>
+<td style="text-align: left;">Execução de pipelines, consultas ao Copiloto de IA, leitura de dados analíticos</td>
+</tr>
+</tbody>
+</table>
+<h3>Headers HTTP de Segurança (Middleware)</h3>
+<pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; ...
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+</code></pre>
+<h3>Outras Proteções</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Proteção</th>
+<th style="text-align: left;">Implementação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Anti-DoS</td>
+<td style="text-align: left;">Limite de payload HTTP: 1 MB (API pesquisa) / 10 MB (sistema operacional)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Path Traversal</td>
+<td style="text-align: left;">Validação canônica de caminhos antes de servir arquivos (<code>CWE-22</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Data Leakage</td>
+<td style="text-align: left;">Exceptions globais não expõem stack traces ao cliente (<code>CWE-209</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Imutabilidade dos dados brutos</td>
+<td style="text-align: left;">Hash SHA-256 verificado no Script 01 antes de qualquer processamento</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ledger de auditoria</td>
+<td style="text-align: left;">JSONL append-only em <code>dados/trilha_auditoria_ledger.jsonl</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Anonimização PII</td>
+<td style="text-align: left;">Microsoft Presidio Analyzer + Anonymizer com modelos spaCy PT/EN</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS</td>
+<td style="text-align: left;">Lista explícita de origens — nunca wildcard <code>*</code> em produção (<code>CWE-942</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Modelo de Dados</h2>
+<h3>Banco de Dados Analítico (<code>dados/resultados_dissertacao.db</code>)</h3>
+<p>Banco SQLite criado e gerenciado pelo <code>FleetManagementEngine</code> (modo WAL para alta concorrência).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tabela</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>motoristas_autorizados</code></td>
+<td style="text-align: left;">Cadastro de condutores: CNH, categoria, validade, pontos e vínculo institucional</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>veiculos_frota</code></td>
+<td style="text-align: left;">Ficha patrimonial: placa, chassi, modelo, ano, hodômetro, status operacional</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>viagens</code></td>
+<td style="text-align: left;">Diário de bordo: origem, destino, hodômetro inicial/final, motorista, veículo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ordens_servico</code></td>
+<td style="text-align: left;">OS de manutenção: tipo (preventiva/corretiva/preditiva), peças, custos, oficina</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>abastecimentos</code></td>
+<td style="text-align: left;">Registros de combustível: tanque, km/L, cartão, bandeira de fraude</td>
+</tr>
+</tbody>
+</table>
+<h3>Banco de Dados da API (<code>dados/sistema_seguro.db</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tabela</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>usuarios_seguros</code></td>
+<td style="text-align: left;">Usuários do sistema: credenciais Argon2id, papel RBAC, status</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>trilha_auditoria</code></td>
+<td style="text-align: left;">Log de ações sensíveis: login, criação de usuários, execução de pipelines</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>historico_consultas_ia</code></td>
+<td style="text-align: left;">Registro de todas as consultas ao Copiloto de IA</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Testes</h2>
+<p>O projeto mantém duas suites de testes, configuradas em <code>pytest.ini</code>:</p>
+<pre><code class="language-ini">[pytest]
+testpaths = tests public-fleet-prescriptive-analytics/tests
+pythonpath = . public-fleet-prescriptive-analytics
+</code></pre>
+<h3>Execução</h3>
+<pre><code class="language-bash"># Ativar ambiente virtual
+source .venv/bin/activate
+
+# Executar todos os testes (7 unitários + testes do sub-repositório)
+pytest
+
+# Execução com output detalhado
+pytest -v
+
+# Executar apenas testes enterprise
+pytest tests/test_enterprise_platform.py -v
+
+# Executar apenas testes do sub-repositório público
+pytest public-fleet-prescriptive-analytics/tests/ -v
+</code></pre>
+<h3>Resultados Certificados (Homologação Cross-Platform)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Suite</th>
+<th style="text-align: center;">Testes</th>
+<th style="text-align: center;">Status</th>
+<th style="text-align: center;">Tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Enterprise Platform</td>
+<td style="text-align: center;">7/7</td>
+<td style="text-align: center;">[OK] PASSED</td>
+<td style="text-align: center;">~0,50s</td>
+</tr>
+<tr>
+<td style="text-align: center;">Sub-repositório Público</td>
+<td style="text-align: center;">Passados</td>
+<td style="text-align: center;">[OK] PASSED</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">Sistema de Gestão de Frotas</td>
+<td style="text-align: center;">15 testes</td>
+<td style="text-align: center;">[OK] PASSED</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">Simulador End-to-End</td>
+<td style="text-align: center;">20 testes</td>
+<td style="text-align: center;">[OK] PASSED</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Guia de Instalação e Execução</h2>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>Python 3.10+ (homologado em 3.10, 3.11, 3.12, 3.14 no Linux; 3.15 no Windows 11)</li>
+<li>~4 GB de espaço em disco (dados + modelos + PDFs)</li>
+<li>~4 GB de RAM (pipeline ML com datasets completos)</li>
+</ul>
+<h3>1. Clonar e Configurar o Ambiente</h3>
+<pre><code class="language-bash"># Clonar o repositório
+git clone &lt;url-do-repositório&gt;
+cd &quot;Geral_de_OS_23439885_202609110934 (1)&quot;
+
+# Criar e ativar ambiente virtual
+python3 -m venv .venv
+source .venv/bin/activate  # Linux/macOS
+# .venv\Scripts\activate   # Windows
+
+# Instalar dependências (camada de ciência de dados)
+pip install -r requirements.txt
+
+# Instalar dependências completas (pipeline científico + API + sistema operacional)
+pip install -r dissertacao_frotas/requirements.txt
+pip install -r public-fleet-prescriptive-analytics/requirements.txt
+</code></pre>
+<h3>2. Configurar Variáveis de Ambiente</h3>
+<pre><code class="language-bash"># Copiar template
+cp .env.example .env
+
+# Editar .env com sua SECRET_KEY (mínimo 32 caracteres)
+# Nunca use a chave padrão em produção
+nano .env
+</code></pre>
+<p>Variáveis obrigatórias:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variável</th>
+<th style="text-align: left;">Valor Padrão</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>SECRET_KEY</code></td>
+<td style="text-align: left;"><em>(obrigatório)</em></td>
+<td style="text-align: left;">Chave HMAC-SHA256 ≥ 32 chars de alta entropia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ALGORITHM</code></td>
+<td style="text-align: left;"><code>HS256</code></td>
+<td style="text-align: left;">Algoritmo JWT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ACCESS_TOKEN_EXPIRE_MINUTES</code></td>
+<td style="text-align: left;"><code>60</code></td>
+<td style="text-align: left;">Tempo de vida do token JWT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DATABASE_URL</code></td>
+<td style="text-align: left;"><code>sqlite+aiosqlite:///./dados/sistema_seguro.db</code></td>
+<td style="text-align: left;">String de conexão assíncrona</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ALLOWED_ORIGINS</code></td>
+<td style="text-align: left;"><code>["http://localhost:8080"]</code></td>
+<td style="text-align: left;">Lista de origens CORS permitidas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ENVIRONMENT</code></td>
+<td style="text-align: left;"><code>production</code></td>
+<td style="text-align: left;">Ambiente de execução</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ADMIN_DEFAULT_USERNAME</code></td>
+<td style="text-align: left;"><code>admin_seguro</code></td>
+<td style="text-align: left;">Username do admin inicial</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ADMIN_DEFAULT_EMAIL</code></td>
+<td style="text-align: left;"><code>admin@udesc.br</code></td>
+<td style="text-align: left;">E-mail do admin inicial</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ADMIN_DEFAULT_PASSWORD</code></td>
+<td style="text-align: left;"><em>(ver .env)</em></td>
+<td style="text-align: left;">Senha do admin (Argon2id)</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Executar o Pipeline Científico Completo</h3>
+<pre><code class="language-bash"># Pipeline de ponta a ponta (20+ etapas: ~15–30 min com dataset completo)
+python3 scripts/executar_todos_os_scripts.py
+
+# Ou individualmente (recomendado para depuração)
+python3 dissertacao_frotas/src/01_auditoria_dados.py
+python3 dissertacao_frotas/src/02_preprocessamento.py
+# ... e assim por diante
+</code></pre>
+<h3>4. Iniciar a API FastAPI (Pesquisa + Dashboard)</h3>
+<pre><code class="language-bash"># Servidor FastAPI hardened (porta 8080)
+python3 run_fastapi.py
+
+# Acessar no navegador:
+# Dashboard:   http://localhost:8080/dashboard/
+# Swagger UI:  http://localhost:8080/docs
+# ReDoc:       http://localhost:8080/redoc
+# Status:      http://localhost:8080/api/status
+</code></pre>
+<h3>5. Iniciar o Sistema Operacional de Gestão de Frotas</h3>
+<pre><code class="language-bash"># A partir da raiz do repositório
+python3 sistema_gestao_frotas/executar_sistema.py
+
+# Ou diretamente pelo shell script:
+cd sistema_gestao_frotas &amp;&amp; ./iniciar_linux.sh
+
+# Acessar no navegador:
+# Sistema:     http://localhost:8000/
+# Dashboard:   http://localhost:8000/dashboard/
+# Swagger UI:  http://localhost:8000/api/docs
+# Health:      http://localhost:8000/api/health
+</code></pre>
+<h3>6. Iniciar o Copiloto de IA via CLI</h3>
+<pre><code class="language-bash"># Modo interativo
+./assistente_ia.sh
+
+# Consulta única
+./assistente_ia.sh &quot;Qual foi o modelo campeão de classificação?&quot;
+python3 scripts/assistente_ia_prompt.py
+</code></pre>
+<h3>7. Abrir o Aplicativo Desktop (PyQt6)</h3>
+<pre><code class="language-bash">./iniciar_gui.sh
+</code></pre>
+<h3>8. Executar o Sub-repositório Público Standalone</h3>
+<pre><code class="language-bash">cd public-fleet-prescriptive-analytics
+
+# Linux/macOS
+./executar_tudo.sh
+
+# Windows
+executar_tudo.bat
+# ou
+python executar_tudo.py
+</code></pre>
+<hr />
+<h2>Dependências por Camada</h2>
+<h3>Dependências Científicas (<code>dissertacao_frotas/requirements.txt</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pacote</th>
+<th style="text-align: center;">Versão Mín.</th>
+<th style="text-align: left;">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pandas</code></td>
+<td style="text-align: center;">2.2.0</td>
+<td style="text-align: left;">Manipulação de dados e painel veículo-mês</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>numpy</code></td>
+<td style="text-align: center;">1.26.0</td>
+<td style="text-align: left;">Computação numérica vetorizada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>scikit-learn</code></td>
+<td style="text-align: center;">1.4.0</td>
+<td style="text-align: left;">Modelos ML, métricas, Rolling-Origin CV, Isolation Forest</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>scipy</code></td>
+<td style="text-align: center;">1.12.0</td>
+<td style="text-align: left;">Testes estatísticos (Wilcoxon, Mann-Whitney, Kruskal-Wallis)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pulp</code></td>
+<td style="text-align: center;">2.8.0</td>
+<td style="text-align: left;">Formulação de problemas MILP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>highspy</code></td>
+<td style="text-align: center;">1.7.0</td>
+<td style="text-align: left;">Solver HiGHS (Dual Simplex + Branch-and-Bound)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shap</code></td>
+<td style="text-align: center;">0.45.0</td>
+<td style="text-align: left;">TreeExplainer para SHAP values (XAI)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lime</code></td>
+<td style="text-align: center;">0.2.0</td>
+<td style="text-align: left;">Explicações locais por perturbação (XAI)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>networkx</code></td>
+<td style="text-align: center;">3.2.0</td>
+<td style="text-align: left;">Redes bipartidas e algoritmo de Louvain</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>matplotlib</code></td>
+<td style="text-align: center;">3.8.0</td>
+<td style="text-align: left;">36 figuras científicas a 300 DPI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>seaborn</code></td>
+<td style="text-align: center;">0.13.0</td>
+<td style="text-align: left;">Visualizações estatísticas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>statsmodels</code></td>
+<td style="text-align: center;">0.14.0</td>
+<td style="text-align: left;">ARIMA, ETS, teste ADF</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pyarrow</code></td>
+<td style="text-align: center;">15.0.0</td>
+<td style="text-align: left;">Armazenamento colunar Parquet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pytest</code></td>
+<td style="text-align: center;">8.0.0</td>
+<td style="text-align: left;">Testes unitários e de integração</td>
+</tr>
+</tbody>
+</table>
+<h3>Dependências da API FastAPI (<code>src/api/</code> — inferidas do código)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pacote</th>
+<th style="text-align: left;">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>fastapi</code></td>
+<td style="text-align: left;">Framework web assíncrono</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uvicorn</code></td>
+<td style="text-align: left;">Servidor ASGI de produção</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sqlalchemy[asyncio]</code> ≥ 2.0</td>
+<td style="text-align: left;">ORM assíncrono</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>aiosqlite</code></td>
+<td style="text-align: left;">Driver SQLite assíncrono</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pydantic-settings</code> ≥ 2</td>
+<td style="text-align: left;">Gerenciamento de configurações via <code>.env</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>python-jose[cryptography]</code></td>
+<td style="text-align: left;">Codificação/decodificação JWT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>argon2-cffi</code></td>
+<td style="text-align: left;">Hash Argon2id para senhas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>passlib</code></td>
+<td style="text-align: left;">Fallback de verificação de senhas</td>
+</tr>
+</tbody>
+</table>
+<h3>Dependências de Conformidade LGPD (<code>requirements.txt</code> raiz)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pacote</th>
+<th style="text-align: center;">Versão Mín.</th>
+<th style="text-align: left;">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>presidio-analyzer</code></td>
+<td style="text-align: center;">2.2.364</td>
+<td style="text-align: left;">Detecção de PII (CPF, nome, e-mail, placa)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>presidio-anonymizer</code></td>
+<td style="text-align: center;">2.2.364</td>
+<td style="text-align: left;">Substituição de PII por tokens anônimos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>faker</code></td>
+<td style="text-align: center;">40.43.0</td>
+<td style="text-align: left;">Geração de dados sintéticos para testes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>spacy</code></td>
+<td style="text-align: center;">3.8.16</td>
+<td style="text-align: left;">Modelos NLP para reconhecimento de entidades</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cryptography</code></td>
+<td style="text-align: center;">48.0.1</td>
+<td style="text-align: left;">Criptografia geral (chaves, assinaturas)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>weasyprint</code></td>
+<td style="text-align: center;">70.0</td>
+<td style="text-align: left;">Geração de PDFs acadêmicos a 300 DPI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Artefatos Gerados pelo Sistema</h2>
+<p>Após a execução completa do pipeline, os seguintes artefatos são produzidos:</p>
+<h3>Modelos e Dados Analíticos</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Artefato</th>
+<th style="text-align: left;">Localização</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Dataset saneado</td>
+<td style="text-align: left;"><code>dados/os_dataset_limpo.csv</code></td>
+<td style="text-align: left;">350.737 OS após auditoria e saneamento</td>
+</tr>
+<tr>
+<td style="text-align: left;">Painel veículo-mês</td>
+<td style="text-align: left;"><code>dados/</code> (Parquet)</td>
+<td style="text-align: left;">51.244 instâncias para modelagem preditiva</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anomalias OS</td>
+<td style="text-align: left;"><code>dados/os_anomalias.csv</code></td>
+<td style="text-align: left;">Ordens sinalizadas pelo Isolation Forest</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anomalias consolidadas</td>
+<td style="text-align: left;"><code>dados/anomalias_consolidadas_manutencao_e_combustivel.csv</code></td>
+<td style="text-align: left;">Manutenção + abastecimentos</td>
+</tr>
+<tr>
+<td style="text-align: left;">Banco analítico</td>
+<td style="text-align: left;"><code>dados/resultados_dissertacao.db</code></td>
+<td style="text-align: left;">Todos os resultados em SQLite</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ledger de auditoria</td>
+<td style="text-align: left;"><code>dados/trilha_auditoria_ledger.jsonl</code></td>
+<td style="text-align: left;">Registro imutável de operações</td>
+</tr>
+</tbody>
+</table>
+<h3>Figuras Científicas (<code>charts/</code>, 300 DPI)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Intervalo</th>
+<th style="text-align: left;">Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>fig01–fig04</code></td>
+<td style="text-align: left;">Auditoria e análise descritiva</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fig05–fig06</code></td>
+<td style="text-align: left;">Estabilidade do Isolation Forest e validação cruzada</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fig07–fig12</code></td>
+<td style="text-align: left;">Modelos preditivos (classificação e regressão) e ablação</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fig13–fig15</code></td>
+<td style="text-align: left;">XAI, sensibilidade MILP e fronteira eficiente</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fig16–fig20</code></td>
+<td style="text-align: left;">Distribuições, correlações e séries temporais Prophet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fig21–fig32</code></td>
+<td style="text-align: left;">Anomalias, composição de custos, Pareto, sazonalidade e diagnósticos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fig76–fig79</code></td>
+<td style="text-align: left;">Pipeline estatístico: normalidade, hipóteses, Poisson/Markov, ETS vs ARIMA</td>
+</tr>
+</tbody>
+</table>
+<h3>Documentos PDF e Apresentações Principais (Raiz e <code>relatorios_pdf/</code> — Atualizado em 14/12/2026)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Documento / Apresentação</th>
+<th style="text-align: left;">Localização</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>README Completo em PDF</strong></td>
+<td style="text-align: left;"><code>README.pdf</code> · <code>relatorios_pdf/README.pdf</code></td>
+<td style="text-align: left;">Documentação completa do projeto + histórico cronológico <code>v1.0</code> a <code>v6.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apresentação Didática de Anomalias</strong></td>
+<td style="text-align: left;"><code>apresentacao_anomalias_didatica.pptx</code></td>
+<td style="text-align: left;">22 slides em linguagem simples para leigos, 6 casos reais LGPD e notas privadas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manual da Apresentação de Anomalias</strong></td>
+<td style="text-align: left;"><code>manual_apresentacao_anomalias.pdf</code></td>
+<td style="text-align: left;">19 págs., 22 miniaturas reais, tradutor de jargões, FAQ blindado e checklist</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Relatório de Acompanhamento aos Orientadores</strong></td>
+<td style="text-align: left;"><code>orientadores.pdf</code></td>
+<td style="text-align: left;">19 págs. no padrão ABNT NBR 10719 (avanço, hipóteses, pendências e plano)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apresentação Executiva aos Orientadores</strong></td>
+<td style="text-align: left;"><code>orientadores.pptx</code></td>
+<td style="text-align: left;">40 slides autoexplicativos, 23 figuras reais, 0 overflows e notas privadas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manual da Apresentação aos Orientadores</strong></td>
+<td style="text-align: left;"><code>manual_apresentacao_orientadores.pdf</code></td>
+<td style="text-align: left;">30 págs. com 40 miniaturas reais, cronograma e preparação de banca</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pesquisa Bibliográfica Sistemática (PBS)</strong></td>
+<td style="text-align: left;"><code>relatorios_pdf/PBS.pdf</code> · <code>Metodologia de Pesquisa/artigo_pbs_*.pdf</code></td>
+<td style="text-align: left;">Funil PRISMA (<code>5.330 → 245</code>), PICOC, modelo de qualidade e 100% DOIs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Protocolo SIGMA e Declaração de IA</strong></td>
+<td style="text-align: left;"><code>relatorios_pdf/protocolo_sigma_base_artigos.pdf</code> · <code>relatorios_pdf/declaracao_de_uso_de_ia.pdf</code></td>
+<td style="text-align: left;">Cadeia de hashes SHA-256 e conformidade integral ao Guia UDESC (2025)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Qualificação, BPM e Conciliação Teórica</strong></td>
+<td style="text-align: left;"><code>relatorios_pdf/qualificacao_de_pesquisa.pdf</code> · <code>mapeamento_de_pesquisa.pdf</code> · <code>conciliacao_teorico_pratica.pdf</code></td>
+<td style="text-align: left;">Qualificação revisada, processos 100% BPM e conciliação de 40 obras seminais</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dissertação, Livro, Vieses e LOA/PCA</strong></td>
+<td style="text-align: left;"><code>relatorios_pdf/relatorio_dissertacao_completo.pdf</code> · <code>relatorios/principais/livro de frotas.pdf</code> · <code>relatorios_pdf/relatorio_loa_pca_2026.pdf</code></td>
+<td style="text-align: left;">Dissertação compilada, livro (+ EPUB), taxonomia NIST SP 1270 (<code>vieses.pdf</code>) e LOA/PCA 2026</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Relatórios Técnicos e Forenses</strong></td>
+<td style="text-align: left;"><code>relatorios_pdf/auditoria.pdf</code> · <code>relatorio_de_anomalias_detalhado.pdf</code> · <code>relatorio_consistencia_seguranca_normas_e_patches.pdf</code></td>
+<td style="text-align: left;">Laudo forense, anomalias por secretaria, segurança DevSecOps/OWASP e dicionário de dados</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Fluxo de Dados End-to-End</h2>
+<pre><code>[Dados Brutos]
+     │
+     ▼
+dados/Geral_de_OS_*.csv  +  dados/Cruzamento_Patrimonio*.csv
+     │
+     ▼  Script 01 (SHA-256 + Diagnóstico)
+[Base Auditada]  →  dados/os_dataset_limpo.csv
+     │
+     ▼  Script 02 (Saneamento + Feature Engineering)
+[Painel Veículo-Mês 51.244 instâncias]
+     │
+     ├──▶ Script 03  →  Estatística Descritiva + Normalidade  →  charts/fig01-04, fig76
+     │
+     ├──▶ Script 04  →  ML Supervisionado (Rolling-Origin)    →  charts/fig07-12
+     │                   HistGB PR-AUC=0,9099 | MAE=R$2.311,82
+     │
+     ├──▶ Script 05  →  Isolation Forest (Jaccard=0,8811)     →  dados/os_anomalias.csv
+     │
+     ├──▶ Script 06  →  Redes Bipartidas (Louvain Q=0,5646)   →  charts/fig22
+     │
+     ├──▶ Script 07  →  XAI (SHAP + LIME + Permutação)        →  charts/fig13, fig31
+     │
+     ├──▶ Script 08  →  MILP (HiGHS) — Economia 13,66%        →  charts/fig14-15, fig32
+     │
+     └──▶ Script 09  →  Wilcoxon + Holm-Bonferroni            →  Tabela de p-valores
+              │
+              ▼
+     [dados/resultados_dissertacao.db]
+              │
+              ├──▶ API FastAPI (porta 8080)   →  /dashboard/  /api/chat  /docs
+              │
+              └──▶ Sistema Operacional (8000) →  /  /api/assets  /api/maintenance
+</code></pre>
+<hr />
+<h2>Convenções de Código</h2>
+<ul>
+<li><strong>Estilo:</strong> PEP 8 com docstrings em português (contexto acadêmico)</li>
+<li><strong>Tipagem:</strong> Anotações de tipo completas em toda a API FastAPI e módulos enterprise</li>
+<li><strong>Comentários de Segurança:</strong> Referências explícitas a CWE e OWASP em código sensível</li>
+<li><strong>Nomes de Variáveis:</strong> Snake_case; nomes descritivos em português para variáveis de domínio</li>
+<li><strong>Idempotência:</strong> Todo script do pipeline pode ser reexecutado sem efeitos colaterais destrutivos</li>
+<li><strong>Rastreabilidade:</strong> Toda exclusão de registro gera entrada explicativa no log de auditoria</li>
+<li><strong>Sem Hardcode de Segredos:</strong> Todos os segredos são carregados via <code>.env</code> por <code>pydantic-settings</code></li>
+</ul>
+<hr />
+<h2>Roteiro de Execução Recomendado</h2>
+<p>Para reproduzir os resultados da dissertação do zero:</p>
+<pre><code>1. Instalar dependências              →  pip install -r requirements.txt (+ dissertacao_frotas/)
+2. Configurar .env                    →  cp .env.example .env &amp;&amp; editar SECRET_KEY
+3. Script 01 — Auditoria              →  python3 dissertacao_frotas/src/01_auditoria_dados.py
+4. Script 02 — Pré-processamento      →  python3 dissertacao_frotas/src/02_preprocessamento.py
+5. Script 03 — Análise Descritiva     →  python3 dissertacao_frotas/src/03_analise_descritiva.py
+6. Script 04 — Modelos Preditivos     →  python3 dissertacao_frotas/src/04_modelos_preditivos.py
+7. Script 05 — Anomalias              →  python3 dissertacao_frotas/src/05_deteccao_anomalias.py
+8. Script 06 — Grafos                 →  python3 dissertacao_frotas/src/06_teoria_grafos.py
+9. Script 07 — XAI                    →  python3 dissertacao_frotas/src/07_explicabilidade_xai.py
+10. Script 08 — MILP                  →  python3 dissertacao_frotas/src/08_otimizacao_milp.py
+11. Script 09 — Validação Estatística →  python3 dissertacao_frotas/src/09_validacao_estatistica.py
+12. Pipeline Estatístico              →  python3 scripts/pipeline_metodologico_estatistico.py
+13. Testes                            →  pytest -v
+14. API FastAPI                       →  python3 run_fastapi.py
+</code></pre>
+<p>Ou simplesmente:</p>
+<pre><code class="language-bash">python3 scripts/executar_todos_os_scripts.py
+</code></pre>
+<hr />
+<h2>Citação</h2>
+<p>Se este repositório foi útil para sua pesquisa, por favor cite:</p>
+<pre><code class="language-bibtex">@mastersthesis{jonker2026prescritiva,
+  author  = {Eduardo Lopes Jonker},
+  title   = {Analítica Prescritiva e Inteligência Artificial Explicável
+             para a Gestão de Frota Veicular no Setor Público},
+  school  = {Universidade do Estado de Santa Catarina (UDESC) —
+             Programa de Pós-Graduação em Computação Aplicada (PPGCAP/CCT)},
+  year    = {2026},
+  address = {Florianópolis, SC, Brasil},
+  note    = {Repositório público: public-fleet-prescriptive-analytics}
+}
+</code></pre>
+<hr />
+<p><em>Documentação técnica consolidada e auditada a partir do histórico Git, código-fonte e logs oficiais do projeto. Autor: </em><em>Eduardo Lopes Jonker</em><em> (PPGCAP / CCT / UDESC). Versão <code>v6.0</code> — última atualização: </em><em>14 de dezembro de 2026</em><em>.</em></p>
+
+</body>
+</html>

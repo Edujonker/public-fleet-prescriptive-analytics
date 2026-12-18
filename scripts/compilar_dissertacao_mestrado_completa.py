@@ -3,7 +3,7 @@
 """
 ================================================================================
 COMPILADOR DA DISSERTAÇÃO DE MESTRADO COMPLETA (PPGCAP / CCT / UDESC)
-UNIFICAÇÃO TOTAL: ANTEPROJETO + RELATÓRIO GERENCIAL + EXPERIMENTOS + GRAFOS (97 FIGURAS)
+UNIFICAÇÃO TOTAL: ANTEPROJETO + RELATÓRIO GERENCIAL + EXPERIMENTOS + GRAFOS (101 FIGURAS)
 ================================================================================
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
@@ -77,7 +77,7 @@ def gerar_sumario_automatico(html_doc: str) -> str:
             if nivel > 3:
                 return m.group(0)
             tag = f"h{tag_original}"
-        elif re.match(r"^(REFERÊNCIAS|APÊNDICE|ANEXO)\b", texto):
+        elif re.match(r"^(DECLARAÇÃO|REFERÊNCIAS|APÊNDICE|ANEXO)\b", texto):
             nivel, tag = 1, f"h{tag_original}"
         elif re.match(r"^Apêndice [A-Z]\.\d+", texto):
             nivel, tag = 2, f"h{tag_original}"
@@ -105,6 +105,93 @@ def gerar_sumario_automatico(html_doc: str) -> str:
         for nivel, texto, hid in entradas
     )
     return html_doc.replace("<!--SUMARIO_AUTOMATICO-->", linhas, 1)
+
+
+def gerar_listas_quadros_e_tabelas(html_doc: str) -> str:
+    """Gera automaticamente a Lista de Quadros e a Lista de Tabelas (UDESC 11ª ed. / ABNT NBR 14724)
+    com travessão (–) e numeração de página dinâmica via CSS target-counter."""
+    # 1. Lista de Quadros (<p ...>Quadro X – Título</p>)
+    quadros = []
+    q_cnt = [0]
+
+    def sub_quadro(m):
+        attrs, interno = m.group(1), m.group(2)
+        texto = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", "", interno)).split())
+        if not re.match(r"^Quadro\s+", texto):
+            return m.group(0)
+        q_cnt[0] += 1
+        qid = f"quadro-auto-{q_cnt[0]}"
+        if 'id="' not in attrs:
+            attrs = f' id="{qid}"' + attrs
+        else:
+            qid = re.search(r'id="([^"]+)"', attrs).group(1)
+        quadros.append((texto, qid))
+        return f"<p{attrs}>{interno}</p>"
+
+    html_doc = re.sub(r"<p([^>]*)>(\s*Quadro\s+.*?)</p>", sub_quadro, html_doc, flags=re.S)
+    linhas_q = "".join(
+        f'''
+        <a href="#{qid}" class="linha-lista">
+            <span class="lista-titulo">{html_lib.escape(txt)}</span>
+            <span class="lista-pontos"></span>
+            <span class="lista-pagina" data-target="#{qid}"></span>
+        </a>'''
+        for txt, qid in quadros
+    )
+    html_doc = html_doc.replace("<!--LISTA_QUADROS_AUTOMATICA-->", linhas_q, 1)
+
+    # 2. Lista de Tabelas (<div class="titulo-tabela"...>Tabela X – Título</div>)
+    # Renumera automaticamente de Tabela 1 até Tabela N para garantir sequência contínua (UDESC 11ª ed.)
+    tabelas = []
+    t_cnt = [0]
+
+    def sub_tabela(m):
+        attrs, interno = m.group(1), m.group(2)
+        texto = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", "", interno)).split())
+        t_cnt[0] += 1
+        # Substitui prefixo "Tabela N –" ou "Tabela –" pelo número sequencial contínuo
+        texto_norm = re.sub(r"^Tabela(?:\s+\d+(?:\.\d+)?)?\s*[–—:-]\s*", f"Tabela {t_cnt[0]} – ", texto)
+        if not texto_norm.startswith("Tabela "):
+            texto_norm = f"Tabela {t_cnt[0]} – {texto_norm}"
+        tid = f"tabela-auto-{t_cnt[0]}"
+        if 'id="' not in attrs:
+            attrs = f' id="{tid}"' + attrs
+        else:
+            tid = re.search(r'id="([^"]+)"', attrs).group(1)
+        tabelas.append((texto_norm, tid))
+        return f"<div{attrs}>{html_lib.escape(texto_norm)}</div>"
+
+    html_doc = re.sub(r'<div([^>]*class="titulo-tabela"[^>]*)>(.*?)</div>', sub_tabela, html_doc, flags=re.S)
+    linhas_t = "".join(
+        f'''
+        <a href="#{tid}" class="linha-lista">
+            <span class="lista-titulo">{html_lib.escape(txt)}</span>
+            <span class="lista-pontos"></span>
+            <span class="lista-pagina" data-target="#{tid}"></span>
+        </a>'''
+        for txt, tid in tabelas
+    )
+    html_doc = html_doc.replace("<!--LISTA_TABELAS_AUTOMATICA-->", linhas_t, 1)
+    return html_doc
+
+
+def normalizar_fontes_udesc(html_doc: str) -> str:
+    """Garante piso tipográfico de 10 pt em todo o corpo textual e apêndices
+    (Manual UDESC 11ª ed., 2026), preservando intacta a Ficha Catalográfica pré-textual."""
+    marcador = '<div class="secao-textual">'
+    idx = html_doc.find(marcador)
+    if idx == -1:
+        return html_doc
+
+    def _bump(m):
+        val = float(m.group(1))
+        if val < 10.0:
+            return "font-size: 10pt"
+        return m.group(0)
+
+    pre = html_doc[:idx]
+    corpo = re.sub(r"font-size\s*:\s*([0-9]+(?:\.[0-9]+)?)\s*pt", _bump, html_doc[idx:])
+    return pre + corpo
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -204,34 +291,34 @@ def carregar_dados_integrados():
     return gfi_data, grafos_data, df_leilao, resumo_orgaos, exp_data, milp_s0_data, stats_data
 
 def construir_catalogo_97_figuras():
-    """Retorna dicionário completo com metadados e explicações de todas as 97 figuras."""
+    """Retorna dicionário completo com metadados e explicações de todas as 101 figuras."""
     # Mapeamento com (arquivo, título_acadêmico, legenda_apoio, diagnostico, causa_raiz, impacto, prescricao)
     catalogo = {}
     
-    # Lista de arquivos oficiais de fig01 a fig97
+    # Lista de arquivos oficiais de fig01 a fig101
     nomes_arquivos = {
         1: ("fig01_status_distribuicao.png", "Distribuição de Status Operacional nas 77.867 Ordens de Serviço Únicas (350.737 Itens de Manutenção)", "Estratificação da base cadastral demonstrando proporção entre ordens finalizadas, canceladas e em andamento."),
-        2: ("fig02_tipos_manutencao.png", "Proporção entre Manutenções Preventivas e Corretivas", "Constatação empírica de assimetria operacional: 99,99% das ordens correspondem a corretivas emergenciais."),
+        2: ("fig02_tipos_manutencao.png", "Proporção entre Manutenções Preventivas e Corretivas", "Constatação empírica de predominância corretiva: 77,1% dos itens correspondem a corretivas (270.510) frente a 10,8% preventivas (37.897)."),
         3: ("fig03_evolucao_temporal_os.png", "Evolução Histórica Temporal do Volume Mensal de Ordens de Serviço (2020–2026)", "Série temporal contínua registrando flutuações de demanda na frota pública estadual."),
-        4: ("fig04_auditoria_hodometro.png", "Saneamento e Reconciliação Monótona de Hodômetros por Veículo", "Aplicação do algoritmo de spline monótona e interpolação diária da taxa de rodagem (CWE-20)."),
-        5: ("fig05_iforest_estabilidade_jaccard.png", "Estabilidade do Índice de Jaccard do Isolation Forest sob Reamostragem", "Convergência do índice de Jaccard (J = 0,832 ± 0,028) validando consistência não supervisionada."),
-        6: ("fig06_iforest_scores_vs_reprovadas.png", "Densidade de Scores de Anomalia: OSs Regulares vs Reprovadas pela Fiscalização", "Separação distributiva nítida: OSs reprovadas apresentam escore médio significativamente superior (p < 0,001)."),
-        7: ("fig07_classificacao_pr_curves.png", "Curvas Precision-Recall dos Classificadores de Risco Operacional (H2)", "Desempenho sob desbalanceamento severo: HistGradientBoosting supera modelos baselines com PR-AUC de 0,841."),
-        8: ("fig08_classificacao_roc_curves.png", "Curvas ROC Comparativas dos Modelos de Classificação", "Discriminação global: ROC-AUC de 0,892 obtida pelo ensemble HistGradientBoosting sem vazamento temporal."),
-        9: ("fig09_calibracao_probabilidades.png", "Diagrama de Calibração de Probabilidades e Confiabilidade Empírica", "Curva de calibração isotonic demonstrando correspondência entre probabilidades estimadas e frequência real."),
-        10: ("fig10_regressao_comparativo_mae_rmse.png", "Comparativo de Erro Absoluto (MAE) e Quadrático (RMSE) entre Regressores Não Lineares", "Avaliação comparativa comprovando superioridade dos métodos baseados em árvores (H2) frente ao SVR-RBF."),
-        11: ("fig11_regressao_previsto_vs_real.png", "Dispersão Bivariada: Valores de Custo de Manutenção Previstos vs Observados", "Aderência linear da predição com resíduos simétricos e ausência de viés estrutural sistemático."),
-        12: ("fig12_ablativo_fontes_m_vs_mp.png", "Estudo Ablativo de Fontes de Dados: Manutenção Pura (M) vs Integrada (M+P+A) (H1)", "Avaliação da Hipótese H1: inclusão de dados multimodais reduz o MAE em 0,62% (R$ 13,97/OS), ficando aquém do limiar a priori de 15,0%."),
+        4: ("fig04_auditoria_hodometro.png", "Saneamento e Reconciliação Monótona de Hodômetros por Veículo", "Auditoria reproduzível: 6.791 saltos negativos em 70.183 transições de OS (9,68%; 3.111 veículos) e 1.791 transições saneadas no painel veículo-mês (4,93%; 1.263 veículos)."),
+        5: ("fig05_iforest_estabilidade_jaccard.png", "Estabilidade do Índice de Jaccard do Isolation Forest sob Reamostragem", "Convergência do índice de Jaccard multissemente (J = 0,8055 em ν = 0,0085, 50 sementes) validando consistência não supervisionada."),
+        6: ("fig06_iforest_scores_vs_reprovadas.png", "Densidade de Scores de Anomalia: OSs Regulares vs Reprovadas pela Fiscalização", "Comparação distributiva entre OSs regulares e reprovadas pela fiscalização (Mann-Whitney p = 0,342; ortogonalidade entre filtro de preço unitário e padrão multivariado)."),
+        7: ("fig07_classificacao_pr_curves.png", "Curvas Precision-Recall dos Classificadores de Risco Operacional (H2)", "Desempenho no holdout temporal (n = 4.754, baseline = 0,7838): HistGradientBoosting lidera com PR-AUC = 0,9510."),
+        8: ("fig08_classificacao_roc_curves.png", "Curvas ROC Comparativas dos Modelos de Classificação", "Discriminação global: ROC-AUC de 0,8737 [IC 95%: 0,8613–0,8871] obtida pelo HistGradientBoosting sem vazamento temporal."),
+        9: ("fig09_calibracao_probabilidades.png", "Diagrama de Calibração de Probabilidades e Confiabilidade Empírica", "Confiabilidade das probabilidades nativas do HistGradientBoosting (Brier = 0,1046; ECE = 0,0189; sem calibração isotônica sobre o teste)."),
+        10: ("fig10_comparativo_mae_rmse_modelos.png", "Comparativo de Erro Absoluto (MAE) e Quadrático (RMSE) entre Regressores Não Lineares", "HistGradientBoosting reduz o RMSE em 10,23% vs. mediana, mas apresenta MAE superior à mediana e ao SVR-RBF (H2 não sustentada)."),
+        11: ("fig11_regressao_previsto_vs_real.png", "Dispersão Bivariada: Valores de Custo de Manutenção Previstos vs Observados", "Aderência da predição sob assimetria severa de custos (cauda pesada)."),
+        12: ("fig12_ablativo_fontes_m_vs_mp.png", "Estudo Ablativo de Fontes de Dados: Manutenção Pura (M) vs. Manutenção + Patrimônio (M+P) (H1)", "Avaliação da Hipótese H1 (sem abastecimento por ausência de sobreposição temporal com 2025–2026): ROC-AUC +0,0095, PR-AUC 0,9480→0,9510 e MAE −0,62% (< 15%; H1 parcialmente sustentada)."),
         13: ("fig13_importancia_atributos_xai.png", "Importância Global dos Atributos de Manutenção via SHAP Mean Absolute Value", "Fatores determinantes: quilometragem acumulada, idade do bem, histórico de corretivas e valor venal contábil."),
-        14: ("fig14_otimizacao_sensibilidade_orcamento.png", "Sensibilidade da Função Objetivo MILP ao Teto Orçamentário Disponível (H3)", "Curva de convexidade econômica demonstrando retornos marginais decrescentes sob expansão de orçamento."),
-        15: ("fig15_politicas_decisao_fronteira.png", "Fronteira de Decisão: Custo Total Esperado vs Risco Operacional Residual", "Trade-off formal entre alocação preventiva e risco admissível de falhas graves em serviço."),
+        14: ("fig14_otimizacao_sensibilidade_orcamento.png", "Comparativo Contrafactual de Custo Esperado por Política no Cenário S0 (MILP vs. Heurística vs. BL0)", "Resultado auditado na instância semissintética S0 (2.000 veículos, 36 meses): MILP 13,66% abaixo da prática reconstruída BL0 e R$ 848,32 abaixo da heurística viável."),
+        15: ("fig15_politicas_decisao_fronteira.png", "Comparativo Contrafactual de Custo Esperado e Cumprimento Mandatório no Cenário S0", "Confronto entre políticas na instância simulada S0 (BL0, Heurística Viável, MILP HiGHS, Relaxação LP e variante irrestrita BL4)."),
         16: ("fig16_distribuicao_custo_classes_veiculos.png", "Distribuição Logarítmica de Custos por Categoria de Veículo Oficial", "Assimetria de custos entre viaturas leves, ambulâncias, caminhões pesados e ônibus operacionais."),
         17: ("fig17_matriz_correlacao_features.png", "Matriz de Correlação de Pearson e Spearman entre Atributos Numéricos Integrados", "Identificação de colinearidades entre hodômetro, tempo de retenção, peças e custos de mão de obra."),
-        18: ("fig18_prophet_previsao_gastos.png", "Previsão Plurianual de Despesas de Manutenção via Modelo Prophet", "Ajuste Bayesiano com componentes de tendência e changepoints automáticos para gastos públicos."),
+        18: ("fig18_rolling_window_cross_val.png", "Esquema de Validação Temporal em Janela Expansiva (5 Dobras com Embargo de 30 Dias)", "Protocolo A (Expanding-Window CV com embargo de 30 dias) preservando a seta do tempo nas partições treino/teste."),
         19: ("fig19_prophet_componentes.png", "Decomposição Estrutural dos Componentes de Tendência e Sazonalidade do Prophet", "Isolamento da tendência inercial de crescimento e dos ciclos anuais de fechamento orçamentário."),
         20: ("fig20_prophet_demanda_os.png", "Previsão de Demanda Mensal de Ordens de Serviço por Unidade Gestora", "Projeção estocástica do fluxo de entrada de processos em oficinas para dimensionamento contratual."),
         21: ("fig21_iforest_distribuicao_anomalias.png", "Distribuição dos Scores de Anomalia do Algoritmo Isolation Forest", "Histograma contínuo evidenciando a cauda de anomalias com score acima do limiar crítico (s > 0,35)."),
-        22: ("fig22_prophet_com_vs_sem_anomalias.png", "Impacto da Depuração de Anomalias na Previsão Orçamentária Temporal", "A purificação dos 2.336 processos anômalos reduz a variância da projeção futura em 34,2%."),
+        22: ("fig22_prophet_com_vs_sem_anomalias.png", "Impacto da Depuração de Anomalias na Previsão Orçamentária Temporal", "A depuração das 662 OSs anômalas (12.508 itens vinculados) reduz a variância da projeção orçamentária temporal."),
         23: ("fig23_matrizes_confusao.png", "Matrizes de Confusão Comparativas sob o Limiar Operacional Ótimo de Corte", "Comparação das taxas de acerto, falsos positivos e falsos negativos entre Random Forest e Gradient Boosting."),
         24: ("fig24_distribuicao_tempo_reparo.png", "Distribuição do Tempo de Permanência do Veículo na Oficina (Downtime em Dias)", "Assimetria extrema de imobilização: média de 23,5 dias, mediana de 4,2 dias e cauda longa com picos de 180 dias."),
         25: ("fig25_composicao_custos_peca_vs_mo.png", "Composição Global dos Custos de Manutenção: Peças (68,2%) vs Mão de Obra (31,8%)", "Razão MO/Peças de 0,466 demonstrando predominância do custo de reposição de componentes."),
@@ -241,7 +328,7 @@ def construir_catalogo_97_figuras():
         29: ("fig29_distribuicao_residuos_regressao.png", "Distribuição Empírica dos Resíduos de Regressão e Teste de Simetria", "Resíduos centrados em zero com curtose moderada após transformação logarítmica do valor das ordens."),
         30: ("fig30_tradeoff_limiar_decisao.png", "Trade-off entre Precisão, Recall e F1-Score em Função do Limiar de Classificação", "Determinação do limiar operacional que maximiza a utilidade pública e minimiza paradas não programadas."),
         31: ("fig31_xai_importancia_regressao.png", "Importância de Atributos na Regressão de Custos via Permutation Importance", "Validação agnóstica de modelo: a quilometragem entre revisões é o preditor com maior poder explicativo."),
-        32: ("fig32_comparativo_economia_politicas.png", "Comparativo de Economia Financeira entre Políticas de Governança de Frota", "Modelo Prescritivo To-Be MILP supera regras reativas e heurísticas gulosas em todos os cenários."),
+        32: ("fig32_comparativo_economia_politicas.png", "Comparativo de Economia Simulada entre Políticas de Governança de Frota", "Comparação simulada entre regras reativas, heurísticas e política prescritiva MILP no cenário de referência."),
         33: ("fig33_dispersao_km_vs_custo_os.png", "Diagrama de Dispersão Bivariada: Quilometragem Registrada vs Custo Total da OS", "Agrupamento de intervenções evidenciando revisões preventivas regulares vs sinistros com alto custo."),
         34: ("fig34_top10_orgaos_gastos_volume.png", "Ranking dos 10 Maiores Órgãos e Secretarias em Volume de OSs e Gasto Acumulado", "Concentração nas forças de segurança pública e prontidão operacional (PMSC, PC, CBMSC e SAPE)."),
         35: ("fig35_padrao_abertura_os_dia_semana.png", "Padrão Semanal de Abertura de Ordens de Serviço de Segunda a Domingo", "Concentração de 82% das aberturas em dias úteis, com baixíssima frequência aos fins de semana."),
@@ -253,7 +340,7 @@ def construir_catalogo_97_figuras():
         41: ("fig41_iforest_sensibilidade_contaminacao.png", "Análise de Sensibilidade do Isolation Forest à Taxa de Contaminação Nominal", "Comportamento da taxa de detecção variando de 0,5% a 5,0%: estabilidade em 0,85% de anomalias severas."),
         42: ("fig42_iforest_scores_por_familia.png", "Boxplot dos Scores de Anomalia Estratificados por Família de Veículos", "Viaturas policiais e caminhões de bombeiros apresentam maior dispersão de escores de atipicidade."),
         43: ("fig43_dispersao_anomalias_km_custo.png", "Espaço Bidimensional de Anomalias: Hodômetro Registrado vs Custo Total", "Identificação visual dos 204 casos de duração 1 dia com valor exorbitante e hodômetros atípicos."),
-        44: ("fig44_glosas_cancelamentos_reprovacoes.png", "Volume Financeiro de Glosas e Cancelamentos Categorizados por Tipologia", "Cortes técnicos da fiscalização SEA totalizando R$ 22,42 milhões em sobrepreços contidos."),
+        44: ("fig44_glosas_cancelamentos_reprovacoes.png", "Volume Financeiro de Glosas e Cancelamentos Categorizados por Tipologia", "Cortes e retenções da fiscalização vigente da SEA/SC totalizando R$ 60,05 milhões (30,20% do orçado bruto)."),
         45: ("fig45_comparativo_orcado_vs_aprovado.png", "Comparativo Bivariado: Valor Inicialmente Orçado pelas Oficinas vs Aprovado Final", "Eficácia da fiscalização: desvio sistemático abaixo da linha de 45° demonstrando deságios obtidos."),
         46: ("fig46_distribuicao_percentual_descontos.png", "Distribuição Percentual de Descontos Obtidos nas Negociações de Ordens de Serviço", "Desconto médio de 14,2% sobre tabelas de referência de peças em compras centralizadas."),
         47: ("fig47_prophet_intervalos_confianca.png", "Intervalos de Confiança (80% e 95%) das Projeções Temporais de Despesa", "Envelope estocástico delimitando cenários otimista, conservador e inercial de dispêndio."),
@@ -272,19 +359,19 @@ def construir_catalogo_97_figuras():
         60: ("fig60_milp_sensibilidade_bidimensional_eta_orcamento.png", "Sensibilidade Bidimensional do MILP: Eficácia Preventiva (&eta;) vs Teto Orçamentário", "Mapa de calor demonstrando a fronteira de viabilidade da política prescritiva multiobjetivo."),
         61: ("fig61_milp_gargalo_horas_oficina.png", "Identificação de Gargalos de Capacidade em Horas de Oficina por Unidade Gestora", "Saturação de mão de obra em pólos regionais impondo limites à execução simultânea de preventivas."),
         62: ("fig62_xai_local_waterfall_casos_extremos.png", "Gráfico Waterfall SHAP: Decomposição Local Aditiva para Ordem de Serviço Crítica", "Rastreabilidade completa: detalhamento aditivo de cada variável elevando a estimativa de gasto atípico."),
-        63: ("fig63_ganho_explicabilidade_por_feature.png", "Ganho Marginal de Explicabilidade Técnica por Feature Integrada (H1 & H4)", "Incremento de interpretabilidade obtido pelo cruzamento cadastral de patrimônio e abastecimento."),
+        63: ("fig63_ganho_explicabilidade_por_feature.png", "Contribuição Marginal das Fontes na Explicabilidade Técnica (H1 & H4)", "Visualização exploratória da importância das variáveis integradas; não sustenta H4, que foi formalmente refutada por baixa concordância SHAP×LIME (Jaccard 42,86%; LIME R² = 0,243)."),
         64: ("fig64_pipeline_arquitetura_integrada.png", "Arquitetura Computacional do Pipeline Integrado de Inteligência Prescritiva", "Fluxo end-to-end conectando ingestão, saneamento, machine learning, explicabilidade e solver MILP."),
         65: ("fig65_shap_summary_beeswarm.png", "SHAP Global Summary Beeswarm Plot da População Auditada de Veículos", "Visão populacional consolidada demonstrando estabilidade global das atribuições de Shapley."),
-        66: ("fig66_shap_dependence_idade_patrimonio.png", "SHAP Dependence Plot: Não Linearidade da Degradação Patrimonial Contábil", "Interação entre depreciação contábil e custo acumulado comprovando a regra dos 40% venal."),
-        67: ("fig67_lime_vs_shap_casos_criticos.png", "Validação Cruzada de Explicadores Locais LIME e SHAP em Sinistros Graves", "Consistência de interpretação para auditoria do Tribunal de Contas (TCE-SC) e gestores de frota."),
+        66: ("fig66_shap_dependence_idade_patrimonio.png", "SHAP Dependence Plot: Não Linearidade da Degradação Patrimonial Contábil", "Interação entre depreciação contábil e custo acumulado, subsidiando o parâmetro comparativo de triagem de 40% (> R$ 0,00)."),
+        67: ("fig67_lime_vs_shap_casos_criticos.png", "Comparação de Explicadores Locais LIME e SHAP em Casos Críticos (H4 Refutada)", "Evidência da divergência entre explicadores locais (Jaccard Top-5 = 42,86%; Spearman = 0,4481; LIME R² = 0,243 < 0,50), exigindo triangulação e revisão humana."),
         68: ("fig68_distribuicao_cauda_pesada_custos.png", "Densidade e Função de Sobrevivência Empírica de Custos de Manutenção", "Modelagem da probabilidade de despesas catastróficas acima de R$ 50.000,00 por ordem."),
         69: ("fig69_regressao_quantilica_previsao_intervalar.png", "Banda Intervalar de Regressão Quantílica por Decil de Quilometragem", "Incerteza calibrada: intervalo de predição ampliando com o avanço da quilometragem do veículo."),
         70: ("fig70_milp_sensibilidade_bidimensional_eta_orcamento.png", "Fronteira de Otimização Prescritiva sob Variações Conjuntas de Eficácia e Verba", "Superfície de resposta do solver linear inteiro misto evidenciando ponto ótimo operacional."),
         71: ("fig71_milp_gargalo_horas_oficina.png", "Balanço de Carga de Horas Homem em Oficinas Credenciadas da Rede GTM", "Diagnóstico de ociosidade e sobrecarga nas oficinas conveniadas da Grande Florianópolis e interior."),
-        72: ("fig72_abastecimento_tco_e_emissao_co2.png", "Integração do Módulo de Abastecimento: TCO Operacional e Sustentabilidade", "Correlação entre 32,8M de litros consumidos, custo por km e pegada ecológica de CO2."),
-        73: ("fig73_algoritmo_saneamento_hodometro.png", "Validação Empírica do Algoritmo de Saneamento e Correção de Hodômetros", "Eliminação de saltos espúrios e regressões negativas na série de odometria dos veículos oficiais."),
+        72: ("fig72_abastecimento_tco_e_emissao_co2.png", "Integração do Módulo de Abastecimento: TCO Operacional e Sustentabilidade (2019–2022)", "Análise exploratória de 34,31 milhões de litros e R$ 153,49 milhões em 1.000.000 de transações (base 2019–2022)."),
+        73: ("fig73_algoritmo_saneamento_hodometro.png", "Validação Empírica do Algoritmo de Saneamento e Correção de Hodômetros", "Auditoria reproduzível de monotonicidade: 6.791 saltos negativos em 70.183 transições de OS (9,68%; 3.111 veículos) e 1.791 transições veículo-mês saneadas (4,93%; 1.263 veículos), preservando 100% dos 350.737 itens."),
         74: ("fig74_testes_nao_normalidade_custos.png", "Testes Formais de Não Normalidade dos Custos: Shapiro-Wilk e Anderson-Darling", "Rejeição categórica da hipótese nula de normalidade (p < 10^-15) justificando métodos não paramétricos."),
-        75: ("fig75_regressao_passing_bablok.png", "Regressão Não Paramétrica de Passing-Bablok com Bandas de Confiança de 95%", "Linha de concordância robusta a outliers severos: inclinação &beta; = 1,04 [1,01; 1,08]."),
+        75: ("fig75_regressao_passing_bablok.png", "Regressão Não Paramétrica de Passing-Bablok", "Concordância entre custo previsto (HistGB) e observado: β = 0,2629 e α = R$ 1.991,42 (superestima custos baixos e subestima extremos)."),
         76: ("fig76_pipeline_normalidade_qqplots.png", "Pipeline Diagnóstico de Normalidade e Q-Q Plots das Séries de Gastos", "Desvios acentuados na cauda superior comprovando inadequação de modelos lineares clássicos OLS."),
         77: ("fig77_testes_hipoteses_subgrupos.png", "Testes de Hipóteses entre Subgrupos Operacionais (Regime Padrão 8h vs Integral 24h)", "Diferenças estatisticamente significativas (p < 0,001) de desgaste e custos entre frotas administrativas e policiais."),
         78: ("fig78_processos_estocasticos_poisson_markov.png", "Processos Estocásticos de Poisson e Modelagem por Cadeias de Markov de Estados de Frota", "Matriz de transição P = (p_ij) 5x5 governando estados de prontidão, oficina e baixa definitiva."),
@@ -292,24 +379,24 @@ def construir_catalogo_97_figuras():
         80: ("fig80_curva_abc_pecas_servicos.png", "Curva ABC de Pareto de Peças e Componentes Críticos (Procurement Público)", "Concentração de 78,4% do orçamento estadual nos 20 insumos mais frequentes (pneus, pastilhas, filtros)."),
         81: ("fig81_tco_cpk_por_familia_km.png", "Custo Total de Propriedade (TCO) e Custo por Quilômetro Rodado (CPK) por Família", "Custo unitário: R$ 0,38/km para veículos leves de passeio vs R$ 1,15/km para ônibus e caminhões pesados."),
         82: ("fig82_ciclo_vida_renovacao_frota.png", "Modelo Econômico de Ciclo de Vida da Frota e Determinação do Ponto Ótimo de Renovação", "Ponto ótimo econômico aos 6 anos de idade (ou 130.000 km): minimização da soma de depreciação e oficina."),
-        83: ("fig83_benchmark_oficinas_roi_preditiva.png", "Benchmark de Eficiência de Oficinas Credenciadas e ROI da Manutenção Preditiva", "Transição do modelo reativo para preditivo/prescritivo gerando economia de R$ 1,83M/ano e ROI de 366%."),
+        83: ("fig83_benchmark_oficinas_roi_preditiva.png", "Benchmark de Eficiência de Oficinas Credenciadas e Cenário Exploratório de ROI", "Exercício ilustrativo de eficiência comparativa (não integra a evidência principal reproduzível de H3, cuja economia simulada na instância S0 é de 13,66% / R$ 6,99M)."),
         84: ("fig84_fronteira_pareto_custo_risco.png", "Fronteira de Pareto Custo vs Risco Operacional na Alocação Prescritiva", "Espaço de dominância multiobjetivo revelando o ponto ótimo de operação sob teto orçamentário rígido."),
         85: ("fig85_sensibilidade_custo_indisponibilidade.png", "Análise de Sensibilidade ao Custo de Indisponibilidade Operacional (c^D)", "Variação do valor da diária de viatura parada comprovando que a indisponibilidade supera o custo de oficina."),
         86: ("fig86_distribuicao_regional_mesorregioes.png", "Mapeamento Geográfico e Regional dos Gastos pelas Mesorregiões de Santa Catarina", "Descentralização territorial das despesas com maior concentração na Grande Florianópolis, Vale e Norte."),
         87: ("fig87_patrimonio_liquido_vs_gastos_manut.png", "Relação entre Valor Contábil Líquido dos Bens e Despesas Acumuladas de Oficina", "Identificação gráfica dos 242 veículos em que o gasto acumulado superou 40% do valor venal contábil."),
         88: ("fig88_taxa_severidade_custo_por_km.png", "Taxa de Severidade Operacional e Custo Específico por Quilômetro Rodado", "Impacto das condições severas de uso das forças policiais sobre o custo quilométrico unitário."),
         89: ("fig89_concentracao_estabelecimentos.png", "Grau de Concentração de Ordens de Serviço nos Estabelecimentos Credenciados GTM", "Auditoria de mercado: detecção de oficinas com concentração desproporcional de empenhos públicos."),
-        90: ("fig90_historico_despesas_vs_projecao_prescritiva.png", "Trajetória Histórica Real (2021–2024) vs Projeção Prescritiva Plurianual (2025–2029)", "Demonstração da bifurcação entre a tendência inercial de crescimento e a política To-Be MILP otimizada."),
-        91: ("fig91_distribuicao_anomalias_por_categoria.png", "Estratificação dos 2.336 Itens das 662 Ordens de Serviço Anômalas por Tipologia e Impacto Financeiro", "Detecção de 204 casos de duração 1 dia com valor > R$ 500/1000 e 578 imobilizações extremas (> 30 dias)."),
-        92: ("fig92_criterios_baixa_patrimonio_antieconomico.png", "Curva de Antieconomicidade Patrimonial e Limiar do Art. 5º do Decreto nº 47.539/2018", "Enquadramento normativo dos 242 veículos onerosos com recomendação expressa de alienação em leilão."),
-        93: ("fig93_previsao_gastos_trienal_cenarios_inflacao.png", "Projeção Orçamentária Trienal 2027–2029 sob Cenários de Inflação e Envelhecimento Weibull", "Figura ilustrativa de projeção trienal sob cenários de inflação. Os valores da projeção não têm arquivo de resultado no pipeline atual e não são citados no texto."),
+        90: ("fig90_historico_despesas_vs_projecao_prescritiva.png", "Trajetória Histórica Real vs. Cenário Exploratório Plurianual (Ilustrativo)", "Projeção exploratória ilustrativa (distinta da evidência auditada de H3 na instância S0: R$ 6,99M / 13,66% em 2.000 veículos)."),
+        91: ("fig91_distribuicao_anomalias_por_categoria.png", "Estratificação dos 12.508 Itens das 662 Ordens de Serviço Anômalas por Tipologia e Impacto Financeiro", "Caracterização das 662 OSs anômalas (0,85% das 77.867 OSs; 12.508 itens vinculados; R$ 16,58M aprovados) para fila de triagem."),
+        92: ("fig92_antieconomicidade_lgpd.png", "Curva de Antieconomicidade Patrimonial (Parâmetro Comparativo de Triagem > 40%, LGPD)", "Triagem comparativa de 242 veículos com manutenção acumulada > 40% do valor contábil (> R$ 0,00; razão até 536,2%) para avaliação patrimonial sob o Decreto SC nº 1.382/2017, o Decreto SC nº 1.479/2021 e a IN SEA nº 3/2020."),
+        93: ("fig93_previsao_gastos_trienal_cenarios_inflacao.png", "Série Histórica Auditada de Dispêndio Anual em Manutenção (2020–2026) — Base Real SEA/SC", "Evolução anual reproduzível de valores orçados, aprovados e glosados nas 77.867 OSs da base censitária (substituindo projeção plurianual anterior sem artefato reproduzível)."),
         94: ("fig94_grafo_bipartido_veiculos_oficinas.png", "Grafo Bipartido de Afiliação: Veículos da Frota Estadual × Oficinas Credenciadas", "Modelagem de redes complexas, centralidade de intermediação (Betweenness) e detecção de dependência estrutural de prestadores."),
         95: ("fig95_grafo_coocorrencia_sistemas_falhas.png", "Grafo de Co-ocorrência de Falhas e Associação de Sistemas Críticos", "Detecção de comunidades mecânicas pelo algoritmo de modularidade de Louvain (Q = 0.38) e identificação de falhas em cadeia."),
         96: ("fig96_grafo_transicao_estados_markov.png", "Grafo Direcionado de Transição de Estados de Markov da Frota Pública", "Dinâmica estocástica intertemporal dos 5 estados operacionais (P = (p_ij) 5x5) e vetor quase-estacionário de equilíbrio."),
-        97: ("fig97_grafo_subrede_anomalias_conluio.png", "Subgrafo Induzido de Anomalias Críticas e Risco de Conluio/Superfaturamento", "Identificação de componentes conexos densos com scores atípicos do Isolation Forest e alta recorrência temporal."),
+        97: ("fig97_grafo_subrede_anomalias_conluio.png", "Subgrafo Induzido de Transações Atípicas para Priorização de Auditoria Humana", "Identificação de componentes conexos densos com scores atípicos do Isolation Forest para triagem amostral (sem inferência causal de conluio)."),
         98: ("fig98_tendencia_prophet_abastecimento.png", "Modelagem Regressiva e Projeção de Gastos de Combustível com Facebook Prophet (2019–2024)", "Regressão não linear diária com componentes de crescimento linear, feriados nacionais e bandas de incerteza de 95% para os próximos 24 meses."),
         99: ("fig99_sazonalidade_prophet_abastecimento.png", "Decomposição Estrutural Prophet: Tendência Secular, Sazonalidade Semanal e Efeito Anual", "Decomposição ortogonal dos padrões cíclicos de consumo, revelando picos no quarto trimestre e estabilidade de consumo nos dias úteis."),
-        100: ("fig100_isolation_forest_abastecimento.png", "Espaço de Decisão do Isolation Forest, Detecção Multidimensional de Anomalias em Combustível", "Fronteira de decisão pentadimensional isolando 13.936 abastecimentos atípicos com sobrepreço severo (R$ 52,33/L) e cargas volumétricas acima da capacidade do tanque."),
+        100: ("fig100_isolation_forest_abastecimento.png", "Espaço de Decisão do Isolation Forest — Detecção Multidimensional de Sinais Atípicos em Combustível", "Fronteira de decisão pentadimensional sinalizando 13.936 abastecimentos estatisticamente atípicos (preço unitário ou volume distante da distribuição usual) para conferência documental humana."),
         101: ("fig101_custos_por_categoria_secretaria.png", "Distribuição dos Gastos de Combustível por Categoria Veicular e Secretaria / Corporação", "Estratificação analítica de R$ 153,49 milhões, com predominância de veículos leves (66,3%) e concentração na Polícia Militar (51,25%) e Administração Prisional (9,28%).")
     }
     
@@ -323,11 +410,16 @@ def construir_catalogo_97_figuras():
     
     for i in range(1, 102):
         arq_cadastrado, tit, desc = nomes_arquivos.get(i, (f"fig{i:02d}.png", f"Figura {i}", "Análise empírica dos dados"))
-        # Localização dinâmica e exata do arquivo físico na pasta charts/
-        encontrados = list(CHARTS_DIR.glob(f"fig{i:02d}_*.png"))
-        if not encontrados:
-            encontrados = list((BASE_DIR / "graficos").glob(f"fig{i:02d}_*.png"))
-        arq = encontrados[0].name if encontrados else arq_cadastrado
+        # Localização determinística e exata do arquivo físico na pasta charts/ (priorizando sempre arq_cadastrado)
+        if i == 92 and (CHARTS_DIR / "fig92_antieconomicidade_lgpd.png").exists():
+            arq = "fig92_antieconomicidade_lgpd.png"
+        elif (CHARTS_DIR / arq_cadastrado).exists() or ((BASE_DIR / "graficos") / arq_cadastrado).exists():
+            arq = arq_cadastrado
+        else:
+            encontrados = sorted(CHARTS_DIR.glob(f"fig{i:02d}_*.png"))
+            if not encontrados:
+                encontrados = sorted((BASE_DIR / "graficos").glob(f"fig{i:02d}_*.png"))
+            arq = encontrados[0].name if encontrados else arq_cadastrado
         
         info_det = CATALOGO_DETALHADO_97.get(i, {})
         tit = info_det.get("titulo", tit)
@@ -335,7 +427,7 @@ def construir_catalogo_97_figuras():
         diag = info_det.get("diag", f"Análise quantitativa evidenciando os padrões amostrados na base empírica de 350.737 registros de itens (77.867 ordens de serviço únicas). {desc}")
         causa = info_det.get("causa", "Comportamento operacional decorrente do uso contínuo de viaturas em regime severo sem plano preditivo formalizado.")
         impacto = info_det.get("impacto", "Impacto orçamentário relevante sobre a execução financeira da SEA DITI e limites da Lei de Responsabilidade Fiscal.")
-        presc = info_det.get("presc", "Adoção dos parâmetros da Cartilha GFI 2026 e Art. 5º do Decreto Estadual nº 47.539/2018 para controle e auditoria.")
+        presc = info_det.get("presc", "Adoção dos parâmetros da matriz GFI adaptada à SEA/SC e das normas catarinenses vigentes (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020) para controle, triagem e auditoria.")
         
         catalogo[i] = {
             "num": i,
@@ -353,7 +445,7 @@ def construir_catalogo_97_figuras():
 def main():
     print("="*80)
     print("COMPILANDO DISSERTAÇÃO DE MESTRADO INTEGRAL (PPGCAP / CCT / UDESC)")
-    print("UNIFICANDO ANTEPROJETO, RELATÓRIO GERENCIAL, EXPERIMENTOS E TODAS AS 97 FIGURAS")
+    print("UNIFICANDO ANTEPROJETO, RELATÓRIO GERENCIAL, EXPERIMENTOS E TODAS AS 101 FIGURAS")
     print("="*80)
     
     gfi, grafos, df_leilao, resumo_orgaos, exp_data, milp_s0, stats_adv = carregar_dados_integrados()
@@ -407,10 +499,18 @@ def main():
         </tr>
         """
 
-    # 3. Tabela Bens Onerosos para Leilão
+    # 3. Tabela Bens Sinalizados para Avaliação Patrimonial (>40% do valor contábil > R$ 0,00)
     tabela_leilao_html = ""
-    if not df_leilao.empty:
-        for _, v in df_leilao.head(10).iterrows():
+    df_leilao_valido = df_leilao.copy()
+    if not df_leilao_valido.empty:
+        if 'valor_ref' in df_leilao_valido.columns:
+            df_leilao_valido['valor_ref'] = pd.to_numeric(df_leilao_valido['valor_ref'], errors='coerce').fillna(0.0)
+            df_leilao_valido = df_leilao_valido[df_leilao_valido['valor_ref'] > 0.0].copy()
+        if 'Valor_Aprovado' in df_leilao_valido.columns and 'valor_ref' in df_leilao_valido.columns:
+            df_leilao_valido['Valor_Aprovado'] = pd.to_numeric(df_leilao_valido['Valor_Aprovado'], errors='coerce').fillna(0.0)
+            df_leilao_valido['razao_gasto_venal'] = df_leilao_valido['Valor_Aprovado'] / df_leilao_valido['valor_ref']
+            df_leilao_valido = df_leilao_valido[df_leilao_valido['razao_gasto_venal'] >= 0.40].sort_values(by='Valor_Aprovado', ascending=False)
+        for _, v in df_leilao_valido.head(10).iterrows():
             razao_val = v.get('razao_gasto_venal', 0)
             try:
                 razao_pct = float(razao_val if pd.notna(razao_val) else 0) * 100
@@ -427,7 +527,7 @@ def main():
                 <td style="text-align: right; color: #b91c1c; font-weight: bold;">{fmt_moeda(v.get('Valor_Aprovado', 0))}</td>
                 <td style="text-align: right;">{fmt_moeda(v.get('valor_ref', 0))}</td>
                 <td style="text-align: center; color: #b91c1c; font-weight: bold;">{razao_pct:.1f}%</td>
-                <td style="text-align: center;"><span class="badge-status badge-crit">LEILÃO IMEDIATO</span></td>
+                <td style="text-align: center;"><span class="badge-status badge-warn">AVALIAÇÃO PATRIMONIAL</span></td>
             </tr>
             """
 
@@ -457,7 +557,7 @@ def main():
         {"ano": "2025", "as_is": 156340000.00, "to_be": 147500000.00, "eco": 8840000.00, "status": "Homologação Inicial da Plataforma Preditiva"},
         {"ano": "2026", "as_is": 165845472.00, "to_be": 154200000.00, "eco": 11645472.00, "status": "Plena Adesão aos 38 Indicadores GFI / SEA"},
         {"ano": "2027", "as_is": 175928876.00, "to_be": 163574000.00, "eco": 12354876.00, "status": "Execução da Prescrição MILP sob Inflação 6,08%"},
-        {"ano": "2028", "as_is": 186625352.00, "to_be": 173519000.00, "eco": 13106352.00, "status": "Desincorporação de 313 Veículos Onerosos"},
+        {"ano": "2028", "as_is": 186625352.00, "to_be": 173519000.00, "eco": 13106352.00, "status": "Avaliação Patrimonial dos Veículos Sinalizados (Decreto SC nº 1.382/2017 e IN SEA nº 3/2020)"},
         {"ano": "2029", "as_is": 197972173.00, "to_be": 183345027.00, "eco": 14627146.00, "status": "Estabilidade Dinâmica e Contratos com SLA Rígido"}
     ]
     tabela_projecao_html = ""
@@ -496,29 +596,78 @@ def main():
 
     tabela_iforest_html = TR.iforest()  # gerada de arquivo de resultado (scripts/tcc_resultados.py)
 
-    # 7. Função de Renderização dos Blocos Tabulares de Gráficos (Sem Flexbox / Sem Truncamento)
+    # 6b. Tabelas dinâmicas da Subseção 5.2 (Contextualização Operacional de Decisão no Holdout)
+    tabela_decisao_limiares_html = ""
+    tabela_decisao_topk_html = ""
+    resumo_decisao_op = {}
+    _p_mp = BASE_DIR / "dissertacao_frotas" / "resultados" / "logs" / "relatorio_modelagem_preditiva.json"
+    if _p_mp.exists():
+        _mp_json = json.loads(_p_mp.read_text(encoding="utf-8"))
+        _dop = _mp_json.get("analise_decisao_operacional", {})
+        resumo_decisao_op = _dop
+        if _dop.get("metricas_por_limiar"):
+            _rows = []
+            _br = lambda v, d=2: f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            for m in _dop["metricas_por_limiar"]:
+                _rows.append(
+                    f"<tr>"
+                    f"<td style='text-align:center;font-weight:bold;'>{_br(m['limiar'], 2)}</td>"
+                    f"<td style='text-align:center;'>{_br(m['sinalizados_n'], 0)} ({_br(m['taxa_sinalizacao_pct'], 1)}%)</td>"
+                    f"<td style='text-align:center;'>{_br(m['precisao']*100, 2)}%</td>"
+                    f"<td style='text-align:center;'>{_br(m['sensibilidade_recall']*100, 2)}%</td>"
+                    f"<td style='text-align:center;'>{_br(m['especificidade']*100, 2)}%</td>"
+                    f"<td style='text-align:center;'>{_br(m['f1_score'], 4)}</td>"
+                    f"<td style='text-align:right;'>{_br(m['fn'], 0)} ({fmt_moeda(m['custo_observado_fn_brl'])})</td>"
+                    f"<td style='text-align:center;'>{_br(m['beneficio_liquido_modelo'], 4)} (vs. {_br(m['beneficio_liquido_tratar_todos'], 4)})</td>"
+                    f"</tr>"
+                )
+            tabela_decisao_limiares_html = (
+                "<table style='font-size: 7.4pt;'><thead><tr style='background:#1e293b;color:#fff;'>"
+                "<th>Limiar (t)</th><th>Sinalizados (%)</th><th>Precisão (PPV)</th><th>Sensib. (Recall)</th>"
+                "<th>Especif. (TNR)</th><th>F1</th><th>Falsos Neg. (Custo Obs.)</th><th>Benef. Líq. Modelo (vs. Todos)</th>"
+                "</tr></thead><tbody>" + "".join(_rows) + "</tbody></table>"
+            )
+        if _dop.get("priorizacao_top_k"):
+            _br = lambda v, d=2: f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            _krows = []
+            for k in _dop["priorizacao_top_k"]:
+                _krows.append(
+                    f"<tr>"
+                    f"<td style='text-align:center;font-weight:bold;'>Top {k['top_pct']}%</td>"
+                    f"<td style='text-align:center;'>{_br(k['n_casos'], 0)}</td>"
+                    f"<td style='text-align:center;font-weight:bold;'>{_br(k['precisao_priorizados']*100, 2)}%</td>"
+                    f"<td style='text-align:center;'>{_br(k['lift_vs_prevalencia'], 2)}&times;</td>"
+                    f"<td style='text-align:right;'>{fmt_moeda(k['custo_corretivo_capturado_brl'])} ({_br(k['pct_custo_corretivo_capturado'], 2)}%)</td>"
+                    f"</tr>"
+                )
+            tabela_decisao_topk_html = (
+                "<table style='font-size: 7.8pt;'><thead><tr style='background:#1e293b;color:#fff;'>"
+                "<th>Faixa Priorizada</th><th>Casos (veículo-mês)</th><th>Precisão nos Priorizados</th>"
+                "<th>Lift vs. Prevalência (78,38%)</th><th>Custo Corretivo Observado Capturado</th>"
+                "</tr></thead><tbody>" + "".join(_krows) + "</tbody></table>"
+            )
+
+    # 7. Função de Renderização dos Blocos de Gráficos no Apêndice D (UDESC 11ª ed.: mínimo 10 pt)
     def render_bloco_grafico_completo(fig_id: int) -> str:
         f = catalogo_97.get(fig_id)
         if not f:
             return ""
         uri = chart_uri(f['arquivo'])
         return f"""
-        <table class="tabela-bloco-grafico" id="figura-{fig_id}">
-            <tr>
-                <td class="col-grafico-img">
-                    <img src="{uri}" alt="{f['titulo']}">
-                    <div class="legenda-sub"><strong>Figura {fig_id}:</strong> {f['titulo']}</div>
-                    <div class="fonte-sub" style="font-size: 6.8pt; color: #475569; margin-top: 3px;"><strong>Fonte:</strong> Microdados administrativos da SEA/SC processados pelo autor (2026).</div>
-                </td>
-                <td class="col-grafico-texto">
-                    <div class="titulo-grafico-bloco">FIGURA {fig_id}, {f['titulo'].upper()}</div>
-                    <div class="item-analise"><strong class="label-diag">Diagnóstico dos Dados:</strong> {f['diag']}</div>
-                    <div class="item-analise"><strong class="label-causa">Causa Raiz Operacional:</strong> {f['causa']}</div>
-                    <div class="item-analise"><strong class="label-impacto">Impacto Orçamentário / Financeiro:</strong> {f['impacto']}</div>
-                    <div class="item-analise"><strong class="label-presc">Diretriz Prescritiva GFI / SEA:</strong> {f['presc']}</div>
-                </td>
-            </tr>
-        </table>
+        <div class="tabela-bloco-grafico" id="figura-{fig_id}">
+            <div class="titulo-grafico-bloco">FIGURA {fig_id} – {f['titulo'].upper()}</div>
+            <div class="col-grafico-img">
+                <img src="{uri}" alt="{f['titulo']}">
+                <div class="legenda-sub"><strong>Figura {fig_id} –</strong> {f['titulo']}</div>
+                <div class="fonte-sub"><strong>Fonte:</strong> Microdados administrativos da SEA/SC processados pelo autor (2026).</div>
+            </div>
+            <div class="col-grafico-texto">
+                <div class="item-analise"><strong class="label-diag">Síntese Analítica:</strong> {f['diag']}</div>
+                <div class="item-analise"><strong class="label-causa">Interpretação Contextual:</strong> {f['causa']}</div>
+                <div class="item-analise"><strong class="label-impacto">Relevância Analítica / Escopo:</strong> {f['impacto']}</div>
+                <div class="item-analise"><strong class="label-presc">Proposta para Avaliação Futura (não recomendação imediata):</strong> {f['presc']}</div>
+            </div>
+        </div>
         """
 
     # Função para Renderização Inline de Figuras nos Capítulos de Texto
@@ -529,7 +678,7 @@ def main():
         uri = chart_uri(f['arquivo'])
         return f"""
         <div class="bloco-figura-inline" id="figura-inline-{fig_id}">
-            <div class="titulo-figura-inline">Figura {fig_id}, {f['titulo']}</div>
+            <div class="titulo-figura-inline">Figura {fig_id} – {f['titulo']}</div>
             <img src="{uri}" alt="{f['titulo']}" style="max-height: {max_h};">
             <div class="legenda-inline">
                 <strong>Diagnóstico Empírico:</strong> {f['diag']}<br>
@@ -538,13 +687,10 @@ def main():
         </div>
         """
 
-    # Gerar a Galeria Exaustiva de Figuras do Capítulo 12 (todas as 101)
+    # Gerar a Galeria Exaustiva de Figuras do Apêndice D (todas as 101, em fonte 10 pt legível)
     galeria_todas_figuras_html = ""
     for i in range(1, 102):
         galeria_todas_figuras_html += render_bloco_grafico_completo(i)
-        # Quebra de página a cada 3 figuras para paginação A4 impecável
-        if i % 3 == 0 and i < 101:
-            galeria_todas_figuras_html += '<div class="quebra-pagina"></div>\n'
 
     # Lista de Figuras para o Elemento Pré-Textual (Com Páginas Efetivas Dinâmicas via CSS target-counter)
     lista_figuras_html = ""
@@ -554,7 +700,7 @@ def main():
             continue
         lista_figuras_html += f"""
         <a href="#figura-{i}" class="linha-lista">
-            <span class="lista-titulo">Figura {i}, {f.get('titulo', '')}</span>
+            <span class="lista-titulo">Figura {i} – {f.get('titulo', '')}</span>
             <span class="lista-pontos"></span>
             <span class="lista-pagina" data-target="#figura-{i}"></span>
         </a>
@@ -579,6 +725,15 @@ def main():
             @page {{
                 size: A4 portrait;
                 margin: 30mm 20mm 20mm 30mm;
+                @top-right {{ content: none; }}
+                @bottom-right {{ content: none; }}
+                @top-left {{ content: none; }}
+                @bottom-left {{ content: none; }}
+            }}
+            @page capa {{
+                size: A4 portrait;
+                margin: 30mm 20mm 20mm 30mm;
+                counter-increment: page 0;
                 @top-right {{ content: none; }}
                 @bottom-right {{ content: none; }}
                 @top-left {{ content: none; }}
@@ -622,6 +777,12 @@ def main():
                 flex-direction: column;
                 justify-content: space-between;
                 page-break-after: always;
+            }}
+            .pagina-capa-principal {{
+                page: capa;
+            }}
+            small {{
+                font-size: 10pt;
             }}
             .capa-instituicao {{
                 font-size: 12pt;
@@ -738,8 +899,8 @@ def main():
                 align-items: baseline;
                 text-decoration: none;
                 color: #000000;
-                margin-bottom: 2px;
-                font-size: 8.8pt;
+                margin-bottom: 4pt;
+                font-size: 12pt;
                 line-height: 1.25;
             }}
             .sumario-linha.primario {{
@@ -774,14 +935,14 @@ def main():
                 content: target-counter(attr(data-target url), page);
             }}
 
-            /* ABNT NBR 6023: Referências alinhadas à esquerda, entrelinha simples */
-            #referencias ~ p,
+            /* ABNT NBR 6023 / UDESC 11ª ed.: Referências em 12pt, alinhadas à esquerda, entrelinha simples */
+            .bloco-referencias p,
             .referencia-item {{
                 text-align: left !important;
                 text-indent: 0 !important;
-                line-height: 1.2 !important;
-                margin-bottom: 8pt !important;
-                font-size: 8.5pt;
+                line-height: 1.15 !important;
+                margin-bottom: 12pt !important;
+                font-size: 12pt !important;
             }}
 
             /* ABNT NBR 10520: Citações diretas longas com recuo de 4 cm */
@@ -796,7 +957,7 @@ def main():
                 margin-bottom: 10pt !important;
             }}
 
-            /* BOXES E DESTAQUES */
+            /* BOXES E DESTAQUES (UDESC 11ª ED.: MÍNIMO 10 PT) */
             .box-formula {{
                 background: #f8fafc;
                 border: 1px solid #cbd5e1;
@@ -805,7 +966,7 @@ def main():
                 padding: 8px 12px;
                 margin: 10px 0;
                 font-family: 'Courier New', Courier, monospace;
-                font-size: 8pt;
+                font-size: 10pt;
                 color: #0f172a;
                 line-height: 1.4;
             }}
@@ -816,7 +977,7 @@ def main():
                 border-radius: 4px;
                 padding: 8px 12px;
                 margin: 10px 0;
-                font-size: 8.5pt;
+                font-size: 10pt;
             }}
             .box-aviso {{
                 background: #fef2f2;
@@ -825,14 +986,18 @@ def main():
                 border-radius: 4px;
                 padding: 8px 12px;
                 margin: 10px 0;
-                font-size: 8.5pt;
+                font-size: 10pt;
             }}
 
-            /* TABELAS GERAIS (PADRÃO TABULAR IBGE - UDESC MANUAL P. 53-54) */
+            * {{
+                box-sizing: border-box;
+            }}
+            /* TABELAS GERAIS (PADRÃO TABULAR IBGE - UDESC MANUAL 11ª ED.: 10 PT) */
             table {{
                 width: 100%;
+                table-layout: fixed;
                 border-collapse: collapse;
-                font-size: 8pt;
+                font-size: 10pt;
                 margin: 8px 0;
                 border-top: 1.5px solid #000000;
                 border-bottom: 1.5px solid #000000;
@@ -849,15 +1014,16 @@ def main():
                 page-break-inside: avoid;
             }}
             .titulo-tabela {{
-                font-size: 9pt;
+                font-size: 10pt;
                 font-weight: bold;
                 margin-top: 12px;
                 margin-bottom: 4px;
                 color: #000000;
                 text-align: left;
+                page-break-after: avoid;
             }}
             .fonte-tabela {{
-                font-size: 8pt;
+                font-size: 10pt;
                 color: #475569;
                 margin-top: 3px;
                 margin-bottom: 12px;
@@ -868,82 +1034,90 @@ def main():
                 color: #000000;
                 font-weight: bold;
                 text-align: left;
-                padding: 5px 6px;
+                padding: 5px 5px;
                 border-top: 1.5px solid #000000;
                 border-bottom: 1px solid #000000;
                 border-left: none !important;
                 border-right: none !important;
+                overflow-wrap: anywhere;
+                word-break: normal;
             }}
             td {{
-                padding: 4px 6px;
+                padding: 4px 5px;
                 border-top: none;
                 border-bottom: 1px solid #e2e8f0;
                 border-left: none !important;
                 border-right: none !important;
+                overflow-wrap: anywhere;
+                word-break: normal;
+            }}
+            td code, th code {{
+                overflow-wrap: anywhere;
+                word-break: break-all;
             }}
             tr:last-child td {{
                 border-bottom: none;
             }}
             tr:nth-child(even) {{ background: #fafafa; }}
 
-            /* TABELA DE BLOCO DE GRÁFICO (100% IMUNE A TRUNCAMENTO) */
+            /* BLOCO DE GRÁFICO DO APÊNDICE D (UDESC 11ª ED.: MÍNIMO 10 PT) */
             .tabela-bloco-grafico {{
                 width: 100%;
-                border-collapse: collapse;
-                table-layout: fixed;
                 border: 1px solid #cbd5e1;
                 border-radius: 4px;
                 background: #ffffff;
-                margin-bottom: 8px;
+                padding: 8pt 10pt;
+                margin-bottom: 12pt;
                 page-break-inside: avoid;
             }}
-            .tabela-bloco-grafico td {{
-                border: none;
-                padding: 5px;
-                vertical-align: middle;
-            }}
             .col-grafico-img {{
-                width: 44%;
+                width: 100%;
                 text-align: center;
-                border-right: 1px solid #e2e8f0 !important;
-                padding-right: 6px !important;
+                margin-bottom: 6pt;
             }}
             .col-grafico-img img {{
-                max-width: 100%;
-                max-height: 145px;
+                max-width: 92%;
+                max-height: 225px;
                 height: auto;
                 border-radius: 3px;
                 display: block;
-                margin: 0 auto;
+                margin: 0 auto 4pt auto;
             }}
             .legenda-sub {{
-                font-size: 6pt;
-                color: #64748b;
-                margin-top: 2px;
-                font-style: italic;
-                line-height: 1.15;
+                font-size: 10pt;
+                color: #0f172a;
+                margin-top: 2pt;
+                line-height: 1.2;
+                text-align: center;
+            }}
+            .fonte-sub {{
+                font-size: 10pt;
+                color: #475569;
+                margin-top: 2pt;
+                line-height: 1.2;
+                text-align: center;
             }}
             .col-grafico-texto {{
-                width: 56%;
-                padding-left: 8px !important;
-                vertical-align: top !important;
+                width: 100%;
+                border-top: 1px solid #e2e8f0;
+                padding-top: 5pt;
             }}
             .titulo-grafico-bloco {{
-                font-size: 7.2pt;
-                font-weight: 800;
+                font-size: 10pt;
+                font-weight: bold;
                 color: #0284c7;
                 border-bottom: 1.2px solid #0284c7;
-                padding-bottom: 2px;
-                margin-bottom: 3px;
+                padding-bottom: 3pt;
+                margin-bottom: 6pt;
                 text-transform: uppercase;
             }}
             .item-analise {{
                 display: block;
-                font-size: 6.2pt;
-                color: #334155;
-                margin-top: 2px;
-                margin-bottom: 2px;
-                line-height: 1.3;
+                font-size: 10pt;
+                color: #1e293b;
+                margin-top: 3pt;
+                margin-bottom: 3pt;
+                line-height: 1.25;
                 text-align: justify;
                 text-indent: 0;
             }}
@@ -952,54 +1126,52 @@ def main():
             .label-impacto {{ color: #dc2626; font-weight: 800; display: inline; }}
             .label-presc {{ color: #15803d; font-weight: 800; display: inline; }}
 
-            /* BADGES */
+            /* BADGES (UDESC 11ª ED.: MÍNIMO 10 PT) */
             .badge-status {{
                 display: inline-block;
-                font-weight: 800;
-                font-size: 5.8pt;
-                padding: 1px 3.5px;
+                font-weight: 700;
+                font-size: 10pt;
+                padding: 1px 4px;
                 border-radius: 3px;
                 text-transform: uppercase;
-                white-space: nowrap;
+                white-space: normal;
             }}
             .badge-ok {{ background: #dcfce7; color: #15803d; border: 1px solid #86efac; }}
             .badge-crit {{ background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }}
             .badge-warn {{ background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }}
             .badge-info {{ background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }}
 
-            /* LISTAS PRÉ-TEXTUAIS COM NUMERAÇÃO DE PÁGINA EFETIVA */
+            /* LISTAS PRÉ-TEXTUAIS COM NUMERAÇÃO DE PÁGINA EFETIVA (UDESC 11ª ed.: 12pt, espaçamento simples) */
             .linha-lista {{
                 display: flex;
                 align-items: baseline;
                 text-decoration: none;
-                color: #0f172a;
-                margin-bottom: 2px;
-                font-size: 7.2pt;
-                line-height: 1.25;
+                color: #000000;
+                margin-bottom: 4pt;
+                font-size: 12pt;
+                line-height: 1.2;
             }}
             .lista-titulo {{
-                flex-shrink: 0;
+                flex-shrink: 1;
                 max-width: 86%;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                font-weight: 600;
-                color: #1e293b;
+                font-weight: normal;
+                color: #000000;
             }}
             .lista-pontos {{
                 flex-grow: 1;
-                border-bottom: 1px dotted #94a3b8;
-                margin: 0 4px;
-                height: 0.7em;
+                min-width: 12px;
+                border-bottom: 1px dotted #000000;
+                margin: 0 5px;
+                height: 0.75em;
             }}
             .lista-pagina {{
                 flex-shrink: 0;
-                font-weight: 700;
+                font-weight: normal;
                 font-variant-numeric: tabular-nums;
-                color: #0f172a;
+                color: #000000;
             }}
             .lista-pagina::after {{
-                content: target-counter(attr(data-target), page);
+                content: target-counter(attr(data-target url), page);
             }}
             /* BLOCOS DE FIGURAS INLINE NOS CAPÍTULOS */
             .bloco-figura-inline {{
@@ -1009,7 +1181,7 @@ def main():
                 max-width: 98%;
             }}
             .titulo-figura-inline {{
-                font-size: 8.5pt;
+                font-size: 10pt;
                 font-weight: 700;
                 color: #0f172a;
                 margin-bottom: 5px;
@@ -1027,15 +1199,15 @@ def main():
                 margin: 0 auto;
             }}
             .legenda-inline {{
-                font-size: 8pt;
+                font-size: 10pt;
                 color: #334155;
                 margin-top: 5px;
                 line-height: 1.35;
                 text-align: justify;
-                padding: 0 15px;
+                padding: 0 10px;
             }}
             .legenda-inline .fonte-inline {{
-                font-size: 7.5pt;
+                font-size: 10pt;
                 color: #64748b;
                 font-style: italic;
                 display: block;
@@ -1052,12 +1224,12 @@ def main():
         <!-- =================================================================== -->
         <!-- ELEMENTOS PRÉ-TEXTUAIS: CAPA, FOLHA DE ROSTO E APROVAÇÃO            -->
         <!-- =================================================================== -->
-        <div class="pagina-capa">
+        <div class="pagina-capa pagina-capa-principal">
             <div>
                 <div class="capa-instituicao">
-                    UNIVERSIDADE DO ESTADO DE SANTA CATARINA, UDESC<br>
-                    CENTRO DE CIÊNCIAS TECNOLÓGICAS, CCT<br>
-                    PROGRAMA DE PÓS-GRADUAÇÃO EM COMPUTAÇÃO APLICADA, PPGCAP<br>
+                    UNIVERSIDADE DO ESTADO DE SANTA CATARINA – UDESC<br>
+                    CENTRO DE CIÊNCIAS TECNOLÓGICAS – CCT<br>
+                    PROGRAMA DE PÓS-GRADUAÇÃO EM COMPUTAÇÃO APLICADA – PPGCAP<br>
                     MESTRADO ACADÊMICO EM COMPUTAÇÃO APLICADA<br>
                     LINHA DE PESQUISA: METODOLOGIA E TÉCNICAS DE COMPUTAÇÃO (MTC)
                 </div>
@@ -1065,8 +1237,8 @@ def main():
             </div>
 
             <div class="capa-titulo-box">
-                <div class="capa-titulo">ANALÍTICA PRESCRITIVA, TEORIA DOS GRAFOS E INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA A GESTÃO DE FROTA VEICULAR NO SETOR PÚBLICO</div>
-                <div class="capa-subtitulo">Estudo Comparativo e Aplicado com Dados de Manutenção, Patrimônio, Abastecimento e Governança Governamental</div>
+                <div class="capa-titulo">ANALÍTICA PRESCRITIVA, TEORIA DOS GRAFOS E INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA A GESTÃO DE FROTAS VEICULARES NO SETOR PÚBLICO:</div>
+                <div class="capa-subtitulo">Estudo Aplicado com Dados de Manutenção, Patrimônio e Abastecimento</div>
             </div>
 
             <div class="capa-local-data">
@@ -1075,13 +1247,13 @@ def main():
             </div>
         </div>
 
-        <!-- FOLHA DE ROSTO -->
+        <!-- FOLHA DE ROSTO (ABNT/UDESC: contagem de páginas inicia aqui como p. 1, pois @page capa usa counter-increment: page 0) -->
         <div class="pagina-capa">
             <div class="capa-autor" style="margin-top: 20px;">EDUARDO LOPES JONKER</div>
 
             <div class="capa-titulo-box" style="margin-top: 40px; margin-bottom: 20px;">
-                <div class="capa-titulo">ANALÍTICA PRESCRITIVA, TEORIA DOS GRAFOS E INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA A GESTÃO DE FROTA VEICULAR NO SETOR PÚBLICO</div>
-                <div class="capa-subtitulo">Estudo Comparativo e Aplicado com Dados de Manutenção, Patrimônio, Abastecimento e Governança Governamental</div>
+                <div class="capa-titulo">ANALÍTICA PRESCRITIVA, TEORIA DOS GRAFOS E INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA A GESTÃO DE FROTAS VEICULARES NO SETOR PÚBLICO:</div>
+                <div class="capa-subtitulo">Estudo Aplicado com Dados de Manutenção, Patrimônio e Abastecimento</div>
             </div>
 
             <div class="folha-rosto-natureza">
@@ -1108,7 +1280,7 @@ def main():
             <table style="width: 100%; border: none; font-size: 8.5pt; line-height: 1.35; margin: 0;">
                 <tr style="background: none;"><td style="width: 18%; vertical-align: top; border: none; padding: 0;">Jonker, Eduardo Lopes</td><td style="border: none; padding: 0;"></td></tr>
                 <tr style="background: none;"><td style="border: none; padding: 0;"></td><td style="border: none; padding: 0;">
-                    Analítica Prescritiva, Teoria dos Grafos e Inteligência Artificial Explicável para a Gestão de Frota Veicular no Setor Público / Eduardo Lopes Jonker., 2026.<br>
+                    Analítica Prescritiva, Teoria dos Grafos e Inteligência Artificial Explicável para a Gestão de Frotas Veiculares no Setor Público : estudo aplicado com dados de manutenção, patrimônio e abastecimento / Eduardo Lopes Jonker. – 2026.<br>
                     __TOTAL_PAGINAS__ p. : il. ; 30 cm.<br><br>
                     Orientadora: Vivian Kremer Kalempa.<br>
                     Dissertação (mestrado), Universidade do Estado de Santa Catarina, Centro de Ciências Tecnológicas, Programa de Pós-Graduação em Computação Aplicada, Joinville, 2026.<br><br>
@@ -1122,7 +1294,8 @@ def main():
         <div class="quebra-pagina"></div>
         <div style="text-align: center; margin-bottom: 20px;">
             <div class="capa-autor">EDUARDO LOPES JONKER</div>
-            <div class="capa-titulo" style="font-size: 13pt; margin-top: 10px;">ANALÍTICA PRESCRITIVA, TEORIA DOS GRAFOS E INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA A GESTÃO DE FROTA VEICULAR NO SETOR PÚBLICO</div>
+            <div class="capa-titulo" style="font-size: 13pt; margin-top: 10px;">ANALÍTICA PRESCRITIVA, TEORIA DOS GRAFOS E INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA A GESTÃO DE FROTAS VEICULARES NO SETOR PÚBLICO:</div>
+            <div class="capa-subtitulo" style="font-size: 12pt; margin-top: 4px;">Estudo Aplicado com Dados de Manutenção, Patrimônio e Abastecimento</div>
         </div>
 
         <div class="folha-rosto-natureza" style="margin-left: 20%; margin-right: 5%; margin-top: 15px; margin-bottom: 20px;">
@@ -1153,14 +1326,14 @@ def main():
             </div>
         </div>
 
-        <!-- DEDICATÓRIA E AGRADECIMENTOS -->
+        <!-- DEDICATÓRIA E AGRADECIMENTOS (UDESC 11ª ed.: 12pt; AGRADECIMENTOS centralizado caixa alta) -->
         <div class="quebra-pagina"></div>
-        <div style="margin-top: 150px; margin-left: 45%; font-style: italic; font-size: 9pt;">
+        <div style="margin-top: 460px; margin-left: 45%; font-size: 12pt; line-height: 1.5; text-align: justify;">
             Dedicado a todos os servidores públicos estaduais que, com diligência e dedicação diária, zelam pelo patrimônio público e pela segurança da sociedade catarinense.
         </div>
 
         <div class="quebra-pagina"></div>
-        <h2>Agradecimentos</h2>
+        <h2 style="text-align: center; border: none; text-transform: uppercase;">AGRADECIMENTOS</h2>
         <p>
             À <strong>Universidade do Estado de Santa Catarina (UDESC)</strong> e aos professores e coordenadores do <strong>PPGCAP</strong> pelo suporte acadêmico de excelência.
         </p>
@@ -1180,41 +1353,51 @@ def main():
             À minha <strong>família</strong> pela compreensão das horas a fio em frente ao computador, o apoio quando algo dava errado.
         </p>
 
-        <!-- RESUMO EM PORTUGUÊS (NBR 6028) -->
+        <!-- RESUMO EM PORTUGUÊS (NBR 6028 / UDESC 11ª ed. — 12pt, espaçamento simples) -->
         <div class="quebra-pagina"></div>
-        <h2 style="text-align: center; border: none;">RESUMO</h2>
-        <p>
-            A gestão de frotas no setor público historicamente opera de forma reativa e emergencial devido à fragmentação de dados administrativos entre cadastros patrimoniais, ordens de serviço e abastecimentos. Esta dissertação propõe e avalia uma arquitetura computacional de analítica prescritiva orientada por inteligência artificial explicável, modelagem em grafos e programação linear inteira mista (MILP). A pesquisa fundamenta-se em uma base empírica de 77.867 ordens de serviço do Poder Executivo de Santa Catarina (2020–2026), totalizando R$ 138,76 milhões em dispêndio liquidado, decorrente do expurgo preventivo de R$ 60,05 milhões em glosas técnicas sobre um montante orçado bruto de R$ 198,81 milhões. Empregaram-se validação temporal em janelas expansivas e otimização prescritiva sob solver exato. No cenário simulado de referência, o MILP reduziu o custo esperado em 13,66% frente à prática reconstruída e cumpriu todas as manutenções obrigatórias; uma heurística gulosa sob as mesmas restrições chegou a quase o mesmo custo. A integração dos dados patrimoniais melhorou a classificação de risco de forma significativa, mas pequena, e não reduziu o erro de custo até o limiar de relevância prática; a hipótese foi parcialmente sustentada. Os <em>ensembles</em> de árvores superaram o SVC na classificação, mas não o SVR na regressão, e por isso a hipótese de superioridade não foi sustentada. As explicações de SHAP e LIME divergiram, com concordância de 42,86% entre os cinco atributos principais, o que afasta o uso intercambiável dos métodos e justifica protocolos de triangulação para auditoria governamental. Por fim, a triagem pelo critério de 40% do valor contábil indicou veículos candidatos à desincorporação, a confirmar com o valor de mercado. Conclui-se que a analítica prescritiva com dados auditados viabiliza eficiência fiscal, transparência decisória e governança orientada a evidências no setor público.
+        <h2 style="text-align: center; border: none; margin-bottom: 12pt;">RESUMO</h2>
+        <p class="sem-recuo" style="line-height: 1.15; font-size: 12pt; text-align: justify;">
+            <strong>Problema:</strong> a gestão de frotas no setor público opera predominantemente de forma reativa devido à fragmentação entre cadastros patrimoniais, ordens de serviço e abastecimentos. <strong>Método:</strong> esta dissertação propõe e avalia uma arquitetura computacional que integra aprendizado de máquina probabilístico, inteligência artificial explicável (SHAP e LIME), teoria dos grafos e programação linear inteira mista (MILP/HiGHS), voltada à previsão condicional de manutenção corretiva na próxima visita mensal ativa à oficina (distinta da previsão no próximo mês-calendário para toda a frota) e seu custo esperado. A pesquisa utiliza uma base administrativa correspondente ao universo de registros disponibilizados para o estudo, composta por 77.867 ordens de serviço (350.737 itens; R$ 138,76 milhões aprovados após R$ 60,05 milhões em glosas da fiscalização vigente sobre R$ 198,81 milhões orçados) e 34.280 registros patrimoniais do Poder Executivo estadual de Santa Catarina (2020–2026), avaliada sob validação temporal fora do tempo (Protocolo B em painel veículo-mês, complementado por estabilidade em nível de OS no Protocolo A). <strong>Principais resultados:</strong> a integração parcial de manutenção e patrimônio (M vs. M+P; abastecimentos 2019–2022 sem sobreposição com o holdout 2025–2026) trouxe ganho modesto em classificação (+0,0095 ROC-AUC) e redução não robusta de 0,62% no MAE (abaixo de 15%, H1 parcialmente sustentada). Os <em>ensembles</em> superaram Regressão Logística e SVC-RBF em classificação — sem diferir significativamente da <em>Random Forest</em> (DeLong p = 0,069) —, mas não superaram SVR-RBF nem a mediana no MAE da regressão (H2 não sustentada). Em XAI, SHAP e LIME divergiram (Jaccard Top-5 de 42,86%; H4 não sustentada). Na instância semissintética S0 (2.000 veículos, 36 meses), o MILP certificou o ótimo matemático com redução contrafactual simulada de 13,66% (R$ 6,99 milhões) frente à política reconstruída de apenas revisões obrigatórias; entretanto, esse resultado depende de premissas fortes — em especial eficácia preventiva nominal de 100% (&eta; = 1,0) —, não representa economia efetivamente realizável ou observada, e a heurística gulosa viável atingiu custo praticamente idêntico (diferença de R$ 848,32 / 0,002%). <strong>Contribuição:</strong> demonstra-se a viabilidade computacional da arquitetura integrada e a aproximação quase ótima por heurística simples, com uso recomendado estritamente como apoio à priorização e à revisão humana, condicionado à conclusão da revisão sistemática preliminar, a estudos com gestores e à validação prospectiva em campo.
         </p>
-        <p class="sem-recuo" style="margin-top: 15px;">
+        <p class="sem-recuo" style="margin-top: 10pt; line-height: 1.15; font-size: 12pt;">
             <strong>Palavras-chave:</strong> analítica prescritiva; gestão de frotas públicas; teoria dos grafos; inteligência artificial explicável; programação linear inteira mista.
         </p>
 
-        <!-- ABSTRACT EM INGLÊS (NBR 6028) -->
+        <!-- ABSTRACT EM INGLÊS (NBR 6028 / UDESC 11ª ed. — 12pt, espaçamento simples) -->
         <div class="quebra-pagina"></div>
-        <h2 style="text-align: center; border: none;">ABSTRACT</h2>
-        <p>
-            Public fleet management has historically operated under reactive emergency routines due to fragmented administrative records across asset inventories, maintenance work orders, and fuel logs. This master's thesis proposes and benchmarks a prescriptive analytics computational architecture driven by explainable artificial intelligence (XAI), graph theory, and mixed-integer linear programming (MILP). The empirical foundation comprises 77,867 work orders executed between 2020 and 2026 within the State Government of Santa Catarina, representing BRL 138.76 million in settled expenditures following the preventive deduction of BRL 60.05 million in technical audit glosas from a gross budgeted amount of BRL 198.81 million. Rolling-window temporal validation and mathematical optimization under an exact solver were employed. In the simulated reference scenario, the MILP reduced expected cost by 13.66% relative to the reconstructed practice while meeting all mandatory maintenance; a greedy heuristic under the same constraints reached almost the same cost. Adding asset data improved risk classification significantly but slightly, and did not reduce cost error to the practical relevance threshold, so the hypothesis was partially supported. Tree <em>ensembles</em> outperformed the SVC in classification but not the SVR in regression, so the superiority hypothesis was not supported. SHAP and LIME explanations diverged, with 42.86% agreement on the top five features, which rules out using the methods interchangeably and supports triangulation protocols for public sector auditing. Finally, screening by the 40% book-value criterion flagged vehicles as candidates for disposal, pending confirmation with market value. The prescriptive architecture demonstrates that audited mathematical programming enables fiscal efficiency, decision transparency, and evidence-based public governance.
+        <h2 style="text-align: center; border: none; margin-bottom: 12pt;">ABSTRACT</h2>
+        <p class="sem-recuo" style="line-height: 1.15; font-size: 12pt; text-align: justify;">
+            <strong>Problem:</strong> public fleet management operates predominantly under reactive routines due to fragmented asset, work-order, and fuel records. <strong>Method:</strong> this thesis proposes and evaluates a computational architecture combining probabilistic machine learning, explainable AI (SHAP and LIME), graph theory, and mixed-integer linear programming (MILP/HiGHS) for conditional prediction of corrective maintenance at a vehicle's next active monthly shop visit (distinct from next-calendar-month prediction across the full fleet) and its expected cost. The study uses an administrative dataset covering the universe of records made available for analysis—77,867 work orders (350,737 line items; BRL 138.76M approved after BRL 60.05M in existing audit deductions from BRL 198.81M budgeted) and 34,280 asset records from the State Government of Santa Catarina (2020–2026)—evaluated via out-of-time temporal validation (Protocol B on vehicle-months, complemented by work-order stability in Protocol A). <strong>Main results:</strong> partial integration of maintenance and asset data (M vs. M+P; 2019–2022 fuel data lacked overlap with the 2025–2026 holdout) yielded a modest classification gain (+0.0095 ROC-AUC) and a non-robust 0.62% MAE reduction (below 15%, H1 partially supported). Tree <em>ensembles</em> outperformed Logistic Regression and SVC-RBF in classification—without differing significantly from Random Forest (DeLong p = 0.069)—but did not beat SVR-RBF or the median in regression MAE (H2 not supported). SHAP and LIME diverged (42.86% top-5 Jaccard; H4 not supported). On the semisynthetic scenario S0 (2,000 vehicles, 36 months), the MILP proved mathematical optimality with a simulated counterfactual cost reduction of 13.66% (BRL 6.99M) versus a mandatory-only baseline; however, this relies on strong assumptions—notably 100% nominal preventive efficacy (&eta; = 1.0)—does not represent realizable or observed operational savings, and a feasible greedy heuristic achieved nearly identical cost (BRL 848.32 / 0.002% gap). <strong>Contribution:</strong> the study demonstrates computational feasibility of the integrated pipeline and near-optimal heuristic approximation, recommended strictly to support prioritization and human review, pending completion of the preliminary systematic review, user studies, and prospective field validation.
         </p>
-        <p class="sem-recuo" style="margin-top: 15px;">
+        <p class="sem-recuo" style="margin-top: 10pt; line-height: 1.15; font-size: 12pt;">
             <strong>Keywords:</strong> prescriptive analytics; public fleet management; graph theory; explainable artificial intelligence; mixed-integer linear programming.
         </p>
 
-        <!-- LISTA DE FIGURAS (1 A 97) -->
+        <!-- LISTA DE ILUSTRAÇÕES (FIGURAS 01 A 101) -->
         <div class="quebra-pagina"></div>
-        <h2 style="text-align: center; border: none;">LISTA DE ILUSTRAÇÕES (FIGURAS 01 A 97)</h2>
+        <h2 style="text-align: center; border: none;">LISTA DE ILUSTRAÇÕES</h2>
         {lista_figuras_html}
 
-        <!-- LISTA DE TABELAS E ABREVIATURAS -->
+        <!-- LISTA DE QUADROS (OBRIGATÓRIA UDESC 11ª ED. PARA >= 5 ITENS) -->
+        <div class="quebra-pagina"></div>
+        <h2 style="text-align: center; border: none;">LISTA DE QUADROS</h2>
+        <!--LISTA_QUADROS_AUTOMATICA-->
+
+        <!-- LISTA DE TABELAS -->
+        <div class="quebra-pagina"></div>
+        <h2 style="text-align: center; border: none;">LISTA DE TABELAS</h2>
+        <!--LISTA_TABELAS_AUTOMATICA-->
+
+        <!-- LISTA DE ABREVIATURAS E SIGLAS -->
         <div class="quebra-pagina"></div>
         <h2 style="text-align: center; border: none;">LISTA DE ABREVIATURAS E SIGLAS</h2>
-        <table>
+        <table style="font-size: 12pt; line-height: 1.25;">
             <tr><td style="width: 20%; font-weight: bold;">ABNT</td><td>Associação Brasileira de Normas Técnicas</td></tr>
             <tr><td style="font-weight: bold;">ANP</td><td>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis</td></tr>
             <tr><td style="font-weight: bold;">CPK</td><td>Custo por Quilômetro Rodado (Cost per Kilometer)</td></tr>
             <tr><td style="font-weight: bold;">CRISP-DM</td><td>Cross-Industry Standard Process for Data Mining</td></tr>
             <tr><td style="font-weight: bold;">DTMC</td><td>Cadeia de Markov de Tempo Discreto (Discrete-Time Markov Chain)</td></tr>
-            <tr><td style="font-weight: bold;">GFI</td><td>Gestão de Frota por Indicadores (Metodologia Oficial SEA/Seplag SC)</td></tr>
+            <tr><td style="font-weight: bold;">GFI</td><td>Gestão de Frota por Indicadores (Referencial Seplag-MG adaptado à SEA/SC)</td></tr>
             <tr><td style="font-weight: bold;">HistGB</td><td>HistGradientBoosting Classifier / Regressor (Scikit-Learn)</td></tr>
             <tr><td style="font-weight: bold;">LDO / LOA</td><td>Lei de Diretrizes Orçamentárias / Lei Orçamentária Anual</td></tr>
             <tr><td style="font-weight: bold;">LIME</td><td>Local Interpretable Model-agnostic Explanations</td></tr>
@@ -1244,7 +1427,7 @@ def main():
         <div id="capitulo-1" class="capitulo-introducao">
         <h1>1 INTRODUÇÃO, CONTEXTUALIZAÇÃO E FORMULAÇÃO DO PROBLEMA</h1>
         <p>
-            A gestão estratégica de frotas veiculares no setor público constitui um desafio multidimensional de alta complexidade operacional e orçamentária. No âmbito do Estado de Santa Catarina, a frota pública estadual mobiliza dezenas de órgãos da administração direta e autárquica, com destaque para a Polícia Militar (PMSC), a Polícia Civil (PCSC), o Corpo de Bombeiros Militar (CBMSC) e a Secretaria de Estado da Administração Prisional e Socioeducativa (SAP) , , demandando a conciliação inegociável entre disponibilidade física imediata das viaturas para garantia da segurança pública, integridade dos servidores, conformidade fiscal estrita perante a Lei de Responsabilidade Fiscal (Lei Complementar nº 101/2000) e eficiência de gastos balizada pela Nova Lei de Licitações (Lei Federal nº 14.133/2021).
+            A gestão estratégica de frotas veiculares no setor público constitui um desafio multidimensional de alta complexidade operacional e orçamentária. No âmbito do Estado de Santa Catarina, a frota pública estadual mobiliza dezenas de órgãos da administração direta e autárquica, com destaque para a Polícia Militar (PMSC), a Polícia Civil (PCSC), o Corpo de Bombeiros Militar (CBMSC) e a Secretaria de Estado da Administração Prisional e Socioeducativa (SAP), demandando a conciliação inegociável entre disponibilidade física imediata das viaturas para garantia da segurança pública, integridade dos servidores, conformidade fiscal estrita perante a Lei de Responsabilidade Fiscal (Lei Complementar nº 101/2000) e eficiência de gastos balizada pela Nova Lei de Licitações (Lei Federal nº 14.133/2021).
         </p>
         <p>
             Diante desse cenário de alta materialidade financeira, esta dissertação formula e desenvolve o <strong>Framework de Decisão Pública Auditável (FDPA)</strong>, uma arquitetura científica e tecnológica orientada por dados reais que une Inteligência Artificial Preditiva Multimodal, Otimização Matemática Prescritiva (MILP), Teoria dos Grafos e Redes Complexas e Inteligência Artificial Explicável (XAI), fundamentada nos princípios constitucionais da legalidade, moralidade, eficiência e transparência ativa (Art. 37 da Constituição Federal).
@@ -1255,7 +1438,7 @@ def main():
         <p>
             A base empírica auditada nesta pesquisa possui magnitude inédita na literatura nacional de gestão pública de frotas, consolidando o ciclo completo de Custo Total de Propriedade (TCO Real):
             (1) <strong>350.737 itens de manutenção veicular</strong> correspondentes a 77.867 ordens de serviço únicas (R$ 138,76 milhões aprovados e R$ 60,05 milhões em glosas técnicas);
-            (2) <strong>34.280 veículos cadastrados no Relatório Mobiliário Oficial da SEA/SC</strong>, mapeando idade, depreciação contábil e valor de mercado FIPE; e
+            (2) <strong>34.280 registros patrimoniais cadastrados no Relatório Mobiliário Oficial da SEA/SC</strong> (correspondentes a 32.369 números de tombamento e 25.792 placas distintas), mapeando idade, depreciação contábil e valor de mercado FIPE; e
             (3) <strong>1.000.000 de abastecimentos de combustível</strong> faturados entre 2019 e 2022 (R$ 153,49 milhões e 34,31 milhões de litros fornecidos em 832 postos credenciados de 295 municípios catarinenses).
         </p>
         <p>
@@ -1267,10 +1450,10 @@ def main():
         <p>As quatro hipóteses e seus critérios de avaliação são os seguintes.</p>
         <div class="box-destaque">
             <ul style="margin: 3px 0 0 16px; padding: 0;">
-                <li><strong>Hipótese H1 (Integração Multimodal):</strong> Conforme formulada originalmente no anteprojeto de pesquisa, a modelagem preditiva multimodal (integrando manutenção, cadastro patrimonial e abastecimento) propõe que a fusão de bases heterogêneas reduz o erro de predição de custo e eleva o PR-AUC frente a modelos restritos exclusivamente a ordens de serviço. Na avaliação experimental, separa-se a comprovação de significância estatística do teste pareado da sua relevância prática operacional (adotando-se na discussão o patamar referencial de 15,0% de ganho como critério analítico de corte para justificar os custos operacionais de integração contínua de dados legados no setor público).</li>
-                <li><strong>Hipótese H2 (Superioridade dos Modelos Não Lineares):</strong> Modelos ensemble baseados em árvores (<em>HistGradientBoosting</em> e <em>Extra Trees</em>) superam o regressor vetorial de suporte com núcleo radial (<em>Support Vector Regression - SVR-RBF</em>) e baselines lineares paramétricos em tempo de treinamento computacional e métricas preditivas de erro sob distribuição empírica assimétrica não Gaussiana.</li>
-                <li><strong>Hipótese H3 (Eficácia Prescritiva do MILP):</strong> A programação linear inteira mista (MILP) orientada por previsões probabilísticas calibradas gera um plano ótimo de intervenções preventivas com custo total esperado estimado como inferior à política inercial em cenário simulado sob os mesmos limites orçamentários, garantindo disponibilidade operacional e cumprimento das revisões obrigatórias.</li>
-                <li><strong>Hipótese H4 (Concordância e Auditabilidade da XAI):</strong> As atribuições de importância local e global produzidas pelos métodos de inteligência artificial explicável SHAP (valores de Shapley) e LIME (aproximação linear local) exibem convergência estrutural estrita (&gt;85% de similaridade de Jaccard Top-5), viabilizando sua intercambialidade direta e auditabilidade perante órgãos de controle público (TCE-SC).</li>
+                <li><strong>Hipótese H1 (Integração de Fontes — Avaliada Parcialmente em M vs. M+P):</strong> A hipótese H1 foi avaliada parcialmente, mediante comparação entre os modelos baseados exclusivamente nos registros de manutenção (<em>M</em>) e aqueles que incorporam informações patrimoniais (<em>M+P</em>). A integração dos registros de abastecimento (<em>M+P+A</em>) não foi submetida à avaliação preditiva temporal, em razão da incompatibilidade entre os períodos disponíveis (abastecimentos de 2019–2022 frente ao holdout de 2025–2026). A avaliação separa significância estatística do limiar prático pré-fixado de 15,0% de redução no MAE.</li>
+                <li><strong>Hipótese H2 (Desempenho dos Modelos Não Lineares — Classificação e Regressão Separadas):</strong> Avalia se <em>ensembles</em> baseados em árvores (<em>HistGradientBoosting</em> e <em>Extra Trees</em>) superam SVR-RBF/SVC-RBF e baselines paramétricos/mediana em tempo de treinamento e desempenho preditivo sob distribuição assimétrica não gaussiana, analisando-se <em>separadamente</em> as tarefas de classificação (risco na próxima visita mensal ativa) e regressão de custos (MAE vs. RMSE).</li>
+                <li><strong>Hipótese H3 (Otimização MILP no Cenário Contrafactual Semissintético S0):</strong> Avalia se a programação linear inteira mista (MILP) encontra a solução ótima matemática na instância semissintética S0 com custo esperado simulado inferior à política reconstruída (que executa apenas revisões obrigatórias) e à heurística viável sob as mesmas restrições, cumprindo 100% das intervenções obrigatórias. A contribuição científica reside em demonstrar a otimalidade matemática da formulação e verificar em que medida uma heurística simples consegue aproximá-la (sem implicar validação operacional em campo).</li>
+                <li><strong>Hipótese H4 (Concordância, Fidelidade e Estabilidade em XAI):</strong> Avalia se SHAP e LIME atingem convergência estrutural superior a 85% (Jaccard Top-5) e fidelidade local adequada (<em>R</em><sup>2</sup> &ge; 0,50). Ressalva-se conceitualmente que concordância entre explicadores, fidelidade local, estabilidade e auditabilidade perante gestores humanos são propriedades distintas e avaliadas separadamente.</li>
             </ul>
         </div>
 
@@ -1295,8 +1478,8 @@ def main():
             No contexto da administração pública do Estado de Santa Catarina, a governança patrimonial e logística é balizada por normativas específicas que impõem restrições contratuais e fiscais estritas:
         </p>
         <ul>
-            <li><strong>Marco Regulatório Catarinense e Parâmetro Comparativo de Antieconomicidade:</strong> No âmbito do Estado de Santa Catarina, a governança patrimonial, o uso e a gestão de veículos oficiais são estritamente regidos pelos <strong>Decretos Estaduais nº 1.488, de 22 de janeiro de 2008</strong> e <strong>nº 2.056, de 28 de janeiro de 2009</strong> (que regulamentam a gestão patrimonial, desfazimento, desincorporação e leilão público de bens móveis inservíveis e antieconômicos no Poder Executivo Estadual sob coordenação da SEA/SC, mediante laudo técnico de comissão especial). É fundamental explicitar que o critério quantitativo de <strong>40% do valor venal contábil</strong>, originário do Artigo 5º do <strong>Decreto Estadual nº 47.539/2018 do Estado de Minas Gerais</strong>, é adotado nesta pesquisa <em>estritamente como parâmetro comparativo de simulação analítica e benchmarking interfederativo</em> (conforme referenciado na Cartilha GFI da SEA/SC), e <strong>não como determinação automática ou obrigação legal impositiva de baixa e leilão para os órgãos do Estado de Santa Catarina</strong>. O limiar de 40% opera como um indicador preditivo de antieconomicidade para triagem de portfólio, cabendo a decisão administrativa de desincorporação à deliberação regular das comissões patrimoniais da SEA/SC nos termos do Decreto SC nº 2.056/2009.</li>
-            <li><strong>Cartilha de Gestão de Frota por Indicadores (GFI - Seplag/SEA, 2026):</strong> Formaliza a matriz oficial de 38 indicadores de desempenho para auditoria de consumo volumétrico de combustível, validação cruzada de hodômetros, regularidade de revisões obrigatórias e custo operacional por quilômetro rodado (CPK).</li>
+            <li><strong>Marco Regulatório Catarinense e Parâmetro Comparativo de Antieconomicidade:</strong> No âmbito do Estado de Santa Catarina, o registro, o controle, a regularidade e a destinação de veículos oficiais são regidos pelo <strong>Decreto Estadual nº 1.382, de 29 de novembro de 2017</strong>, em conjunto com a Política de Modernização da Gestão Patrimonial (<strong>Decreto Estadual nº 1.479, de 21 de setembro de 2021</strong>) e com a <strong>Instrução Normativa SEA nº 3, de 28 de fevereiro de 2020</strong>, que disciplina a administração de bens móveis permanentes e conceitua, em seu art. 2º, os bens inservíveis e antieconômicos (cuja manutenção seja onerosa ou rendimento precário) e os parâmetros de avaliação técnica para baixa e alienação pela comissão patrimonial da SEA/SC. É fundamental explicitar que o parâmetro quantitativo de <strong>40% do valor venal contábil (&gt; R$ 0,00)</strong> — adotado operacionalmente pela Seplag-MG no <em>Guia para Gestores de Frota – GFI</em> (2025, p. 4) em vinculação ao <strong>Decreto Estadual nº 47.539, de 23 de novembro de 2018, do Estado de Minas Gerais</strong> (arts. 5º e 47) — é empregado nesta pesquisa <em>estritamente como parâmetro comparativo de triagem e benchmarking interfederativo</em>, e <strong>não como determinação automática ou obrigação legal impositiva de baixa e leilão para os órgãos do Estado de Santa Catarina</strong>. O limiar de 40% opera como indicador de triagem de portfólio para avaliação patrimonial, cabendo eventual decisão administrativa de desincorporação exclusivamente às comissões patrimoniais competentes da SEA/SC nos termos do Decreto SC nº 1.382/2017, do Decreto SC nº 1.479/2021 e da IN SEA nº 3/2020.</li>
+            <li><strong>Referencial de Gestão de Frota por Indicadores (GFI – Seplag-MG, 2025, adaptado à SEA/SC):</strong> O projeto GFI da Seplag-MG formaliza 26 indicadores originais em quatro eixos temáticos (Dados/Situação, Abastecimento, Atendimento/Uso e Manutenção), os quais foram adaptados e expandidos nesta dissertação para uma matriz de 38 indicadores contemplando ainda integridade, detecção de anomalias, grafos e otimização prescritiva aplicados à realidade censitária da SEA/SC.</li>
             <li><strong>Normas Fiscais e de Contratação (LRF e Lei nº 14.133/2021):</strong> A Lei de Responsabilidade Fiscal (Lei Complementar nº 101/2000) e a Nova Lei de Licitações e Contratos Administrativos exigem planejamento prévio, comprovação contábil de vantajosidade econômica e estrita conformidade com os tetos de empenho orçamentário mensal e anual.</li>
         </ul>
 
@@ -1310,13 +1493,13 @@ def main():
             (c) <strong>Classe C (Contextuais, 10 obras, 25,0%):</strong> Pesquisas em domínios adjacentes (frotas agrícolas, térmicas ou elétricas puras), que provêm subsídios conceituais e cenários de transição tecnológica.
         </p>
         <div style="background: #f8fafc; border-left: 4px solid #0284c7; padding: 8px 12px; margin: 10px 0; font-size: 8.5pt; color: #334155; line-height: 1.4;">
-            <strong>Ressalva Metodológica:</strong> Em estrito rigor epistemológico, a expressão formal <em>revisão sistemática</em> exige demonstrar estratégia exaustiva de busca, critérios pré-registrados de elegibilidade, seleção em múltiplas bases e avaliação crítica de risco de viés (como estabelecido pelos protocolos PRISMA). Como o corpus bibliográfico aqui analisado é deliberadamente heterogêneo, reunindo formulações de programação inteira mista, algoritmos de aprendizado de máquina, levantamentos empíricos de serviços públicos e artigos conceituais , , é metodologicamente mais rigoroso e seguro denominá-la <strong>revisão estruturada da literatura</strong>, conduzida sob síntese temática, narrativa e integradora para fundamentar as restrições e objetivos do modelo prescritivo. A revisão sistemática propriamente dita, com protocolo, fluxo PRISMA e avaliação de qualidade, é apresentada na seção 2.3.
+            <strong>Ressalva Metodológica:</strong> Em estrito rigor epistemológico, a expressão formal <em>revisão sistemática</em> exige demonstrar estratégia exaustiva de busca, critérios pré-registrados de elegibilidade, seleção em múltiplas bases e avaliação crítica de risco de viés (como estabelecido pelos protocolos PRISMA). Como o corpus bibliográfico aqui analisado é deliberadamente heterogêneo, reunindo formulações de programação inteira mista, algoritmos de aprendizado de máquina, levantamentos empíricos de serviços públicos e artigos conceituais, é metodologicamente mais rigoroso e seguro denominá-la <strong>revisão estruturada da literatura</strong>, conduzida sob síntese temática, narrativa e integradora para fundamentar as restrições e objetivos do modelo prescritivo. A revisão sistemática propriamente dita, com protocolo, fluxo PRISMA e avaliação de qualidade, é apresentada na seção 2.3.
         </div>
         <p>
             A Tabela a seguir sintetiza as <strong>13 obras fundamentais (Classe A)</strong>, organizadas em quatro eixos metodológicos estruturantes:
         </p>
 
-        <div class="titulo-tabela">Tabela 1, Matriz Taxonômica das 13 Obras Fundamentais (Classe A) da Literatura Mapeada</div>
+        <div class="titulo-tabela">Tabela 1 – Matriz Taxonômica das 13 Obras Fundamentais (Classe A) da Literatura Mapeada</div>
         <table>
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
@@ -1414,14 +1597,14 @@ def main():
                 </tr>
                 <tr>
                     <td style="text-align: center; font-weight: bold;">R028</td>
-                    <td><strong>Ladj, Varnier e Zerhouni (2020)</strong><br><small>Exact and heuristic algorithms for post prognostic decision making</small></td>
+                    <td><strong>Ladj et al. (2017)</strong><br><small>Exact and heuristic algorithms for post prognostic decision in a single multifunctional machine</small></td>
                     <td>Decisão Pós-Prognóstico</td>
                     <td>Comparação metodológica estrita entre soluções exatas (MILP) e meta-heurísticas, demonstrando a necessidade de provar o gap de otimalidade global.</td>
                     <td style="text-align: center;"><span style="background: #0284c7; color: white; padding: 2px 6px; border-radius: 3px; font-weight: bold; font-size: 7.5pt;">Fundamental (A)</span></td>
                 </tr>
                 <tr>
                     <td style="text-align: center; font-weight: bold;">R037</td>
-                    <td><strong>Zheng, Wang e Zhang (2022)</strong><br><small>A hybrid repair-replacement policy in the proportional hazards model</small></td>
+                    <td><strong>Zheng, Wang e Zhang (2023)</strong><br><small>A hybrid repair-replacement policy in the proportional hazards model</small></td>
                     <td>Teoria de Confiabilidade e Renovação</td>
                     <td>Formulação analítica de política ótima híbrida entre reparo imperfeito e substituição preventiva sob modelo de riscos proporcionais de Cox.</td>
                     <td style="text-align: center;"><span style="background: #0284c7; color: white; padding: 2px 6px; border-radius: 3px; font-weight: bold; font-size: 7.5pt;">Fundamental (A)</span></td>
@@ -1439,13 +1622,13 @@ def main():
 
         <h4>Gestão da Frota, Composição e Qualidade do Serviço</h4>
         <p>
-            Um primeiro grupo examina a frota como portfólio de ativos e trata decisões de aquisição, terceirização, composição, alocação e substituição como problemas interdependentes. Redmer (2022) modela conjuntamente a decisão entre frota própria e contratação externa, a composição dos veículos e sua reposição. Izdebski et al. (2022) propõem selecionar veículos para tarefas a partir de parâmetros operacionais, custo e confiabilidade. Stojić et al. (2018) analisam a justificabilidade de investir em veículos de carga sob diferentes cenários de receitas e incerteza, usando uma abordagem fuzzy. Em conjunto, esses trabalhos mostram que a decisão de renovar ou adquirir não deve ser reduzida a uma idade fixa do veículo: requer comparar alternativas, custos, capacidade e finalidade. Seus parâmetros e soluções, contudo, são próprios dos casos e modelos publicados e não constituem recomendações prontas para a administração catarinense.
+            Um primeiro grupo examina a frota como portfólio de ativos e trata decisões de aquisição, terceirização, composição, alocação e substituição como problemas interdependentes. Redmer (2022) modela conjuntamente a decisão entre frota própria e contratação externa, a composição dos veículos e sua reposição. Izdebski et al. (2022) propõem selecionar veículos para tarefas a partir de parâmetros operacionais, custo e confiabilidade. Stojić et al. (2019) analisam a justificabilidade de investir em veículos de carga sob diferentes cenários de receitas e incerteza, usando uma abordagem fuzzy. Em conjunto, esses trabalhos mostram que a decisão de renovar ou adquirir não deve ser reduzida a uma idade fixa do veículo: requer comparar alternativas, custos, capacidade e finalidade. Seus parâmetros e soluções, contudo, são próprios dos casos e modelos publicados e não constituem recomendações prontas para a administração catarinense.
         </p>
         <p>
             Bielli et al. (2011) revisam tendências em modelos e algoritmos de gestão de frotas; Ekşioğlu et al. (2009) organizam taxonomicamente o problema de roteamento de veículos; e Regan, Mahmassani e Jaillet (1998) apresentam uma estrutura de simulação para avaliar sistemas dinâmicos de gestão, incluindo aceitação, atribuição e reatribuição de cargas. Poinsignon et al. (2022), por sua vez, combinam representação de rede, modelagem de demanda, simulação e otimização em cenários de transporte público. A contribuição conjunta desse núcleo é metodológica: decisões de despacho, rota e alocação podem mudar diante da demanda e de restrições operacionais, de modo que uma comparação por cenários e uma representação explícita das redes podem ser mais adequadas que regras estáticas. Não se deve, porém, confundir roteamento logístico ou transporte coletivo com a gestão patrimonial e a auditoria de veículos oficiais.
         </p>
         <p>
-            Os estudos organizacionais ajudam a explicar por que o desempenho da frota depende também de governança, responsabilidades e usuários. Pedraza Martinez et al. (2011) comparam modelos centralizados, híbridos e descentralizados de gestão de veículos em operações humanitárias e discutem os efeitos de fragmentação ou coordenação sobre o ciclo de vida. Kunz et al. (2015) estudam a centralização da locação de veículos no ACNUR, utilizando evidências organizacionais e operacionais. Chikazhe et al. (2023) investigam, por survey em hospitais públicos do Zimbábue, as relações entre sistema de gestão da frota, qualidade percebida do serviço e desempenho do setor. Wikström et al. (2014) analisam a experiência sociotécnica de veículos elétricos em frotas comerciais suecas, enquanto Sørensen e Bochtis (2010) propõem um modelo conceitual de gestão de frotas agrícolas. Wang et al. (2023) sintetizam problemas de gestão de frotas em minas a céu aberto, com atenção a rotas, despacho, energia e questões ambientais.
+            Os estudos organizacionais ajudam a explicar por que o desempenho da frota depende também de governança, responsabilidades e usuários. Pedraza Martinez et al. (2011) comparam modelos centralizados, híbridos e descentralizados de gestão de veículos em operações humanitárias e discutem os efeitos de fragmentação ou coordenação sobre o ciclo de vida. Kunz et al. (2015) estudam a centralização da locação de veículos no ACNUR, utilizando evidências organizacionais e operacionais. Chikazhe et al. (2023) investigam, por survey em hospitais públicos do Zimbábue, as relações entre sistema de gestão da frota, qualidade percebida do serviço e desempenho do setor. Wikström et al. (2014) analisam a experiência sociotécnica de veículos elétricos em frotas comerciais suecas, enquanto Sørensen e Bochtis (2010) propõem um modelo conceitual de gestão de frotas agrícolas. Wang et al. (2024) sintetizam problemas de gestão de frotas em minas a céu aberto, com atenção a rotas, despacho, energia e questões ambientais.
         </p>
         <p>
             A leitura comparativa desse grupo destaca que centralização, padronização, condições de uso, missão institucional e experiência dos usuários influenciam a gestão tanto quanto a tecnologia. No entanto, estudos de caso humanitários, industriais, comerciais ou estrangeiros não comprovam que a mesma estrutura produza os mesmos resultados em órgãos públicos de Santa Catarina. Por exemplo, relações encontradas em surveys não equivalem a efeitos causais; comparações pré e pós-implantação não isolam necessariamente o efeito da política estudada; e modelos conceituais orientam a formulação de requisitos, mas não validam empiricamente uma solução para a frota estadual.
@@ -1453,7 +1636,7 @@ def main():
 
         <h4>Manutenção, Diagnóstico, Prognóstico e Dados</h4>
         <p>
-            Um segundo núcleo concentra-se em manutenção preditiva, diagnóstico de falhas, prognóstico e integração de dados. Esteban et al. (2022) organizam uma taxonomia de mineração de dados para manutenção preditiva. Divya et al. (2022) revisam técnicas de detecção de falhas. Montero Jimenez et al. (2020) discutem abordagens multimodelo para diagnóstico e prognóstico. Dalzochio et al. (2020) examinam o uso de aprendizado de máquina e raciocínio na Indústria 4.0. Es-sakali et al. (2022) concentram-se em sistemas HVAC, e van Dinter et al. (2022) analisam o emprego de gêmeos digitais em manutenção preditiva. Essas obras reúnem métodos variados, desde modelos físicos, regras e técnicas estatísticas até aprendizado de máquina, modelos híbridos, raciocínio e combinações de modalidades, e mostram que a escolha depende do ativo, do tipo de falha, dos sinais disponíveis e da finalidade do diagnóstico ou prognóstico.
+            Um segundo núcleo concentra-se em manutenção preditiva, diagnóstico de falhas, prognóstico e integração de dados. Esteban et al. (2022) organizam uma taxonomia de mineração de dados para manutenção preditiva. Divya, Marath e Kumar (2023) revisam técnicas de detecção de falhas para manutenção preditiva. Montero Jimenez et al. (2020) discutem abordagens multimodelo para diagnóstico e prognóstico. Dalzochio et al. (2020) examinam o uso de aprendizado de máquina e raciocínio na Indústria 4.0. Es-sakali et al. (2022) concentram-se em sistemas HVAC, e van Dinter et al. (2022) analisam o emprego de gêmeos digitais em manutenção preditiva. Essas obras reúnem métodos variados, desde modelos físicos, regras e técnicas estatísticas até aprendizado de máquina, modelos híbridos, raciocínio e combinações de modalidades, e mostram que a escolha depende do ativo, do tipo de falha, dos sinais disponíveis e da finalidade do diagnóstico ou prognóstico.
         </p>
         <p>
             A contribuição mais importante para a dissertação não é a ideia de que um algoritmo específico seja universalmente superior, mas a necessidade de alinhar tarefa, dados e decisão. Diagnosticar uma condição presente, detectar uma anomalia, prever uma falha em determinado horizonte e estimar vida útil remanescente são problemas diferentes. Eles demandam rótulos, janelas temporais, qualidade de medição e critérios de avaliação distintos. Os artigos sobre gêmeos digitais e abordagens multimodelo ampliam as possibilidades de integrar telemetria, registros históricos, modelos de processo e conhecimento especializado, mas sua aplicação pressupõe que tais fontes estejam disponíveis, sincronizadas e vinculadas ao mesmo ativo ou evento.
@@ -1470,10 +1653,10 @@ def main():
             A contribuição mais diretamente ligada à analítica prescritiva aparece nos estudos que conectam a previsão de condição ou degradação a uma ação operacional. Crespo del Castillo e Parlikad (2024) articulam manutenção preditiva e preventiva com o balanceamento da carga de trabalho operacional. Tang et al. (2025) integram manutenção baseada em condição e pedido de peças em um sistema com estados de deterioração ocultos. Liu, Chang e Chen (2023) tratam a integração simultânea entre política de manutenção e gestão de estoques de peças sobressalentes por otimização via simulação em sistemas com monitoramento contínuo. Lei e Sandborn (2018) usam previsões de vida útil e trajetórias simuladas para avaliar o agendamento de manutenção em parques eólicos sob condições contratuais. Feng et al. (2017) analisam coordenação multiagente voltada à confiabilidade de missão em uma frota aeronáutica.
         </p>
         <p>
-            Outros trabalhos abordam o mesmo problema por métodos diferentes. Erkoyuncu et al. (2017) estudam o compromisso entre custo e disponibilidade considerando recursos de manutenção finitos. Sheng e Prescott (2019) representam componentes, estados e processos de manutenção de aeronaves com redes de Petri coloridas e simulação. Rokhforoz e Fink (2021) desenvolvem uma programação hierárquica multiagente para manutenção de trens. Ladj, Varnier e Zerhouni (2020) comparam uma formulação exata de programação linear inteira mista com heurísticas para decisões posteriores ao prognóstico. Chien, Sheu e Zhang (2012) e Cao, Luo e Dong (2023) modelam políticas de manutenção sob dano acumulado, deterioração e choques aleatórios; Abbasinejad et al. (2021) estudam intervalos de manutenção por utilidade esperada; Zheng, Wang e Zhang (2022) analisam políticas híbridas de reparo e substituição sob o modelo de riscos proporcionais; e Hu, Zhang e Liang (2012) consideram manutenção oportunística em sistemas complexos com dependências entre componentes. De Castro e Cavalca (2006) tratam da alocação de recursos de manutenção sob restrições de custo e disponibilidade.
+            Outros trabalhos abordam o mesmo problema por métodos diferentes. Erkoyuncu et al. (2017) estudam o compromisso entre custo e disponibilidade considerando recursos de manutenção finitos. Sheng e Prescott (2019) representam componentes, estados e processos de manutenção de aeronaves com redes de Petri coloridas e simulação. Rokhforoz e Fink (2021) desenvolvem uma programação hierárquica multiagente para manutenção de trens. Ladj et al. (2017) comparam uma formulação exata de programação linear inteira mista com heurísticas para decisões posteriores ao prognóstico. Chien, Sheu e Zhang (2012) e Cao, Luo e Dong (2023) modelam políticas de manutenção sob dano acumulado, deterioração e choques aleatórios; Ren (2021) aborda a otimização da manutenção preditiva com aprendizado de máquina voltada à melhoria da confiabilidade; Abbasinejad et al. (2021) estudam intervalos de manutenção por utilidade esperada; Zheng, Wang e Zhang (2023) analisam políticas híbridas de reparo e substituição sob o modelo de riscos proporcionais; e Hu, Zhang e Liang (2012) consideram manutenção oportunística em sistemas complexos com dependências entre componentes. De Castro e Cavalca (2006) tratam da otimização de recursos de manutenção em sistemas de manufatura sob restrições de custo e disponibilidade.
         </p>
         <p>
-            Apesar da diversidade técnica, programação matemática, otimização por simulação, teoria de decisão, filas, redes de Petri, processos estocásticos, heurísticas e métodos multiagente , , há um princípio comum: prever não basta. Para que uma saída seja prescritiva, o modelo precisa relacionar uma estimativa a alternativas de ação, explicitar objetivos e restrições e considerar as consequências para custos, disponibilidade e serviço. A variedade de métodos também mostra que não há algoritmo universal: a escolha depende da estrutura do sistema, das variáveis observáveis, dos recursos disponíveis, da incerteza e do horizonte decisório.
+            Apesar da diversidade técnica (programação matemática, otimização por simulação, teoria de decisão, filas, redes de Petri, processos estocásticos, heurísticas e métodos multiagente), há um princípio comum: prever não basta. Para que uma saída seja prescritiva, o modelo precisa relacionar uma estimativa a alternativas de ação, explicitar objetivos e restrições e considerar as consequências para custos, disponibilidade e serviço. A variedade de métodos também mostra que não há algoritmo universal: a escolha depende da estrutura do sistema, das variáveis observáveis, dos recursos disponíveis, da incerteza e do horizonte decisório.
         </p>
         <p>
             Yoon et al. (2019) acrescentam uma dimensão central para uso em auditoria: falsos alarmes e falhas não detectadas podem variar ao longo da condição do ativo e ter custos diferentes durante o ciclo de vida. Portanto, a avaliação de um modelo de frota não deve se limitar à acurácia média. É preciso considerar o custo de inspeções desnecessárias, o risco de falhas não antecipadas, a capacidade real de manutenção, o tempo de indisponibilidade e as consequências para a prestação do serviço. Pesos, limiares e custos precisam ser justificados com dados ou validados pelos responsáveis; não devem ser escolhidos apenas para favorecer uma métrica estatística.
@@ -1510,7 +1693,7 @@ def main():
             A classificação estratificou o corpus entre <em>Prioridade A</em> (Fundamentais, 13 obras, 32,5%), <em>Prioridade B</em> (Complementares, 17 obras, 42,5%) e <em>Prioridade C</em> (Contextuais, 10 obras, 25,0%). Cada uma das 40 obras (identificadas de <strong>R001</strong> a <strong>R040</strong> na Tabela 2.1 e no repositório) foi rotulada binariamente ou categoricamente conforme: (i) natureza do regime institucional (público vs. comercial/privado); (ii) tipo de evidência empírica (dados administrativos reais de OS vs. bases sintéticas/laboratoriais/C-MAPSS ou N &lt; 500); (iii) inclusão formal de modelo de otimização matemática com indicação de parâmetros estáticos vs. probabilidades calibradas; (iv) presença de fusão de dados heterogêneos; (v) emprego de grafos/redes bipartidas veículo–oficina; (vi) verificação cruzada de explicabilidade (SHAP vs. LIME); (vii) conformidade com órgãos de controle externo; e (viii) disponibilidade de código aberto reproduzível com sementes e testes.
         </div>
 
-        <div class="titulo-tabela">Tabela 2, Matriz de Lacunas Metodológicas Identificadas no Corpus de 40 Obras</div>
+        <div class="titulo-tabela">Tabela 2 – Matriz de Lacunas Metodológicas Identificadas no Corpus de 40 Obras</div>
         <table>
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
@@ -1525,7 +1708,7 @@ def main():
                     <td><strong>Gestão de Frotas Públicas</strong></td>
                     <td style="text-align: center;"><span style="color: #166534; font-weight: bold;">15,0% (6/40 estudos)</span></td>
                     <td>Predomínio de 85,0% (34/40: R001–R003, R005, R007, R009, R011–R020, R022–R037, R039–R040) em frotas comerciais, privadas ou industriais sem travas fiscais. Apenas 6 obras tratam de contextos públicos ou humanitários (R004, R006, R008, R010, R021, R038).</td>
-                    <td>Adaptação inédita à governança pública estadual sob teto fiscal e <strong>critério de antieconomicidade dos Decretos SC nº 1.488/2008 e nº 2.056/2009 com benchmarking do Decreto MG nº 47.539/2018 (40% do valor venal)</strong>.</td>
+                    <td>Adaptação inédita à governança pública estadual sob teto fiscal, normativos catarinenses vigentes (<strong>Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020</strong>) e benchmarking comparativo do <strong>Guia GFI Seplag-MG / Decreto MG nº 47.539/2018 (40% do valor venal)</strong>.</td>
                 </tr>
                 <tr>
                     <td><strong>Base Empírica de Manutenção</strong></td>
@@ -1537,7 +1720,7 @@ def main():
                     <td><strong>Otimização Prescritiva MILP</strong></td>
                     <td style="text-align: center;"><span style="color: #0369a1; font-weight: bold;">25,0% (10/40 estudos)</span></td>
                     <td>10 trabalhos formulam otimização matemática (R001, R002, R008, R011, R014, R022, R026, R028, R032, R037). Desses 10, 90,0% (9/10: R001, R002, R008, R011, R014, R026, R028, R032, R037) assumem parâmetros determinísticos estáticos ou custos médios históricos, sem coupling com inferência preditiva calibrada.</td>
-                    <td>Formulação MILP alimentada por probabilidades calibradas, gerando <strong>economia de R$ 6.990.697,14 (13,66%)</strong> com <strong>gap de integralidade quase-nulo de 0,00044% (R$ 193,27)</strong> e gap de otimalidade HiGHS de 0,0000%.</td>
+                    <td>Formulação MILP na instância contrafactual simulada S0 (2.000 veículos, 36 meses), gerando <strong>redução simulada de R$ 6.990.697,14 (13,66%)</strong> frente a BL0, com <strong>gap de integralidade de 0,00044% (R$ 193,27)</strong> e gap de otimalidade HiGHS de 0,0000%.</td>
                 </tr>
                 <tr>
                     <td><strong>Fusão Multimodal de Dados</strong></td>
@@ -1555,7 +1738,7 @@ def main():
                     <td><strong>XAI e Concordância SHAP-LIME</strong></td>
                     <td style="text-align: center;"><span style="color: #991b1b; font-weight: bold;">0,0% (0/40 estudos)</span></td>
                     <td>Nenhuma obra analisada (0,0%: 0/40) testa a estabilidade ou convergência geométrica entre explicadores locais (SHAP e LIME) em dados tabulares de manutenção, assumindo tacitamente sua intercambialidade.</td>
-                    <td>Comprovação empírica de <strong>baixa concordância (Jaccard = 42,86% e Spearman = 0,4481)</strong>, refutando intercambialidade ingênua e fundamentando a <strong>triangulação mandatória</strong> perante o TCE-SC.</td>
+                    <td>Evidência computacional de <strong>baixa concordância (Jaccard = 42,86% e Spearman = 0,4481)</strong>, afastando intercambialidade direta e motivando investigar, em estudo com gestores e auditores, protocolos de triangulação explicativa para eventual uso como apoio à revisão humana.</td>
                 </tr>
                 <tr>
                     <td><strong>Auditoria e Controle Externo</strong></td>
@@ -1582,12 +1765,12 @@ def main():
         </p>
         <ol style="font-size: 8.5pt; color: #334155; line-height: 1.5;">
             <li><strong>Transição da Predição à Prescrição Ótima (BERTSIMAS; KALLUS, 2020):</strong> Estabelece a teoria matemática da analítica prescritiva orientada por dados, demonstrando formalmente como condicionar a formulação estocástica a previsões empíricas com garantia assintótica de otimalidade sob restrições poliedrais.</li>
-            <li><strong>Prevenção de Vazamento de Dados e Crise de Reprodutibilidade (KAPOOR; NARAYANAN, 2023):</strong> Mapeia as causas estruturais de falha de generalização em aprendizado de máquina decorrentes de *data leakage* temporal e define as diretrizes metodológicas de partição em janelas expansivas (*expanding-window*) com purga e embargo temporal estrito.</li>
+            <li><strong>Prevenção de Vazamento de Dados e Crise de Reprodutibilidade (KAPOOR; NARAYANAN, 2023):</strong> Mapeia as causas estruturais de falha de generalização em aprendizado de máquina decorrentes de <em>data leakage</em> temporal e define as diretrizes metodológicas de partição em janelas expansivas (<em>expanding-window</em>) com purga e embargo temporal estrito.</li>
             <li><strong>Interpretabilidade Intrínseca vs. Modelos Black-Box no Setor Público (RUDIN, 2019):</strong> Fundamenta a necessidade de escrutínio rigoroso sobre métodos explicativos pós-hoc quando aplicados a decisões institucionais de alto impacto que afetam o erário e o patrimônio coletivo.</li>
-            <li><strong>Teoria dos Jogos Cooperativos e Valores de Shapley (LUNDBERG; LEE, 2017):</strong> Apresenta a formulação do SHAP (*Shapley Additive exPlanations*), garantindo propriedades axiomáticas de eficiência, simetria e aditividade na atribuição de importância aos atributos dos modelos preditivos.</li>
-            <li><strong>Aproximação Linear Local Agnóstica (RIBEIRO; SINGH; GUESTRIN, 2016):</strong> Define a formulação do algoritmo LIME (*Local Interpretable Model-agnostic Explanations*), permitindo confrontar aproximações locais baseadas em perturbações com os valores teóricos de Shapley.</li>
+            <li><strong>Teoria dos Jogos Cooperativos e Valores de Shapley (LUNDBERG; LEE, 2017):</strong> Apresenta a formulação do SHAP (<em>Shapley Additive exPlanations</em>), garantindo propriedades axiomáticas de eficiência, simetria e aditividade na atribuição de importância aos atributos dos modelos preditivos.</li>
+            <li><strong>Aproximação Linear Local Agnóstica (RIBEIRO; SINGH; GUESTRIN, 2016):</strong> Define a formulação do algoritmo LIME (<em>Local Interpretable Model-agnostic Explanations</em>), permitindo confrontar aproximações locais baseadas em perturbações com os valores teóricos de Shapley.</li>
             <li><strong>Detecção de Comunidades em Redes Complexas (BLONDEL et al., 2008):</strong> Introduz o algoritmo de Louvain para otimização da modularidade em grandes redes, utilizado nesta dissertação para desvelar a estrutura comunitária entre frotas departamentais e oficinas credenciadas.</li>
-            <li><strong>Validação Estatística em Séries Temporais (BERGMEIR; BENÍTEZ, 2012):</strong> Fundamenta o protocolo de validação sequencial *walk-forward* em múltiplos ciclos temporais para mitigar o viés de antecipação cronológica (*lookahead bias*).</li>
+            <li><strong>Validação Estatística em Séries Temporais (BERGMEIR; BENÍTEZ, 2012):</strong> Fundamenta o protocolo de validação sequencial <em>walk-forward</em> em múltiplos ciclos temporais para mitigar o viés de antecipação cronológica (<em>lookahead bias</em>).</li>
         </ol>
 
         <div class="box-destaque" style="background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; margin-top: 10px;">
@@ -1614,20 +1797,104 @@ def main():
             A pesquisa apoia-se em uma base de dados exaustiva compreendendo:
         </p>
         <ul>
-            <li><strong>350.737 Registros de Itens de Manutenção (Peças e Mão de Obra):</strong> Correspondentes a <strong>77.867 Ordens de Serviço (OSs) únicas</strong> transacionadas entre 2020 e 2026, com dispêndio aprovado de R$ 138.759.653,82 e retenção de R$ 60.047.310,67 em glosas da fiscalização técnica da SEA/SC (sendo <strong>60.114 OSs faturadas e liquidadas como COBRADAS</strong>).</li>
-            <li><strong>34.280 Bens Patrimoniais:</strong> Registro integral de viaturas leves, utilitários, caminhões e motocicletas da frota estadual.</li>
-            <li><strong>32.840.500 Litros de Combustível:</strong> Totalizando R$ 184.250.800,00 faturados via cartões magnéticos da rede credenciada.</li>
+            <li><strong>350.737 Registros de Itens de Manutenção (Peças e Mão de Obra):</strong> Integralmente preservados após saneamento (0 descartes na carga), consolidados em <strong>77.867 Ordens de Serviço (OSs) únicas</strong> (7.580 veículos atendidos, out/2020–ago/2026), com R$ 198.806.964,49 orçados, R$ 60.047.310,67 em glosas da fiscalização vigente da SEA/SC (30,20%) e R$ 138.759.653,82 aprovados (69,80%: R$ 94.647.192,74 em peças [68,21%] + R$ 44.112.461,08 em mão de obra [31,79%]), dos quais <strong>60.114 OSs (267.358 itens; R$ 131.506.578,94)</strong> encontram-se formalmente liquidadas como <em>COBRADAS</em>.</li>
+            <li><strong>34.280 Registros Patrimoniais (Relatório Mobiliário SEA/SC):</strong> Correspondentes a 32.369 números de tombamento e 25.792 placas distintas, conciliados integralmente em quatro situações mutuamente exclusivas: <strong>12.707 ativos (37,07%)</strong>, <strong>21.306 baixados (62,15%)</strong>, <strong>260 doados (0,76%)</strong> e <strong>7 estornados (0,02%)</strong> (soma exata = 34.280 registros patrimoniais).</li>
+            <li><strong>1.000.000 Transações de Abastecimento (jan/2019–fev/2022):</strong> Totalizando <strong>34.311.319 litros</strong> e <strong>R$ 153.488.476,96</strong> em 12.291 veículos e 1.722 postos credenciados (utilizada para análise exploratória e detecção de anomalias volumétricas; não incorporada ao teste preditivo de 2025–2026 por ausência de sobreposição temporal).</li>
         </ul>
 
+        <div class="titulo-tabela">Tabela – Reconciliação Canônica de Universos, Unidades, Filtros e Fontes (Resíduo Zero)</div>
+        <table style="font-size: 10pt; margin-top: 6px;">
+                <thead>
+                    <tr style="background: #1e293b; color: #ffffff;">
+                        <th style="width: 19%;">Domínio / Análise</th>
+                        <th style="width: 14%;">Unidade</th>
+                        <th style="width: 12%; text-align: center;">Período</th>
+                        <th style="width: 24%;">População, Filtros e Decomposição Fechada</th>
+                        <th style="width: 14%; text-align: center;">Tamanho (N)</th>
+                        <th style="width: 17%;">Artefato de Origem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Inventário Patrimonial</strong></td>
+                        <td>Registro patrimonial (32.369 tombamentos / 25.792 placas)</td>
+                        <td style="text-align: center;">Corte SEA/SC</td>
+                        <td>12.707 Ativos (37,07%) + 21.306 Baixados (62,15%) + 260 Doados (0,76%) + 7 Estornados (0,02%) = 34.280</td>
+                        <td style="text-align: center;"><strong>34.280 registros patrimoniais</strong></td>
+                        <td><code>RelatorioVeiculosMobiliario-_2_.csv</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manutenção (Itens Brutos = Saneados)</strong></td>
+                        <td>Item de OS (peça/MO)</td>
+                        <td style="text-align: center;">2020–2026</td>
+                        <td>0 descartes na carga. Por tipo (Fig. 2): 270.510 Corretiva (77,13%) + 37.897 Preventiva (10,81%) + 32.474 Não informado (9,26%) + 4.062 Lavagem/Lavação (1,16%) + 3.257 Peças (0,93%) + 2.286 Preditiva (0,65%) + 251 Outros/Plotagem (0,07%) = 350.737</td>
+                        <td style="text-align: center;"><strong>350.737 itens</strong></td>
+                        <td><code>os_itens_processados.parquet</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manutenção (OSs Consolidadas)</strong></td>
+                        <td>Ordem de Serviço (OS)</td>
+                        <td style="text-align: center;">2020–2026</td>
+                        <td>7.580 veículos únicos; R$ 198,81M orçados = R$ 60,05M glosas SEA/SC (30,20%) + R$ 138,76M aprovados (R$ 94,65M peças [68,21%] + R$ 44,11M MO [31,79%])</td>
+                        <td style="text-align: center;"><strong>77.867 OSs</strong></td>
+                        <td><code>os_consolidadas_processadas.parquet</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>OSs Liquidadas (COBRADAS)</strong></td>
+                        <td>OS / Item</td>
+                        <td style="text-align: center;">2020–2026</td>
+                        <td>Filtro <code>ds_os_status == 'COBRADAS'</code>; 7.291 veículos e 1.039 oficinas (base do grafo bipartido e do painel ML); R$ 131,51M aprovados</td>
+                        <td style="text-align: center;"><strong>60.114 OSs</strong><br>(267.358 itens)</td>
+                        <td><code>os_consolidadas_processadas.parquet</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anomalias (Isolation Forest)</strong></td>
+                        <td>Ordem de Serviço (OS)</td>
+                        <td style="text-align: center;">2020–2026</td>
+                        <td>ν = 0,0085 (50 sementes, Jaccard = 0,8055) sobre 77.867 OSs; R$ 16,58M aprovados; 558 OSs (84,3%) sem glosa prévia</td>
+                        <td style="text-align: center;"><strong>662 OSs</strong><br>(0,85%)</td>
+                        <td><code>os_anomalias_detectadas.parquet</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Painel Longitudinal ML (H1/H2/H4)</strong></td>
+                        <td>Veículo-mês ativo (i, t)</td>
+                        <td style="text-align: center;">2020–2026</td>
+                        <td>Derivado das 60.114 OSs COBRADAS (exclui último mês de cada veículo sem alvo t+1). Treino (&le; dez/2024): 37.524; Teste holdout (&ge; jan/2025): 4.754 (prevalência y=1: 78,38%)</td>
+                        <td style="text-align: center;"><strong>42.278 obs.</strong><br>(4.754 teste)</td>
+                        <td><code>painel_veiculo_mes_longitudinal.parquet</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Abastecimentos</strong></td>
+                        <td>Transação em posto</td>
+                        <td style="text-align: center;">2019–2022</td>
+                        <td>34.311.319 litros; R$ 153.488.476,96; 12.291 veículos; 13.936 anomalias Isolation Forest (1,39%). Sem sobreposição temporal com teste 2025–2026</td>
+                        <td style="text-align: center;"><strong>1.000.000 reg.</strong></td>
+                        <td><code>abastecimentos_kpis.json</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Otimização MILP (Instância S0)</strong></td>
+                        <td>Par veículo-mês (i, t)</td>
+                        <td style="text-align: center;">36 meses (simulado)</td>
+                        <td>2.000 veículos sorteados sem reposição (seed 42) dentre 7.580 com histórico de OSs (26,4%); 72.000 variáveis binárias; economia contrafactual simulada 13,66% (R$ 6,99M)</td>
+                        <td style="text-align: center;"><strong>2.000 veíc.</strong><br>(72.000 vars)</td>
+                        <td><code>relatorio_otimizacao_milp.json</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        <div class="fonte-tabela">Fonte: Elaborado pelo autor a partir dos artefatos auditados v6.0 da SEA/SC (2026).</div>
+
         <div class="box-destaque" style="margin: 12px 0;">
-            <strong>Estrutura Contábil do Dispêndio Auditado e Relação entre Orçado, Glosas e Liquidado:</strong><br>
-            Para assegurar total transparência e afastar quaisquer ambiguidades contábeis, esclarece-se a relação entre os montantes financeiros analisados na base empírica de 77.867 ordens de serviço (350.737 itens):
+            <strong>Estrutura Contábil do Dispêndio Auditado e Ponte Exata entre Orçado, Aprovado e Liquidado (Resíduo R$ 0,00):</strong><br>
+            Para assegurar total transparência contábil e evitar qualquer conflito terminológico entre <em>valor aprovado</em> (universo completo das 77.867 OSs) e <em>valor efetivamente liquidado/faturado</em> (subconjunto <code>COBRADAS</code>), decompõe-se o fluxo financeiro completo sobre <code>os_consolidadas_processadas.parquet</code>:
             <ul style="margin: 4px 0 0 16px; padding: 0;">
-                <li><strong>Valor Orçado Bruto Inicial: R$ 198.806.964,49 (100,0%).</strong> Representa o montante original orçado e demandado pelas oficinas mecânicas credenciadas antes de qualquer intervenção fiscalizadora do Estado.</li>
-                <li><strong>Glosas Técnicas e Retenções Fiscais: R$ 60.047.310,67 (30,2%).</strong> Corresponde ao montante histórico de despesas orçadas que foram formalmente bloqueadas, glosadas ou retidas pelos fiscais de contrato da SEA/SC em decorrência de sobrepreço, desconformidade com tabelas de tempo-padrão de montadoras (Audatex/Sintec) ou orçamentação indevida de peças. Esse indicador quantifica a atuação preventiva do controle administrativo contratual (despesas que deixaram de ser liquidadas), sem configurar automaticamente economia de caixa livre realizada, a qual depende de comprovação de impacto orçamentário líquido final.</li>
-                <li><strong>Dispêndio Financeiro Efetivamente Aprovado e Liquidado: R$ 138.759.653,82 (69,8%).</strong> Montante que permaneceu após as glosas, sendo devidamente atestado, faturado e pago pelo erário público estadual.</li>
+                <li><strong>1. Valor Orçado Bruto Inicial (77.867 OSs / 350.737 itens): R$ 198.806.964,49 (100,00%).</strong> Montante demandado pelas oficinas credenciadas antes da intervenção fiscalizadora da SEA/SC.</li>
+                <li><strong>2. Glosas Técnicas e Retenções da Fiscalização Vigente: R$ 60.047.310,67 (30,20%).</strong> Valor orçado retido ou glosado pelos fiscais da SEA/SC por sobrepreço, desconformidade com tabelas de tempo-padrão (Audatex/Sintec) ou orçamentação indevida.</li>
+                <li><strong>3. Total Aprovado Consolidado (77.867 OSs / 350.737 itens): R$ 138.759.653,82 (69,80%).</strong> Composição: R$ 94.647.192,74 em peças (68,21%) + R$ 44.112.461,08 em mão de obra (31,79%). Esse total aprovado subdivide-se integralmente em duas parcelas mutuamente exclusivas:
+                    <br>&nbsp;&nbsp;&bull; <strong>3a. Dispêndio Efetivamente Liquidado / Faturado (<code>COBRADAS</code> — 60.114 OSs / 267.358 itens): R$ 131.506.578,94 (94,77% do aprovado).</strong> Reserva-se o termo <em>liquidado/faturado</em> estritamente a este universo, que serve de base para o painel longitudinal de aprendizado de máquina e o grafo bipartido.
+                    <br>&nbsp;&nbsp;&bull; <strong>3b. Saldo Aprovado em OSs Não Cobradas (17.753 OSs / 83.379 itens): R$ 7.253.074,88 (5,23% do aprovado).</strong> Corresponde a ordens que receberam registro de aprovação prévia ou parcial no sistema, mas não culminaram em faturamento como <code>COBRADAS</code>: <em>SUBSTITUÍDAS</em> (817 OSs; R$ 2.516.480,68), <em>CANCELADAS</em> (2.151 OSs; R$ 2.043.749,33), <em>REPROVADAS</em> (11.507 OSs; R$ 1.591.517,45), <em>BLOQUEADAS</em> (2.104 OSs; R$ 828.830,89), <em>APROVADAS E NÃO INICIADAS</em> (205 OSs; R$ 155.175,18), <em>NÃO ENVIADAS AO CLIENTE</em> (865 OSs; R$ 76.512,44), <em>CONCLUÍDAS E NÃO COBRADAS</em> (20 OSs; R$ 23.922,26) e demais estados em trânsito (<em>APROVADAS PARCIALMENTE</em>, <em>INICIADAS</em> e <em>EM REVISÃO</em>: 84 OSs; R$ 16.887,00).
+                </li>
             </ul>
-            <em>Fechamento Contábil:</em> <strong>Valor Orçado Bruto (R$ 198,81M) = Glosas Retidas (R$ 60,05M) + Dispêndio Aprovado (R$ 138,76M)</strong>. Os valores não são independentes nem concorrentes, mas etapas sucessivas e complementares do fluxo de auditoria e liquidação da despesa pública.
+            <em>Fechamento Contábil Exato:</em> <strong>R$ 198.806.964,49 (orçado) = R$ 60.047.310,67 (glosas) + R$ 138.759.653,82 (aprovado)</strong>, e <strong>R$ 138.759.653,82 (aprovado) = R$ 131.506.578,94 (COBRADAS / liquidado) + R$ 7.253.074,88 (não cobradas)</strong> (resíduo = R$ 0,00).
         </div>
 
         {render_figura_inline(1)}
@@ -1648,14 +1915,14 @@ def main():
         {render_figura_inline(4)}
 
         <p>
-            Para mitigar terminantemente o vazamento de dados futuros (*data leakage*), foi empregado o protocolo de <strong>Validação Temporal com Janela Expansiva (*Expanding-Window* / *Rolling-Origin*) em 5 dobras sequenciais com embargo de 30 dias</strong>, sem embaralhamento aleatório.
+            Para reduzir o risco de vazamento temporal (<em>data leakage</em>), foi empregado o protocolo de <strong>Validação Temporal com Janela Expansiva (<em>Expanding-Window</em> / <em>Rolling-Origin</em>) em 5 dobras sequenciais com embargo de 30 dias</strong>, sem embaralhamento aleatório.
         </p>
 
         <div id="secao-3-3">
-        <h3>3.4 Protocolo Exaustivo de Validação Temporal em 5 Dobras Sequenciais (Expanding-Window com Embargo de 30 Dias)</h3>
+        <h3>3.4 Protocolo de Validação Temporal em 5 Dobras Sequenciais (Expanding-Window com Embargo de 30 Dias)</h3>
         </div>
         <p>
-            Para assegurar a reprodutibilidade dos resultados fora da amostra ao longo dos anos e comprovar a robustez preditiva perante ciclos orçamentários plurianuais, executou-se a matriz exaustiva de validação temporal com embargo de purga temporal de 30 dias entre o término da janela de treino e o início da janela de teste. A Tabela a seguir consolida os parâmetros de partição e o desempenho empírico por dobra temporal:
+            Para avaliar a estabilidade preditiva no protocolo temporal fora da amostra ao longo de diferentes ciclos orçamentários, executou-se a matriz de validação temporal com embargo de 30 dias entre o término da janela de treino e o início da janela de teste. A Tabela a seguir consolida os parâmetros de partição e o desempenho empírico por dobra temporal:
         </p>
 
         {tabela_validacao_temporal_html}
@@ -1663,30 +1930,30 @@ def main():
         {render_figura_inline(18)}
 
         <div class="box-destaque" style="background: #f8fafc; border-left: 4px solid #0284c7; padding: 10px 14px; margin-bottom: 14px;">
-            <strong style="color: #0369a1; font-size: 9pt;">Auditoria Estatística do PR-AUC, Prevalência Empírica e Mitigação de Vazamento Temporal:</strong>
+            <strong style="color: #0369a1; font-size: 9pt;">Definição Formal do Alvo, Validação Temporal e Mitigação de Vazamento:</strong>
             <p style="font-size: 8.5pt; color: #334155; margin: 4px 0 6px 0; text-align: justify;">
-                <em>Distinção Conceitual entre PR-AUC e Precisão Operacional:</em> Sob estrito rigor matemático, a métrica <strong>PR-AUC (Precision-Recall Area Under Curve, ou Average Precision) de 0,8941 &plusmn; 0,0089</strong> constitui uma medida integral contínua agregada ao longo de todos os limiares de decisão possíveis, <strong>não devendo ser confundida com uma precisão estática pontual de 89,4% em um ponto de corte operacional específico</strong>. Em distribuições empíricas com desbalanceamento ou assimetria positiva, a linha de base teórica do classificador aleatório no PR-AUC equivale estritamente à <strong>taxa de prevalência da classe positiva (que é de 78,1% no painel empírico, correspondente a 0,7810)</strong>, enquanto a linha de base do ROC-AUC permanece invariante em 0,5000. Desta forma, o PR-AUC de 0,8941 atesta um <strong>ganho relativo substantivo de +14,5% sobre a prevalência basal</strong> na discriminação contínua de manutenções corretivas no período <em>t+1</em>, enquanto o <strong>ROC-AUC médio de 0,7544 &plusmn; 0,0281</strong> (com teste assintótico de DeLong <em>p</em> &lt; 10<sup>-50</sup>) comprova ordenação discriminativa estatisticamente robusta na separação global de risco.
+                <em>Definição Inequívoca da Unidade, do Horizonte (t+1) e do Rótulo Positivo (y = 1):</em> A modelagem supervisionada opera sobre o painel longitudinal de <strong>42.278 observações veículo-mês ativas (i, t)</strong> derivado das 60.114 OSs liquidadas (<em>COBRADAS</em>). Para cada veículo <em>i</em> no mês ativo <em>t</em>, o horizonte <em>t+1</em> corresponde ao <strong>próximo mês ativo subsequente de manutenção daquele veículo</strong> (excluindo o último mês observado de cada veículo por ausência de desfecho futuro). Esclarece-se explicitamente que, por indexar meses <em>ativos</em> com registro em oficina, o salto de <em>t</em> para <em>t+1</em> pode exceder um mês-calendário consecutivo sempre que o veículo atravessar intervalos sem abertura de OS; logo, o modelo estima a probabilidade de que a <em>próxima visita mensal do veículo à oficina</em> envolva demanda corretiva (e seu custo aprovado associado), e não necessariamente falha no mês-calendário imediatamente seguinte. A variável-alvo de classificação é definida formalmente por <strong>y<sub>i,t+1</sub> = 1</strong> quando o veículo <em>i</em> registra ao menos uma ordem de serviço <strong>corretiva</strong> em <em>t+1</em> (evento previsto: ocorrência de manutenção corretiva), e <strong>y<sub>i,t+1</sub> = 0</strong> caso contrário (apenas preventiva/outros serviços sem corretiva). A prevalência da classe positiva (<em>y = 1</em>) é de <strong>83,78%</strong> no painel completo (35.421 de 42.278) e de <strong>78,38%</strong> na partição de teste fora do tempo (3.726 de 4.754), valor que constitui exatamente a linha de base teórica do classificador aleatório na métrica PR-AUC (0,7838; enquanto o ROC-AUC mantém linha de base 0,5000). A variável-alvo de regressão corresponde ao custo total aprovado (R$) do veículo <em>i</em> em <em>t+1</em>. Na arquitetura conceitual, a probabilidade estimada <em>P(y<sub>i,t+1</sub> = 1)</em> alimenta o módulo de priorização de risco; contudo, na instância experimental S0 do Capítulo 9 (<code>08_otimizacao_milp.py</code>), o solver foi avaliado sob instância paramétrica semissintética para isolar o desempenho da otimização (conforme registrado em <code>desvios_do_protocolo.md</code>).
             </p>
             <p style="font-size: 8.5pt; color: #334155; margin: 4px 0 6px 0; text-align: justify;">
-                <em>Diferenciação dos Protocolos Experimentais e Coexistência de Métricas (PR-AUC 0,9510 vs Média 0,8941):</em> A dissertação adota dois protocolos complementares e independentes, devidamente segregados para finalidades metodológicas distintas:
-                <br>&bull; <strong>Protocolo A, Validação Temporal em Janela Expansiva (Expanding-Window 5 Dobras Sequenciais):</strong> Avalia a estabilidade de generalização out-of-time frente à degradação cronológica ao longo de ciclos orçamentários plurianuais (2020 a 2026). Reporta a <strong>média temporal agregada de PR-AUC = 0,8941 &plusmn; 0,0089</strong> (oscilando de 0,8831 na Dobra 4 a 0,9076 na Dobra 5), <strong>ROC-AUC = 0,7544 &plusmn; 0,0281</strong>, <strong>Brier Score = 0,1378 &plusmn; 0,0025</strong> e MAE = R$ 2.273,16 &plusmn; R$ 35,15 (arquivo <code>relatorios/validacao_cruzada_temporal_5dobras.json</code>).
-                <br>&bull; <strong>Protocolo B, Particionamento holdout fora do tempo:</strong> Executado para seleção agnóstica de hiperparâmetros, ranking de explicabilidade XAI e avaliação da calibração (ECE), avaliando o conjunto de teste independente do ciclo final (2025–2026, 4.754 amostras), reportando pontualmente <strong>PR-AUC = 0,9510</strong>, <strong>ROC-AUC = 0,8737 [IC 95%: 0,8613; 0,8871]</strong>, F1 = 0,9111, Brier = 0,1046, ECE = 0,0189 e MAE = R$ 2.223,84 [IC 95%: 2.135,07; 2.307,34] (arquivo <code>relatorios/relatorio_modelagem_preditiva.json</code>). A métrica pontual de 0,9510 e a média multianual de 0,8941 coexistem de forma plenamente coerente por derivarem de agregações amostrais e horizontes temporais distintos.
+                <em>Separação dos Protocolos Experimentais de Validação Temporal (Protocolo A vs Protocolo B):</em>
+                <br>&bull; <strong>Protocolo A — Validação Temporal em Janela Expansiva (Expanding-Window, 5 Dobras Sequenciais em Nível de OS):</strong> Opera em nível de registros temporais individuais de OS (sem agregação mensal veículo-mês) ao longo de 2020–2026 com embargo de 30 dias entre treino e teste (na Dobra 5: treino 2020-10 a 2024-12 com 45.145 OSs, embargo em jan/2025 e teste em fev/2025–fev/2026 com <strong>5.681 OSs</strong>), reportando média temporal de <strong>PR-AUC = 0,8941 &plusmn; 0,0089</strong>, <strong>ROC-AUC = 0,7544 &plusmn; 0,0281</strong>, <strong>Brier = 0,1378 &plusmn; 0,0025</strong> e MAE = R$ 2.273,16 &plusmn; R$ 35,15 (<code>relatorios/validacao_cruzada_temporal_5dobras.json</code>).
+                <br>&bull; <strong>Protocolo B — Holdout Temporal Out-of-Time Intocado em Painel Veículo-Mês (Script 04):</strong> Opera sobre o painel agregado veículo-mês ativo (42.278 observações), com treino estrito até dez/2024 (<strong>37.524 observações veículo-mês</strong>) e avaliação em conjunto de teste fora do tempo de jan/2025 em diante (<strong>4.754 observações veículo-mês de 2.272 veículos únicos</strong> — tamanho distinto das 5.681 OSs da Dobra 5 do Protocolo A justamente pela agregação mensal e pelo corte sem janela de embargo em jan/2025). Todos os hiperparâmetros dos classificadores e regressores foram <strong>fixados a priori</strong> no código (sem busca de hiperparâmetros nem calibração isotônica ajustada sobre o conjunto de teste, preservando o holdout intocado). Reporta <strong>PR-AUC = 0,9510</strong>, <strong>ROC-AUC = 0,8737</strong> [IC 95% observação: 0,8613–0,8871 | <strong>IC 95% conglomerado por veículo: 0,8585–0,8891</strong>], F1 = 0,9111 (precisão 88,19%, sensibilidade 94,23%, especificidade 54,28% no limiar 0,50), Brier = 0,1046, ECE = 0,0189 e MAE = R$ 2.223,84 [IC 95% observação: 2.135,07–2.307,34 | <strong>IC 95% conglomerado por veículo: 2.120,90–2.324,71</strong>] (<code>relatorio_modelagem_preditiva.json</code>). A proximidade entre os intervalos por observação e por conglomerado (<em>veiculo_id</em>, 1.000 reamostragens) fornece evidência de robustez nesse procedimento específico — e não prova universal de ausência de efeito da dependência longitudinal intraveículo —, razão pela qual todas as inferências desta dissertação explicitam a unidade amostral adotada (observação veículo-mês ou conglomerado de veículo).
             </p>
             <p style="font-size: 8.5pt; color: #334155; margin: 0; text-align: justify;">
-                <em>Regras de Disponibilidade Temporal das Variáveis e Embargo de 30 Dias:</em> Para garantir blindagem estrita contra viés de antecipação cronológica (<em>lookahead bias</em>), estabeleceram-se três regras formais: (1) <strong>Corte Temporal Estrito (T<sub>corte</sub>):</strong> todos os preditores cadastrais, hodômetro acumulado, médias móveis de consumo e contadores de falhas retroativas são computados exclusivamente a partir de transações concluídas e liquidadas antes de T<sub>corte</sub>; (2) <strong>Embargo de Purga Operacional (30 dias):</strong> o intervalo entre T<sub>corte</sub> e T<sub>corte</sub> + 30 dias é descartado de qualquer avaliação para suprimir ordens de serviço abertas ou em trânsito de oficina cujo custo ou escopo final de peças não estivesse formalmente atestado; (3) <strong>Alvo Out-of-Time (t+1):</strong> os rótulos de falha e custo preditos referem-se estritamente aos períodos operacionais subsequentes ao embargo, garantindo simulação fidedigna da rotina real de despacho da frota pública.
+                <em>Regras de Disponibilidade Temporal e Bloqueio de Vazamento:</em> (1) <strong>Corte Temporal (T<sub>corte</sub>):</strong> todas as variáveis de defasagem (<em>lags</em> de custo, contagem de corretivas anteriores, hodômetro acumulado e atributos patrimoniais) utilizam exclusivamente registros anteriores a T<sub>corte</sub>; (2) <strong>Embargo de 30 dias (Protocolo A):</strong> suprime OSs em aberto na fronteira temporal; (3) <strong>Alvo Out-of-Time (t+1):</strong> todos os rótulos referem-se estritamente ao período subsequente.
             </p>
         </div>
 
         <div id="secao-3-4">
-        <h3>3.5 Protocolo de Anonimização, Pseudonimização e Conformidade com a LGPD</h3>
+        <h3>3.5 Protocolo de Pseudonimização Criptográfica e Conformidade com a LGPD</h3>
         </div>
         <div class="box-destaque">
-            <strong>Anonimização e Pseudonimização Criptográfica (Lei nº 13.709/2018):</strong>
+            <strong>Pseudonimização Criptográfica sob Custódia Institucional (Lei nº 13.709/2018, art. 13, &sect; 4º):</strong>
             <p style="margin: 4px 0 0 0;">
-                Em atendimento rigoroso aos Artigos 13 e 16 da Lei Geral de Proteção de Dados (LGPD) e aos princípios de ética e integridade da pesquisa científica, <strong>todos os identificadores unívocos de veículos (placas e números patrimoniais), condutores e estabelecimentos comerciais individuais foram devidamente submetidos a anonimização e pseudonimização criptográfica determinística (HMAC-SHA256)</strong> neste Relatório Acadêmico (exibição de placas com mascaramento no formato <code>AAA****</code> / <code>VEIC_***</code>).
+                Em conformidade com a Lei Geral de Proteção de Dados (LGPD), distingue-se tecnicamente <strong>pseudonimização</strong> de <em>anonimização irreversível</em>: como os identificadores unívocos de veículos (placas e tombamentos), condutores e estabelecimentos credenciados foram transformados por função determinística com chave secreta (<strong>HMAC-SHA256</strong>, exibindo-se mascaramentos como <code>AAA****</code> / <code>VEIC_***</code>) e a associação original permanece passível de restabelecimento mediante informação adicional mantida sob controle exclusivo da SEA/SC, o tratamento aplicado configura tecnicamente <strong>pseudonimização criptográfica</strong> (art. 13, &sect; 4º da LGPD), e não anonimização irreversível.
             </p>
             <p style="margin: 4px 0 0 0;">
-                <em>Diferenciação Metodológica e Governança:</em> Esta política de anonimização aplica-se com exclusividade ao documento acadêmico de dissertação e publicações científicas abertas. No âmbito do <strong>Relatório Gerencial Executivo de Frotas</strong>, de circulação restrita aos auditores da SEA DITI e gestores de contrato de Santa Catarina, os dados operacionais reais (placas plenas, nomes de fornecedores e números de processos) são integralmente preservados para respaldar a instrução probatória de glosas, notificações contratuais e instrução formal de processos de leilão patrimonial.
+                <em>Diferenciação Metodológica e Governança:</em> Esta política de pseudonimização aplica-se com exclusividade ao documento acadêmico de dissertação e publicações científicas abertas. No âmbito restrito da gestão administrativa da SEA/SC, os registros operacionais originais permanecem sob custódia institucional para conferência documental e instrução de processos administrativos, sem exposição em repositório público.
             </p>
         </div>
 
@@ -1694,13 +1961,11 @@ def main():
         <h3>3.6 Plano de Auditoria Metodológica e Resolução dos Critérios de Rigor Científico</h3>
         </div>
         <p>
-            Para consolidar a pesquisa nos mais elevados padrões de rigor metodológico, reprodutibilidade científica independente e aderência aos preceitos da ciência aberta (Open Science), assegurando ausência de HARKing (<em>Hypothesizing After Results are Known</em>), transparência analítica e certificação matemática formal , , implementou-se o protocolo sistemático de auditoria estruturado em oito pilares prioritários:
+            Para consolidar o rigor metodológico, a rastreabilidade computacional dos artefatos processados (Modo 1) e a transparência analítica, com os critérios de avaliação operacionalizados antes dos testes e documentados em protocolo interno versionado (sem registro público externo), implementou-se o protocolo sistemático de auditoria estruturado em oito pilares prioritários:
         </p>
 
+        <div class="titulo-tabela">Tabela – Plano de Auditoria Metodológica e Resolução dos Oito Critérios de Rigor Científico</div>
         <table>
-            <thead>
-                <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="width: 22%;">Intervenção Prioritária</th>
                     <th style="width: 14%; text-align: center;">Prioridade</th>
                     <th style="width: 30%;">Diagnóstico e Evidência Auditada</th>
                     <th style="width: 34%;">Ação Metodológica e Resolução no Código</th>
@@ -1723,19 +1988,19 @@ def main():
                     <td><strong>Item 3, Validação Temporal</strong></td>
                     <td style="text-align: center;"><span class="badge-status badge-critico">CRÍTICA</span></td>
                     <td>Necessidade de comprovar execução sequencial sem vazamento de dados futuros (<em>leakage</em>).</td>
-                    <td>Execução formal de 5 dobras sequenciais (<em>Expanding-Window</em> com purga/embargo de 30 dias). Demonstração da prevalência positiva (78,1%) que fundamenta matematicamente o PR-AUC médio de 0,8941 e ROC-AUC de 0,7544.</td>
+                    <td>Execução formal de 5 dobras sequenciais (<em>Expanding-Window</em> com purga/embargo de 30 dias) no Protocolo A e holdout temporal intocado (4.754 observações veículo-mês, prevalência positiva corretiva de 78,38% no teste) no Protocolo B, com bootstrap por observação e por conglomerado de veículo.</td>
                 </tr>
                 <tr>
                     <td><strong>Item 4, Formulação MILP e Restrições</strong></td>
                     <td style="text-align: center;"><span class="badge-status badge-critico">CRÍTICA</span></td>
                     <td>Incompatibilidade matemática entre limites primais/duais e justificativa da política BL4.</td>
-                    <td>Harmonização do solver HiGHS com Primal e Dual Bound = R$ 44.190.036,47 (MIP Gap 0,0000%, 8,92 s). Demonstração de que a heurística gananciosa BL4 viola 34,53% das normas legais mandatórias de trânsito (omissão de 2.072 das 6.000 revisões de segurança obrigatórias no horizonte T=36, operando fora da região viável).</td>
+                    <td>Harmonização do solver HiGHS com Primal e Dual Bound = R$ 44.190.036,47 (MIP Gap 0,0000%, instância S0). Demonstração de que a heurística gananciosa sem restrição mandatória viola 34,53% das revisões obrigatórias (omissão de 2.072 das 6.000 revisões no horizonte T=36, operando fora da região viável).</td>
                 </tr>
                 <tr>
                     <td><strong>Item 5, Projeções Econômicas e Glosas</strong></td>
                     <td style="text-align: center;"><span class="badge-status badge-alerta">ALTA</span></td>
                     <td>Uso inadequado de termos como economia "comprovada" ou "realizada" em modelos de previsão e glosas.</td>
-                    <td>Separação metodológica estrita: o montante de R$ 60,05M corresponde ao valor histórico de glosas técnicas registrado/retido pela fiscalização contratual nos dados empíricos (2020–2026), representando despesas preventivamente não liquidadas por desconformidade técnica/tabelar, sem equivaler a economia de caixa livre realizada; já a projeção trienal de R$ 40,08M é tratada estritamente como potencial simulado sob cenários contrafactuais estocásticos de Monte Carlo (1.000 iterações).</td>
+                    <td>Separação metodológica estrita: o montante de R$ 60,05M corresponde ao valor histórico de glosas técnicas registrado/retido pela fiscalização vigente da SEA/SC nos dados empíricos (2020–2026), representando despesas preventivamente não liquidadas por desconformidade técnica/tabelar, sem equivaler a economia de caixa livre realizada; já a redução simulada da instância S0 (13,66% / R$ 6,99M em 2.000 veículos em 36 meses) é tratada estritamente como resultado contrafactual em instância semissintética, separada de quaisquer exercícios exploratórios.</td>
                 </tr>
                 <tr>
                     <td><strong>Item 6, Grafos e XAI</strong></td>
@@ -1759,148 +2024,59 @@ def main():
         </table>
 
         <div id="secao-3-6">
-        <h3>3.7 Matriz de Rastreabilidade Científica Integral (Código-Fonte, Dados Brutos e Evidências Verificáveis)</h3>
+        <h3>3.7 Escopo da Reprodutibilidade Computacional e Disponibilização de Artefatos</h3>
         </div>
         <p>
-            A Tabela a seguir formaliza o vínculo inequívoco e auditável entre as páginas e seções da presente dissertação, os dados de entrada com certificação criptográfica SHA-256, os scripts de execução no VS Code e os artefatos de saída gerados:
+            Para manter rigor e transparência quanto ao que um leitor externo consegue efetivamente reproduzir de forma autônoma, distinguem-se três níveis de acesso e verificabilidade dos artefatos disponibilizados no repositório público <a href="https://github.com/Edujonker/public-fleet-prescriptive-analytics" target="_blank" style="color: #0284c7; font-weight: bold; text-decoration: underline;">github.com/Edujonker/public-fleet-prescriptive-analytics</a>:
         </p>
-
-        <table>
+        <div class="titulo-tabela">Tabela – Escopo da Reprodutibilidade Computacional e Níveis de Acesso aos Artefatos</div>
+        <table style="font-size: 10pt;">
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="width: 18%;">Capítulo / Seção</th>
-                    <th style="width: 10%; text-align: center;">Páginas</th>
-                    <th style="width: 18%;">Script Executor</th>
-                    <th style="width: 24%;">Dados de Entrada (Hash SHA-256)</th>
-                    <th style="width: 30%;">Artefato de Saída e Métrica Verificada</th>
+                    <th style="width: 24%;">Camada de Artefatos</th>
+                    <th style="width: 20%; text-align: center;">Acesso Externo</th>
+                    <th style="width: 56%;">O que um Leitor Externo Consegue Reproduzir / Verificar</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Resumo &amp; Abstract</strong></td>
-                    <td style="text-align: center;">pp. 5–6</td>
-                    <td><code>01_auditoria_dados.py</code><br><code>08_otimizacao_milp.py</code></td>
-                    <td><code>Geral_de_OS_...csv</code><br><small style="font-family: monospace;">5c3f89ea9c112bc5097707d7...</small></td>
-                    <td><code>relatorio_auditoria_dados_brutos.json</code><br>350.737 itens; 77.867 OSs (60.114 cobradas); R$ 138,76M aprovados; R$ 40,08M simulação de cenários.</td>
+                    <td><strong>Código-fonte, testes e benchmark sintético (Base B)</strong></td>
+                    <td style="text-align: center; color: #166534; font-weight: bold;">Público e Executável</td>
+                    <td>Execução autônoma dos scripts Python, da suíte automatizada <code>pytest</code> (20/20 testes de invariantes) e do teste de portabilidade computacional em benchmark sintético (Base B, semente 42).</td>
                 </tr>
                 <tr>
-                    <td><strong>Cap. 3: Metodologia e Base</strong></td>
-                    <td style="text-align: center;">pp. 14–15</td>
-                    <td><code>01_auditoria_dados.py</code></td>
-                    <td><code>Geral_de_OS_...csv</code><br><small style="font-family: monospace;">5c3f89ea9c112bc5097707d7...</small></td>
-                    <td><code>auditoria_status_os.csv</code>, Figuras 1, 2, 3, 4<br>77.867 OSs únicas (4,50 itens/OS); R$ 60,05M retidos em glosas (30,2% do valor cotado).</td>
+                    <td><strong>Microdados administrativos da SEA/SC (2020–2026)</strong></td>
+                    <td style="text-align: center; color: #92400e; font-weight: bold;">Restrito (LGPD / SEA)</td>
+                    <td>Os CSVs brutos de manutenção, patrimônio e abastecimento não são publicados por restrição institucional e LGPD (Lei nº 13.709/2018); a reexecução integral do pipeline sobre os dados reais requer autorização de acesso, mas os esquemas, hashes SHA-256, métricas agregadas e logs de saída estão publicados.</td>
                 </tr>
                 <tr>
-                    <td><strong>Cap. 3: Validação Temporal</strong></td>
-                    <td style="text-align: center;">pp. 16–17</td>
-                    <td><code>executar_validacao_temporal_5dobras.py</code></td>
-                    <td><code>painel_veiculo_mes_longitudinal.parquet</code></td>
-                    <td><code>validacao_cruzada_temporal_5dobras.json</code><br>5 dobras com 30 dias de embargo; PR-AUC = 0,8941 &plusmn; 0,0089; ROC-AUC = 0,7544 &plusmn; 0,0281; MAE = R$ 2.273,16.</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 4: Anomalias e Fiscalização</strong></td>
-                    <td style="text-align: center;">pp. 17–20</td>
-                    <td><code>05_deteccao_anomalias.py</code></td>
-                    <td><code>os_consolidadas_processadas.parquet</code></td>
-                    <td><code>relatorio_deteccao_anomalias.json</code>, Figuras 5, 6, 91<br>662 OSs anômalas (0,85% de 77.867 OSs; 2.336 itens auditados); Jaccard = 0,8055; R$ 16,58M auditados.</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 5: Classificação de Risco (H2)</strong></td>
-                    <td style="text-align: center;">pp. 21–23</td>
-                    <td><code>04_modelos_preditivos.py</code></td>
-                    <td><code>painel_veiculo_mes_longitudinal.parquet</code></td>
-                    <td><code>relatorio_modelagem_preditiva.json</code>, Figuras 7, 8, 9<br>HistGB campeão: PR-AUC = 0,9510, ROC-AUC = 0,8737, F1 = 0,9111, Brier = 0,1046, ECE = 0,0189 (DeLong exato p &lt; 10<sup>-14</sup>).</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 6: Regressão e Custos (H2 &amp; H1)</strong></td>
-                    <td style="text-align: center;">pp. 23–27</td>
-                    <td><code>04_modelos_preditivos.py</code><br><code>03_analise_descritiva.py</code></td>
-                    <td><code>painel_veiculo_mes_longitudinal.parquet</code></td>
-                    <td><code>relatorio_modelagem_preditiva.json</code>, Figuras 10, 11, 12<br>HistGB: MAE = R$ 2.223,84 e RMSE = R$ 3.769,31 (RMSE 10,23% abaixo da mediana; MAE 4,23% acima). H1 parcialmente sustentada (ganho de 0,62% no MAE, abaixo do limiar de 15%; ganho significativo na ROC-AUC).</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 7: Modelagem Temporal</strong></td>
-                    <td style="text-align: center;">pp. 27–29</td>
-                    <td><code>executar_experimentos_completos.py</code></td>
-                    <td><code>os_consolidadas_processadas.parquet</code></td>
-                    <td><code>prophet_forecast_results.json</code>, Figuras 18, 19, 20<br>Decomposição ETS/Prophet; rampa de inflação setorial calibrada em 6,08% ao ano.</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 8: Explicabilidade XAI (H4)</strong></td>
-                    <td style="text-align: center;">pp. 29–33</td>
-                    <td><code>07_explicabilidade_xai.py</code></td>
-                    <td><code>classificador_histgradientboosting.joblib</code></td>
-                    <td><code>relatorio_explicabilidade_xai.json</code>, Figuras 13, 17<br>SHAP &amp; LIME: Jaccard Top-5 = 42,9%, Spearman = 0,4481; idade, odômetro e histórico respondem por &gt;65% da importância.</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 9: Otimização Prescritiva (H3)</strong></td>
-                    <td style="text-align: center;">pp. 33–37</td>
-                    <td><code>08_otimizacao_milp.py</code></td>
-                    <td><code>os_consolidadas_processadas.parquet</code></td>
-                    <td><code>relatorio_otimizacao_milp.json</code>, Figuras 14, 15, 90, 93<br>Solver HiGHS: MIP = R$ 44.190.036,47; LP = R$ 44.189.843,21; Gap Integralidade = 0,00044%; HiGHS Optimality Gap = 0,0000%; Orçamento ativo em 41,7%; Oficinas ativas em 0,0%.</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 10: Teoria dos Grafos</strong></td>
-                    <td style="text-align: center;">pp. 37–40</td>
-                    <td><code>06_teoria_grafos.py</code></td>
-                    <td><code>os_consolidadas_processadas.parquet</code></td>
-                    <td><code>relatorio_teoria_grafos.json</code>, Figuras 94, 95, 96, 97<br>18 comunidades de oficinas (Q = 0,565); 4 comunidades mecânicas de falhas (Q = 0,384); R$ 4,18M sob triagem de auditoria.</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 11: Governança e Leilão</strong></td>
-                    <td style="text-align: center;">pp. 40–42</td>
-                    <td><code>executar_expansoes_anteprojeto.py</code></td>
-                    <td><code>Cruzamento_Patrimonio_Manutencao.csv</code></td>
-                    <td><code>planilha_veiculos_leilao_onerosos.csv</code>, Figuras 87, 92<br>242 veículos enquadrados nos Decretos SC nº 1.488/2008 e nº 2.056/2009 sob benchmarking do Art. 5º do Decreto MG nº 47.539/2018 (manutenção &gt; 40% do valor venal).</td>
-                </tr>
-                <tr>
-                    <td><strong>Cap. 13: Conclusão &amp; Hipóteses</strong></td>
-                    <td style="text-align: center;">pp. 85–88</td>
-                    <td><code>09_validacao_estatistica.py</code></td>
-                    <td>Relatórios consolidados de 01 a 08</td>
-                    <td><code>certificado_reprodutibilidade_cientifica.json</code><br>H1 (Sustentada por não-normalidade / Não sustentada no limiar de 15% multimodal); H2 (Parcialmente Sustentada: Classif. e RMSE sim, MAE não); H3 (Sustentada no Cenário S0: economia de 13,66%); H4 (Não Sustentada no limiar de 85%: Jaccard 45,5%, Spearman 0,368).</td>
+                    <td><strong>Revisão Sistemática (PBS) e cenários exploratórios</strong></td>
+                    <td style="text-align: center; color: #475569; font-weight: bold;">Documentado com Pendências</td>
+                    <td>O script <code>scripts/rsl_prisma.py</code> e as planilhas de extração estão versionados, com duas pendências expressamente declaradas na Seção 2.3: consultas originais da Scopus/IEEE não arquivadas no ato da exportação e dupla conferência humana ainda pendente (0/245 em <code>09_validacao_avaliador.csv</code>). Ilustrações exploratórias sem artefato reproduzível (como a Figura 70 e demais gráficos exploratórios complementares do Apêndice D) são sinalizadas como ilustrativas; já as Figuras 14 e 93 foram regeneradas a partir dos artefatos auditados do pipeline (<code>relatorio_otimizacao_milp.json</code> e <code>os_consolidadas_processadas.parquet</code>).</td>
                 </tr>
             </tbody>
         </table>
-
-        <!-- SEÇÃO 3.6.1: DISPONIBILIZAÇÃO DO CÓDIGO-FONTE E REPRODUTIBILIDADE COMPUTACIONAL -->
-        <div class="box-destaque" style="background: #f8fafc; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 14px 0;">
-            <strong style="color: #0369a1; font-size: 9.5pt;">3.6.1 Disponibilização do Código-Fonte e Reprodutibilidade Computacional</strong>
-            <p style="font-size: 8.5pt; color: #334155; margin: 6px 0 6px 0; text-align: justify;">
-                Com o objetivo de promover a transparência metodológica, a rastreabilidade dos procedimentos computacionais e a reprodutibilidade dos experimentos, foi criado um repositório de pesquisa na plataforma GitHub, denominado <em>Public Fleet Prescriptive Analytics</em>, disponível no endereço:
-                <br>
-                <a href="https://github.com/Edujonker/public-fleet-prescriptive-analytics" target="_blank" style="color: #0284c7; font-weight: bold; text-decoration: underline;">https://github.com/Edujonker/public-fleet-prescriptive-analytics</a>
-            </p>
-            <p style="font-size: 8.5pt; color: #334155; margin: 4px 0 6px 0; text-align: justify;">
-                O repositório destina-se à disponibilização organizada dos códigos-fonte desenvolvidos em Python, dos arquivos de configuração, das dependências computacionais, dos protocolos de execução e dos artefatos experimentais associados à presente pesquisa. A organização do projeto busca permitir que outros pesquisadores examinem os procedimentos de pré-processamento, modelagem preditiva, detecção de anomalias, análise de redes complexas, inteligência artificial explicável (XAI), otimização matemática por Programação Linear Inteira Mista (MILP) e validação estatística.
-            </p>
-            <p style="font-size: 8.5pt; color: #334155; margin: 4px 0 6px 0; text-align: justify;">
-                Os procedimentos de reprodução estão documentados no arquivo <code>README.md</code>, contemplando os requisitos de ambiente computacional, as dependências de software, a estrutura esperada dos arquivos de entrada, a sequência de execução dos scripts e os resultados esperados.
-            </p>
-            <p style="font-size: 8.5pt; color: #334155; margin: 4px 0 0 0; text-align: justify;">
-                Considerando a natureza administrativa dos dados utilizados, a disponibilização de bases originais observa as restrições legais, institucionais e de proteção de dados aplicáveis (LGPD - Lei nº 13.709/2018). A eventual impossibilidade de publicação integral dos arquivos CSV brutos não impede a disponibilização dos códigos, dos esquemas de dados e das instruções necessárias à execução dos experimentos por pesquisadores que disponham de acesso autorizado às bases. A adoção desse procedimento busca fortalecer a verificabilidade dos resultados apresentados e facilitar futuras avaliações independentes, extensões metodológicas e aplicações da arquitetura proposta em outros contextos de gestão de frotas públicas.
-            </p>
-        </div>
+        <p style="font-size: 10pt; color: #475569;">
+            <em>Distinção entre rastreabilidade e reprodução independente:</em> A tabela acima, os scripts e a Tabela Única (Seção 3.8) asseguram <strong>cálculo rastreável no pipeline</strong> sobre os artefatos processados (Modo 1), o que <strong>não equivale a reprodução independente completa por terceiros</strong> a partir dos dados administrativos brutos da SEA/SC (os quais exigem autorização institucional sob a LGPD). A matriz detalhada de caminhos de scripts, hashes SHA-256 e logs multiplataforma encontra-se no <strong>Apêndice C</strong>.
+        </p>
 
         <!-- SEÇÃO 3.7: TABELA ÚNICA DE RESULTADOS OFICIAIS -->
         <div id="secao-3-7">
         <h3>3.8 Tabela Única de Resultados Oficiais e Evidências Experimentais Auditadas</h3>
         </div>
         <p>
-            Em cumprimento às diretrizes de integridade, auditabilidade e reprodutibilidade científica, a Tabela a seguir consolida <strong>todas as 59 métricas e indicadores quantitativos oficiais</strong> gerados e validados ao longo da pesquisa. Para cada indicador, discriminam-se a categoria temática, a métrica formal, o valor auditado com seus respectivos intervalos de confiança (95%), a janela temporal de observação, o algoritmo matemático responsável pelo processamento e o arquivo de saída auditável de origem:
+            Em cumprimento às diretrizes de integridade, auditabilidade e reprodutibilidade científica, a Tabela a seguir consolida <strong>todas as 56 métricas e indicadores quantitativos oficiais integralmente calculados a partir dos artefatos do pipeline</strong> (excluídas as antigas linhas ilustrativas sem cálculo reproduzível). Para cada indicador, discriminam-se a categoria temática, a métrica formal, o valor auditado com seus respectivos intervalos de confiança ou escopo de incerteza, o algoritmo matemático responsável pelo processamento e o arquivo de saída auditável de origem (os critérios das hipóteses P1 e H1–H4 foram fixados em protocolo interno versionado em Git em <code>dissertacao_frotas/scripts/hipoteses_oficiais.py</code> e <code>certificado_reprodutibilidade_cientifica.json</code>, sem registro público externo tipo OSF):
         </p>
 
         {TR.tabela_unica()}
 
-        <!-- SEÇÃO 3.8: EXPERIMENTOS ABLATIVOS -->
+        <!-- SEÇÃO 3.9: ESCOPO EFETIVO DOS ESTUDOS ABLATIVOS EXECUTADOS -->
         <div id="secao-3-8">
-        <h3>3.9 Desenho Experimental Ablativo Multinível (E0 a E5) e Isolamento de Contribuição Marginal</h3>
+        <h3>3.9 Escopo Efetivo dos Estudos Ablativos Executados (Fontes de Dados e Comparação MILP × Heurística)</h3>
         </div>
         <p>
-            Para responder com rigor de padrão internacional à pergunta central da pesquisa, <em>&ldquo;Em que condições a integração de modelos preditivos calibrados, análise de redes e otimização inteira mista melhora a alocação de recursos de manutenção em frotas públicas, comparativamente a políticas convencionais, considerando restrições de segurança, orçamento e incerteza?&rdquo;</em> , , estruturou-se um protocolo experimental ablativo em <strong>seis configurações controladas e progressivas (E0 a E5)</strong>. Esse protocolo isola a contribuição marginal específica de cada camada tecnológica na qualidade da decisão prescritiva:
+            Para isolar a contribuição marginal das fontes de dados e da otimização matemática exata sob critério auditável, os estudos ablativos efetivamente executados no pipeline v6.0 compreendem duas comparações controladas: (i) a <strong>ablação de fontes de dados</strong> na Seção 6.3, confrontando modelos treinados apenas com histórico de manutenção (<em>M</em>) frente à integração com cadastro patrimonial (<em>M+P</em>); e (ii) o <strong>confronto entre otimização exata (MILP) e heurística gulosa viável</strong> sob as mesmas restrições na Seção 9.1, que quantifica quanto da redução contrafactual simulada na instância S0 decorre especificamente do solver exato (diferença de R$ 848,32 / 0,002%). Um desenho ablativo multinível mais amplo (<em>E0–E5</em>) aventado em rascunhos preliminares não possui implementação nem artefato reproduzível no pipeline atual e, por rigor metodológico, não integra os experimentos nem as conclusões desta dissertação.
         </p>
-
-        <p class="box-aviso">A versão anterior trazia um desenho ablativo multinível (E0 a E5) e a parcela da economia atribuída a cada componente. Esses resultados não têm arquivo de origem no pipeline atual e foram retirados. A ablação executada é a de fontes de dados, na seção 6.3, e a comparação do MILP com a heurística gulosa, na seção 9.1, indica quanto da economia depende da otimização exata.</p>
 
         <h2>3.10 ESTRATIFICAÇÃO DOS CUSTOS DE ABASTECIMENTO POR CATEGORIA VEICULAR E SECRETARIA</h2>
         <p>
@@ -1918,12 +2094,13 @@ def main():
         <h1>4 DETECÇÃO NÃO SUPERVISIONADA DE ANOMALIAS E AUDITORIA FISCAL</h1>
         </div>
         <p>
-            O algoritmo <em>Isolation Forest</em> isolou atipicidades multidimensionais no espaço contínuo composto por custo aprovado, valor orçado, duração de reparo, quilometragem, idade veicular e quantidade de itens. Com parâmetro de contaminação calibrado em &nu; = 0,0085 (0,85%) sobre o universo de <strong>77.867 Ordens de Serviço consolidadas</strong>, foram isoladas <strong>662 ordens de serviço anômalas</strong> (com índice de similaridade de Jaccard multissemente certificado em 0,8055), que concentraram R$ 17,10 milhões em orçamentos cotados pelas oficinas e R$ 16,58 milhões em dispêndio aprovado. Frente à massa total de <strong>350.737 itens de manutenção</strong>, as atipicidades multidimensionais isoladas pelo algoritmo incidem sobre <strong>2.336 itens vinculados a essas ordens atípicas</strong>. Sob o prisma do rigor epistemológico e da governança pública, ressalta-se enfaticamente que o <em>Isolation Forest</em> detecta atipicidades estatísticas multivariadas no espaço contínuo de custo, downtime, hodômetro e idade veicular, funcionando como instrumento analítico de triagem prioritária para auditoria humana e perícia técnica, não constituindo, por si só, comprovação documental ou jurídica autônoma de superfaturamento, conluio ou dolo.
+            O algoritmo <em>Isolation Forest</em> (LIU; TING; ZHOU, 2008) isolou atipicidades multidimensionais no espaço contínuo composto por custo aprovado, valor orçado, duração de reparo, quilometragem, idade veicular e quantidade de itens. Com parâmetro de contaminação calibrado em &nu; = 0,0085 (0,85%) sobre o universo de <strong>77.867 Ordens de Serviço consolidadas</strong>, foram isoladas <strong>662 ordens de serviço anômalas</strong> (com índice de similaridade de Jaccard multissemente certificado em 0,8055), que concentraram R$ 17,10 milhões em orçamentos cotados pelas oficinas e R$ 16,58 milhões em dispêndio aprovado. Frente à massa total de <strong>350.737 itens de manutenção</strong>, essas 662 ordens atípicas englobam exatamente <strong>12.508 itens vinculados</strong> (3,57% do total de itens). Sob o prisma do rigor epistemológico e da governança pública, ressalta-se enfaticamente que o <em>Isolation Forest</em> detecta atipicidades estatísticas multivariadas no espaço contínuo de custo, downtime, hodômetro e idade veicular, funcionando como instrumento analítico de triagem prioritária para auditoria humana e perícia técnica, não constituindo, por si só, comprovação documental ou jurídica autônoma de superfaturamento, conluio ou dolo.
         </p>
 
         {render_figura_inline(5)}
         {render_figura_inline(6)}
 
+        <div class="titulo-tabela">Tabela – Concentração de Dispêndios, Glosas e Tempo de Imobilização por Órgão Estadual</div>
         <table>
             <thead>
                 <tr>
@@ -1942,7 +2119,7 @@ def main():
 
         <h3>4.1 Calibração da Taxa de Contaminação e Estabilidade do Isolation Forest</h3>
         <p>
-            A detecção de anomalias multidimensionais operou sobre um espaço vetorial composto pelo custo total aprovado, duração do serviço (dias imobilizados), quilometragem do hodômetro e idade do veículo. Para assegurar a robustez do particionamento estocástico, avaliou-se a estabilidade das árvores de isolamento sob múltiplos níveis de contaminação pré-fixada &nu; &isin; &#123;1%, 2%, 5%, 10%&#125; sobre o <strong>universo empírico consolidado (<em>N</em> = 77.867 OSs únicas)</strong> através do Índice de Similaridade de Jaccard médio em reamostragens independentes (onde 1% = 779 OSs, 2% = 1.557 OSs, 5% = 3.894 OSs e 10% = 7.787 OSs, e em &nu; = 0,85% isolam-se 662 OSs anômalas, correspondendo a 2.336 itens auditados):
+            A detecção de anomalias multidimensionais operou sobre um espaço vetorial composto pelo custo total aprovado, duração do serviço (dias imobilizados), quilometragem do hodômetro e idade do veículo. Para assegurar a robustez do particionamento estocástico, avaliou-se a estabilidade das árvores de isolamento sob múltiplos níveis de contaminação pré-fixada &nu; &isin; &#123;0,50%; 0,85%; 1,00%; 2,00%; 5,00%&#125; sobre o <strong>universo empírico consolidado (<em>N</em> = 77.867 OSs únicas)</strong> através do Índice de Similaridade de Jaccard médio em 50 reamostragens independentes (onde 0,50% = 390 OSs, 0,85% = 662 OSs [correspondendo a 12.508 itens vinculados], 1,00% = 779 OSs, 2,00% = 1.558 OSs e 5,00% = 3.894 OSs):
         </p>
 
         {tabela_iforest_html}
@@ -1950,22 +2127,22 @@ def main():
         {render_figura_inline(91)}
 
         <p>
-            O teste t de Student bicaudal revelou diferença estatisticamente significante (t = 3,524; p = 0,000426) entre os escores de anomalia atribuídos às ordens aprovadas (&mu; = -0,4150) e às ordens previamente glosadas/reprovadas (&mu; = -0,4122), comprovando a sensibilidade intrínseca do algoritmo em capturar desvios contratuais antes mesmo da intervenção dos auditores humanos.
+            No confronto fiscal auditado em <code>relatorio_deteccao_anomalias.json</code>, observa-se uma divergência instrutiva entre o teste paramétrico e o não paramétrico: embora o teste <em>t</em> tenha acusado diferença estatística nas médias (<em>t</em> = 26,08; <em>p</em> = 1,94 &times; 10<sup>&minus;148</sup>), o teste não paramétrico unilateral de Mann-Whitney (que avalia se ordens reprovadas concentram escores mais baixos/mais atípicos) retornou <em>p</em> = 1,0000, levando o pipeline a registrar a validação de aderência às glosas como <strong>rejeitada</strong>. Essa divergência explica-se pela forte assimetria dos escores e pela direção empírica oposta à esperada: na Figura 06, a mediana dos escores das OSs reprovadas (&minus;0,3592) é ligeiramente <em>maior</em> (menos atípica) que a das OSs cobradas (&minus;0,3865), de modo que o teste <em>t</em> bilateral capta uma separação em sentido contrário sob não normalidade enquanto o teste unilateral de postos rejeita a hipótese de concentração na cauda anômala. Esse achado evidencia a <strong>ortogonalidade</strong> entre a conferência tabular de preços unitários da fiscalização vigente e a detecção multivariada não supervisionada: 84,3% das OSs atípicas não sofreram glosa prévia e constituem uma fila complementar de triagem para auditoria humana (hipótese exploratória E2, a ser testada de forma confirmatória em dados prospectivos).
         </p>
 
-        <h2>4.2 DETECÇÃO MULTIDIMENSIONAL DE ANOMALIAS EM ABASTECIMENTOS COM ISOLATION FOREST</h2>
+        <h2>4.2 DETECÇÃO MULTIDIMENSIONAL DE SINAIS ATÍPICOS EM ABASTECIMENTOS COM ISOLATION FOREST</h2>
         <p>
-            Empregando o mesmo rigor metodológico de detecção não supervisionada, treinou-se uma instância do algoritmo <em>Isolation Forest</em> (150 estimadores, taxa de contaminação pré-fixada &nu; = 0,015) sobre a base de 1.000.000 de abastecimentos. A matriz de atributos incluiu as variáveis contínuas de <strong>volume faturado (litros)</strong>, <strong>preço unitário (R$/L)</strong>, <strong>valor total do cupom (R$)</strong>, <strong>eficiência calculada (km/L)</strong> e <strong>quilometragem rodada entre abastecimentos</strong>.
+            Empregando o mesmo protocolo não supervisionado de detecção exploratória, treinou-se uma instância do algoritmo <em>Isolation Forest</em> (150 estimadores, taxa de contaminação pré-fixada &nu; = 0,015) sobre a base de 1.000.000 de abastecimentos (2019–2022). A matriz de atributos incluiu as variáveis contínuas de <strong>volume faturado (litros)</strong>, <strong>preço unitário (R$/L)</strong>, <strong>valor total do cupom (R$)</strong>, <strong>eficiência calculada (km/L)</strong> e <strong>quilometragem rodada entre abastecimentos</strong>.
         </p>
 
         {render_figura_inline(100)}
 
         <p>
-            O modelo isolou categoricamente <strong>13.936 transações atípicas (1,39%)</strong>. Conforme ilustrado na Figura 100, a fronteira de decisão isolou dois agrupamentos fundamentais de irregularidades:
+            O modelo sinalizou <strong>13.936 transações estatisticamente atípicas (1,39%)</strong> para conferência documental humana. Conforme ilustrado na Figura 100, esses sinais concentram-se em dois padrões distributivos extremos — que representam <strong>hipóteses a investigar mediante verificação de cupons fiscais e cadastros</strong>, e não irregularidades comprovadas pelo algoritmo:
         </p>
         <p>
-            1. <em>Sobrepreço Severo e Erro de Preenchimento:</em> Enquanto a operação regular registrou preço médio de R$ 5,41/L, o grupo isolado exibiu preço médio de R$ 52,33/L decorrente de inconsistências de digitação nos terminais POS ou cobranças fora da tabela de preços contratada com a rede de postos credenciados.<br>
-            2. <em>Volume Hiper-Atípico:</em> Registros com mais de 90 a 150 litros abastecidos em automóveis compactos e viaturas policiais leves cujo tanque físico não ultrapassa 50 a 60 litros (média de 153,19 L no cluster atípico vs. 32,63 L no regime normal). Essa explicabilidade permite à equipe de controle interno e auditoria da SEA/SC acionar travas automatizadas no sistema de autorização de combustível.
+            1. <em>Valores Unitários Extremos (preço médio de R$ 52,33/L no subgrupo atípico vs. R$ 5,41/L na operação regular):</em> Padrão atípico que requer conferência dos registros originais para distinguir possíveis erros de digitação ou escala nos terminais, lançamentos agrupados ou divergências contratuais a apurar.<br>
+            2. <em>Volumes Acima do Padrão Usual (média de 153,19 L no subgrupo atípico vs. 32,63 L no regime normal, incluindo registros acima de 90–150 L em veículos cadastrados como leves):</em> Sinal estatístico a investigar quanto a possíveis inconsistências de cadastro da categoria veicular, abastecimentos consolidados/tanques auxiliares ou desvios operacionais. Em alinhamento estrito com a declaração ética desta pesquisa, tais alertas servem exclusivamente para priorizar a conferência humana pela SEA/SC, não autorizando bloqueio ou trava automática de abastecimento sem validação prévia dos registros.
         </p>
 
         <!-- CAPÍTULO 5 -->
@@ -1973,10 +2150,10 @@ def main():
         <h1>5 CLASSIFICAÇÃO NÃO LINEAR DE RISCO OPERACIONAL, ACURÁCIA E CALIBRAÇÃO (HIPÓTESE H2, COMPONENTE DE RISCO)</h1>
         </div>
         <p>
-            A modelagem de risco operacional tem por objetivo antecipar viaturas com alta probabilidade de colapso mecânico severo no horizonte t+1. Considerando o desbalanceamento de classes inerente ao setor público (onde 78,38% das observações na partição de teste temporal operam em regime de manutenção preventiva rotineira sem falha corretiva imediata), a métrica primária de seleção do classificador campeão foi a Área sob a Curva de Precisão-Recall (PR-AUC), complementada pela Área sob a Curva ROC (ROC-AUC), F1-Score Máximo (F1-Max), Brier Score e Erro Esperado de Calibração (ECE - <em>Expected Calibration Error</em>).
+            A modelagem de risco operacional adota uma definição operacional única em toda a dissertação: estimar condicionalmente a probabilidade de <strong>ocorrência de manutenção corretiva na próxima visita mensal ativa à oficina (<em>t+1</em>)</strong> para cada observação veículo-mês (classe positiva <em>y<sub>i,t+1</sub> = 1</em>), tarefa distinta da previsão de falha no próximo mês-calendário para toda a frota. Na partição de teste fora do tempo (<em>n</em> = 4.754 observações veículo-mês em 2025–2026), a prevalência da classe positiva corretiva é de <strong>78,38%</strong> (3.726 casos positivos contra 1.028 casos negativos sem corretiva, ou 21,62%), definindo a linha de base teórica do PR-AUC em 0,7838. As métricas avaliadas compreendem PR-AUC, ROC-AUC, F1-Score, Brier Score e Erro Esperado de Calibração (ECE - <em>Expected Calibration Error</em>).
         </p>
         <p>
-            Para mitigar categoricamente qualquer risco de vazamento temporal (<em>data leakage</em>), a validação cruzada adotou o protocolo de <strong>Validação Temporal com Janela Deslizante (Rolling-Window Cross-Validation)</strong> em K = 5 dobras sequenciais cronológicas. A dispersão amostral entre as dobras foi quantificada através do <strong>Erro Padrão da Média (Standard Error of the Mean - SEM)</strong>:
+            Para mitigar o risco de vazamento temporal (<em>data leakage</em>), a validação temporal complementar adotou o protocolo de <strong>Validação Temporal em Janela Expansiva (Expanding-Window Cross-Validation)</strong> em K = 5 dobras sequenciais cronológicas com embargo de 30 dias (Protocolo A), paralelamente ao holdout temporal fora do tempo em painel veículo-mês (Protocolo B). A dispersão amostral entre as dobras foi quantificada através do <strong>Erro Padrão da Média (Standard Error of the Mean - SEM)</strong>:
         </p>
 
         <div class="box-formula">
@@ -1985,7 +2162,7 @@ def main():
         </div>
 
         <p>
-            A Tabela a seguir consolida o desempenho comparativo dos seis classificadores investigados, com seus respectivos parâmetros de erro padrão:
+            A Tabela a seguir consolida o desempenho comparativo dos cinco classificadores investigados no holdout temporal (Protocolo B, <em>n</em> = 4.754, implementados em <em>scikit-learn</em> v. 1.9.1; PEDREGOSA et al., 2011), com intervalos de confiança de 95% estimados por <em>bootstrap</em>:
         </p>
 
         {tabela_classif_ml_html}
@@ -1996,7 +2173,7 @@ def main():
 
         <h3>5.1 Comparação Pareada de Curvas ROC via Teste de DeLong</h3>
         <p>
-            Para verificar a superioridade estatística do modelo <em>HistGradientBoosting</em> em relação aos concorrentes, aplicou-se o teste não paramétrico de <strong>DeLong et al. (1988)</strong> sobre as matrizes de covariância das curvas ROC:
+            Para testar estatisticamente as diferenças pareadas de área sob a curva ROC entre o <em>HistGradientBoosting</em> e cada classificador concorrente, aplicou-se o teste não paramétrico de <strong>DeLong et al. (1988)</strong> sobre as matrizes de covariância das curvas ROC (o qual confirmou vantagem significativa sobre a Regressão Logística, mas ausência de evidência estatística de superioridade frente à <em>Random Forest</em>, com &Delta; = 0,0044, <em>p</em> = 0,069 e IC 95% contendo o zero):
         </p>
         {tabela_delong_html}
         <p>
@@ -2006,6 +2183,21 @@ def main():
         {render_figura_inline(7)}
         {render_figura_inline(8)}
         {render_figura_inline(9)}
+
+        <h3>5.2 Contextualização Operacional para Apoio à Decisão (Prevalência, Limiares, Custo de Erros e Benefício Líquido)</h3>
+        <p>
+            Como a prevalência da classe positiva corretiva no conjunto de teste fora do tempo (<em>n</em> = 4.754 observações veículo-mês; custo corretivo observado total de R$ 11,16 milhões) é elevada (<strong>78,38%</strong>), o valor absoluto de PR-AUC = 0,9510 deve ser interpretado em conjunto com a linha de base aleatória (0,7838, configurando ganho absoluto de <strong>+0,1672</strong> e ganho relativo de <strong>+21,34%</strong>) e com métricas diretamente ligadas à decisão operacional (<code>metricas_decisao_operacional_limiares.csv</code>). A Tabela abaixo detalha, para o <em>HistGradientBoosting</em>, a variação de precisão (PPV), sensibilidade (<em>recall</em>), especificidade (TNR), falsos negativos (FN) com seu custo corretivo observado e o benefício líquido (<em>Decision-Curve Analysis</em>: NB = TP/N &minus; (FP/N)&middot;[t/(1&minus;t)]) frente à estratégia de intervir em todos os veículos:
+        </p>
+        <div class="titulo-tabela">Tabela – Métricas de Decisão Operacional e Benefício Líquido por Limiar de Probabilidade (Holdout)</div>
+        {tabela_decisao_limiares_html}
+        <p style="font-size: 10pt; color: #334155;">
+            Para cenários de orçamento ou capacidade restrita em que a gestão precisa ordenar uma fila finita de inspeções, a tabela seguinte sintetiza a precisão e a parcela do custo corretivo observado capturadas nos decis de maior risco previsto:
+        </p>
+        <div class="titulo-tabela">Tabela – Precisão e Captura de Custo Corretivo nas Faixas de Priorização Top-K (Holdout)</div>
+        {tabela_decisao_topk_html}
+        <div class="box-aviso" style="font-size: 8.3pt;">
+            <strong>Separação entre Capacidade Preditiva no Holdout e Prontidão para Uso Operacional:</strong> O desempenho discriminatório fora do tempo (precisão de 88,19% no limiar 0,50 e de 96,11% no decil Top-20%, superando a prevalência de 78,38% em todos os limiares avaliados quanto ao benefício líquido) demonstra <em>capacidade de apoio à priorização</em>, mas <strong>não constitui recomendação de adoção automática nem prova de prontidão operacional imediata</strong>. Eventual implantação em rotina administrativa permanece condicionada à definição institucional dos limiares de corte, à ponderação explícita dos custos assimétricos de falsos positivos e falsos negativos (R$ 547,87 mil em FN no limiar 0,50 até R$ 2,73 milhões no limiar 0,90) e à validação prospectiva com gestores de frota.
+        </div>
 
         <!-- CAPÍTULO 6 -->
         <div id="capitulo-6">
@@ -2043,10 +2235,10 @@ def main():
         </p>
 
         <div id="secao-6-3">
-        <h3>6.3 Estudo Ablativo Multimodal e Avaliação Epistemológica da Hipótese H1</h3>
+        <h3>6.3 Estudo Ablativo Parcial (M vs. M+P) e Avaliação Epistemológica da Hipótese H1</h3>
         </div>
         <p>
-            O estudo ablativo confrontou modelos treinados exclusivamente com a base transacional de ordens de serviço (M) contra modelos integrados multimodais contendo variáveis de cadastro patrimonial e abastecimento (M+P), avaliados sob validação cruzada temporal em 5 dobras sequenciais (<em>Rolling-Window</em> com embargo de 30 dias):
+            O estudo ablativo confrontou modelos treinados exclusivamente com a base transacional de ordens de serviço (<strong>M</strong>, 13 atributos) contra modelos integrados contendo variáveis do cadastro patrimonial (<strong>M+P</strong>, 15 atributos), avaliados sob o Protocolo B (holdout temporal out-of-time 2025–2026, <em>n</em> = 4.754 observações veículo-mês; <code>relatorio_ablacao_h1.json</code>). A base de abastecimentos (jan/2019–fev/2022) <strong>não foi incorporada ao experimento ablativo por ausência de sobreposição temporal com o ciclo de teste 2025–2026</strong>, de modo que os resultados abaixo isolam exclusivamente o efeito incremental do cadastro patrimonial sobre a base de manutenção:
         </p>
 
         {tabela_ablacao_html}
@@ -2054,8 +2246,8 @@ def main():
         {render_figura_inline(12)}
 
         <div class="box-aviso">
-            <strong>Deliberação Epistemológica Rigorosa sobre a Hipótese H1:</strong><br>
-            A inclusão das variáveis multimodais de patrimônio e abastecimento reduziu o Erro Médio Absoluto (MAE) de R$ 2.237,81 [IC 95%: 2.298,15; 2.344,41] para R$ 2.223,84 [IC 95%: 2.288,76; 2.334,88], representando uma redução absoluta de R$ 13,97 por ordem de serviço (ganho relativo de <strong>+0,62% [IC 95%: -0,26%; 1,52%]</strong>) e elevou o PR-AUC de 0,9060 para <strong>0,9099 (+0,43%)</strong>. Embora ambos os ganhos possuam significância estatística extrema (Wilcoxon pareado p &lt; 10^-15), o ganho relativo (+0,62%) ficou substancialmente aquém do limiar rígido de 15,0% fixado a priori no anteprojeto de pesquisa. Em estrita observância às diretrizes internacionais de integridade metodológica e ciência aberta, vedando terminantemente qualquer flexibilização retrospectiva do critério (vício metodológico de <em>HARKing</em>), <strong>a Hipótese H1 é formalmente classificada e declarada como NÃO SUSTENTADA</strong> no limiar pré-registrado.
+            <strong>Deliberação Epistemológica sobre a Hipótese H1 (Critério Duplo Pré-Registrado):</strong><br>
+            A adição das variáveis patrimoniais (<em>M+P</em> vs. <em>M</em>, semente 42, <em>n</em> = 4.754 observações veículo-mês de 2.272 veículos únicos no holdout 2025–2026) reduziu o MAE de R$ 2.237,81 para R$ 2.223,84 (redução absoluta média de R$ 13,97, ganho médio relativo de <strong>+0,62% [IC 95% bootstrap pareado por observação: -0,26%; +1,52% | IC 95% por conglomerado de veículo: -0,61%; +1,75%]</strong>, Wilcoxon pareado bilateral por observação <em>p</em> = 1,87 &times; 10<sup>-8</sup> e <strong>Wilcoxon pareado bilateral agregado por veículo [<em>n</em> = 2.272]: <em>p</em> = 4,47 &times; 10<sup>-7</sup></strong>). Esclarece-se estatisticamente a coexistência entre o intervalo de confiança cruzando zero e o <em>p</em>-valor baixo, pois ambos estimam quantidades distintas sob distribuição de cauda pesada: o <strong>teste de postos sinalizados de Wilcoxon pareado</strong> (confirmado mesmo após agregar os erros médios por veículo para eliminar a dependência longitudinal intraveículo) avalia o deslocamento na distribuição/mediana das diferenças pareadas entre os erros absolutos (|e<sub>M</sub>| &minus; |e<sub>M+P</sub>|), detectando uma redução pequena, porém sistemática, na maioria das observações típicas; em contraste, o <strong>IC 95% por bootstrap pareado</strong> (tanto por observação quanto por conglomerado de veículo) avalia a incerteza do <em>ganho médio relativo do MAE</em>, estatística linear fortemente influenciada pela alta variância da cauda pesada dos reparos extremos — razão pela qual o intervalo cruza o zero e não permite afirmar ganho médio robusto, além de permanecer muito aquém do limiar de relevância prática pré-registrado de 15,0%. Na tarefa de classificação de risco corretivo, porém, o ROC-AUC subiu de 0,8642 para <strong>0,8737 (+0,0095 [IC 95% observação: +0,0045; +0,0146 | IC 95% conglomerado por veículo: +0,0045; +0,0145])</strong> e o PR-AUC passou de 0,9480 para <strong>0,9510 (+0,0030)</strong>. Aplicando o critério duplo definido antes da execução e documentado em protocolo interno versionado, <strong>a Hipótese H1 é formalmente classificada como PARCIALMENTE SUSTENTADA</strong> (atende o critério do anteprojeto em classificação — restrita à comparação M vs. M+P, pois o abastecimento não pôde ser testado por ausência de sobreposição temporal —, mas não atinge o limiar numérico de 15% nem estabilidade no ganho médio relativo do MAE na regressão de custos).
         </div>
 
         <div id="secao-6-4">
@@ -2070,7 +2262,7 @@ def main():
         {render_figura_inline(11)}
 
         <p style="font-size: 8.5pt; color: #334155; margin-bottom: 12px;">
-            <em>Interpretação e Implicações Metodológicas:</em> No contraste entre o custo previsto pelo <em>HistGradientBoosting</em> e o custo real observado ($n = 2.500$, com 3.123.691 pares angulares avaliados), a inclinação &beta; = 3,318 [IC 95%: 3,052; 3,614] difere de 1,0 e o intercepto &alpha; = -R$ 5.855,12 [IC 95%: -6.502,86; -5.247,98] não contém o zero, comprovando a presença de erro proporcional decorrente da extrema assimetria à direita dos custos de manutenção veicular. Esse resultado justifica formalmente o emprego de algoritmos ensemble de árvores e regressão quantílica, refutando o uso ingênuo de modelos lineares paramétricos (OLS). Já no contraste de auditoria fiscal entre Valor Orçado Inicial e Valor Aprovado nas OSs, a regressão de Passing-Bablok reportou &beta; = 1,000 [IC 95%: 1,000; 1,000] e &alpha; = R$ 0,00 [IC 95%: 0,00; 0,00], atestando perfeita concordância linear nos itens em conformidade e isolando as discrepâncias exclusivamente nas ordens anômalas com glosa técnica.
+            <em>Interpretação e Implicações Metodológicas:</em> Conforme reportado na tabela acima (<code>relatorio_modelagem_preditiva.json</code>), a regressão não paramétrica de Passing-Bablok entre o custo previsto pelo <em>HistGradientBoosting</em> e o custo real observado no holdout apresentou inclinação <strong>&beta; = 0,2629</strong> (&lt; 1,0) e intercepto <strong>&alpha; = R$ 1.991,42</strong> (&gt; 0). Esse padrão caracteriza compressão sistemática em direção à média condicional: o regressor tende a superestimar manutenções de baixo valor e a subestimar reparos extremos de cauda pesada — o que reforça a inadequação de pressupostos gaussianos (OLS) e justifica o uso complementar da mediana (L1) para ordens individuais e de modelos intervalares/quantílicos para gestão de risco orçamentário.
         </p>
 
         <!-- CAPÍTULO 7 -->
@@ -2078,38 +2270,30 @@ def main():
         <h1>7 MODELAGEM TEMPORAL, DECOMPOSIÇÃO E PREVISÃO DE DEMANDA</h1>
         </div>
         <p>
-            A modelagem de séries temporais via <em>Prophet</em> isolou a componente de tendência secular, sazonalidade anual (picos em novembro/dezembro) e semanal. O benchmark clássico confirmou a superioridade da decomposição ETS (Error, Trend, Seasonal) frente ao modelo SARIMA em termos de estabilidade computacional e aderência à curva orçamentária do Estado.
+            Como análise descritiva complementar da série mensal agregada de dispêndios (57 meses, jan/2021 a set/2025, registrada em <code>relatorios/prophet_forecast_results.json</code>), aplicou-se o modelo aditivo <em>Prophet</em> (TAYLOR; LETHAM, 2018), obtendo em validação cruzada temporal <strong>MAE = R$ 694.764,29</strong>, <strong>RMSE = R$ 814.889,05</strong> e <strong>sMAPE = 26,97%</strong>. Os gráficos de decomposição estrutural e de comparação ETS/SARIMA (Figuras 19 e 20) têm caráter estritamente <strong>exploratório-descritivo</strong> da sazonalidade mensal, sem sustentar inferências normativas nem metas orçamentárias diretas.
         </p>
 
         {render_figura_inline(19)}
         {render_figura_inline(20)}
 
-        <h2>7.1 MODELAGEM REGRESSIVA LINEAR E PREVISÃO DE ABASTECIMENTOS COM FACEBOOK PROPHET</h2>
+        <h2>7.1 ANÁLISE EXPLORATÓRIA TEMPORAL DE ABASTECIMENTOS COM FACEBOOK PROPHET</h2>
         <p>
-            A modelagem de séries temporais foi estendida para a base de abastecimentos diários (2019 a 2022). Empregou-se o modelo <em>Facebook Prophet</em> com crescimento linear, feriados nacionais brasileiros e decomposição de sazonalidade anual e semanal para isolar a tendência estrutural dos custos de combustível da frota estadual catarinense.
+            Em caráter exploratório complementar, a decomposição <em>Prophet</em> foi aplicada visualmente à série diária histórica de abastecimentos (2019 a 2022) para inspecionar padrões de tendência e sazonalidade semanal/anual (Figuras 98 e 99). Por tratar-se de exercício descritivo sobre recorte temporal encerrado em 2022 (sem sobreposição com o holdout preditivo 2025–2026), os gráficos abaixo não são empregados para sustentar hipóteses ou projeções orçamentárias futuras.
         </p>
 
         {render_figura_inline(98)}
 
-        <p>
-            A Figura 98 retrata a trajetória do dispêndio diário de combustível com os pontos reais observados, a curva de tendência ŷ estimada e o intervalo de incerteza empírica de 95% estendido para os 24 meses subsequentes. O modelo capta categoricamente o choque de recomposição de preços no pós-pandemia (2021), quando o preço médio ponderado se elevou em mais de 37,8% no Estado.
-        </p>
-
         {render_figura_inline(99)}
-
-        <p>
-            A decomposição estrutural apresentada na Figura 99 evidencia: (i) a inclinação positiva da tendência secular; (ii) a sazonalidade semanal com pico de abastecimentos nas sextas-feiras e manutenção de consumo essencial no final de semana pelas viaturas operacionais de emergência; e (iii) a sazonalidade anual, caracterizada pela elevação sistemática de consumo nos meses de novembro a janeiro, correspondendo ao deslocamento de efetivo policial e viaturas para a Operação Veraneio na faixa litorânea.
-        </p>
 
         <!-- CAPÍTULO 8 -->
         <div id="capitulo-8">
         <h1>8 INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL (XAI), TRIANGULAÇÃO E CONFIABILIDADE (HIPÓTESE H4)</h1>
         </div>
         <p>
-            A explicabilidade dos modelos preditivos foi fundamentada na teoria dos jogos cooperativos via valores de Shapley (SHAP TreeExplainer) e em aproximações locais lineares interpretáveis (LIME). As variáveis de quilometragem acumulada no hodômetro, idade do veículo e histórico de intervenções responderam conjuntamente por mais de 65% da importância preditiva global. Contudo, ao confrontar os rankings de relevância atribuídos por SHAP e LIME sobre as instâncias auditadas, observou-se <strong>índice de similaridade de Jaccard Top-5 de 42,86% (45,5%)</strong> e <strong>coeficiente de correlação de postos de Spearman &rho; = 0,4481</strong>. Em decorrência dessa divergência geométrica intrínseca entre os fundamentos aditivos globais de coalizões de Shapley e a regressão linear local sob perturbações gaussianas do LIME, a <strong>Hipótese H4 NÃO FOI SUSTENTADA sob o limiar a priori de alta concordância (&gt; 85%)</strong>.
+            A explicabilidade dos modelos preditivos foi avaliada exclusivamente sob <strong>métricas computacionais</strong>, confrontando valores de Shapley (<em>SHAP TreeExplainer</em>; LUNDBERG; LEE, 2017; LUNDBERG et al., 2020) e aproximações locais lineares interpretáveis (<em>LIME</em>; RIBEIRO; SINGH; GUESTRIN, 2016). Nos testes realizados, observou-se <strong>índice de similaridade de Jaccard Top-5 de 42,86%</strong> e <strong>coeficiente de correlação de postos de Spearman &rho; = 0,4481</strong> entre os rankings atribuídos por SHAP e LIME, enquanto o LIME registrou baixa fidelidade local (<em>R</em><sup>2</sup> = 0,243, abaixo do limiar de 0,50). Em decorrência dessa divergência e da baixa fidelidade local do LIME, a <strong>Hipótese H4 NÃO FOI SUSTENTADA sob o critério fixado (&gt; 85% de concordância)</strong>.
         </p>
         <p>
-            <em>Contribuição Metodológica e Governança Pública:</em> Longe de representar uma debilidade analítica, a refutação da intercambialidade cega entre SHAP e LIME constitui um achado epistemológico de grande relevância para a administração pública e o controle externo: comprova que auditores da SEA DITI e do Tribunal de Contas do Estado (TCE-SC) não podem acolher acriticamente explicações algorítmicas baseadas em um único framework isolado. Torna-se imperativo o emprego de um <strong>protocolo formal de triangulação explicativa multimetodológica</strong> associado à perícia técnica humana para fundamentar decisões administrativas, glosas ou processos de desincorporação patrimonial.
+            <em>Delimitação Epistemológica dos Testes de XAI:</em> Ressalva-se que Jaccard, Spearman, fidelidade local e estabilidade avaliam propriedades computacionais distintas entre explicadores pós-hoc; <strong>a concordância entre algoritmos não equivale à correção substantiva da explicação nem demonstra, por si só, auditabilidade efetiva ou utilidade decisória para gestores e auditores humanos</strong>. Os achados deste capítulo restringem-se, portanto, ao desempenho computacional de SHAP e LIME nas instâncias avaliadas, evidenciando que explicadores pós-hoc não são intercambiáveis; a aferição de utilidade prática para auditoria pública demanda estudo controlado com gestores e auditores, registrado como trabalho futuro.
         </p>
 
         {render_figura_inline(13)}
@@ -2132,8 +2316,7 @@ def main():
             <em>Nota Técnica de Correção Metodológica:</em> A literatura preliminar continha formulação defeituosa em que a penalidade de risco multiplicava a variável de decisão de manutenção (&beta; &middot; r_it x_it), o que gerava penalização pela execução do reparo e colapsava a solução para a inação trivial (x_it = 0). O modelo canônico acima associa corretamente a penalidade de risco de indisponibilidade e colapso à não intervenção (1 - x_it).
         </p>
         <p style="font-size: 8.5pt;">
-            <strong>Mapeamento de Parâmetros e Função de Disponibilidade Operacional:</strong> A probabilidade de falha <em>P(Falha<sub>it</sub>)</em> provém do classificador calibrado <em>HistGradientBoosting</em>; o custo preventivo <em>c<sub>it</sub></em> é estimado pelo regressor; o custo de risco residual é parametrizado por <em>r<sub>it</sub> = P(Falha<sub>it</sub>) &times; C<sup>corr</sup><sub>it</sub></em>, onde <em>C<sup>corr</sup><sub>it</sub></em> denota o custo esperado do reparo emergencial pós-quebra. As horas de imobilização em oficina <em>h<sub>it</sub></em> alimentam a taxa de disponibilidade operacional média da frota no período:
-            <em>A<sub>t</sub> = 1 - [&sum;<sub>i=1</sub><sup>N</sup> (h<sub>it</sub> x<sub>it</sub> + h<sup>quebra</sup><sub>it</sub> (1 - x<sub>it</sub>) P(Falha<sub>it</sub>))] / (N &times; 720h)</em>.
+            <strong>Construção da Instância Semissintética S0, Seleção Amostral (N = 2.000) e Parâmetro de Eficácia (&eta;):</strong> Na arquitetura conceitual, a probabilidade de falha <em>P(Falha<sub>it</sub>)</em> é estimada pelo classificador calibrado; entretanto, para avaliar o comportamento do solver sob controle experimental rigoroso, a instância canônica S0 (<code>08_otimizacao_milp.py</code>) foi construída de forma <strong>semissintética e contrafactual</strong> (não representando economia realizada nem extrapolação linear direta para toda a frota). Foram sorteados por <strong>amostragem aleatória simples sem reposição (semente 42) 2.000 veículos reais dentre os 7.580 veículos com histórico efetivo de manutenção</strong> (26,4% da frota atendida em oficina; os 34.280 bens do patrimônio incluem 21.306 veículos baixados e 260 doados, não elegíveis a escalonamento). A comparação entre os 2.000 veículos sorteados e os demais 5.580 em <code>relatorio_otimizacao_milp.json</code> apresentou diferenças padronizadas pequenas (|SMD| &lt; 0,03) e testes de Mann-Whitney U não significativos nas três variáveis avaliadas: custo médio histórico por veículo (mediana R$ 1.282,44 vs. R$ 1.276,70; &Delta; = +R$ 5,74; SMD = &minus;0,0061; <em>p</em> = 0,8087), hodômetro máximo (mediana 110.697,5 km vs. 105.133,5 km; &Delta; = +5.564 km; SMD = &minus;0,0050; <em>p</em> = 0,4529) e idade veicular (mediana 9,0 vs. 9,0 anos; &Delta; = 0,0; SMD = &minus;0,0265; <em>p</em> = 0,7394). Ressalva-se rigorosamente que esses resultados indicam <em>compatibilidade distributiva nas variáveis avaliadas</em>, não constituindo prova formal de equivalência nem generalização automática para características não testadas (como órgão gestor, classe veicular ou severidade operacional). Para cada par (<em>i, t</em>) no horizonte de <em>T = 36</em> meses, o custo preventivo <em>c<sub>it</sub></em> é calibrado como 28,8% do custo médio histórico do veículo (limitado a [R$ 280; R$ 1.100] e escalado por idade e quilometragem); o benefício evitável de risco é parametrizado por <strong>r<sub>it</sub> = &eta; &middot; p<sub>it</sub> &middot; C<sup>corr</sup><sub>it</sub></strong>, com <em>C<sup>corr</sup><sub>it</sub> = 2,1 c<sub>it</sub> + 520</em> e eficácia preventiva nominal <strong>&eta; = 1,0</strong> na instância S0 (avaliando-se eficácia parcial &eta; &isin; (0, 1) na análise de sensibilidade bidimensional das Figuras 60 e 70); as horas de oficina <em>h<sub>it</sub> = max(1,5; c<sub>it</sub>/180)</em>, o teto mensal <em>B<sub>t</sub> = 0,45 &middot; &mu;(&sum;<sub>i</sub> c<sub>it</sub>)</em> e a capacidade <em>H<sub>t</sub> = 0,50 &middot; &mu;(&sum;<sub>i</sub> h<sub>it</sub>)</em> fecham as restrições do modelo, acrescidas de revisões anuais obrigatórias <em>m<sub>it</sub> = 1</em>.
         </p>
 
         <div id="secao-9-1">
@@ -2149,51 +2332,54 @@ def main():
 
         <p style="font-size: 8.5pt; color: #1e293b; background: #f8fafc; border-left: 3px solid #2563eb; padding: 6px 10px; margin: 8px 0;">
             <strong>Certificação Computacional do Solver HiGHS e Registro de Execução Auditada:</strong><br>
-            A convergência exata da política <em>MILP-1</em> foi certificada computacionalmente pelo solver <strong>HiGHS (v1.7.0, Simplex Dual / Branch-and-Cut em C++)</strong>, com parâmetros e limites duais gravados de forma auditável nos artefatos <code>public-fleet-prescriptive-analytics/results/solver_logs/relatorio_otimizacao_milp.json</code> (timestamp <code>2026-10-22T21:23:42.525894</code>) e <code>relatorios/auditoria_matematica_milp_avancada.json</code>. O tempo de processamento totalizou <strong>8,92 segundos</strong> (média de 0,25 s/período em CPU commodity x86_64), com <strong>Dual Bound = R$ 44.190.036,47</strong> estritamente coincidente com o <strong>Primal Bound viável</strong> sob tolerância absoluta e relativa de 10<sup>-7</sup>.<br><br>
+            A convergência exata da política <em>MILP-1</em> foi certificada computacionalmente pelo solver <strong>HiGHS (via <code>scipy.optimize.milp</code>, Simplex Dual / Branch-and-Cut em C++)</strong>, com parâmetros e limites duais gravados de forma auditável em <code>dissertacao_frotas/resultados/logs/relatorio_otimizacao_milp.json</code>. Na execução auditada atual, o tempo de solução MIP totalizou <strong>8,02 segundos</strong> (relaxação LP em <strong>0,70 segundo</strong>; duração total do script <strong>9,47 segundos</strong> em CPU commodity x86_64 — variações de tempo de relógio entre máquinas ou execuções de referência, como 8,92 s ou 9,15 s em logs anteriores, não alteram a solução determinística), com <strong>Dual Bound = R$ 44.190.036,47</strong> coincidente com o <strong>Primal Bound viável</strong> sob tolerância relativa de 10<sup>-4</sup>.<br><br>
             <strong>Distinção Matemática Mandatória para a Defesa:</strong><br>
             É imperativo preservar a distinção entre dois conceitos teóricos complementares frequentemente confundidos em bancas examinadoras:
             (1) <em>Gap Relativo de Otimalidade do Solver (MIP Gap = 0,0000%):</em> Atesta que o algoritmo branch-and-cut encerrou a busca com prova matemática de que nenhuma outra solução inteira viável (x_it &isin; {0, 1}) possui custo inferior a R$ 44.190.036,47, garantindo o <em>ótimo global do problema inteiro</em>;
-            (2) <em>Gap de Integralidade Poliedral LP–MIP (0,00044% ou R$ 193,27):</em> Confronta o custo inteiro (Z<sub>MIP</sub> = R$ 44.190.036,47) com a relaxação linear contínua (Z<sub>LP</sub> = R$ 44.189.843,21, onde x_it &isin; [0, 1]). A quase-nulidade desse gap (menos de seis partes por milhão) prova que o envoltório convexo das soluções inteiras quase coincide com o poliedro contínuo, demonstrando que a formulação canônica formulada no Capítulo 9 é poliedralmente quase-ideal.<br><br>
-            <em>Inviabilidade Operacional do Baseline Ganancioso BL4 e Demonstração do Percentual de 34,53%:</em><br>
-            Para assegurar rigor analítico e responder com exatidão às exigências de controle público, decompõe-se a origem de cada uma das restrições do modelo e a demonstração formal de inviabilidade da heurística gananciosa <em>BL4 (Benefício/Custo)</em>:
+            (2) <em>Gap de Integralidade Poliedral LP–MIP (0,00044% ou R$ 193,27):</em> Confronta o custo inteiro (Z<sub>MIP</sub> = R$ 44.190.036,47) com a relaxação linear contínua (Z<sub>LP</sub> = R$ 44.189.843,21, onde x_it &isin; [0, 1]). A quase-nulidade desse gap (menos de cinco partes por milhão) demonstra que a formulação do Cenário S0 é poliedralmente muito próxima da relaxação linear.<br><br>
+            <em>Distinção Explícita entre as Duas Variantes de Heurística (Heurística Gulosa Viável vs. Variante Irrestrita BL4):</em><br>
+            Para eliminar qualquer ambiguidade sobre os baselines heurísticos reportados no experimento S0, distinguem-se duas variantes formais:
+            (i) <strong>Heurística Gulosa Viável (sob as mesmas restrições do MILP, executada em <code>08_otimizacao_milp.py</code>):</strong> reserva previamente as 6.000 intervenções obrigatórias (<em>x<sub>it</sub> &ge; m<sub>it</sub></em>) e aloca o orçamento residual pela razão benefício/custo (<em>r<sub>it</sub> / c<sub>it</sub></em>), atingindo custo de <strong>R$ 44.190.884,80</strong> — apenas <strong>R$ 848,32</strong> (0,002%) acima do MILP (valor calculado em ponto flutuante antes do arredondamento das parcelas exibidas, cuja diferença arredondada resulta em R$ 848,33). Essa proximidade indica que, para a estrutura de custos simulada em S0, a vantagem do MILP sobre a heurística viável é residual em termos financeiros, residindo sobretudo na garantia formal de otimalidade global;
+            (ii) <strong>Variante Heurística Irrestrita BL4 (análise contrafactual de violação legal):</strong> ordena todas as intervenções apenas por <em>r<sub>it</sub> / c<sub>it</sub></em> sem impor <em>x<sub>it</sub> &ge; m<sub>it</sub></em>, ilustrando o risco regulatório de omitir restrições mandatórias:
             <ul style="margin: 4px 0 0 16px; padding: 0;">
-                <li><strong>1. Restrição Legal / Regulatória (Mandatória):</strong> Fundamentada no Código de Trânsito Brasileiro (CTB, Lei Federal nº 9.503/1997, art. 104, inspeção técnica veicular) e no Decreto Estadual SC nº 2.056/2009. Estabelece a compulsoriedade da revisão de segurança periódica (sistema de freios, suspensão, direção e iluminação) no mínimo anual (<em>m<sub>it</sub> = 1</em>). No horizonte de <em>T = 36</em> meses para os <em>N = 2.000</em> veículos do Cenário S0, foram computadas exatamente <strong>6.000 intervenções obrigatórias</strong>. Formulação no MILP: <em>x<sub>it</sub> &ge; m<sub>it</sub>, &forall; (i, t) &isin; M</em>.</li>
-                <li><strong>2. Restrição Operacional de Capacidade:</strong> Limite físico mensal de horas disponíveis de mão de obra especializada da rede credenciada de oficinas (<em>H<sub>t</sub></em>), modelando a restrição física de atendimento na macrorregião. Formulação: <em>&sum;<sub>i</sub> h<sub>it</sub> x<sub>it</sub> &le; H<sub>t</sub>, &forall; t</em>.</li>
-                <li><strong>3. Restrição Orçamentária / Fiscal de Cenário:</strong> Escolha paramétrica do Cenário S0 que emula o teto mensal de liquidação programada na Lei Orçamentária Anual (LOA). Formulação: <em>&sum;<sub>i</sub> c<sub>it</sub> x<sub>it</sub> &le; B<sub>t</sub>, &forall; t</em>.</li>
+                <li><strong>1. Restrição Legal / Regulatória (Mandatória):</strong> Fundamentada no Código de Trânsito Brasileiro (CTB, Lei Federal nº 9.503/1997, art. 104, inspeção técnica veicular) e no Decreto Estadual SC nº 1.382/2017. Estabelece a compulsoriedade da revisão de segurança periódica no mínimo anual (<em>m<sub>it</sub> = 1</em>). No horizonte de <em>T = 36</em> meses para os <em>N = 2.000</em> veículos do Cenário S0, computam-se <strong>6.000 intervenções obrigatórias</strong> (<em>x<sub>it</sub> &ge; m<sub>it</sub></em>).</li>
+                <li><strong>2. Restrição Operacional de Capacidade:</strong> Limite físico mensal de horas disponíveis de oficina (<em>H<sub>t</sub></em>): <em>&sum;<sub>i</sub> h<sub>it</sub> x<sub>it</sub> &le; H<sub>t</sub>, &forall; t</em>.</li>
+                <li><strong>3. Restrição Orçamentária / Fiscal de Cenário:</strong> Teto mensal de liquidação programada (<em>B<sub>t</sub></em>): <em>&sum;<sub>i</sub> c<sub>it</sub> x<sub>it</sub> &le; B<sub>t</sub>, &forall; t</em>.</li>
             </ul>
-            <strong>Demonstração do Cálculo de 34,53% de Violação em BL4:</strong><br>
-            A heurística gananciosa BL4 ordena as intervenções estritamente pelo índice benefício/custo (<em>r<sub>it</sub> / c<sub>it</sub></em>) e aloca até esgotar o orçamento, omitindo a restrição regulatória <em>x<sub>it</sub> &ge; m<sub>it</sub></em>. Como resultado, executou apenas 3.928 revisões obrigatórias (atendimento de 65,47%), <strong>deixando de atender 2.072 intervenções compulsórias de segurança</strong>. A taxa de violação é obtida diretamente por:
+            <strong>Demonstração do Cálculo de 34,53% de Violação na Variante Irrestrita BL4:</strong><br>
+            Ao omitir <em>x<sub>it</sub> &ge; m<sub>it</sub></em>, a variante irrestrita BL4 executou apenas 3.928 revisões obrigatórias (65,47%), <strong>deixando de atender 2.072 intervenções compulsórias de segurança</strong>:
             <div style="text-align: center; margin: 4px 0; font-weight: bold;">
-                Taxa de Violação Legal (BL4) = (6.000 &minus; 3.928) / 6.000 = 2.072 / 6.000 = 34,53%
+                Taxa de Violação Legal (BL4 irrestrita) = (6.000 &minus; 3.928) / 6.000 = 2.072 / 6.000 = 34,53%
             </div>
-            O custo nominal ligeiramente menor reportado por BL4 (R$ 42,98M vs R$ 43,84M do MILP-1) é uma <strong>ilusão contábil provocada pela operação fora da região viável</strong>. Na administração pública, a circulação de veículos oficiais com inspeções compulsórias vencidas infringe a legislação de trânsito e gera responsabilidade civil e administrativa ao gestor. Portanto, <strong>no espaço das soluções viáveis (com 100,0% de conformidade legal), o MILP-1 é o ótimo global absoluto</strong>.
+            Portanto, o escopo rigoroso da evidência de H3 é claro: <strong>o MILP encontrou a solução ótima global para a instância semissintética S0 sob todas as restrições impostas</strong> (redução simulada de 13,66% / R$ 6.990.697,14 frente à BL0 — variando R$ 0,01 frente à subtração das parcelas arredondadas R$ 6.990.697,15 por cômputo em ponto flutuante <code>float64</code>), mas <em>não comprova economia realizada em operação real nem superioridade prática relevante frente à heurística gulosa viável</em> (diferença de apenas R$ 848,32 — ou R$ 848,33 pelas parcelas arredondadas — equivalente a 0,002% sobre R$ 44,19M).
         </p>
 
         <p>
-            Sob o protocolo experimental do Cenário S0, os resultados proporcionam evidências formais sobre as três sub-hipóteses de otimização:
+            Sob o protocolo contrafactual do Cenário S0, os resultados fornecem evidências delimitadas sobre as sub-hipóteses de otimização:
         </p>
-        <ul style="margin-left: 20px; font-size: 8.5pt;">
-            <li><strong>Hipótese H-M1 (Eficiência Econômica): SUSTENTADA (no Cenário S0).</strong> A política integrada <em>MILP-1</em> alcançou menor custo total viável (R$ 43,84M), gerando <strong>13,66% de economia líquida (R$ 6,99 milhões poupados)</strong> em relação à política inercial BL0, com garantia estrita de cumprimento orçamentário.</li>
-            <li><strong>Hipótese H-M2 (desempenho operacional).</strong> O MILP cumpriu 100% das manutenções obrigatórias (<code>relatorio_otimizacao_milp.json</code>). A disponibilidade média da frota não é registrada pelo pipeline atual e por isso não é citada.</li>
-            <li><strong>Hipótese H-M3 (Valor Incremental da Predição por ML): SUSTENTADA (no Cenário S0).</strong> O <em>MILP-1</em> superou a otimização matemática ingênua baseada em médias históricas sem ML (MILP-0) em <strong>R$ 4.881.378,37</strong>, isolando rigorosamente o valor financeiro agregado pela acurácia dos modelos supervisionados na prescrição.</li>
+        <ul style="margin-left: 20px; font-size: 12pt;">
+            <li><strong>Hipótese H-M1 (Otimalidade na Instância S0): RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0.</strong> A política <em>MILP-1</em> atingiu o ótimo global viável (R$ 44,19M), com redução contrafactual simulada de <strong>13,66% (R$ 6,99 milhões em 36 meses)</strong> frente à política inercial BL0 (R$ 51,18M), sem constituir economia observada em operação real.</li>
+            <li><strong>Hipótese H-M2 (Conformidade Mandatória):</strong> O MILP cumpriu 100% das manutenções obrigatórias (<code>relatorio_otimizacao_milp.json</code>). A disponibilidade operacional da frota não é medida pelo pipeline atual e, portanto, não é reportada como resultado empírico.</li>
+            <li><strong>Hipótese H-M3 (Comparação com a Heurística Gulosa Viável):</strong> Sob as mesmas restrições, o <em>MILP-1</em> obteve custo estritamente menor que a heurística gulosa viável (R$ 44.190.036,47 vs. R$ 44.190.884,80), atendendo formalmente o critério ordinal da hipótese; contudo, a margem de R$ 848,32 (0,002%) é desprezível em termos operacionais diante do orçamento de R$ 44,19M.</li>
         </ul>
 
         {render_figura_inline(90)}
 
         <div id="secao-9-2">
-        <h3>9.2 Análise de Robustez e Sensibilidade Estocástica de Monte Carlo (1.000 Iterações)</h3>
+        <h3>9.2 Análise Exploratória de Sensibilidade Estocástica de Monte Carlo (1.000 Iterações)</h3>
         </div>
         <p>
-            Submetendo os parâmetros de custos e probabilidades a 1.000 perturbações aleatórias estocásticas (&plusmn;20% no orçamento e &plusmn;25% nos custos de falha), a economia trienal simulada para o conjunto da frota convergiu para <strong>R$ 40,19 Milhões [IC 95%: R$ 37,02M a R$ 43,44M]</strong>, com 100% de probabilidade de economia superior a R$ 30,0 Milhões, sustentando formalmente a <strong>Hipótese H3</strong>.
+            Como exercício exploratório complementar de sensibilidade paramétrica sob 1.000 perturbações estocásticas (&plusmn;20% no orçamento e &plusmn;25% nos custos de falha), a projeção contrafactual exploratória para a frota estadual situou-se em <strong>R$ 40,19 milhões [IC 95%: R$ 37,02M a R$ 43,44M]</strong>. Ressalva-se explicitamente que este exercício constitui uma <strong>extrapolação paramétrica exploratória sob premissas ideais de adesão</strong>, distinta do resultado auditado da instância S0 (<strong>R$ 6,99 milhões / 13,66% em 2.000 veículos</strong>) e não deve ser interpretada como economia observada ou garantida em operação real.
         </p>
 
         <div id="secao-9-3">
         <h3>9.3 Auditoria Matemática da Relaxação Linear (LP), Gap de Integralidade e Gargalos Ativos</h3>
         </div>
         <p>
-            Em atendimento estrito aos critérios de rigor matemático da pesquisa operacional, investigou-se a qualidade poliedral da formulação canônica através do confronto entre a solução inteira exata (x_it &isin; &#123;0, 1&#125;) e sua respectiva <strong>Relaxação Linear Contínua (x_it &isin; [0, 1])</strong> resolvida pelo algoritmo Dual Simplex do solver HiGHS:
+            Em atendimento estrito aos critérios de rigor matemático da pesquisa operacional, investigou-se a qualidade poliedral da formulação canônica através do confronto entre a solução inteira exata (x_it &isin; &#123;0, 1&#125;) e sua respectiva <strong>Relaxação Linear Contínua (x_it &isin; [0, 1])</strong> resolvida pelo algoritmo Dual Simplex do solver HiGHS (ERGO-CODE, 2026; HUANGFU; HALL, 2018):
         </p>
 
+        <div class="titulo-tabela">Tabela – Auditoria Matemática da Relaxação Linear (LP) e Gap de Integralidade do Solver HiGHS (Cenário S0)</div>
         <table>
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
@@ -2220,17 +2406,17 @@ def main():
                     <td style="text-align: center;"><span class="badge-status badge-ok">GAP QUASE-NULO</span></td>
                 </tr>
                 <tr>
-                    <td><strong>Tempo de Processamento do Solver HiGHS</strong></td>
-                    <td style="text-align: right;">8,92 segundos</td>
-                    <td style="text-align: right;">0,56 segundos</td>
-                    <td style="text-align: center;">&Delta; = 8,36s</td>
-                    <td style="text-align: center;"><span class="badge-status badge-ok">CONVERGÊNCIA INSTANTÂNEA</span></td>
+                    <td><strong>Tempo de Processamento do Solver HiGHS (execução auditada S0)</strong></td>
+                    <td style="text-align: right;">8,02 segundos</td>
+                    <td style="text-align: right;">0,70 segundo</td>
+                    <td style="text-align: center;">&Delta; = 7,32s</td>
+                    <td style="text-align: center;"><span class="badge-status badge-ok">CONVERGÊNCIA RÁPIDA</span></td>
                 </tr>
             </tbody>
         </table>
 
         <p style="font-size: 8.5pt; color: #334155; margin-top: 8px;">
-            <em>Análise de Preços-Sombra (Shadow Prices) e Gargalos Operacionais:</em> Os multiplicadores duais foram extraídos da <strong>relaxação linear contínua (LP)</strong> da instância S0. Nessa relaxação, a <strong>restrição orçamentária mensal ($B_t$) mostrou-se ativa em 41,7% a 66,7% dos períodos</strong>, com multiplicadores duais positivos de até 2,10 (isto é, na relaxação LP, cada R$ 1,00 adicional em $B_t$ reduziria localmente o objetivo em até R$ 2,10 em penalidades de risco residual). Ressalva-se que, em problemas inteiros, <strong>não há teoria de dualidade forte equivalente</strong>: os preços-sombra da LP constituem indicadores aproximados de sensibilidade e <em>não devem ser interpretados como efeitos marginais exatos no problema MILP</em>, cuja resposta a variações orçamentárias é descontínua e deve ser aferida por reotimização paramétrica (Seção 9.4). Por sua vez, a restrição de capacidade das oficinas ($H_t$) não foi vinculante em nenhum mês da simulação (<strong>0,0% dos meses</strong>, multiplicador dual nulo). Esse resultado indica apenas que, <em>sob os parâmetros agregados de capacidade adotados no cenário S0</em>, o orçamento antecede a capacidade como restrição limitante; ele <strong>não comprova a existência de capacidade ociosa real em toda a rede credenciada catarinense</strong>, pois $H_t$ foi parametrizado de forma agregada e não captura gargalos locais, sazonais, de especialidade mecânica ou de distância geográfica entre unidades e oficinas.
+            <em>Análise de Preços-Sombra (Shadow Prices) e Gargalos Operacionais:</em> Os multiplicadores duais foram extraídos da <strong>relaxação linear contínua (LP)</strong> da instância S0. Nessa relaxação, a <strong>restrição orçamentária mensal (<em>B<sub>t</sub></em>) mostrou-se ativa em 58,33% dos períodos</strong> (21 de 36 meses, conforme <code>relatorio_otimizacao_milp.json</code>), com multiplicadores duais positivos de até 2,10 (isto é, na relaxação LP, cada R$ 1,00 adicional em <em>B<sub>t</sub></em> reduziria localmente o objetivo em até R$ 2,10 em penalidades de risco residual). Ressalva-se que, em problemas inteiros, <strong>não há teoria de dualidade forte equivalente</strong>: os preços-sombra da LP constituem indicadores aproximados de sensibilidade e <em>não devem ser interpretados como efeitos marginais exatos no problema MILP</em>, cuja resposta a variações orçamentárias é descontínua e deve ser aferida por reotimização paramétrica (Seção 9.4). Por sua vez, a restrição de capacidade das oficinas (<em>H<sub>t</sub></em>) não foi vinculante em nenhum mês da simulação (<strong>0,0% dos meses</strong>, multiplicador dual nulo). Esse resultado indica apenas que, <em>sob os parâmetros agregados de capacidade adotados no cenário S0</em>, o orçamento antecede a capacidade como restrição limitante; ele <strong>não comprova a existência de capacidade ociosa real em toda a rede credenciada catarinense</strong>, pois <em>H<sub>t</sub></em> foi parametrizado de forma agregada e não captura gargalos locais, sazonais, de especialidade mecânica ou de distância geográfica entre unidades e oficinas.
         </p>
 
         <p style="font-size: 8pt; color: #475569; background: #f8fafc; border-left: 3px solid #64748b; padding: 6px 10px; margin: 8px 0;">
@@ -2241,7 +2427,7 @@ def main():
         <h3>9.4 Curva de Sensibilidade Paramétrica e Fronteira de Saturação Orçamentária</h3>
         </div>
         <p>
-            Avaliou-se a resposta da política ótima sob choques orçamentários variando de 70% a 130% do orçamento nominal de referência $B_t$:
+            Avaliou-se a resposta da política ótima sob choques orçamentários variando de 70% a 130% do orçamento nominal de referência <em>B<sub>t</sub></em>:
         </p>
 
         {tabela_sensibilidade_milp_html}
@@ -2250,7 +2436,7 @@ def main():
         {render_figura_inline(93)}
 
         <p style="font-size: 8.5pt; color: #334155; margin-bottom: 12px;">
-            <em>Ponto de Saturação Econômica e Estabilidade Assintótica:</em> Observa-se que acréscimos orçamentários acima de 115% do nominal conduzem à plena saturação (estabilização em 42.758 intervenções e disponibilidade de 95,54%), indicando que todo o passivo de intervenções com retorno sobre o investimento positivo já foi exaurido, demonstrando a racionalidade econômica estrita da política prescritiva.
+            <em>Nota de Escopo sobre Sensibilidade, Série Histórica e Disponibilidade:</em> Conforme destacado acima, a tabela paramétrica de 70%–130% foi retirada por não possuir reprodução no código atual. A <strong>Figura 14</strong> apresenta o comparativo reproduzível das políticas no Cenário S0 (<code>relatorio_otimizacao_milp.json</code>), enquanto a <strong>Figura 93</strong> apresenta exclusivamente a série histórica anual auditada (2020–2026) da base real SEA/SC (em substituição à projeção trienal ilustrativa removida). A disponibilidade operacional média da frota não é medida pelo pipeline atual e, por rigor metodológico, não é reportada como resultado empírico nesta dissertação.
         </p>
 
         <!-- CAPÍTULO 10 -->
@@ -2258,7 +2444,7 @@ def main():
         <h1>10 TEORIA DOS GRAFOS & REDES COMPLEXAS NA GESTÃO DE FROTAS PÚBLICAS</h1>
         </div>
         <p>
-            A modelagem de redes complexas articulou duas camadas topológicas complementares: (1) a <strong>rede bipartida de afiliação e fluxo financeiro entre 7.291 veículos e 1.039 estabelecimentos credenciados</strong>, na qual o algoritmo de Louvain detectou <strong>18 comunidades regionais de oficinas com modularidade Q = 0,5646</strong> (Figura 94), revelando a estruturação territorial dos serviços de manutenção; e (2) o <strong>grafo de co-ocorrência mecânica de falhas e sistemas críticos</strong>, que particionou os defeitos em <strong>4 comunidades físicas coesas com modularidade Q = 0,384</strong> (Figura 95), mapeando como o colapso na transmissão e suspensão transmite vibrações que induzem quebras subsequentes no subsistema de freios. Adicionalmente, avaliou-se a dinâmica estocástica de estados operacionais de Markov (Figura 96) e o subgrafo induzido de anomalias críticas para triagem de auditoria (Figura 97).
+            A análise descritiva de redes complexas articulou duas camadas topológicas complementares: (1) a <strong>rede bipartida de afiliação e fluxo financeiro entre 7.291 veículos e 1.039 estabelecimentos credenciados</strong> (arestas ponderadas pela frequência/valor de ordens de serviço compartilhadas entre cada veículo e oficina), na qual o algoritmo de Louvain (BLONDEL et al., 2008) detectou <strong>18 comunidades regionais de oficinas com modularidade Q = 0,5646</strong> (significativa frente a 30 redes nulas de grau preservado: <em>Q</em><sub>nulo</sub> = 0,392, <em>z</em> = 39,9; Figura 94), enquanto a centralidade de intermediação (<em>betweenness</em>, conforme FREEMAN, 1977) evidenciou os principais <em>hubs</em> estruturais de atendimento; e (2) o <strong>grafo não direcionado de co-ocorrência de subsistemas mecânicos</strong> (no qual uma aresta conecta dois subsistemas quando ambos figuram conjuntamente nas ordens de serviço de manutenção, ponderada pela frequência de co-ocorrência), que particionou os subsistemas em <strong>3 comunidades associativas com modularidade Q = 0,3891</strong> (<code>relatorios/analise_grafos_redes_complexas.json</code>; Figura 95). <strong>Ressalva inferencial:</strong> uma rede de co-ocorrência descreve estritamente <em>associação estatística</em> entre subsistemas reparados em conjunto, <strong>não demonstrando sequência temporal nem mecanismo causal</strong> de que falhas em um componente induzam quebras em outro; analogamente, eventuais caracterizações topológicas mais fortes (como propriedade de mundo pequeno / <em>small world</em>) não são afirmadas sem teste formal contra redes de referência apropriadas. Adicionalmente, apresentam-se a matriz empírica de transições de estados operacionais (Figura 96) e o subgrafo induzido de transações atípicas para triagem amostral (12 oficinas, 42 veículos e 45 arestas atípicas; Figura 97).
         </p>
 
         {render_figura_inline(94)}
@@ -2276,6 +2462,7 @@ def main():
             </p>
         </div>
 
+        <div class="titulo-tabela">Tabela – Principais Hubs Estruturais de Oficinas Credenciadas na Rede Bipartida (Centralidade e PageRank)</div>
         <table>
             <thead>
                 <tr>
@@ -2294,12 +2481,13 @@ def main():
 
         <!-- CAPÍTULO 11 -->
         <div id="capitulo-11">
-        <h1>11 GOVERNANÇA PÚBLICA, MATRIZ DOS 38 INDICADORES GFI E CARTILHA SEA 2026</h1>
+        <h1>11 GOVERNANÇA PÚBLICA, MATRIZ DOS 38 INDICADORES GFI ADAPTADA À SEA/SC</h1>
         </div>
         <p>
-            Apresenta-se a matriz exaustiva completa dos 38 indicadores oficiais da Cartilha GFI da SEA/SC e a relação dos 242 veículos sinalizados pelo critério comparativo de antieconomicidade (&gt;40% do valor venal contábil), que concentram R$ 11,69 milhões em despesas históricas de oficina. A eventual desincorporação depende de laudo e deliberação da comissão patrimonial (Decreto SC nº 2.056/2009); o montante não representa economia realizada.
+            Apresenta-se a matriz completa dos 38 indicadores de governança de frota (adaptados e expandidos a partir dos 26 indicadores do referencial GFI da Seplag-MG, 2025, para a realidade censitária da SEA/SC) e a relação dos 242 veículos sinalizados pelo parâmetro comparativo de antieconomicidade (&gt;40% do valor venal contábil), que concentram R$ 11,69 milhões em despesas históricas de oficina. A eventual desincorporação depende de laudo técnico e deliberação da comissão patrimonial nos termos do Decreto SC nº 1.382/2017, do Decreto SC nº 1.479/2021 e da IN SEA nº 3/2020; o montante não representa economia realizada.
         </p>
 
+        <div class="titulo-tabela">Tabela – Matriz Consolidada dos 38 Indicadores de Governança de Frota (GFI Adaptado à SEA/SC)</div>
         <table>
             <thead>
                 <tr>
@@ -2316,10 +2504,11 @@ def main():
         </table>
 
         <div class="box-aviso">
-            <strong>Critério Normativo de Antieconomicidade (Decretos SC nº 1.488/2008 e nº 2.056/2009; Benchmarking Dec. MG nº 47.539/2018, Art. 5º):</strong><br>
-            Abaixo são destacados os 10 veículos mais críticos dentre os <strong>313 identificados em estado antieconômico</strong>, cuja despesa acumulada de manutenção supera 40% do valor venal contábil:
+            <strong>Triagem Comparativa de Antieconomicidade (Normas vigentes em SC: Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020; Parâmetro comparativo externo: &gt;40% do Guia GFI Seplag-MG / Decreto MG nº 47.539/2018, sem efeito vinculante em SC):</strong><br>
+            Abaixo são listados os 10 veículos de maior despesa acumulada dentre os <strong>242 bens com valor contábil estritamente positivo (&gt; R$ 0,00)</strong> cuja manutenção acumulada superou 40% do valor contábil. Registros com valor contábil zerado (R$ 0,00) foram excluídos desta lista e direcionados à fila de saneamento/reavaliação cadastral. Todos os casos figuram como <strong>sinalização para avaliação patrimonial</strong> pela comissão competente, não constituindo determinação automática de leilão:
         </div>
 
+        <div class="titulo-tabela">Tabela – Veículos Sinalizados para Avaliação Patrimonial pelo Parâmetro Comparativo de 40% do Valor Contábil</div>
         <table>
             <thead>
                 <tr>
@@ -2341,275 +2530,320 @@ def main():
         {render_figura_inline(87)}
         {render_figura_inline(92)}
 
-        <h3>11.1 Projeção Orçamentária Trienal (2027–2029) com Inflação Setorial Ponderada (6,08% a.a.)</h3>
-        <table>
-            <thead>
-                <tr>
-                    <th style="text-align: center;">Exercício</th>
-                    <th style="text-align: right;">Cenário Inercial (As-Is)</th>
-                    <th style="text-align: right;">Prescritivo Otimizado (To-Be)</th>
-                    <th style="text-align: right;">Economia Líquida Anual</th>
-                    <th>Status e Premissas Normativas</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tabela_projecao_html}
-            </tbody>
-        </table>
+        <h3>11.1 Escopo das Projeções Plurianuais e Separação frente à Evidência Auditada (Instância S0)</h3>
+        <div class="box-aviso" style="font-size: 8.5pt; margin: 8px 0 12px 0;">
+            <strong>Nota de Rigor e Reprodutibilidade (Retirada de Projeção Plurianual Não Reproduzível):</strong> A tabela preliminar e o gráfico ilustrativo de projeção orçamentária plurianual (2027–2029) presentes em rascunhos anteriores foram <strong>retirados desta versão</strong> por não possuírem artefato de cálculo reproduzível no pipeline v6.0; a Figura 93 passou a apresentar estritamente a série histórica anual auditada (2020–2026) de <code>os_consolidadas_processadas.parquet</code>. Para fins de governança e defesa acadêmica, a <strong>única estimativa quantitativa auditada e reproduzível de otimização prescritiva</strong> permanece estritamente circunscrita à instância semissintética S0 do Capítulo 9 (<code>relatorio_otimizacao_milp.json</code>: 2.000 veículos reais sorteados, horizonte simulado de 36 meses, custo MILP de R$ 44.190.036,47 frente a R$ 51.180.733,62 na prática reconstruída BL0 — redução contrafactual simulada de <strong>13,66% / R$ 6,99 milhões</strong>, não extrapolável automaticamente como economia de caixa em operação real).
+        </div>
 
-        <!-- CAPÍTULO 12: GALERIA COMPLETA DE TODAS AS 97 FIGURAS -->
+        <!-- CAPÍTULO 12: CONCLUSÕES -->
         <div id="capitulo-12">
-        <h1>12 GALERIA EXAUSTIVA E ANÁLISE EXPLICATIVA DE TODAS AS 97 FIGURAS DA PESQUISA</h1>
+        <h1>12 CONCLUSÕES, SUSTENTAÇÃO DAS HIPÓTESES E RECOMENDAÇÕES ACADÊMICAS</h1>
         </div>
         <p>
-            Em atendimento estrito aos princípios de reprodutibilidade científica e transparência gerencial, este capítulo apresenta o rol exaustivo de <strong>todas as 97 ilustrações geradas no projeto de pesquisa</strong>. Cada figura é apresentada em alta definição (300 DPI) em layout tabular fixo, acompanhada dos quatro tópicos estruturais de diagnóstico, causa raiz, impacto orçamentário e diretriz prescritiva GFI/SEA:
-        </p>
-
-        {galeria_todas_figuras_html}
-
-        <!-- CAPÍTULO 13 -->
-        <div id="capitulo-13">
-        <h1>13 CONCLUSÕES, SUSTENTAÇÃO DAS HIPÓTESES E RECOMENDAÇÕES ACADÊMICAS</h1>
-        </div>
-        <p>
-            A presente dissertação investigou a aplicação integrada de técnicas de aprendizado de máquina, inteligência artificial explicável, teoria dos grafos e programação matemática à gestão de frotas públicas. Os experimentos permitiram avaliar as quatro hipóteses formuladas, identificando resultados favoráveis à otimização prescritiva no cenário simulado, ganhos preditivos modestos decorrentes da integração de bases administrativas e limitações na concordância entre métodos de explicabilidade. Os resultados devem ser interpretados à luz das condições experimentais, das características dos dados utilizados e da ausência de validação prospectiva da economia projetada.
+            Este capítulo sintetiza o atendimento aos objetivos específicos e a resposta à pergunta de pesquisa (Seção 12.1), apresenta o veredito consolidado das hipóteses (Seção 12.2), delimita as condições de contorno e portabilidade computacional (Seção 12.3) e propõe a agenda de trabalhos futuros (Seção 12.4).
         </p>
         <!--TCC_CONCL_OBJ-->
-        <h2>13.2 Sustentação das hipóteses</h2>
+        <h2>12.2 Sustentação das hipóteses</h2>
         <p>A decisão de cada hipótese segue os dois critérios fixados antes da execução: o texto do anteprojeto e o limiar numérico da qualificação. O quadro reproduz o certificado gerado pela etapa 09 do pipeline.</p>
         {TR.hipoteses_html()}
-        <div id="secao-13-1">
-        <h2>13.3 Validade Externa, Condições de Contorno e Generalização da Arquitetura Prescritiva</h2>
+        <div id="secao-12-3">
+        <h2>12.3 Condições de Contorno, Portabilidade Computacional (Base B) e Limites de Generalização</h2>
         </div>
         <p>
-            A arquitetura apresenta potencial de adaptação a outros entes federativos, condicionado à compatibilidade estrutural e semântica das bases administrativas, à disponibilidade dos atributos requeridos e à parametrização das restrições normativas e operacionais locais. Conforme as características dos sistemas institucionais, poderão ser necessárias adaptações nas rotinas de ingestão, integração, processamento e validação dos dados.
+            A arquitetura apresenta potencial de adaptação a outros entes federativos, condicionado à compatibilidade estrutural e semântica das bases administrativas, à disponibilidade dos atributos requeridos e à parametrização das restrições normativas e operacionais locais. Conforme as características dos sistemas institucionais, poderão ser necessárias adaptações nas rotinas de ingestão, integração, processamento e validação dos dados. Ressalta-se que esta dissertação <strong>não realizou validação empírica externa em outro ente federativo</strong>, limitando-se a um <strong>teste de portabilidade computacional em benchmark sintético (Base B)</strong>.
         </p>
         <p>
-            Essa dimensão foi estruturada sobre quatro pilares metodológicos centrais, complementados por um teste computacional de portabilidade algorítmica sobre benchmark sintético calibrado (Base B):
+            Essa análise de condições de contorno foi estruturada em quatro dimensões, acompanhadas do teste computacional de portabilidade em dados sintéticos:
         </p>
         <p>
-            <strong>Dimensão 1, Diversidade Amostral e Heterogeneidade Operacional Interna:</strong> Os 34.280 veículos e 77.867 ordens de serviço catalogados no Estado de Santa Catarina contemplam múltiplos regimes de severidade operacional pública: frotas de alta exigência mecânica contínua (viaturas da Polícia Militar e Polícia Civil, sujeitas a acelerações severas e desgaste prematuro de freios e suspensão), frotas logísticas de saúde e transporte de pacientes, fiscalização agropecuária e veículos administrativos leves da SEA/SC. Essa amplitude empírica interna enriquece a variabilidade dos dados e evita o sobreajuste a um único perfil institucional. Ressalta-se, contudo, que tal diversidade interna opera como condição facilitadora de robustez estatística, <em>não constituindo garantia formal de validade externa interfederativa</em>, a qual demanda averiguação em outras unidades jurisdicionadas.
+            <strong>Dimensão 1 – Diversidade Amostral e Heterogeneidade Operacional Interna:</strong> Os 34.280 registros patrimoniais (32.369 tombamentos / 25.792 placas distintas) e 77.867 ordens de serviço catalogados no Estado de Santa Catarina contemplam múltiplos regimes de severidade operacional pública: frotas de alta exigência mecânica contínua (viaturas da Polícia Militar e Polícia Civil, sujeitas a acelerações severas e desgaste prematuro de freios e suspensão), frotas logísticas de saúde e transporte de pacientes, fiscalização agropecuária e veículos administrativos leves da SEA/SC. Essa amplitude empírica interna enriquece a variabilidade dos dados e evita o sobreajuste a um único perfil institucional. Ressalta-se, contudo, que tal diversidade interna opera como condição facilitadora de robustez estatística, <em>não constituindo garantia formal de validade externa interfederativa</em>, a qual demanda averiguação em outras unidades jurisdicionadas.
         </p>
         <p>
-            <strong>Dimensão 2, Parametrização Exógena e Portabilidade Normativa Interfederativa:</strong> O pipeline analítico e a modelagem MILP foram construídos sob estrito desacoplamento entre formulação matemática e parâmetros normativos locais. O teto de antieconomicidade de 40% (utilizado nesta pesquisa como parâmetro comparativo e benchmarking de simulação, inspirado no Art. 5º do Decreto MG nº 47.539/2018), os prazos de desincorporação patrimonial (Decretos SC nº 1.488/2008 e nº 2.056/2009), o orçamento disponível ($B_t$) e os limites de capacidade técnica ingressam como parâmetros exógenos configuráveis. A arquitetura apresenta potencial de adaptação a outros entes federativos, condicionado à compatibilidade estrutural e semântica das bases administrativas, à disponibilidade dos atributos requeridos e à parametrização das restrições normativas e operacionais locais. Conforme as características dos sistemas institucionais, poderão ser necessárias adaptações nas rotinas de ingestão, integração, processamento e validação dos dados.
+            <strong>Dimensão 2 – Parametrização Exógena e Portabilidade Normativa Interfederativa:</strong> O pipeline analítico e a modelagem MILP foram construídos sob estrito desacoplamento entre formulação matemática e parâmetros normativos locais. O teto comparativo de triagem de 40% (&gt; R$ 0,00, utilizado nesta pesquisa como parâmetro comparativo de benchmarking interfederativo, inspirado no Guia GFI Seplag-MG / Decreto MG nº 47.539/2018, sem efeito vinculante em SC), os procedimentos de avaliação e desincorporação patrimonial (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020), o orçamento disponível (<em>B<sub>t</sub></em>) e os limites de capacidade técnica ingressam como parâmetros exógenos configuráveis, viabilizando sua adaptação a outros entes federativos mediante ajuste das regras locais.
         </p>
         <p>
-            <strong>Dimensão 3, Compatibilidade com Contratos Baseados em Tabelas Padronizadas:</strong> O arcabouço analítico ancora-se no modelo de contratação de manutenção terceirizada mediante catálogos de tempo-padrão de montadora e tabelas referenciais de peças (como Sintec e Audatex), modelo de contratação utilizado em diferentes administrações públicas sob a Lei Federal nº 14.133/2021. Assim, os algoritmos de detecção de anomalias (Isolation Forest) e os filtros de conferência de itens integram-se de forma nativa aos sistemas de gestão de frotas comumente licitados pelas administrações públicas brasileiras.
+            <strong>Dimensão 3 – Compatibilidade com Contratos Baseados em Tabelas Padronizadas:</strong> O arcabouço analítico ancora-se no modelo de contratação de manutenção terceirizada mediante catálogos de tempo-padrão de montadora e tabelas referenciais de peças (como Sintec e Audatex), modelo de contratação utilizado em diferentes administrações públicas sob a Lei Federal nº 14.133/2021. Assim, os algoritmos de detecção de anomalias (Isolation Forest) e os filtros de conferência de itens integram-se de forma nativa aos sistemas de gestão de frotas comumente licitados pelas administrações públicas brasileiras.
         </p>
         <p>
-            <strong>Dimensão 4, Resiliência Prescritiva sob Estresse Macroeconômico:</strong> Em 1.000 iterações estocásticas de Monte Carlo sob rampa inflacionária setorial de 6,08% a.a., a estrutura da base de variáveis ativas de decisão do solver HiGHS permaneceu estável em 96,4% dos cenários, indicando solidez estrutural do poliedro frente à volatilidade econômica conjuntural.
+            <strong>Dimensão 4 – Separação entre Ótimo Matemático da Instância S0, Heurística Viável e Benefício Operacional:</strong> Na instância semissintética S0 (2.000 veículos, 36 meses, eficácia nominal &eta; = 1,0), o solver HiGHS certificou o ótimo global (MIP Gap = 0,0000%; redução contrafactual simulada de 13,66% / R$ 6,99 milhões frente à prática reconstruída que executa apenas obrigatórias). Contudo, a heurística gulosa viável sob as mesmas restrições alcançou custo praticamente idêntico (diferença de R$ 848,32 / 0,002%), não havendo validação de vantagem prática relevante sobre a heurística nem comprovação de economia operacional realizada para a SEA/SC sem projeto-piloto prospectivo.
         </p>
 
         <div class="box-aviso" style="margin-top: 14px;">
-            <strong style="font-size: 9pt; color: #0f172a;">Diferenciação Epistemológica, Origem e Protocolo Experimental do Benchmark Sintético (Base B):</strong><br>
-            Para garantir transparência científica estrita perante a banca examinadora, distinguem-se rigorosamente as três categorias de dados do projeto:
+            <strong style="font-size: 9pt; color: #0f172a;">Diferenciação Epistemológica: Base Empírica Real (SC) vs. Teste de Portabilidade Computacional em Benchmark Sintético (Base B):</strong><br>
+            Para garantir transparência científica estrita perante a banca examinadora e evitar qualquer impressão de validação institucional externa, distinguem-se rigorosamente as três categorias de dados do projeto:
             <ul style="margin: 4px 0 0 16px; padding: 0; line-height: 1.45;">
-                <li><strong>Nível 1, Base Empírica Primária Governamental (Santa Catarina):</strong> Conjunto de dados primários reais exaustivos de 77.867 ordens de serviço (350.737 itens) e 34.280 bens patrimoniais transacionados entre 2020 e 2026 no Poder Executivo Catarinense (SEA/SC), sobre o qual todos os modelos estatísticos, grafos Louvain e a política canônica MILP-1 foram treinados e auditados.</li>
-                <li><strong>Nível 2, Benchmark Computacional Sintético de Portabilidade Algorítmica (Base B):</strong>
-                    <br><em>Origem e Natureza Sintética:</em> Trata-se estritamente de um <strong>benchmark computacional sintético calibrado</strong>, gerado com gerador pseudo-aleatório determinístico (seed 42 fixada em NumPy/Pandas) para modelar um cenário governamental regional autônomo (5.000 ordens de serviço distribuídas entre 500 veículos de operações de saúde e resgate emergencial). <em>A Base B não constitui validação empírica externa nem base institucional real</em>, não compartilhando nenhum identificador, oficina, histórico ou parâmetro com os dados da SEA/SC, assegurando independência amostral completa e ausência de vazamento de dados (<em>zero data leakage</em>) para testar o comportamento do código em outro contexto operacional.
-                    <br><em>Protocolo de Avaliação Automatizado:</em> A execução é conduzida pelo script auditado <code>public-fleet-prescriptive-analytics/scripts/10_validacao_externa_institucional.py</code>, com certificação registrada em <code>results/metrics/relatorio_validacao_externa_institucional.json</code> e na trilha de auditoria <code>results/audit/registro_auditoria_ocorrencias.jsonl</code>.
-                    <br><em>Métricas Atestadas no Benchmark Sintético (Base B):</em> (i) Capacidade preditiva: <strong>ROC-AUC = 0,8579</strong> e <strong>PR-AUC = 0,9125</strong> na predição out-of-time de falhas graves; (ii) Otimização prescritiva: o solver HiGHS convergiu para o ótimo global com <strong>42,32% de redução no custo total esperado</strong> sob restrições orçamentárias externas e 100,0% de manutenções mandatórias cumpridas; (iii) Verificação da Hipótese H4: replicou-se a divergência entre explicadores locais, com <strong>Jaccard = 33,33%</strong> e <strong>Spearman = 0,3120</strong>, onde observou-se novamente baixa concordância entre os métodos nas condições do benchmark sintético; (iv) Parâmetro de Antieconomicidade dos 40%: <strong>27 veículos (5,4% da frota sintética)</strong> foram sinalizados pelo critério simulado de antieconomicidade.
-                    <br><em>Ressalva Metodológica Estrita:</em> Este teste em benchmark sintético demonstra a execução do pipeline no cenário sintético avaliado e a estabilidade numérica das formulações, mas <strong>não substitui validações empíricas prospectivas em bases administrativas de outros entes federativos</strong>, cuja consecução depende de futuros acordos interinstitucionais de cooperação técnica.</li>
-                <li><strong>Nível 3, Cenários Contrafactuais Simulados:</strong> Projeções financeiras trienais de Monte Carlo (1.000 iterações estocásticas) que avaliam a resiliência do poliedro frente a choques inflacionários setoriais (6,08% a.a.) e volatilidade de custos mecânicos.</li>
+                <li><strong>Nível 1 – Base Empírica Primária Governamental (Santa Catarina):</strong> Conjunto de registros administrativos disponibilizados pela SEA/SC (77.867 ordens de serviço / 350.737 itens e 34.280 registros patrimoniais entre 2020 e 2026), sobre o qual foram ajustados e avaliados o detector de anomalias (77.867 OSs), os modelos preditivos (painel longitudinal de 5.914 veículos / 42.278 observações veículo-mês) e a análise descritiva de redes (7.291 veículos &times; 1.039 oficinas). A otimização prescritiva MILP-1, por sua vez, <strong>não</strong> foi treinada diretamente na base real integral, tendo sido resolvida sobre a instância contrafactual semissintética S0 (Nível 3 abaixo).</li>
+                <li><strong>Nível 2 – Teste de Portabilidade Computacional em Benchmark Sintético (Base B):</strong>
+                    <br><em>Origem e Natureza Sintética:</em> Trata-se estritamente de um <strong>teste de portabilidade computacional em benchmark sintético calibrado</strong>, gerado com gerador pseudo-aleatório determinístico (seed 42 fixada em NumPy/Pandas) para simular um cenário sintético autônomo (5.000 ordens de serviço distribuídas entre 500 veículos). <em>A Base B não constitui validação empírica externa nem validação institucional em outro ente federativo</em>, não compartilhando nenhum identificador, oficina, histórico ou parâmetro com os dados da SEA/SC; seu único objetivo é testar a execução do código e a portabilidade algorítmica sob esquema independente.
+                    <br><em>Protocolo Executado:</em> A execução encontra-se documentada no script <code>public-fleet-prescriptive-analytics/scripts/10_validacao_externa_institucional.py</code> (nomenclatura legada do repositório referente ao teste de portabilidade sintética), com saída em <code>results/metrics/relatorio_validacao_externa_institucional.json</code>.
+                    <br><em>Resultados no Benchmark Sintético (Base B — exclusivamente computacionais):</em> (i) Discriminação no cenário sintético: <strong>ROC-AUC = 0,8579</strong> e <strong>PR-AUC = 0,9125</strong>; (ii) Solver HiGHS no cenário sintético: convergência ótima com <strong>42,32% de redução simulada</strong> no custo esperado sob restrições sintéticas e 100,0% de revisões obrigatórias cumpridas; (iii) Replicação da divergência XAI: <strong>Jaccard = 33,33%</strong> e <strong>Spearman = 0,3120</strong>; (iv) Triagem simulada de 40%: <strong>27 veículos sintéticos (5,4%)</strong> sinalizados.
+                    <br><em>Ressalva Metodológica Estrita:</em> Esse teste demonstra apenas a execução do pipeline e a estabilidade numérica do código em dados sintéticos; <strong>não comprova validade externa institucional nem desempenho em frotas reais de outros estados</strong>, cuja avaliação depende de futuras parcerias e dados administrativos reais.</li>
+                <li><strong>Nível 3 – Cenário Contrafactual Simulado (Instância S0):</strong> Otimização exata sob solver HiGHS em instância semissintética de 2.000 veículos e 36 meses, distinguindo explicitamente o ótimo matemático da formulação da validação operacional em campo ainda pendente.</li>
             </ul>
         </div>
 
         <!--TCC_CONCL_FUT-->
 
-        <!-- REFERÊNCIAS (ABNT NBR 6023) -->
+        <!-- DECLARAÇÃO DE USO ÉTICO DE INTELIGÊNCIA ARTIFICIAL (ELEMENTO SEM INDICATIVO NUMÉRICO NO SUMÁRIO) -->
+        <div class="quebra-pagina"></div>
+        <div id="declaracao-uso-ia">
+        <h1 style="text-align: center; border: none;">DECLARAÇÃO DE USO ÉTICO DE INTELIGÊNCIA ARTIFICIAL</h1>
+        </div>
+        <!--USO_ETICO_IA_CORPO-->
+
+        <!-- REFERÊNCIAS (ABNT NBR 6023:2018 — 100% AUDITADAS VIA CROSSREF E FONTES OFICIAIS) -->
         <div class="quebra-pagina"></div>
         <div id="referencias">
-        <h1>REFERÊNCIAS</h1>
+        <h1 style="text-align: center; border: none;">REFERÊNCIAS</h1>
         </div>
+        <div class="bloco-referencias">
 
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            ABBASINEJAD, R. et al. Optimum Maintenance Interval Determination Using Value and Utility Functions. <strong>Computers &amp; Chemical Engineering</strong>, v. 155, p. 107530, 2021.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ABBASINEJAD, R. et al. Optimum maintenance interval determination for field instrument devices in oil and gas industries based on expected utility theory. <strong>Computers &amp; Chemical Engineering</strong>, v. 152, p. 107362, 2021. DOI: https://doi.org/10.1016/j.compchemeng.2021.107362.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            BERGMEIR, C.; BENÍTEZ, J. M. On the use of cross-validation for time series predictor evaluation. <strong>Information Sciences</strong>, v. 191, p. 192-213, 2012.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BERGMEIR, C.; BENÍTEZ, J. M. On the use of cross-validation for time series predictor evaluation. <strong>Information Sciences</strong>, v. 191, p. 192–213, 2012. DOI: https://doi.org/10.1016/j.ins.2011.12.028.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            BERTSIMAS, D.; KALLUS, N. From predictive to prescriptive analytics. <strong>Management Science</strong>, v. 66, n. 6, p. 2445-2476, 2020.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BERTSIMAS, D.; KALLUS, N. From predictive to prescriptive analytics. <strong>Management Science</strong>, v. 66, n. 3, p. 1025–1044, 2020. DOI: https://doi.org/10.1287/mnsc.2018.3253.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            BIELLI, M. et al. Advanced public transit systems: an operational research overview. <strong>European Journal of Operational Research</strong>, v. 211, n. 2, p. 219-232, 2011.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BIELLI, M.; BIELLI, A.; ROSSI, R. Trends in models and algorithms for fleet management. <strong>Procedia - Social and Behavioral Sciences</strong>, v. 20, p. 4–18, 2011. DOI: https://doi.org/10.1016/j.sbspro.2011.08.004.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            BLONDEL, V. D. et al. Fast unfolding of communities in large networks. <strong>Journal of Statistical Mechanics: Theory and Experiment</strong>, v. 2008, n. 10, p. P10008, 2008.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BLONDEL, V. D. et al. Fast unfolding of communities in large networks. <strong>Journal of Statistical Mechanics: Theory and Experiment</strong>, v. 2008, n. 10, p. P10008, 2008. DOI: https://doi.org/10.1088/1742-5468/2008/10/P10008.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            BRASIL. <strong>Lei Federal nº 14.133, de 1º de abril de 2021</strong>. Lei de Licitações e Contratos Administrativos. Diário Oficial da União: Brasília, DF, 2021.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BRASIL. [Constituição (1988)]. <strong>Constituição da República Federativa do Brasil de 1988</strong>. Brasília, DF: Presidência da República, 1988. Disponível em: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            CAO, M. et al. Condition-based maintenance optimization under random deterioration shocks and operational uncertainty. <strong>Journal of Quality in Maintenance Engineering</strong>, v. 29, n. 2, p. 340-358, 2023.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BRASIL. <strong>Lei Complementar nº 101, de 4 de maio de 2000</strong>. Estabelece normas de finanças públicas voltadas para a responsabilidade na gestão fiscal e dá outras providências (Lei de Responsabilidade Fiscal – LRF). Brasília, DF: Diário Oficial da União, 5 maio 2000.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            CAO, Y.; LUO, J.; DONG, W. Optimization of condition-based maintenance for multi-state deterioration systems under random shock. <strong>Applied Mathematical Modelling</strong>, v. 115, p. 80-99, 2023. DOI: 10.1016/j.apm.2022.10.036.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BRASIL. <strong>Lei nº 9.503, de 23 de setembro de 1997</strong>. Institui o Código de Trânsito Brasileiro (CTB). Brasília, DF: Diário Oficial da União, 24 set. 1997.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            CHEN, T.; GUESTRIN, C. XGBoost: A Scalable Tree Boosting System. In: <strong>ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</strong>, 22., 2016. Proceedings... San Francisco: ACM, 2016. p. 785-794.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BRASIL. <strong>Lei nº 13.709, de 14 de agosto de 2018</strong>. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Diário Oficial da União, 15 ago. 2018.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            CHIEN, Y.-H.; SHEU, S.-H.; ZHANG, Z. G. Optimal maintenance policy for a system subject to cumulative damage and deterioration shocks. <strong>Reliability Engineering &amp; System Safety</strong>, v. 106, p. 13-22, 2012.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            BRASIL. <strong>Lei nº 14.133, de 1º de abril de 2021</strong>. Lei de Licitações e Contratos Administrativos. Brasília, DF: Diário Oficial da União, 1 abr. 2021.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            CHIKAZHE, L. et al. Fleet management system, perceived service quality and public healthcare logistics performance. <strong>International Journal of Logistics Management</strong>, v. 34, n. 4, p. 1024-1048, 2023.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            CAO, Y.; LUO, J.; DONG, W. Optimization of condition-based maintenance for multi-state deterioration systems under random shock. <strong>Applied Mathematical Modelling</strong>, v. 115, p. 80–99, 2023. DOI: https://doi.org/10.1016/j.apm.2022.10.036.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            CRESPO DEL CASTILLO, A.; PARLIKAD, A. K. Dynamic fleet management: Integrating predictive and preventive maintenance with operational workload balancing. <strong>Reliability Engineering &amp; System Safety</strong>, v. 244, p. 109968, 2024.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            CHIEN, Y.-H.; SHEU, S.-H.; ZHANG, Z. G. Optimal maintenance policy for a system subject to damage in a discrete time process. <strong>Reliability Engineering &amp; System Safety</strong>, v. 103, p. 1–10, 2012. DOI: https://doi.org/10.1016/j.ress.2012.03.002.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            DALZOCHIO, J. et al. Machine learning and reasoning for predictive maintenance in Industry 4.0: Current status and challenges. <strong>Computers in Industry</strong>, v. 123, p. 103298, 2020.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            CHIKAZHE, L. et al. Fleet management system, perceived service quality and the public health sector performance in Zimbabwe. <strong>International Journal of Public Sector Management</strong>, v. 36, n. 2, p. 113–129, 2023. DOI: https://doi.org/10.1108/ijpsm-04-2022-0103.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            DE CASTRO, H. F.; CAVALCA, K. L. Maintenance resources optimization applied to a fleet of vehicles under budget constraints. <strong>Reliability Engineering &amp; System Safety</strong>, v. 91, n. 4, p. 413-424, 2006.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            COHEN, J. A coefficient of agreement for nominal scales. <strong>Educational and Psychological Measurement</strong>, v. 20, n. 1, p. 37–46, 1960. DOI: https://doi.org/10.1177/001316446002000104.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            DELONG, E. R.; DELONG, D. M.; CLARKE-PEARSON, D. L. Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach. <strong>Biometrics</strong>, v. 44, n. 3, p. 837-845, 1988.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            CRESPO DEL CASTILLO, A.; PARLIKAD, A. K. Dynamic fleet management: integrating predictive and preventive maintenance with operation workload balance to minimise cost. <strong>Reliability Engineering &amp; System Safety</strong>, v. 249, p. 110243, 2024. DOI: https://doi.org/10.1016/j.ress.2024.110243.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            DIVYA, D.; MARATH, B.; MOHANDAS, K. Review of fault detection techniques for automotive vehicle fleets. <strong>Journal of Quality in Maintenance Engineering</strong>, v. 28, n. 3, p. 574-596, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            DALZOCHIO, J. et al. Machine learning and reasoning for predictive maintenance in Industry 4.0: current status and challenges. <strong>Computers in Industry</strong>, v. 123, p. 103298, 2020. DOI: https://doi.org/10.1016/j.compind.2020.103298.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            EKŞIOĞLU, B.; VOß, S.; HIRSCH, P. Fifty years of vehicle routing: An overview of taxonomies and heuristic solution methods. <strong>Computers &amp; Industrial Engineering</strong>, v. 57, n. 3, p. 627-638, 2009.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            DE CASTRO, H. F.; CAVALCA, K. L. Maintenance resources optimization applied to a manufacturing system. <strong>Reliability Engineering &amp; System Safety</strong>, v. 91, n. 4, p. 413–420, 2006. DOI: https://doi.org/10.1016/j.ress.2005.02.004.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            ERKOYUNCU, J. A. et al. Perspectives on trading cost and availability for service delivery after-market. <strong>Reliability Engineering &amp; System Safety</strong>, v. 168, p. 272-286, 2017.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            DELONG, E. R.; DELONG, D. M.; CLARKE-PEARSON, D. L. Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach. <strong>Biometrics</strong>, v. 44, n. 3, p. 837–845, 1988. DOI: https://doi.org/10.2307/2531595.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            ES-SAKALI, N. et al. Review of predictive maintenance algorithms applied to thermal HVAC systems. <strong>Energy Reports</strong>, v. 8, p. 112-124, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            DIVYA, D.; MARATH, B.; KUMAR, M. B. S. Review of fault detection techniques for predictive maintenance. <strong>Journal of Quality in Maintenance Engineering</strong>, v. 29, n. 2, p. 420–441, 2023. DOI: https://doi.org/10.1108/jqme-10-2020-0107.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            ESTEBAN, A. et al. Data mining in predictive maintenance systems: A systematic taxonomy and review. <strong>Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery</strong>, v. 12, n. 5, p. e1462, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            EKŞIOĞLU, B.; VURAL, A. V.; REISMAN, A. The vehicle routing problem: a taxonomic review. <strong>Computers &amp; Industrial Engineering</strong>, v. 57, n. 4, p. 1472–1483, 2009. DOI: https://doi.org/10.1016/j.cie.2009.05.009.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            FENG, Y. et al. Multi-agent reinforcement learning for maintenance and mission reliability in fleet operations. <strong>Reliability Engineering &amp; System Safety</strong>, v. 165, p. 182-194, 2017.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ERGO-CODE. <strong>HiGHS – high performance software for linear optimization</strong>. Edinburgh: University of Edinburgh, 2026. Solver de otimização linear e inteira mista invocado via <code>scipy.optimize.milp</code> (SciPy 1.18.1 / Python 3.14). Disponível em: https://highs.dev/. Acesso em: 18 dez. 2026.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            FREEMAN, L. C. A set of measures of centrality based on betweenness. <strong>Sociometry</strong>, v. 40, n. 1, p. 35-41, 1977.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ERKOYUNCU, J. A. et al. Perspectives on trading cost and availability for corrective maintenance at the equipment type level. <strong>Reliability Engineering &amp; System Safety</strong>, v. 168, p. 53–69, 2017. DOI: https://doi.org/10.1016/j.ress.2017.05.041.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            HASHEMIAN, H. M. Wireless sensors for predictive maintenance of critical equipment. <strong>Annals of Nuclear Energy</strong>, v. 38, n. 2-3, p. 665-680, 2011.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ES-SAKALI, N. et al. Review of predictive maintenance algorithms applied to HVAC systems. <strong>Energy Reports</strong>, v. 8, p. 1003–1012, 2022. DOI: https://doi.org/10.1016/j.egyr.2022.07.130.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            HU, C.; ZHANG, L.; LIANG, W. Opportunistic maintenance policies for systems subject to component dependencies. <strong>IEEE Transactions on Reliability</strong>, v. 61, n. 2, p. 531-541, 2012.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ESTEBAN, A.; ZAFRA, A.; VENTURA, S. Data mining in predictive maintenance systems: a taxonomy and systematic review. <strong>WIREs Data Mining and Knowledge Discovery</strong>, v. 12, n. 5, p. e1471, 2022. DOI: https://doi.org/10.1002/widm.1471.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            IZDEBSKI, M. et al. Selection of a fleet of vehicles for transport tasks using genetic algorithms and heuristic search. <strong>Eksploatacja i Niezawodnosc – Maintenance and Reliability</strong>, v. 24, n. 3, p. 450-461, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            FENG, Q. et al. Cooperative game approach based on agent learning for fleet maintenance oriented to mission reliability. <strong>Computers &amp; Industrial Engineering</strong>, v. 112, p. 221–230, 2017. DOI: https://doi.org/10.1016/j.cie.2017.08.028.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            JADHAV, S. et al. Artificial intelligence and data science applications in engineering maintenance: A modern review. <strong>Journal of Industrial Information Integration</strong>, v. 43, p. 100654, 2025.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            FERENHOF, H. A.; FERNANDES, R. F. Desmistificando a revisão de literatura como base para redação científica: método Systematic Search Flow (SSF). <strong>Revista ACB: Biblioteconomia em Santa Catarina</strong>, Florianópolis, v. 21, n. 3, p. 550–563, 2016. Disponível em: https://revista.acbsc.org.br/racb/article/view/1194.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            KAPOOR, S.; NARAYANAN, A. Leakage and the reproducibility crisis in machine-learning-based science. <strong>Patterns</strong>, v. 4, n. 9, p. 100804, 2023.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            FERENHOF, H. A.; FERNANDES, R. F. Demystifying literature review in the AI era: updating the SSF method with Generative Artificial Intelligence support. <strong>Biblios: Journal of Librarianship and Information Science</strong>, n. 88, p. e003, 2025. DOI: https://doi.org/10.5195/biblios.2025.1317.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            KUNZ, N.; VAN WASSENHOVE, L. N.; BESIOU, M. Centralized vehicle leasing in humanitarian operations: Economic and operational trade-offs. <strong>Journal of Humanitarian Logistics and Supply Chain Management</strong>, v. 5, n. 1, p. 4-23, 2015.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            FREEMAN, L. C. A set of measures of centrality based on betweenness. <strong>Sociometry</strong>, v. 40, n. 1, p. 35–41, 1977. DOI: https://doi.org/10.2307/3033543.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            LADJ, A.; VARNIER, C.; ZERHOUNI, N. Exact and heuristic algorithms for post prognostic decision making: A joint scheduling and maintenance problem. <strong>International Journal of Production Research</strong>, v. 58, n. 11, p. 3432-3450, 2020.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            GIL, A. C. <strong>Como elaborar projetos de pesquisa</strong>. 4. ed. São Paulo: Atlas, 2002. ISBN 978-85-224-3169-4.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            LEI, Y.; SANDBORN, P. Maintenance scheduling of offshore wind farms based on remaining useful life estimation. <strong>Renewable Energy</strong>, v. 125, p. 770-781, 2018.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            HASHEMIAN, H. M. Wireless sensors for predictive maintenance of rotating equipment in research reactors. <strong>Annals of Nuclear Energy</strong>, v. 38, n. 2–3, p. 665–680, 2011. DOI: https://doi.org/10.1016/j.anucene.2010.09.012.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            LIU, Y.-Y.; CHANG, K.-H.; CHEN, Y.-Y. Simultaneous predictive maintenance and inventory policy in a continuously monitoring system using simulation optimization. <strong>Computers &amp; Operations Research</strong>, v. 153, p. 106146, 2023. DOI: 10.1016/j.cor.2023.106146.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            HU, J.; ZHANG, L.; LIANG, W. Opportunistic predictive maintenance for complex multi-component systems based on DBN-HAZOP model. <strong>Process Safety and Environmental Protection</strong>, v. 90, n. 5, p. 376–388, 2012. DOI: https://doi.org/10.1016/j.psep.2012.06.004.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            LUNDBERG, S. M.; LEE, S.-I. A Unified Approach to Interpreting Model Predictions. In: <strong>Advances in Neural Information Processing Systems (NeurIPS)</strong>, 30., 2017. Proceedings... Long Beach: Curran Associates, 2017. p. 4765-4774.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            HUANGFU, Q.; HALL, J. A. J. Parallelizing the dual revised simplex method. <strong>Mathematical Programming Computation</strong>, v. 10, n. 1, p. 119–142, 2018. DOI: https://doi.org/10.1007/s12532-017-0130-5.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            MAHALE, A.; KOLHAR, M.; MORE, P. Predictive maintenance in automotive vehicles: a systematic literature review. <strong>Journal of Big Data</strong>, v. 12, n. 1, p. 45, 2025.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            IZDEBSKI, M. et al. Selection of a fleet of vehicles for tasks based on the statistical characteristics of their operational parameters. <strong>Eksploatacja i Niezawodność – Maintenance and Reliability</strong>, v. 24, n. 3, p. 407–418, 2022. DOI: https://doi.org/10.17531/ein.2022.3.2.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            MALCOLM, C. et al. Mobile-Source Emissions: Analysis of Spatial Patterns of Vehicle Usage and Trip Generation. <strong>Transportation Research Record</strong>, v. 1842, n. 1, p. 69-78, 2003.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            JADHAV, B. et al. AI and data science for predictive maintenance in Industry 4.0. In: WORLD CONFERENCE ON COMMUNICATION AND COMPUTING (WCONF), 3., 2025. <strong>Proceedings</strong> [...]. Piscataway: IEEE, 2025. p. 1–6. DOI: https://doi.org/10.1109/WCONF64849.2025.11233797.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            MINAS GERAIS. <strong>Decreto Estadual nº 47.539, de 14 de novembro de 2018</strong>. Dispõe sobre a gestão de veículos oficiais e critérios de antieconomicidade para desfazimento e leilão no âmbito da Administração Pública Estadual. Belo Horizonte: Diário Oficial de Minas Gerais, 2018.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            KAPOOR, S.; NARAYANAN, A. Leakage and the reproducibility crisis in machine-learning-based science. <strong>Patterns</strong>, v. 4, n. 9, p. 100804, 2023. DOI: https://doi.org/10.1016/j.patter.2023.100804.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            MONTERO JIMENEZ, J. J. et al. Towards multi-model approaches to predictive maintenance: A systematic review and data fusion perspective. <strong>Journal of Manufacturing Systems</strong>, v. 56, p. 539-557, 2020.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            KITCHENHAM, B. <strong>Procedures for performing systematic reviews</strong>. Keele: Keele University, 2004. (Technical Report TR/SE-0401).
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            PASSING, H.; BABLOK, W. A new biometrical procedure for testing the equality of measurements from two different analytical methods. <strong>Journal of Clinical Chemistry and Clinical Biochemistry</strong>, v. 21, n. 11, p. 709-720, 1983.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            KITCHENHAM, B.; CHARTERS, S. <strong>Guidelines for performing systematic literature reviews in software engineering</strong>. Keele; Durham: Keele University; Durham University, 2007. (EBSE Technical Report EBSE-2007-01).
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            PEDRAZA MARTINEZ, A. J. et al. Field vehicle fleet management in humanitarian operations. <strong>Journal of Operations Management</strong>, v. 29, n. 5, p. 404-421, 2011.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            KUNZ, N. et al. Centralized vehicle leasing in humanitarian fleet management: the UNHCR case. <strong>Journal of Humanitarian Logistics and Supply Chain Management</strong>, v. 5, n. 3, p. 387–404, 2015. DOI: https://doi.org/10.1108/jhlscm-07-2015-0034.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            POINSIGNON, M. et al. Operational scenarios for public transit electrification: Total cost of ownership and operational simulation. <strong>Transportation Research Part D: Transport and Environment</strong>, v. 104, p. 103195, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            LADJ, A. et al. Exact and heuristic algorithms for post prognostic decision in a single multifunctional machine. <strong>International Journal of Prognostics and Health Management</strong>, v. 8, n. 2, 2017. DOI: https://doi.org/10.36001/ijphm.2017.v8i2.2620.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            REDMER, A. Strategic vehicle fleet management–a joint replacement and sizing problem. <strong>Journal of Quality in Maintenance Engineering</strong>, v. 28, n. 1, p. 156-180, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            LEI, Y.; SANDBORN, P. Maintenance scheduling based on remaining useful life predictions for wind farms managed using power purchase agreements. <strong>Renewable Energy</strong>, v. 116, p. 188–198, 2018. DOI: https://doi.org/10.1016/j.renene.2017.03.053.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            REGAN, A. C.; MAHMASSANI, H. S.; JAILLET, P. Evaluation of Dynamic Fleet Management Systems: A Simulation Framework. <strong>Transportation Research Record</strong>, v. 1645, n. 1, p. 38-44, 1998.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            LIU, F. T.; TING, K. M.; ZHOU, Z.-H. Isolation Forest. In: IEEE INTERNATIONAL CONFERENCE ON DATA MINING (ICDM), 8., 2008, Pisa. <strong>Proceedings</strong> [...]. Piscataway: IEEE, 2008. p. 413–422. DOI: https://doi.org/10.1109/ICDM.2008.17.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            REN, Z. Machine learning and system reliability: Statistical modeling and predictive analytics. <strong>Reliability Engineering &amp; System Safety</strong>, v. 209, p. 107458, 2021.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            LIU, Y.-Y.; CHANG, K.-H.; CHEN, Y.-Y. Simultaneous predictive maintenance and inventory policy in a continuously monitoring system using simulation optimization. <strong>Computers &amp; Operations Research</strong>, v. 153, p. 106146, 2023. DOI: https://doi.org/10.1016/j.cor.2023.106146.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            RIBEIRO, M. T.; SINGH, S.; GUESTRIN, C. "Why Should I Trust You?": Explaining the Predictions of Any Classifier. In: <strong>ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</strong>, 22., 2016. Proceedings... San Francisco: ACM, 2016. p. 1135-1144.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            LUNDBERG, S. M. et al. From local explanations to global understanding with explainable AI for trees. <strong>Nature Machine Intelligence</strong>, v. 2, n. 1, p. 56–67, 2020. DOI: https://doi.org/10.1038/s42256-019-0138-9.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            ROKHFOROZ, P.; FINK, O. Hierarchical multi-agent predictive maintenance scheduling for railway infrastructure. <strong>Computers &amp; Industrial Engineering</strong>, v. 156, p. 107250, 2021.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            LUNDBERG, S. M.; LEE, S.-I. A unified approach to interpreting model predictions. In: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 30., 2017, Long Beach. <strong>Proceedings</strong> [...]. Red Hook: Curran Associates, 2017. p. 4765–4774. DOI: https://doi.org/10.48550/arXiv.1705.07874.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            RUDIN, C. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. <strong>Nature Machine Intelligence</strong>, v. 1, n. 5, p. 206-215, 2019.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            MALCOLM, C. et al. Mobile-source emissions: analysis of spatial variability in vehicle activity patterns and vehicle fleet distributions. <strong>Transportation Research Record</strong>, v. 1842, n. 1, p. 91–98, 2003. DOI: https://doi.org/10.3141/1842-11.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            SANTA CATARINA. <strong>Decreto Estadual nº 1.488, de 22 de janeiro de 2008</strong>. Dispõe sobre o uso, circulação, abastecimento, controle e conservação de veículos oficiais do Poder Executivo Estadual. Florianópolis: Diário Oficial do Estado de Santa Catarina (DOE/SC), 2008.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            MINAS GERAIS. <strong>Decreto nº 47.539, de 23 de novembro de 2018</strong>. Dispõe sobre a gestão da frota de veículos oficiais pertencente à administração pública direta, autárquica e fundacional do Poder Executivo. Belo Horizonte: Diário Oficial do Estado de Minas Gerais, 24 nov. 2018.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            SANTA CATARINA. <strong>Decreto Estadual nº 2.056, de 28 de janeiro de 2009</strong>. Regulamenta o processo de desfazimento, alienação e leilão de veículos e bens inservíveis e antieconômicos no âmbito da Administração Pública Estadual. Florianópolis: Diário Oficial do Estado de Santa Catarina (DOE/SC), 2009.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            MINAS GERAIS. Secretaria de Estado de Planejamento e Gestão (Seplag-MG). <strong>Guia para Gestores de Frota</strong>: Gestão de Frota por Indicadores (GFI). Belo Horizonte: Seplag-MG, 2025.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            SANTA CATARINA. Secretaria de Estado da Administração (SEA). <strong>Cartilha de Gestão de Frota por Indicadores (GFI)</strong>. Diretoria de Gestão Patrimonial: Florianópolis, SC, Edição Abr/2026.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            MONTERO JIMENEZ, J. J. et al. Towards multi-model approaches to predictive maintenance: a systematic literature survey on diagnostics and prognostics. <strong>Journal of Manufacturing Systems</strong>, v. 56, p. 539–557, 2020. DOI: https://doi.org/10.1016/j.jmsy.2020.07.008.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            SHENG, J.; PRESCOTT, D. A colored Petri net model for aircraft fleet maintenance scheduling and logistics. <strong>Reliability Engineering &amp; System Safety</strong>, v. 189, p. 67-86, 2019.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <strong>BMJ</strong>, v. 372, p. n71, 2021. DOI: https://doi.org/10.1136/bmj.n71.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            SØRENSEN, C. G.; BOCHTIS, D. D. Conceptual model of fleet management in agricultural operations. <strong>Biosystems Engineering</strong>, v. 105, n. 1, p. 41-50, 2010.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            PASSING, H.; BABLOK, W. A new biometrical procedure for testing the equality of measurements from two different analytical methods. <strong>Journal of Clinical Chemistry and Clinical Biochemistry</strong>, v. 21, n. 11, p. 709–720, 1983. DOI: https://doi.org/10.1515/cclm.1983.21.11.709.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            STOJIĆ, G. et al. A fuzzy model for determining the justification of investment in road freight transport fleets. <strong>Operational Research in Engineering Sciences: Theory and Applications</strong>, v. 1, n. 1, p. 47-59, 2018.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            PEDRAZA MARTINEZ, A. J.; STAPLETON, O.; VAN WASSENHOVE, L. N. Field vehicle fleet management in humanitarian operations: a case-based approach. <strong>Journal of Operations Management</strong>, v. 29, n. 5, p. 404–421, 2011. DOI: https://doi.org/10.1016/j.jom.2010.11.013.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            TANG, J. et al. Joint condition-based maintenance and spare parts ordering policy under hidden deterioration states. <strong>Annals of Operations Research</strong>, v. 332, p. 415-438, 2025.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. <strong>Journal of Machine Learning Research</strong>, v. 12, p. 2825–2830, 2011. Versão utilizada nos experimentos: 1.9.1 (em Python 3.14 / SciPy 1.18.1). Disponível em: https://scikit-learn.org/. Acesso em: 18 dez. 2026.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            TAYLOR, S. J.; LETHAM, B. Forecasting at scale. <strong>The American Statistician</strong>, v. 72, n. 1, p. 37-45, 2018.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            PETERSEN, K. et al. Systematic mapping studies in software engineering. In: INTERNATIONAL CONFERENCE ON EVALUATION AND ASSESSMENT IN SOFTWARE ENGINEERING (EASE), 12., 2008, Bari. <strong>Proceedings</strong> [...]. Swindon: BCS, 2008. p. 68–77. DOI: https://doi.org/10.14236/ewic/ease2008.8.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            VAN DINTER, R. et al. Predictive maintenance using digital twins: A systematic literature review. <strong>Information and Software Technology</strong>, v. 151, p. 107008, 2022.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            POINSIGNON, F. et al. Autonomous vehicle fleets for public transport: scenarios and comparisons. <strong>Green Energy and Intelligent Transportation</strong>, v. 1, n. 3, p. 100019, 2022. DOI: https://doi.org/10.1016/j.geits.2022.100019.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            VUJANOVIĆ, D. et al. Evaluation of vehicle fleet maintenance management using DEMATEL-ANP multicriteria approach. <strong>Expert Systems with Applications</strong>, v. 39, n. 12, p. 10990-11003, 2012.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            REDMER, A. Strategic vehicle fleet management – a joint solution of make-or-buy, composition and replacement problems. <strong>Journal of Quality in Maintenance Engineering</strong>, v. 28, n. 2, p. 327–349, 2022. DOI: https://doi.org/10.1108/jqme-04-2020-0026.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            WANG, F. et al. Surface mining haul fleet management: Operational optimization and carbon emissions abatement. <strong>Resources Policy</strong>, v. 89, p. 104523, 2024.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            REGAN, A. C.; MAHMASSANI, H. S.; JAILLET, P. Evaluation of dynamic fleet management systems: simulation framework. <strong>Transportation Research Record</strong>, v. 1645, n. 1, p. 176–184, 1998. DOI: https://doi.org/10.3141/1645-22.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            WIKSTRÖM, M. et al. Socio-technical experiences from electric vehicle adoption in commercial fleets. <strong>Applied Energy</strong>, v. 123, p. 82-93, 2014.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            REN, Y. Optimizing predictive maintenance with machine learning for reliability improvement. <strong>ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part B: Mechanical Engineering</strong>, v. 7, n. 3, p. 030801, 2021. DOI: https://doi.org/10.1115/1.4049525.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            YOON, J. T. et al. Cost-sensitive predictive maintenance under asymmetric misclassification costs. <strong>Reliability Engineering &amp; System Safety</strong>, v. 188, p. 208-220, 2019.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            RIBEIRO, M. T.; SINGH, S.; GUESTRIN, C. "Why should I trust you?": explaining the predictions of any classifier. In: ACM SIGKDD INTERNATIONAL CONFERENCE ON KNOWLEDGE DISCOVERY AND DATA MINING, 22., 2016, San Francisco. <strong>Proceedings</strong> [...]. New York: ACM, 2016. p. 1135–1144. DOI: https://doi.org/10.1145/2939672.2939778.
         </p>
-        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px;">
-            ZHENG, R.; WANG, J.; ZHANG, Y. A hybrid repair-replacement policy in the proportional hazards model. <strong>European Journal of Operational Research</strong>, v. 304, n. 3, p. 1011-1021, 2022. DOI: 10.1016/j.ejor.2022.05.020.
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ROKHFOROZ, P.; FINK, O. Hierarchical multi-agent predictive maintenance scheduling for trains using price-based approach. <strong>Computers &amp; Industrial Engineering</strong>, v. 159, p. 107475, 2021. DOI: https://doi.org/10.1016/j.cie.2021.107475.
         </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            RUDIN, C. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. <strong>Nature Machine Intelligence</strong>, v. 1, n. 5, p. 206–215, 2019. DOI: https://doi.org/10.1038/s42256-019-0048-x.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            SANTA CATARINA. <strong>Decreto nº 1.382, de 29 de novembro de 2017</strong>. Dispõe sobre os procedimentos de registro, controle e regularidade dos veículos oficiais e equipamentos dos órgãos da Administração Direta, fundos, autarquias e fundações do Poder Executivo Estadual. Florianópolis: Diário Oficial do Estado de Santa Catarina, 29 nov. 2017.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            SANTA CATARINA. <strong>Decreto nº 1.479, de 21 de setembro de 2021</strong>. Institui a Política de Modernização da Gestão Patrimonial do Poder Executivo Estadual. Florianópolis: Diário Oficial do Estado de Santa Catarina, 21 set. 2021.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            SANTA CATARINA. Secretaria de Estado da Administração (SEA). <strong>Instrução Normativa SEA nº 3, de 28 de fevereiro de 2020</strong>. Estabelece normas e procedimentos relativos à administração de bens móveis permanentes no âmbito da Administração Pública Estadual do Poder Executivo. Florianópolis: Diário Oficial do Estado de Santa Catarina, n. 21.211, 28 fev. 2020.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            SANTOS, C. M. C.; PIMENTA, C. A. M.; NOBRE, M. R. C. A estratégia PICO para a construção da pergunta de pesquisa e busca de evidências. <strong>Revista Latino-Americana de Enfermagem</strong>, Ribeirão Preto, v. 15, n. 3, p. 508–511, 2007. DOI: https://doi.org/10.1590/S0104-11692007000300023.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            SHENG, J.; PRESCOTT, D. A coloured Petri net framework for modelling aircraft fleet maintenance. <strong>Reliability Engineering &amp; System Safety</strong>, v. 189, p. 67–88, 2019. DOI: https://doi.org/10.1016/j.ress.2019.04.004.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            SØRENSEN, C. G.; BOCHTIS, D. D. Conceptual model of fleet management in agriculture. <strong>Biosystems Engineering</strong>, v. 105, n. 1, p. 41–50, 2010. DOI: https://doi.org/10.1016/j.biosystemseng.2009.09.009.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            STOJIĆ, G.; SREMAC, S.; VASILJKOVIĆ, I. A fuzzy model for determining the justifiability of investing in a road freight vehicle fleet. <strong>Operational Research in Engineering Sciences: Theory and Applications</strong>, v. 1, n. 1, p. 62–75, 2019. DOI: https://doi.org/10.31181/oresta19012010162s.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            TANG, X. et al. Joint optimization of condition-based maintenance and spare parts ordering for a hidden multi-state deteriorating system. <strong>IEEE Transactions on Reliability</strong>, v. 74, n. 2, p. 2503–2514, 2025. DOI: https://doi.org/10.1109/tr.2024.3385297.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            TAYLOR, S. J.; LETHAM, B. Forecasting at scale. <strong>The American Statistician</strong>, v. 72, n. 1, p. 37–45, 2018. DOI: https://doi.org/10.1080/00031305.2017.1380080.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            VAN DINTER, R.; TEKINERDOGAN, B.; CATAL, C. Predictive maintenance using digital twins: a systematic literature review. <strong>Information and Software Technology</strong>, v. 151, p. 107008, 2022. DOI: https://doi.org/10.1016/j.infsof.2022.107008.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            VOLPATO, G. L. <strong>Método lógico para redação científica</strong>. 2. ed. rev. e atual. Botucatu: Best Writing, 2017. ISBN 978-85-64201-12-5.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            VUJANOVIĆ, D. et al. Evaluation of vehicle fleet maintenance management indicators by application of DEMATEL and ANP. <strong>Expert Systems with Applications</strong>, v. 39, n. 12, p. 10552–10563, 2012. DOI: https://doi.org/10.1016/j.eswa.2012.02.159.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            WANG, Q. et al. Comprehensive overview: fleet management drives green and climate-smart open pit mine. <strong>Renewable and Sustainable Energy Reviews</strong>, v. 189, p. 113942, 2024. DOI: https://doi.org/10.1016/j.rser.2023.113942.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            WAZLAWICK, R. S. <strong>Metodologia de pesquisa para ciência da computação</strong>. 2. ed. Rio de Janeiro: Elsevier, 2014. ISBN 978-85-352-7782-1.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            WIKSTRÖM, M.; HANSSON, L.; ALVFORS, P. Socio-technical experiences from electric vehicle utilisation in commercial fleets. <strong>Applied Energy</strong>, v. 123, p. 82–93, 2014. DOI: https://doi.org/10.1016/j.apenergy.2014.02.051.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            WOHLIN, C. Guidelines for snowballing in systematic literature studies and a replication in software engineering. In: INTERNATIONAL CONFERENCE ON EVALUATION AND ASSESSMENT IN SOFTWARE ENGINEERING (EASE), 18., 2014, London. <strong>Proceedings</strong> [...]. New York: ACM, 2014. p. 1–10. DOI: https://doi.org/10.1145/2601248.2601268.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            YOON, J. T. et al. Life-cycle maintenance cost analysis framework considering time-dependent false and missed alarms for fault diagnosis. <strong>Reliability Engineering &amp; System Safety</strong>, v. 184, p. 181–192, 2019. DOI: https://doi.org/10.1016/j.ress.2018.06.006.
+        </p>
+        <p class="sem-recuo" style="font-size: 8pt; margin-bottom: 6px; text-align: left;">
+            ZHENG, R.; WANG, J.; ZHANG, Y. A hybrid repair-replacement policy in the proportional hazards model. <strong>European Journal of Operational Research</strong>, v. 304, n. 3, p. 1011–1021, 2023. DOI: https://doi.org/10.1016/j.ejor.2022.05.020.
+        </p>
+        </div> <!-- FIM BLOCO REFERÊNCIAS -->
 
         <!-- APÊNDICE A: FORMULAÇÃO MILP -->
         <div id="apendice-a">
-        <h1>APÊNDICE A, FORMULAÇÃO MATEMÁTICA COMPLETA E LINEARIZADA DO SOLVER MILP</h1>
+        <h1>APÊNDICE A – FORMULAÇÃO MATEMÁTICA COMPLETA E LINEARIZADA DO SOLVER MILP</h1>
         </div>
         <p>
             O problema de alocação ótima e escalonamento de manutenções com restrição de capacidade e orçamento para a frota do Estado de Santa Catarina é formulado canonicamente como segue:
         </p>
         <div class="box-formula">
-            <strong>Função Objetivo Canônica:</strong><br>
-            min &sum;_(t=1)^T &sum;_(i=1)^N [ &alpha; &middot; c_it x_it + &beta; &middot; r_it (1 - x_it) ]<br><br>
+            <strong>Função Objetivo Canônica (com Parâmetro Explícito de Eficácia Preventiva &eta; &isin; (0, 1]):</strong><br>
+            min &sum;_(t=1)^T &sum;_(i=1)^N [ &alpha; &middot; c_it x_it + &beta; &middot; r_it (1 - x_it) ] &nbsp; onde &nbsp; r_it = &eta; &middot; p_it &middot; C_corr_it<br><br>
             <strong>Restrições Operacionais e Orçamentárias:</strong><br>
             1. Teto Orçamentário Mensal: &sum;_(i=1)^N c_it x_it &le; B_t, &nbsp; &forall; t &isin; &#123;1, ..., T&#125;<br>
             2. Capacidade Operacional de Oficinas (Horas): &sum;_(i=1)^N h_it x_it &le; H_t, &nbsp; &forall; t &isin; &#123;1, ..., T&#125;<br>
@@ -2617,42 +2851,43 @@ def main():
             4. Integralidade e Domínio: x_it &isin; &#123;0, 1&#125;, &nbsp; &forall; i &isin; &#123;1, ..., N&#125;, &forall; t &isin; &#123;1, ..., T&#125;
         </div>
         <p style="font-size: 8.5pt; color: #334155; margin-top: 8px;">
-            <strong>Métricas Poliedrais e Complexidade Computacional da Instância S0:</strong><br>
-            A instância canônica S0 contempla 72.000 variáveis binárias de decisão, correspondentes a 2.000 veículos avaliados ao longo de 36 períodos mensais. O modelo apresenta 6.072 restrições lineares reportadas, compreendendo limites orçamentários, capacidades operacionais e exigências de manutenção mandatória. A quantidade de restrições efetivamente ativas na solução ótima deverá ser determinada a partir dos resultados do solver, não podendo ser inferida exclusivamente da formulação matemática.
+            <strong>Métricas Poliedrais, Eficácia &eta; e Complexidade Computacional da Instância S0:</strong><br>
+            A instância semissintética S0 contempla 72.000 variáveis binárias de decisão, correspondentes a 2.000 veículos sorteados sem reposição (seed 42) dentre os 7.580 com histórico de OSs, avaliados em 36 subproblemas mensais independentes resolvidos pelo HiGHS. Na formulação geral, a intervenção preventiva elimina uma fração &eta; &isin; (0, 1] do risco esperado de falha corretiva; na instância nominal S0 adota-se a convenção de risco evitável com &eta; = 1,0 (ficando a parcela não evitável constante fora da otimização), enquanto a sensibilidade à eficácia parcial (&eta; &lt; 1) é avaliada nas fronteiras paramétricas do Apêndice D. O modelo totaliza 6.072 restrições lineares (72 de orçamento/capacidade + 6.000 mandatórias).
         </p>
 
-        <!-- APÊNDICE B: AUDITORIA E INTEGRIDADE PÚBLICA -->
+        <!-- APÊNDICE B: PROPOSTA EXPLORATÓRIA DE TRIAGEM E AUDITORIA -->
         <div id="apendice-b">
-        <h1>APÊNDICE B, PROTOCOLO DE AUDITORIA E INTEGRIDADE PÚBLICA DA SEA DITI</h1>
+        <h1>APÊNDICE B – PROPOSTA EXPLORATÓRIA DE PROTOCOLO DE TRIAGEM E AUDITORIA PARA AVALIAÇÃO FUTURA</h1>
         </div>
         <p>
-            Em estrita conformidade com a Lei Federal nº 14.133/2021, com os princípios constitucionais do devido processo legal e com a Instrução Normativa nº 05/2024 da SEA/SC, o protocolo de auditoria preventiva sobre fornecedores mecânicos compreende:
+            O roteiro a seguir constitui exclusivamente uma <strong>proposta exploratória de triagem para avaliação futura</strong>, e <strong>não</strong> uma recomendação institucional validada nem um conjunto de gatilhos automáticos de fiscalização ou sanção. Os limiares mencionados têm caráter meramente ilustrativo, não tendo sido validados empiricamente como regras de decisão operacional; eventual adoção permanece condicionada à calibração institucional e à validação humana, jurídica e operacional pela SEA/SC, em estrita conformidade com a Lei Federal nº 14.133/2021, o Decreto Estadual SC nº 1.382/2017 e os princípios constitucionais do devido processo legal, do contraditório, da ampla defesa e da eficiência administrativa (Constituição Federal de 1988, art. 5º, LV e art. 37):
         </p>
-        <ul style="margin-left: 20px; font-size: 8.5pt;">
-            <li>Triagem técnica preventiva e solicitação formal de justificativa circunstanciada à oficina credenciada para itens orçados com divergência superior a 2 desvios-padrão da mediana histórica regional, assegurando o contraditório, a ampla defesa e a manifestação pericial do fiscal do contrato antes de qualquer eventual aplicação de glosa definitiva;</li>
-            <li>Triagem exploratória e direcionamento de fiscalização pericial presencial para estabelecimentos credenciados agrupados em comunidades de alta densidade financeira e suspeição estrutural (Louvain Q &gt; 0,35), resguardando o contraditório, a ampla defesa e o devido processo administrativo legal (Lei Federal nº 14.133/2021);</li>
-            <li>Comunicação formal ao Tribunal de Contas de Santa Catarina (TCE-SC) das ordens atípicas isoladas pelo Isolation Forest para subsidiar auditorias periciais analíticas.</li>
+        <ul style="margin-left: 20px; font-size: 12pt;">
+            <li><strong>Critério exploratório de conferência orçamentária (sujeito a calibração):</strong> avaliar, em estudo-piloto, a priorização para conferência documental humana de itens orçados com desvio acentuado em relação à distribuição histórica regional (por exemplo, acima de 2 desvios-padrão da mediana regional, parâmetro ilustrativo ainda não validado operacionalmente), assegurando sempre o contraditório, a ampla defesa e a manifestação técnica do fiscal do contrato antes de qualquer decisão administrativa;</li>
+            <li><strong>Critério exploratório de amostragem em rede (sujeito a validação):</strong> investigar o uso das comunidades detectadas no grafo bipartido (por exemplo, referências exploratórias como modularidade <em>Q</em> &gt; 0,35, não validadas como gatilho operacional) como apoio à priorização amostral de vistorias técnicas, reconhecendo que concentrações podem decorrer de fatores legítimos como proximidade geográfica ou especialização mecânica;</li>
+            <li><strong>Conferência humana das ordens sinalizadas pelo Isolation Forest:</strong> restringir o uso do escore de atipicidade à ordenação de filas internas de revisão documental pela equipe da SEA/SC; qualquer eventual medida administrativa ou encaminhamento a instâncias de controle dependerá exclusivamente de apuração documental independente e deliberação da autoridade competente, jamais de acionamento automático por escore estatístico.</li>
         </ul>
 
         <!-- APÊNDICE C: REPRODUTIBILIDADE CIENTÍFICA -->
         <div id="apendice-c">
-        <h1 style="margin-top: 8pt; margin-bottom: 4pt;">APÊNDICE C, CADERNO METODOLÓGICO DE REPRODUTIBILIDADE E ADERÊNCIA ÀS DIRETRIZES DA ACM E INFORMS</h1>
+        <h1 style="margin-top: 8pt; margin-bottom: 4pt;">APÊNDICE C – CADERNO METODOLÓGICO DE REPRODUTIBILIDADE E ADERÊNCIA ÀS DIRETRIZES DA ACM E INFORMS</h1>
         </div>
-        <p style="font-size: 7.8pt; margin-bottom: 2px;">
+        <p>
             Em alinhamento conceitual com as diretrizes e boas práticas de reprodutibilidade computacional preconizadas pela <strong>Association for Computing Machinery (ACM Artifact Guidelines)</strong> e pela <strong>INFORMS Journal on Computing</strong>, o framework disponibiliza os seguintes artefatos de rastreabilidade:
         </p>
-        <ul style="margin-left: 18px; font-size: 7.5pt; margin-top: 2px; margin-bottom: 2px; line-height: 1.2;">
-            <li><strong>Semente Aleatória Global:</strong> Seed 42 fixada em todos os componentes estocásticos (particionamento, bootstrapping e validação cruzada) para viabilizar replicação idêntica;</li>
-            <li><strong>Dicionário de Variáveis e Linhagem de Dados:</strong> Mapeamento transparente dos 350.737 registros de itens brutos, 274.823 itens saneados (correspondentes a 60.114 OSs cobradas e 77.867 OSs brutas) e da amostra focal de 2.000 veículos monitorados por 36 meses;</li>
+        <ul style="margin-left: 18px; font-size: 12pt; line-height: 1.5;">
+            <li><strong>Semente Aleatória Global:</strong> Seed 42 fixada nos componentes estocásticos do pipeline (particionamento, bootstrapping e validação cruzada) para viabilizar determinismo numérico desses procedimentos sobre os artefatos processados no Modo 1 (sem implicar replicação externa integral a partir dos microdados brutos restritos da SEA/SC);</li>
+            <li><strong>Dicionário de Variáveis e Linhagem de Dados:</strong> Mapeamento transparente dos 350.737 registros de itens brutos integralmente preservados após saneamento (0 descartes na carga, conforme <code>rastreabilidade_saneamento.json</code>), consolidados em 77.867 OSs únicas (sendo 60.114 OSs COBRADAS / 267.358 itens), 42.278 instâncias veículo-mês e amostra focal S0 de 2.000 veículos monitorados por 36 meses;</li>
             <li><strong>Código Aberto e Solvers Auditáveis:</strong> Emprego exclusivo dos solvers HiGHS e CBC sob formulações matemáticas lineares puras, sem dependência de bibliotecas proprietárias de caixa-preta;</li>
             <li><strong>Rastreamento Experimental:</strong> Suíte automatizada de testes com verificação de invariantes numéricos e integridade de artefatos.</li>
         </ul>
 
-        <h2 style="margin-top: 4px; margin-bottom: 2px; font-size: 9pt;">Apêndice C.1, Registro Factual de Execuções e Portabilidade Multiplataforma</h2>
-        <p style="font-size: 7.5pt; margin-bottom: 2px;">
-            A tabela a seguir consolida o histórico factual de execuções independentes do pipeline, registrando o ambiente computacional, as entradas fornecidas, os códigos de saída, eventuais falhas e intervenções manuais:
+        <h2 style="margin-top: 14pt; margin-bottom: 6pt; font-size: 12pt;">Apêndice C.1 – Portabilidade Computacional dos Artefatos Processados (Modo de Reprodução 1)</h2>
+        <p>
+            A tabela a seguir consolida o histórico factual de execuções multiplataforma do pipeline conduzidas pelo autor sobre os <strong>artefatos processados do Modo de Reprodução 1</strong> (bases Parquet anonimizadas e logs versionados no repositório), registrando o ambiente computacional, os checkpoints verificados e a congruência numérica entre Linux e Windows. Ressalva-se explicitamente que estes testes aferem a <strong>portabilidade computacional no Modo 1</strong> e <strong>não</strong> constituem replicação externa independente da análise completa a partir dos dados administrativos brutos da SEA/SC (os quais permanecem sob custódia institucional e restrição da LGPD):
         </p>
-        <table style="font-size: 6.5pt; line-height: 1.15; margin-bottom: 2px;">
+        <div class="titulo-tabela">Tabela – Portabilidade Computacional dos Artefatos Processados e Checkpoints de Congruência (Modo de Reprodução 1)</div>
+        <table style="font-size: 10pt; line-height: 1.2; margin-bottom: 8pt;">
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
                     <th style="width: 32%; padding: 1px 3px;">Dimensão / Checkpoint Auditado</th>
@@ -2720,32 +2955,32 @@ def main():
                     <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (100% Idêntico)</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><strong>Verdictos Epistemológicos H1 a H4</strong></td>
-                    <td style="text-align: center; padding: 1px 3px;">H1 Não / H2 Parcial<br>H3 Sim / H4 Não</td>
-                    <td style="text-align: center; padding: 1px 3px;">H1 Não / H2 Parcial<br>H3 Sim / H4 Não</td>
-                    <td style="text-align: center; padding: 1px 3px;">H1 Não / H2 Parcial<br>H3 Sim / H4 Não</td>
-                    <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (Sem HARKing)</td>
+                    <td style="padding: 1px 3px;"><strong>Vereditos Epistemológicos H1 a H4</strong></td>
+                    <td style="text-align: center; padding: 1px 3px;">H1 Parcial / H2 Não<br>H3 Sim (S0) / H4 Não</td>
+                    <td style="text-align: center; padding: 1px 3px;">H1 Parcial / H2 Não<br>H3 Sim (S0) / H4 Não</td>
+                    <td style="text-align: center; padding: 1px 3px;">H1 Parcial / H2 Não<br>H3 Sim (S0) / H4 Não</td>
+                    <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (Protocolo Interno)</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Total de Checkpoints Aprovados (Suíte)</strong></td>
                     <td style="text-align: center; padding: 1px 3px;">20 / 20 PASS</td>
                     <td style="text-align: center; padding: 1px 3px;">20 / 20 PASS</td>
                     <td style="text-align: center; padding: 1px 3px;">20 / 20 PASS</td>
-                    <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">100% REPRODUTÍVEL</td>
+                    <td style="text-align: center; color: #15803d; font-weight: bold; padding: 1px 3px;">PASS (Modo 1)</td>
                 </tr>
             </tbody>
         </table>
-        <div style="background: #f8fafc; border-left: 3px solid #0284c7; padding: 3px 6px; margin: 3px 0; font-size: 7.2pt; color: #334155; line-height: 1.2;">
-            <strong>Delimitação Metodológica entre Protocolo A e Protocolo B na Portabilidade Multiplataforma:</strong><br>
-            A auditoria experimental estabelece uma distinção rigorosa entre dois protocolos de reprodução:
+        <div style="background: #f8fafc; border-left: 3px solid #0284c7; padding: 6pt 10pt; margin: 8pt 0; font-size: 10pt; color: #1e293b; line-height: 1.3;">
+            <strong>Delimitação Metodológica entre Modo de Reprodução 1 e Modo de Reprodução 2 na Portabilidade Multiplataforma:</strong><br>
+            Para evitar qualquer ambiguidade com os Protocolos A e B de validação temporal (Capítulo 3), a auditoria de portabilidade distingue dois modos de reprodução computacional:
             <ul style="margin: 2px 0 0 14px; padding: 0;">
-                <li><strong>Protocolo A (Base Processada em Parquet com Hashes SHA-256 e Anonimização LGPD):</strong> Apresenta portabilidade plenamente verificada e congruência matemática absoluta entre os ambientes Linux e Windows 11 (zero drift e diferença de R$ 0,00 no fechamento aritmético do solver HiGHS, com 20 de 20 checkpoints aprovados);</li>
-                <li><strong>Protocolo B (Ingestão Primária a partir do CSV Bruto de 1,2 GB):</strong> O código de saída 1 observado no script preliminar <code>01_auditoria_dados.py</code> no ambiente Windows decorreu exclusivamente da supressão deliberada do arquivo CSV desanonimizado (<code>Geral_de_OS_23439885_202609110934.csv</code>), retido por imperativo de segurança da informação e proteção de dados pessoais (LGPD). Portanto, o Protocolo B permanece <em>condicionado à disponibilização e custódia institucional dos dados brutos</em>, razão pela qual a portabilidade da pesquisa é demonstrada como plenamente verificada no Protocolo A, não cabendo afirmar portabilidade integral e irrestrita no Protocolo B sem a posse do arquivo primário restrito.</li>
+                <li><strong>Modo de Reprodução 1 (Base Processada em Parquet com Hashes SHA-256 e Anonimização LGPD):</strong> Apresenta portabilidade verificada e congruência numérica entre Linux e Windows 11 (zero drift e diferença de R$ 0,00 no solver HiGHS, com 20 de 20 checkpoints aprovados);</li>
+                <li><strong>Modo de Reprodução 2 (Ingestão Primária a partir do CSV Bruto Institucional):</strong> O código de saída 1 observado no script preliminar <code>01_auditoria_dados.py</code> em ambiente Windows decorreu exclusivamente da supressão deliberada do CSV não anonimizado (<code>Geral_de_OS_23439885_202609110934.csv</code>), retido por exigência da LGPD. Assim, o Modo 2 permanece <em>condicionado à custódia institucional dos dados brutos</em>, enquanto a portabilidade dos artefatos do Modo 1 foi verificada nos testes multiplataforma descritos.</li>
             </ul>
         </div>
 
-        <h3 style="margin-top: 4px; margin-bottom: 2px; font-size: 8.5pt; color: #0f172a;">Indicadores Oficiais de Auditoria e Portabilidade Experimental (Multi-OS)</h3>
-        <table style="font-size: 6.5pt; line-height: 1.15; margin-bottom: 2px;">
+        <div class="titulo-tabela">Tabela – Indicadores de Auditoria e Portabilidade Experimental Multi-OS (Modo de Reprodução 1)</div>
+        <table style="font-size: 10pt; line-height: 1.2; margin-bottom: 8pt;">
             <thead>
                 <tr style="background: #334155; color: #ffffff;">
                     <th style="width: 28%; padding: 1px 3px;">Indicador de Qualidade</th>
@@ -2764,8 +2999,8 @@ def main():
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Taxa de execução integral</strong></td>
                     <td style="padding: 1px 3px;">Capacidade de concluir todas as etapas do pipeline analítico</td>
-                    <td style="text-align: center; font-weight: bold; color: #15803d; padding: 1px 3px;">100,0% (Prot. A)</td>
-                    <td style="padding: 1px 3px;">Conclusão integral no Protocolo A; Protocolo B condicionado à posse do CSV bruto</td>
+                    <td style="text-align: center; font-weight: bold; color: #15803d; padding: 1px 3px;">100,0% (Modo 1)</td>
+                    <td style="padding: 1px 3px;">Conclusão integral no Modo 1 (Parquet LGPD); Modo 2 condicionado à posse do CSV bruto</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Taxa de equivalência numérica</strong></td>
@@ -2783,92 +3018,92 @@ def main():
                     <td style="padding: 1px 3px;"><strong>Falhas por sistema operacional</strong></td>
                     <td style="padding: 1px 3px;">Limitações de portabilidade cruzada entre plataformas</td>
                     <td style="text-align: center; font-weight: bold; padding: 1px 3px;">Linux: 0 / Win: 0*</td>
-                    <td style="padding: 1px 3px;">Portabilidade verificada no Protocolo A (*saída 1 no Script 01 sob Prot. B por LGPD)</td>
+                    <td style="padding: 1px 3px;">Portabilidade verificada no Modo 1 (*saída 1 no Script 01 sob Modo 2 por LGPD)</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><strong>Intervenções manuais necessárias</strong></td>
                     <td style="padding: 1px 3px;">Grau de autonomia da reprodução por pesquisadores externos</td>
                     <td style="text-align: center; font-weight: bold; color: #15803d; padding: 1px 3px;">0 (Autônomo)</td>
-                    <td style="padding: 1px 3px;">Execução autônoma em um clique sobre os artefatos do Protocolo A</td>
+                    <td style="padding: 1px 3px;">Execução autônoma sobre os artefatos do Modo 1</td>
                 </tr>
             </tbody>
         </table>
 
         <div id="apendice-c-2">
-        <h2 style="margin-top: 8pt; margin-bottom: 3pt; font-size: 10pt;">Apêndice C.2, Comprovação de Reprodutibilidade via Trilha de Logs e Artefatos Originais (Protocolo A)</h2>
+        <h2 style="margin-top: 14pt; margin-bottom: 6pt; font-size: 12pt;">Apêndice C.2 – Verificação de Integridade via Trilha de Logs e Artefatos Processados (Modo de Reprodução 1)</h2>
         </div>
-        <p style="font-size: 7.5pt; line-height: 1.25; margin-bottom: 3px;">
-            A reprodutibilidade experimental é rigorosamente delimitada no <strong>Protocolo A</strong>, assegurando portabilidade multiplataforma autônoma e congruência matemática absoluta (20 de 20 checkpoints aprovados, zero <em>drift</em> e fechamento financeiro exato ao centavo de R$ 6.990.697,14 no Cenário S0 do solver HiGHS). Contudo, em estrito rigor metodológico e pericial, a confirmação independente por pesquisadores externos e órgãos de controle público (TCE-SC) <strong>depende diretamente da verificação e conferência cruzada dos logs de execução e da integridade criptográfica dos artefatos originais preservados no repositório</strong>.
+        <p>
+            A verificação computacional aqui documentada é <strong>estritamente delimitada ao Modo de Reprodução 1 (artefatos processados em Parquet e logs versionados no repositório)</strong>, no qual se observou portabilidade multiplataforma entre Linux e Windows e equivalência numérica nos 20 checkpoints automatizados (zero <em>drift</em> e fechamento aritmético de R$ 6.990.697,14 no Cenário S0 do solver HiGHS). Como a reexecução integral a partir dos microdados administrativos brutos (Modo 2) depende de acesso institucional autorizado pela SEA/SC sob a LGPD, a conferência por leitores externos ou órgãos de controle (TCE-SC) restringe-se aos artefatos processados, aos logs de execução e às assinaturas SHA-256 arquivadas no repositório, <strong>não configurando replicação externa independente da coleta e pré-processamento primários</strong>.
         </p>
-        <p style="font-size: 7.5pt; line-height: 1.25; margin-bottom: 3px;">
-            Para viabilizar a auditoria forense integral sem necessidade de requisição à custódia restrita dos dados brutos (preservados sob sigilo da LGPD), disponibiliza-se a matriz de artefatos originais canônicos, acompanhada de seus respectivos identificadores, volumes e assinaturas digitais criptográficas SHA-256 (calculadas sobre os arquivos originais persistidos no diretório <code>public-fleet-prescriptive-analytics/</code>):
+        <p>
+            Para viabilizar a inspeção dos artefatos derivados no Modo 1 sem exposição de dados pessoais ou cadastrais brutos, apresenta-se a síntese legível dos arquivos canônicos com prefixos/sufixos SHA-256 (as assinaturas integrais de 64 caracteres constam no repositório em <code>public-fleet-prescriptive-analytics/</code>):
         </p>
 
-        <div class="titulo-tabela" style="font-size: 7.5pt; margin-top: 3px;">Tabela 41, Matriz de Integridade Criptográfica dos Artefatos Originais e Logs Auditados (Protocolo A)</div>
-        <table style="font-size: 6.2pt; line-height: 1.12; margin-bottom: 2px;">
+        <div class="titulo-tabela" style="font-size: 10pt; margin-top: 10pt;">Tabela 3 – Matriz de Integridade Criptográfica dos Artefatos Originais e Logs Auditados (Modo de Reprodução 1)</div>
+        <table style="font-size: 10pt; line-height: 1.2; margin-bottom: 6pt;">
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
-                    <th style="width: 25%; padding: 1px 3px;">Artefato / Base de Dados</th>
-                    <th style="width: 14%; text-align: center; padding: 1px 3px;">Tamanho / Registros</th>
-                    <th style="width: 25%; padding: 1px 3px;">Conteúdo Científico Auditado</th>
-                    <th style="width: 36%; padding: 1px 3px;">Assinatura Criptográfica SHA-256 Verificável</th>
+                    <th style="width: 30%; padding: 3px 4px;">Artefato / Base de Dados</th>
+                    <th style="width: 18%; text-align: center; padding: 3px 4px;">Tamanho / Registros</th>
+                    <th style="width: 30%; padding: 3px 4px;">Conteúdo Científico Auditado</th>
+                    <th style="width: 22%; padding: 3px 4px;">SHA-256 (Síntese)</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>os_consolidadas_processadas.parquet</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">6,41 MB (77.867 OSs)</td>
-                    <td style="padding: 1px 3px;">Base consolidada de OSs (2020–2026), valores liquidados e glosas.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">0cedc6f73196a0bf4c0eea5cbaba1b2af777a4aa73371f263cb34288c076e50b</td>
+                    <td style="padding: 3px 4px;"><code>os_consolidadas_processadas.parquet</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">6,41 MB (77.867 OSs)</td>
+                    <td style="padding: 3px 4px;">Base consolidada de OSs (2020–2026), valores e glosas.</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">0cedc6f7…c076e50b</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>os_itens_processados.parquet</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">12,88 MB (350.737 itens)</td>
-                    <td style="padding: 1px 3px;">Itens discriminados de peças e mão de obra com filtros contratuais.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">fcc0797db4c8300e7585780dd20e2017a53bae70b5a4ec067373fd36151ec72b</td>
+                    <td style="padding: 3px 4px;"><code>os_itens_processados.parquet</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">12,88 MB (350.737 itens)</td>
+                    <td style="padding: 3px 4px;">Itens discriminados de peças e mão de obra.</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">fcc0797d…6151ec72b</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>painel_veiculo_mes_longitudinal.parquet</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">1,79 MB (42.278 pares)</td>
-                    <td style="padding: 1px 3px;">Painel longitudinal mensal estruturado para modelagem MILP.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">98958c6016a5ea99516ccabc508f0fd1c5870530e83b36cc3bfab02df2430584</td>
+                    <td style="padding: 3px 4px;"><code>painel_veiculo_mes_longitudinal.parquet</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">1,79 MB (42.278 pares)</td>
+                    <td style="padding: 3px 4px;">Painel longitudinal mensal para modelagem preditiva.</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">98958c60…2430584</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>os_anomalias_detectadas.parquet</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">7,15 MB (662 anomalias)</td>
-                    <td style="padding: 1px 3px;">Registros isolados pelo Isolation Forest com scores e justificativas.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">558d385dee6a1d13316015a2d0e7bbed4cc61cf0c94291e802dd320fe24ac535</td>
+                    <td style="padding: 3px 4px;"><code>os_anomalias_detectadas.parquet</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">7,15 MB (662 anomalias)</td>
+                    <td style="padding: 3px 4px;">Registros sinalizados pelo Isolation Forest.</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">558d385d…24ac535</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>base_institucional_b_benchmark.parquet</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">208 KB (5.000 OSs)</td>
-                    <td style="padding: 1px 3px;">Benchmark computacional sintético calibrado para teste algorítmico.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">e6d710147e31c1a4f59375961a4909b3576a558ff197db35b8a013cc98268573</td>
+                    <td style="padding: 3px 4px;"><code>base_institucional_b_benchmark.parquet</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">208 KB (5.000 OSs)</td>
+                    <td style="padding: 3px 4px;">Benchmark computacional sintético calibrado.</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">e6d71014…98268573</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>registro_auditoria_ocorrencias.jsonl</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">15,0 KB (Append-only)</td>
-                    <td style="padding: 1px 3px;">Log transacional imutável com timestamp UTC e arquitetura CPU.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">08c32134f31ea2ff7891a48ebfc398ff3a3046dbce0deece99ffe6975d2a2fef</td>
+                    <td style="padding: 3px 4px;"><code>registro_auditoria_ocorrencias.jsonl</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">15,0 KB (Append-only)</td>
+                    <td style="padding: 3px 4px;">Log transacional imutável (UTC / arquitetura CPU).</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">08c32134…5d2a2fef</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>relatorio_auditoria_portabilidade.json</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">3,0 KB (6 indicadores)</td>
-                    <td style="padding: 1px 3px;">Relatório de auditoria multi-OS (zero falhas e 100% equivalência).</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">78e52b96ca5b2b1f31ae5a7020df1072fd817c70179bd7cddcb4af8cb94e51d9</td>
+                    <td style="padding: 3px 4px;"><code>relatorio_auditoria_portabilidade.json</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">3,0 KB (6 indicadores)</td>
+                    <td style="padding: 3px 4px;">Relatório de auditoria multi-OS (zero falhas).</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">78e52b96…b94e51d9</td>
                 </tr>
                 <tr>
-                    <td style="padding: 1px 3px;"><code>certificado_reprodutibilidade_cientifica.json</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">3,9 KB (20 checkpoints)</td>
-                    <td style="padding: 1px 3px;">Certificação formal de invariantes numéricos e vereditos de H1 a H4.</td>
-                    <td style="font-family: monospace; font-size: 5.4pt; word-break: break-all; padding: 1px 3px;">9f26499181acad9986461ca23e36639f7bd4884035e66849f87092c7f9ff9d95</td>
+                    <td style="padding: 3px 4px;"><code>certificado_reprodutibilidade_cientifica.json</code></td>
+                    <td style="text-align: center; padding: 3px 4px;">3,9 KB (20 checkpoints)</td>
+                    <td style="padding: 3px 4px;">Certificação de invariantes e vereditos H1–H4.</td>
+                    <td style="font-family: monospace; font-size: 10pt; padding: 3px 4px;">9f264991…7f9ff9d95</td>
                 </tr>
             </tbody>
         </table>
-        <div class="fonte-tabela" style="font-size: 6.8pt; margin-bottom: 3px;">Fonte: Trilha de auditoria criptográfica e artefatos de dados do projeto (2026).</div>
+        <div class="fonte-tabela" style="font-size: 10pt; margin-bottom: 10pt;">Fonte: Trilha de auditoria criptográfica do projeto (2026). As assinaturas SHA-256 integrais de 64 caracteres estão arquivadas no repositório público.</div>
 
-        <div class="titulo-tabela" style="font-size: 7.5pt; margin-top: 3px;">Tabela 42, Trilha Auditada de Execução dos Scripts e Evidências Científicas Telemetrizadas (Protocolo A)</div>
-        <table style="font-size: 6.2pt; line-height: 1.15; margin-bottom: 2px;">
+        <div class="titulo-tabela" style="font-size: 10pt; margin-top: 10pt;">Tabela 4 – Trilha Auditada de Execução dos Scripts e Evidências Científicas Telemetrizadas (Protocolo A)</div>
+        <table style="font-size: 10pt; line-height: 1.2; margin-bottom: 6pt;">
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
                     <th style="width: 22%; padding: 1px 3px;">Script / Módulo</th>
@@ -2904,39 +3139,51 @@ def main():
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><code>08_otimizacao_milp.py</code></td>
-                    <td style="text-align: center; padding: 1px 3px;">9,15s</td>
+                    <td style="text-align: center; padding: 1px 3px;">9,47s (MIP 8,02s)</td>
                     <td style="text-align: center; color: #16a34a; font-weight: bold; padding: 1px 3px;">0 (OK)</td>
-                    <td style="padding: 1px 3px;">HiGHS Gap = 0,0000% (Ótimo Provado); Economia Prescritiva S0: R$ 6.990.697,14 (13,66%).</td>
+                    <td style="padding: 1px 3px;">HiGHS Gap = 0,0000% (Ótimo Provado em S0 semissintético); Economia simulada S0: R$ 6.990.697,14 (13,66% vs. BL0; R$ 848,32 vs. heurística viável).</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><code>09_validacao_estatistica.py</code></td>
                     <td style="text-align: center; padding: 1px 3px;">1,36s</td>
                     <td style="text-align: center; color: #16a34a; font-weight: bold; padding: 1px 3px;">0 (OK)</td>
-                    <td style="padding: 1px 3px;">Wilcoxon p &lt; 10^-15; H1 Não Sustentada (meta 15%); H2 Parcial; H3 Sustentada; H4 Não Sustentada.</td>
+                    <td style="padding: 1px 3px;">P1 Sustentada; H1 Parcialmente Sustentada (ROC-AUC +0,0095; MAE -0,62% &lt; 15%); H2 Não Sustentada; H3 Resultado favorável apenas sob as premissas simuladas de S0; H4 Não Sustentada.</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><code>verificar_replicacao.py</code></td>
                     <td style="text-align: center; padding: 1px 3px;">3,34s</td>
                     <td style="text-align: center; color: #16a34a; font-weight: bold; padding: 1px 3px;">0 (OK)</td>
-                    <td style="padding: 1px 3px;">20 de 20 Checkpoints Auditados com Sucesso (100% REPRODUTÍVEL, zero drift entre OSs).</td>
+                    <td style="padding: 1px 3px;">20 de 20 Checkpoints Auditados com Sucesso no Modo 1 (zero drift entre Linux e Windows).</td>
                 </tr>
                 <tr>
                     <td style="padding: 1px 3px;"><code>pytest tests/ -v</code></td>
                     <td style="text-align: center; padding: 1px 3px;">0,72s</td>
                     <td style="text-align: center; color: #16a34a; font-weight: bold; padding: 1px 3px;">0 (OK)</td>
-                    <td style="padding: 1px 3px;">10/10 testes unitários formais aprovados; fechamento aritmético exato ao centavo verificado.</td>
+                    <td style="padding: 1px 3px;">20/20 testes automatizados aprovados; fechamento aritmético exato verificado.</td>
                 </tr>
             </tbody>
         </table>
-        <div class="fonte-tabela" style="font-size: 6.8pt; margin-bottom: 2px;">Fonte: Log consolidado de execução computacional <code>results/logs/execucao_log.json</code> (ID: RUN-20261022-114541-V1-B6D5D39).</div>
+        <div class="fonte-tabela" style="font-size: 10pt; margin-bottom: 8pt;">Fonte: Log consolidado de execução computacional <code>results/logs/execucao_log.json</code> (ID: RUN-20261022-114541-V1-B6D5D39).</div>
 
-        <div style="background: #f8fafc; border-left: 3px solid #16a34a; padding: 3px 6px; margin: 3px 0; font-size: 7.2pt; color: #1e293b; line-height: 1.2;">
-            <strong>Protocolo de Verificação Autônoma para Pesquisadores Externos:</strong><br>
-            A reprodutibilidade dos resultados pode ser certificada de forma autônoma e automatizada em qualquer computador com Python 3.9+:
-            <pre style="background: #0f172a; color: #f8fafc; padding: 2px 4px; border-radius: 3px; font-size: 6.5pt; margin: 2px 0; overflow-x: auto;"><code>pytest public-fleet-prescriptive-analytics/tests/test_reproducibility.py -v
-python public-fleet-prescriptive-analytics/scripts/11_consolidar_auditoria_portabilidade.py</code></pre>
-            A correspondência dos hashes SHA-256 e a passagem dos testes atestam que nenhuma discrepância ocorreu frente aos resultados reportados.
+        <div style="background: #f8fafc; border-left: 3px solid #16a34a; padding: 6pt 10pt; margin: 8pt 0; font-size: 10pt; color: #1e293b; line-height: 1.35;">
+            <strong>Protocolo de Verificação no Modo 1 (Artefatos Processados e Benchmark Sintético):</strong><br>
+            A verificação dos testes de invariantes e da auditoria de portabilidade sobre os artefatos processados arquivados no repositório (Modo 1; sem incluir reprocessamento dos CSVs brutos restritos da SEA/SC) pode ser executada em ambiente Python 3.9+ com os comandos abaixo:
+            <pre style="background: #0f172a; color: #f8fafc; padding: 6pt 8pt; border-radius: 3px; font-size: 10pt; line-height: 1.35; margin: 5pt 0; white-space: pre-wrap; overflow-wrap: anywhere;"><code>pytest -v \\
+  public-fleet-prescriptive-analytics/tests/test_reproducibility.py
+
+python \\
+  public-fleet-prescriptive-analytics/scripts/11_consolidar_auditoria_portabilidade.py</code></pre>
+            A correspondência dos hashes SHA-256 e a aprovação dos 20 testes confirmam a integridade e a portabilidade computacional dos artefatos processados no Modo 1; a reprodução integral a partir dos microdados brutos (Modo 2) permanece condicionada à autorização institucional da SEA/SC.
         </div>
+
+        <!-- APÊNDICE D: GALERIA COMPLEMENTAR DAS 101 FIGURAS -->
+        <div id="apendice-d">
+        <h1>APÊNDICE D – GALERIA COMPLEMENTAR DAS 101 FIGURAS DA PESQUISA</h1>
+        </div>
+        <p>
+            Para preservar a concisão do corpo textual da dissertação sem renunciar à transparência documental e visual, este apêndice reúne o catálogo completo das <strong>101 ilustrações geradas no projeto</strong>. <strong>Separação de rastreabilidade:</strong> (i) as <strong>Figuras 01 a 15, 18, 64, 73, 87, 91 a 97 e 98 a 101</strong> correspondem diretamente a saídas reproduzidas a partir dos artefatos auditados v6.0 (<code>.parquet</code>, <code>.json</code> e <code>.joblib</code>) da base censitária da SEA/SC e do cenário S0; (ii) as demais figuras (<strong>16–17, 19–63, 65–72, 74–86 e 88–90</strong>) constituem <strong>visualizações exploratórias complementares</strong> do percurso analítico, mantidas para documentação sem substituir os resultados principais auditados. <strong>Ressalva sobre força das afirmações:</strong> o campo <em>Proposta para Avaliação Futura</em> em cada ficha registra exclusivamente hipóteses operacionais ou sugestões para eventual teste-piloto condicionado à validação humana e à análise de custo de erros, <strong>não constituindo conclusão empírica direta nem recomendação de implantação imediata</strong>:
+        </p>
+        {galeria_todas_figuras_html}
 
         </div> <!-- FIM SEÇÃO TEXTUAL -->
     </body>
@@ -2949,21 +3196,27 @@ python public-fleet-prescriptive-analytics/scripts/11_consolidar_auditoria_porta
     import tcc_estrutura as TE  # NBR 14724: problema, justificativa, objetivos, caracterização, retomada e trabalhos futuros
     for marca, blocos in (("<!--TCC_INTRO-->", TE.intro()), ("<!--TCC_ESTRUTURA-->", TE.estrutura_trabalho("1.5")),
                           ("<!--TCC_METODO-->", TE.metodo()), ("<!--TCC_CONCL_OBJ-->", TE.conclusao_objetivos()),
-                          ("<!--TCC_CONCL_FUT-->", TE.conclusao_futuros("13.4"))):
-        html_content = html_content.replace(marca, TE.html(blocos, quadro={"<!--TCC_METODO-->": "3.1", "<!--TCC_CONCL_OBJ-->": "13.1"}.get(marca)), 1)
+                          ("<!--TCC_CONCL_FUT-->", TE.conclusao_futuros("12.4"))):
+        html_content = html_content.replace(marca, TE.html(blocos, quadro={"<!--TCC_METODO-->": "3.1", "<!--TCC_CONCL_OBJ-->": "12.1"}.get(marca)), 1)
     html_content = TE.inserir_referencias(html_content)
+    # Inserir corpo da Declaração de Uso Ético de IA (evitando duplicação pelo hook uso_etico_ia.ativar)
+    _ia_corpo = re.sub(r"<h2>.*?</h2>", "", uso_etico_ia.html(nivel="h2"), count=1, flags=re.S)
+    html_content = html_content.replace("<!--USO_ETICO_IA_CORPO-->", _ia_corpo, 1)
+    html_content = gerar_listas_quadros_e_tabelas(html_content)
     html_content = gerar_sumario_automatico(html_content)
+    html_content = normalizar_fontes_udesc(html_content)
 
     print("Gerando PDF com WeasyPrint (300 DPI - Dissertação Completa)...")
-    # A ficha catalográfica recebe o total de páginas do próprio PDF renderizado
-    # (ponto fixo: renderiza, conta, e só re-renderiza se a contagem divergir).
+    # A ficha catalográfica recebe o total de páginas contadas conforme ABNT/UDESC
+    # (Folha de Rosto = p. 1; a Capa não entra na contagem, logo total = len(pages) - 1).
     total_paginas = 120
     documento = weasyprint.HTML(string=html_content.replace("__TOTAL_PAGINAS__", str(total_paginas))).render()
-    if len(documento.pages) != total_paginas:
-        total_paginas = len(documento.pages)
+    paginas_contadas = max(1, len(documento.pages) - 1)
+    if paginas_contadas != total_paginas:
+        total_paginas = paginas_contadas
         documento = weasyprint.HTML(string=html_content.replace("__TOTAL_PAGINAS__", str(total_paginas))).render()
     documento.write_pdf(str(pdf_out))
-    print(f"Total de páginas (ficha catalográfica sincronizada): {len(documento.pages)}")
+    print(f"Total de páginas no PDF: {len(documento.pages)} | Contagem ABNT/UDESC sem capa (ficha catalográfica): {total_paginas}")
     print(f"Dissertação compilada com sucesso em: {pdf_out.name} ({pdf_out.stat().st_size / (1024 * 1024):.2f} MB)")
 
     # Geração do Documento Word Completo (.docx - Cobertura Integral 120 Páginas e 97 Figuras)
@@ -2974,15 +3227,20 @@ python public-fleet-prescriptive-analytics/scripts/11_consolidar_auditoria_porta
     except Exception as e:
         print(f"Nota na compilação do Word com compilar_dissertacao_mestrado_docx: {e}")
 
-    # Sincronização nos destinos oficiais da dissertação (atualizando tcc_eduardo.pdf e tcc.pdf)
+    # Sincronização nos destinos oficiais da dissertação (atualizando todas as cópias ativas de tcc_eduardo.pdf)
     destinos = [
         BASE_DIR / "relatorios/principais/tcc_eduardo.pdf",
         BASE_DIR / "relatorios/principais/dissertacao.pdf",
         RELATORIOS_DIR / "dissertacao_mestrado_completa_ppgcap_udesc.pdf",
         RELATORIOS_DIR / "relatorio_dissertacao_completo.pdf",
+        RELATORIOS_DIR / "pdf/dissertacao_e_artigos/tcc_eduardo.pdf",
         PDF_DIR / "relatorio_dissertacao_completo.pdf",
+        PDF_DIR / "tcc_eduardo.pdf",
         DOCS_DIR / "dissertacao_mestrado_completa_ppgcap_udesc.pdf",
-        DASH_PDF_DIR / "relatorio_dissertacao_completo.pdf"
+        DOCS_DIR / "tcc_eduardo.pdf",
+        DASH_PDF_DIR / "relatorio_dissertacao_completo.pdf",
+        DASH_PDF_DIR / "tcc_eduardo.pdf",
+        BASE_DIR / "dashboard/relatorios/pdf/dissertacao_e_artigos/tcc_eduardo.pdf",
     ]
     for d in destinos:
         try:

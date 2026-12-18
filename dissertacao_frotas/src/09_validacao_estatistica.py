@@ -206,21 +206,22 @@ def executar_validacao_estatistica():
                    ante=None, lim=p1_sustentada,
                    crit_ante="—", crit_lim="KS p < 0,05 e assimetria em módulo > 1",
                    evid=f"KS = {br(ks_stat, 4)} (p {'< 1e-15' if ks_pval < 1e-15 else '= ' + format(ks_pval, '.1e')}); assimetria {br(skewness)}; curtose {br(kurtosis)}"),
-        "H1": dict(nome="Hipótese H1: Fusão de manutenção e patrimônio (M+P)",
+        "H1": dict(nome="Hipótese H1: Fusão parcial de manutenção e patrimônio (M vs. M+P; abastecimento não testado)",
                    ante=bool(abl["h1_sustentada_anteprojeto"]), lim=bool(abl["h1_sustentada_limiar"]),
                    crit_ante="M+P melhora ao menos uma métrica principal (IC95 exclui zero)", crit_lim="ganho no MAE >= 15%",
-                   evid=(f"ROC-AUC +{br(abl['dif_roc_auc_MP_menos_M'], 4)} [IC95 {br(abl['ic95_dif_roc_auc'][0], 4)}; {br(abl['ic95_dif_roc_auc'][1], 4)}]; "
+                   evid=(f"M vs. M+P (sem abastecimento por ausência de sobreposição temporal com 2025–2026): "
+                         f"ROC-AUC +{br(abl['dif_roc_auc_MP_menos_M'], 4)} [IC95 {br(abl['ic95_dif_roc_auc'][0], 4)}; {br(abl['ic95_dif_roc_auc'][1], 4)}]; "
                          f"MAE {br(h1_ganho)}% [IC95 {br(h1_ic[0])}%; {br(h1_ic[1])}%]")),
         "H2": dict(nome="Hipótese H2: Ensembles competitivos frente a SVR-RBF",
                    ante=bool(h2r["h2_sustentada"]), lim=None,
                    crit_ante="algum ensemble não inferior ao SVR (margem 5% no MAE; −0,02 na AUC) nas duas tarefas", crit_lim="—",
                    evid=(f"HistGB × SVR: MAE {br(100 * comp['dif_mae_rel_vs_svr'])}% [IC95 {br(100 * comp['ic95_dif_mae_rel'][0])}%; {br(100 * comp['ic95_dif_mae_rel'][1])}%]; "
                          f"AUC +{br(comp['dif_auc_vs_svc'], 4)} [IC95 {br(comp['ic95_dif_auc'][0], 4)}; {br(comp['ic95_dif_auc'][1], 4)}]")),
-        "H3": dict(nome="Hipótese H3: Política MILP reduz o custo esperado",
+        "H3": dict(nome="Hipótese H3: Política MILP reduz o custo esperado (Cenário S0)",
                    ante=bool(milp["hipotese_h3_sustentada_anteprojeto"]), lim=bool(milp["hipotese_h3_sustentada_limiar"]),
-                   crit_ante="custo MILP < prática reconstruída e < heurística", crit_lim="economia > 10% sobre a prática reconstruída",
-                   evid=(f"economia {br(ci_m['economia_pct'])}% sobre a prática reconstruída (R$ {br(ci_m['economia_prescritiva_brl'])}); "
-                         f"{br(ci_m['economia_vs_heuristica_pct'])}% sobre a heurística (R$ {br(ci_m['economia_vs_heuristica_brl'])}); instância semissintética")),
+                   crit_ante="custo MILP < prática reconstruída (só obrigatórias) e < heurística", crit_lim="economia contrafactual > 10% sobre prática reconstruída",
+                   evid=(f"economia contrafactual simulada de {br(ci_m['economia_pct'])}% (R$ {br(ci_m['economia_prescritiva_brl'])}) frente à prática reconstruída que executa apenas manutenções obrigatórias; "
+                         f"aprox. {br(ci_m['economia_vs_heuristica_pct'], 3)}% (R$ {br(ci_m['economia_vs_heuristica_brl'])}) sobre a heurística gulosa viável (soluções praticamente equivalentes em termos econômicos na instância S0); sem piloto operacional")),
         "H4": dict(nome="Hipótese H4: Explicações SHAP e LIME fiéis e estáveis",
                    ante=bool(h4r["h4_sustentada_anteprojeto"]), lim=bool(spearman_rho > 0.85 and jaccard_top5 > 0.85),
                    crit_ante="fidelidade e estabilidade suficientes (F1, F2, E1, E2)", crit_lim="concordância SHAP×LIME > 0,85",
@@ -229,12 +230,15 @@ def executar_validacao_estatistica():
     }
     for k, v in H.items():
         crits = [x for x in (v["ante"], v["lim"]) if x is not None]
-        v["decisao"] = status(*crits) if len(crits) == 2 else ("SUSTENTADA" if crits[0] else "NÃO SUSTENTADA")
+        dec = status(*crits) if len(crits) == 2 else ("SUSTENTADA" if crits[0] else "NÃO SUSTENTADA")
+        if k == "H3" and dec == "SUSTENTADA":
+            dec = "RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0"
+        v["decisao"] = dec
     ressalvas = {
         "H2": "Os ensembles superam o SVC-RBF na classificação, mas erram mais que o SVR-RBF na regressão.",
-        "H3": "A heurística gulosa chega praticamente ao mesmo custo do MILP; a instância é semissintética.",
-        "H4": "O SHAP é exato e estável; o LIME é estável, mas pouco fiel ao modelo (R² local baixo).",
-        "H1": "O ganho existe na classificação, mas é pequeno; no MAE o efeito não é distinguível de zero.",
+        "H3": "Sustentada exclusivamente na instância semissintética S0 frente à prática reconstruída (apenas manutenções obrigatórias), sem piloto operacional real; sob as mesmas restrições, a heurística gulosa viável atinge custo praticamente idêntico (diferença de R$ 848,32 / 0,002%).",
+        "H4": "O SHAP apresentou estabilidade superior à observada para o LIME nas métricas utilizadas, mantendo as propriedades de atribuição aditiva definidas pelo método; o LIME mostrou baixa fidelidade local (R² = 0,243). Esse resultado não implica, isoladamente, validação substantiva das explicações ou comprovação de sua utilidade para gestores humanos.",
+        "H1": "Avaliação restrita a M versus M+P (o abastecimento não entrou no holdout por falta de sobreposição temporal com 2025–2026; a integração multimodal completa M+P+A não foi testada). Ganho pequeno na classificação (+0,0095 AUC); na regressão, o ganho médio relativo do MAE (+0,62%) apresenta IC 95% cruzando zero [−0,26%; +1,52%] e fica muito abaixo da meta de 15%.",
     }
     sn = lambda x: "—" if x is None else ("sim" if x else "não")
     matriz_hipoteses = [{"id": k, "hipotese": v["nome"], "criterio_anteprojeto": v["crit_ante"], "atende_anteprojeto": sn(v["ante"]),
@@ -242,10 +246,10 @@ def executar_validacao_estatistica():
                          "decisao": v["decisao"], "ressalva": ressalvas.get(k, "")} for k, v in H.items()]
     pd.DataFrame(matriz_hipoteses).to_csv(res_tabelas / "matriz_validacao_hipoteses.csv", index=False)
 
-    cor = {"SUSTENTADA": "#10b981", "PARCIALMENTE SUSTENTADA": "#f59e0b", "NÃO SUSTENTADA": "#ef4444"}
-    fig, ax = plt.subplots(figsize=(9.8, 5.0), dpi=300)
+    cor = {"SUSTENTADA": "#10b981", "RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0": "#10b981", "SUSTENTADA SOB PREMISSAS SIMULADAS (S0)": "#10b981", "SUSTENTADA (CENÁRIO S0)": "#10b981", "PARCIALMENTE SUSTENTADA": "#f59e0b", "NÃO SUSTENTADA": "#ef4444"}
+    fig, ax = plt.subplots(figsize=(12.8, 5.0), dpi=300)
     # Ordem: da menos para a mais sustentada (mesma regra de scripts/hipoteses_oficiais.py); rótulos pré-registrados.
-    _rank = {"NÃO SUSTENTADA": 0, "PARCIALMENTE SUSTENTADA": 1, "SUSTENTADA": 2}
+    _rank = {"NÃO SUSTENTADA": 0, "PARCIALMENTE SUSTENTADA": 1, "RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0": 2, "SUSTENTADA SOB PREMISSAS SIMULADAS (S0)": 2, "SUSTENTADA (CENÁRIO S0)": 2, "SUSTENTADA": 2}
     def _chave(k):
         cs = [x for x in (H[k]["ante"], H[k]["lim"]) if x is not None]
         return (_rank[H[k]["decisao"]], sum(cs) / len(cs), -(len(cs) - sum(cs)), 0 if ressalvas.get(k) else 1)
@@ -253,7 +257,7 @@ def executar_validacao_estatistica():
     _rot = {"P1": "P1: Não normalidade", "H1": "H1: Fusão M+P", "H2": "H2: Ensembles × SVR", "H3": "H3: Economia MILP", "H4": "H4: Fidelidade XAI"}
     labels = [_rot[k] for k in ordem]
     bars = ax.barh(labels[::-1], [1.0] * 5, color=[cor[H[k]["decisao"]] for k in ordem[::-1]], height=0.45)
-    ax.set_xlim(0, 1.6); ax.set_xticks([]); ax.invert_yaxis()
+    ax.set_xlim(0, 2.85); ax.set_xticks([]); ax.invert_yaxis()
     curtos = {"P1": f"KS p = {ks_pval:.0e}", "H1": f"anteprojeto {sn(H['H1']['ante'])} · limiar 15% {sn(H['H1']['lim'])}",
               "H2": "competitivo só na classificação" if comp["competitivo_classificacao"] and not comp["competitivo_regressao"] else f"anteprojeto {sn(H['H2']['ante'])}",
               "H3": f"{br(ci_m['economia_pct'])}% vs prática reconstruída", "H4": f"LIME R² {br(med4['F2_lime_r2_medio'], 2)} · concord. {br(spearman_rho, 2)}"}

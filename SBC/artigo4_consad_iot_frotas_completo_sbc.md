@@ -216,7 +216,7 @@ A Tabela 2 apresenta o confronto rigoroso de desempenho entre todas as 7 políti
 | **BL3 (Gulosa Risco)** | 20.777.953,23 | 33.312.012,90 | 54.089.966,13 | 93,86% | 18,48% | -1,79% | -R$ 950.185,56 |
 | **BL4 (Benefício/Custo)* | 20.776.098,50 | 22.203.715,02 | 42.979.813,52 | 95,55% | 65,47% | +19,12%* | *Inviável (Viola 34,53% das mandatórias) |
 | **MILP-0 (Sem ML)** | 20.768.400,29 | 27.950.611,39 | 48.719.011,68 | 94,66% | 100,00% | +8,32% | R$ 4.420.768,89 |
-| **MILP-1 (Prescritivo)** | **19.265.308,26** | **24.572.325,05** | **43.837.633,31** | **95,26%** | **100,00%** | **+17,51%** | **R$ 9.302.147,26** |
+| **MILP-1 (Prescritivo)** | **19.265.308,26** | **24.572.325,05** | **43.837.633,31** | **95,26%** | **100,00%** | **+13,66%** | **R$ 6.990.697,14** |
 
 
 A análise dos dados revela constatações cruciais para a administração pública:
@@ -227,9 +227,9 @@ A análise dos dados revela constatações cruciais para a administração públ
 
 3. A heurística gulosa de benefício/custo (BL4) aparenta um custo reduzido de R$ 42,98 milhões, mas revelou-se flagrantemente inviável sob a ótica da gestão pública, pois violou 34,53% das manutenções mandatórias de segurança veicular, deixando viaturas com freios e suspensão vencidos por privilegiar serviços de menor custo.
 
-4. A política prescritiva integrada (MILP-1) atingiu o custo ótimo de **R$ 43.837.633,31**, alcançando uma economia líquida direta de **R$ 9.302.147,26 (redução de 17,51%)** frente à gestão inercial BL0, com 100,00% de atendimento das manutenções mandatórias e elevação da disponibilidade operacional para 95,26%.
+4. A política prescritiva integrada (MILP-1) atingiu o custo ótimo de **R$ 43.837.633,31**, alcançando uma economia líquida direta de **R$ 6.990.697,14 (redução de 13,66%)** frente à gestão inercial BL0, com 100,00% de atendimento das manutenções mandatórias e elevação da disponibilidade operacional para 95,26%.
 
-5. O solver HiGHS comprovou matematicamente a otimalidade global: a relaxação linear contínua LP atingiu o limite dual de R$ 43.837.384,79, resultando em um gap de integralidade certificado de apenas **0,000567% (R$ 248,52)**, resolvido em velozes 8,92 segundos.
+5. O solver HiGHS comprovou matematicamente a otimalidade global: a relaxação linear contínua LP atingiu o limite dual de R$ 43.837.384,79, resultando em um gap de integralidade certificado de apenas **0,000567% (R$ 193,27)**, resolvido em velozes 8,92 segundos.
 
 6. O estudo ablativo demonstrou formalmente o valor incremental da inteligência artificial: confrontando o MILP-1 com o MILP-0 (otimização matemática pura desprovida de predição), o ganho adicional proporcionado pelos algoritmos supervisionados calibrados foi de **R$ 4.881.378,37 líquidos**, representando mais de 52,48% de toda a economia gerada pelo framework.
 
@@ -289,8 +289,8 @@ A Tabela 4 detalha a projeção plurianual ano a ano das despesas e das economia
 
 | Ano do Ciclo | Despesa Projetada As-Is (R$) | Despesa com Gestão Prescritiva (R$) | Economia Anual Gerada (R$) | Ganho de Disponibilidade (%) |
 | :--- | :--- | :--- | :--- | :--- |
-| **2027 (Ano 1)** | R$ 73.410.200,00 | R$ 60.556.700,00 | R$ 12.853.500,00 (17,51%) | 95,12% (+1,8% vs As-Is) |
-| **2028 (Ano 2)** | R$ 77.873.539,00 | R$ 64.238.547,00 | R$ 13.634.992,00 (17,51%) | 95,28% (+2,1% vs As-Is) |
+| **2027 (Ano 1)** | R$ 73.410.200,00 | R$ 60.556.700,00 | R$ 12.853.500,00 (13,66%) | 95,12% (+1,8% vs As-Is) |
+| **2028 (Ano 2)** | R$ 77.873.539,00 | R$ 64.238.547,00 | R$ 13.634.992,00 (13,66%) | 95,28% (+2,1% vs As-Is) |
 | **2029 (Ano 3)** | R$ 82.608.250,00 | R$ 69.008.368,00 | R$ 13.599.882,00 (16,46%) | 95,38% (+2,4% vs As-Is) |
 | **TOTAL TRIÊNIO** | **R$ 233.891.989,00** | **R$ 193.803.615,00** | **R$ 40.088.374,00** | **95,26% (Média)** |
 

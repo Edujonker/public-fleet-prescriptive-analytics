@@ -434,7 +434,7 @@ Use esta lista para revisar a fala e, idealmente, os slides antes da banca.
 | 10 | Weibull `β = 1,42` diverge ligeiramente do `k = 1,458` do texto. | Confirmar fonte, variável e notação da figura. |
 | 12 | 95,26% aparece como piso obrigatório. | O capítulo 9 apresenta 95,26% como saída média do cenário S0; não confundir saída com restrição. |
 | 13 | “Economia direta” e projeção de R$ 40 milhões podem soar realizadas/garantidas. | Diga “potencial de redução de custos estimado pela análise teórica”. Diferencie a projeção nominal da análise Monte Carlo e informe premissas. |
-| 14 | “Leilão imediato” ou “classificação legal automática”. | Diga “sinalização para avaliação patrimonial”; alienação exige rito e decisão da autoridade competente. |
+| 14 | “sinalização para avaliação patrimonial pela comissão competente” ou “classificação legal automática”. | Diga “sinalização para avaliação patrimonial”; alienação exige rito e decisão da autoridade competente. |
 | 15 | Hash como imutabilidade absoluta ou conformidade LGPD automática. | Hash ajuda a detectar mudança perante uma referência protegida; não substitui controles de segurança e governança. |
 | 17 | “Primeiro framework”, economia como impacto e publicação Qualis A1 como certeza. | Apresente contribuição delimitada, estimativa de cenário e objetivos futuros verificáveis. |
 

@@ -34,8 +34,8 @@ MARCA_FIM = "<!-- /secao-pbs -->"
 # ───────────────────────── referências usadas na seção ─────────────────────────
 CIT = {  # chave BibTeX: (citação autor-data ABNT, referência ABNT em HTML, entrada BibTeX)
     "page2021prisma": ("PAGE et al., 2021",
-        "PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <strong>BMJ</strong>, v. 372, n. 71, 2021. DOI: 10.1136/bmj.n71.",
-        "@article{page2021prisma,\n  author  = {Page, Matthew J. and McKenzie, Joanne E. and Bossuyt, Patrick M. and Boutron, Isabelle and Hoffmann, Tammy C. and others},\n  title   = {The {PRISMA} 2020 statement: an updated guideline for reporting systematic reviews},\n  journal = {BMJ},\n  volume  = {372},\n  number  = {71},\n  year    = {2021},\n  doi     = {10.1136/bmj.n71}\n}"),
+        "PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <strong>BMJ</strong>, v. 372, p. n71, 2021. DOI: 10.1136/bmj.n71.",
+        "@article{page2021prisma,\n  author  = {Page, Matthew J. and McKenzie, Joanne E. and Bossuyt, Patrick M. and Boutron, Isabelle and Hoffmann, Tammy C. and others},\n  title   = {The {PRISMA} 2020 statement: an updated guideline for reporting systematic reviews},\n  journal = {BMJ},\n  volume  = {372},\n  pages   = {n71},\n  year    = {2021},\n  doi     = {10.1136/bmj.n71}\n}"),
     "kitchenham2004": ("KITCHENHAM, 2004",
         "KITCHENHAM, B. <strong>Procedures for performing systematic reviews</strong>. Keele: Keele University, 2004. (Technical Report TR/SE-0401).",
         "@techreport{kitchenham2004,\n  author      = {Kitchenham, Barbara},\n  title       = {Procedures for Performing Systematic Reviews},\n  institution = {Keele University},\n  address     = {Keele},\n  number      = {TR/SE-0401},\n  year        = {2004}\n}"),
@@ -161,10 +161,10 @@ def blocos(D: dict | None = None) -> list:
     rec_total = D["rec_bases"] + D["rec_outros"] + D["sb_rec"]
     nrec_total = D["nrec_bases"] + D["nrec_outros"] + D["sb_nrec"]
     top = lambda c, k: "; ".join(f"{a} ({b}; {_pct(b, n)})" for a, b in c.most_common(k))
-    anos = "; ".join(f"{a}: {b}" for a, b in sorted(D["anos"].items()))
+    anos = "; ".join(f"{a}* (online 2026): {b}" if str(a) == "2027" else f"{a}: {b}" for a, b in sorted(D["anos"].items()))
     B = []
-    B += [("intro", "Esta seção descreve a Pesquisa Bibliográfica Sistemática (PBS) que fundamenta o trabalho: a pergunta, o protocolo, as fontes, os critérios, o fluxo de seleção, a avaliação de qualidade, a síntese dos resultados e os limites. "
-           "Diferentemente da revisão estruturada de 40 obras, escolhidas pela aderência ao problema, a PBS seguiu um protocolo definido antes da busca e registra a decisão sobre cada registro, para que a seleção possa ser auditada e repetida. "
+    B += [("intro", "Esta seção apresenta os resultados **preliminares** da Pesquisa Bibliográfica Sistemática (PBS) conduzida por triagem automatizada em código (ainda pendente de dupla conferência humana das inclusões, de consulta à ACM Digital Library e de recuperação integral dos textos sob acesso fechado — razões pelas quais não deve ser interpretada como revisão sistemática concluída). "
+           "Diferentemente da revisão estruturada de 40 obras, escolhidas pela aderência ao problema, a PBS adotou um protocolo explícito e registra a decisão sobre cada registro para auditabilidade. "
            "Os números foram lidos dos arquivos da revisão em " + D["data"].split("-")[2] + "/" + D["data"].split("-")[1] + "/" + D["data"].split("-")[0] + ".")]
     B += [("h", "Método e protocolo"),
           ("p", "A condução seguiu os procedimentos de revisão sistemática de {cite:kitchenham2004}, as diretrizes de mapeamento sistemático de {cite:petersen2008} e, para a busca complementar por referências, o snowballing de {cite:wohlin2014}. "
@@ -188,27 +188,27 @@ def blocos(D: dict | None = None) -> list:
           ("code", '("prescriptive analytics" OR "predictive analytics" OR "decision support" OR "decision support system*" OR "process mining" OR "process optimization" OR "business process*") AND '
                    '("explainable artificial intelligence" OR "explainable AI" OR XAI OR "interpretable machine learning" OR "algorithmic transparency") AND '
                    '("data governance" OR "privacy by design" OR "data protection" OR privacy OR accountability OR auditability OR "public sector" OR government OR "public administration")'),
-          ("p", f"O período coberto é de 2020 a 2026, com data-limite de execução em {D['limite'][8:10]}/{D['limite'][5:7]}/{D['limite'][:4]}, e os idiomas aceitos são inglês e português. "
+          ("p", f"O período coberto é de 2020 a 2026, com data-limite de execução em {D['limite'][8:10]}/{D['limite'][5:7]}/{D['limite'][:4]} (incluindo 1 estudo aceito e publicado eletronicamente em 2026 com capa editorial de volume 2027 — DOI 10.1016/j.techsoc.2026.103593 — já disponível antes da data-limite da busca), e os idiomas aceitos são inglês e português. "
                 f"As bases de dados foram a Scopus ({_br(D['bases'].get('Scopus', 0))} registros) e a IEEE Xplore ({_br(D['bases'].get('IEEE Xplore', 0))}). A ACM Digital Library estava no protocolo e não foi consultada. "
                 f"Como outros métodos, entraram {_br(D['id_outros'])} registros de bibliotecas de referências do autor, exportações do Portal de Periódicos CAPES, da base do mestrado, das referências da dissertação e de uma busca por API no OpenAlex e no Semantic Scholar, feita com o sistema Biblio-now. "
                 "A busca diária automática do Biblio-now não entra na revisão, cuja busca tem data fixa."),
           ("h", "Critérios de seleção"),
           ("ul", ["**CO1 – Duplicatas:** remoção por DOI normalizado e por título normalizado, preservando o registro de origem.",
                   "**CO2 – Idioma:** inglês ou português.",
-                  "**CO3 – Período:** publicações de 2020 a 2026.",
+                  "**CO3 – Período:** publicações disponibilizadas entre 2020 e a data-limite de novembro de 2026 (admitindo-se 1 artigo em acesso antecipado publicado online em 2026 cujo fascículo editorial carrega capa de 2027).",
                   "**CO4 – Tipo:** estudos primários completos em periódicos ou conferências com avaliação por pares; excluem-se estudos secundários, capítulos, livros, editoriais e preprints.",
                   "**CO5 – Acesso:** a falta de texto completo não é motivo de exclusão por conteúdo; o caso é registrado como “texto completo não recuperado”.",
                   "**Inclusão:** CI1 (analítica para decisão, previsão, prescrição, otimização ou mineração de processos) **E** CI2 (explicabilidade ou transparência de modelos) **E** (CI3, governança, privacidade ou responsabilização, **OU** CI4, contexto público)."]),
           ("p", "Na leitura do texto completo, foram excluídos ainda os estudos em que a XAI é incidental (menos de cinco menções), os sem relação com decisão, governança ou contexto público e os textos curtos demais para extração."),
           ("h", "Fluxo de seleção (PRISMA 2020)"),
           ("p", f"A busca identificou **{_br(D['id_bases'] + D['id_outros'])} registros**: {_br(D['id_bases'])} de bases de dados e {_br(D['id_outros'])} de outros métodos. "
-                f"Após remover {_br(D['dup_bases'] + D['dup_outros'])} duplicatas dentro dos grupos e {_br(D['dup_entre'])} entre os grupos, restaram {_br(D['uni_bases'] + D['uni_outros'])} registros únicos. "
+                f"Após remover **{_br(D['dup_bases'] + D['dup_outros'])} duplicatas no total** ({_br(D['dup_bases'])} nas bases de dados e {_br(D['dup_outros'])} em outros métodos — parcela que já inclui as {_br(D['dup_entre'])} sobreposições entre os dois grupos, correspondendo a {_br(D['dup_bases'] + D['dup_outros'] - D['dup_entre'])} duplicatas intragrupo e {_br(D['dup_entre'])} entre grupos), restaram exatamente **{_br(D['uni_bases'] + D['uni_outros'])} registros únicos** ({_br(D['id_bases'] + D['id_outros'])} − {_br(D['dup_bases'] + D['dup_outros'])} = {_br(D['uni_bases'] + D['uni_outros'])}, sendo {_br(D['uni_bases'])} das bases e {_br(D['uni_outros'])} de outros métodos). "
                 f"O snowballing identificou mais {_br(D['sb_id'])} registros ({_br(D['sb_reg'])} pelas referências dos incluídos e {_br(D['sb_prog'])} pelos trabalhos que os citam). "
                 f"Foram buscados {_br(D['buscados'])} textos completos e recuperados {_br(rec_total)} ({_pct(rec_total, D['buscados'])}). "
                 f"Ao final, **{_br(D['incluidos'])} estudos** foram incluídos: {_br(D['inc_bases'])} das bases, {_br(D['inc_outros'])} de outros métodos e {_br(D['sb_inc'])} do snowballing."),
           ("tab", "Fluxo de seleção da PBS (PRISMA 2020)", ["Etapa", "Bases de dados", "Outros métodos", "Snowballing"],
            [["Registros identificados", _br(D["id_bases"]), _br(D["id_outros"]), _br(D["sb_id"])],
-            ["Duplicatas removidas", _br(D["dup_bases"]), f"{_br(D['dup_outros'])} (+ {_br(D['dup_entre'])} entre grupos)", "deduplicados contra o corpus"],
+            ["Duplicatas removidas (total = 2.310)", _br(D["dup_bases"]), f"{_br(D['dup_outros'])} (inclui {_br(D['dup_entre'])} entre grupos)", "deduplicados contra o corpus"],
             ["Registros únicos", _br(D["uni_bases"]), _br(D["uni_outros"]), "—"],
             ["Aprovados nos critérios objetivos (CO2–CO4)", _br(D["co_ap_bases"]), _br(D["co_ap_outros"]), _br(D["sb_co"])],
             ["Excluídos na triagem por título e resumo", _br(D["tri_exc_bases"]), _br(D["tri_exc_outros"]), _br(D["sb_exc"])],
@@ -219,11 +219,12 @@ def blocos(D: dict | None = None) -> list:
            "revisao_sistematica/resultados_prisma.json, gerado por scripts/rsl_prisma.py."),
           ("h", "Extração e avaliação da qualidade"),
           ("p", "Para cada estudo incluído, uma ficha registra domínio, problema decisório, técnicas de aprendizado de máquina e de XAI, público da explicação, forma de validação da explicação, mecanismos de governança, tipo de evidência e integração com mineração de processos. "
+                "Importante: os percentuais de domínios temáticos, problemas decisórios, técnicas e mecanismos de governança **não são mutuamente exclusivos**, pois um mesmo estudo pode pertencer simultaneamente a mais de um domínio ou combinar múltiplas técnicas. "
                 "Na análise PICOC, a ficha ganhou dois campos, a comparação e o desfecho medido, codificados por regras sobre o texto completo em `revisao_sistematica/dados/09b_picoc.csv`. "
                 f"A qualidade foi avaliada em quatro dimensões, de 0 a 2 pontos: contexto e dados (Q1), procedimento (Q2), evidência e validação (Q3), e XAI e governança (Q4). A pontuação caracteriza a força da evidência e não exclui estudos. A média foi de {_br(D['q_media'], 1)} em 8 pontos; "
                 f"{_pct(D['q']['Q3'].get('2', 0), n)} dos estudos tiveram pontuação máxima em evidência e validação, e {_pct(D['q']['Q1'].get('0', 0), n)} não descreveram contexto e dados de forma suficiente."),
           ("h", "Resultados por pergunta de pesquisa"),
-          ("p", f"Os {_br(n)} estudos são recentes ({anos}) e quase todos publicados em periódicos ({_br(D['tipo'].get('periodico', 0))}). Os domínios mais frequentes são: {top(D['dominio'], 6)}."),
+          ("p", f"Os {_br(n)} estudos concentram-se no recorte recente ({anos}; sendo o único registro rotulado como 2027 um artigo publicado antecipadamente online em 2026 — DOI 10.1016/j.techsoc.2026.103593 — antes do corte de coleta de 18/11/2026) e quase todos foram publicados em periódicos ({_br(D['tipo'].get('periodico', 0))}). Os domínios mais frequentes são: {top(D['dominio'], 6)}."),
           ("tab", "Síntese dos estudos incluídos por pergunta de pesquisa", ["Pergunta", "O que os estudos mostram", "Implicação para esta pesquisa"],
            [["SQ1 – problemas e técnicas", f"Problemas: {top(D['problema'], 5)}. Técnicas: {top(D['ml'], 4)}.", "Prescrição e otimização são raras na literatura com XAI; o MILP da pesquisa ocupa esse espaço."],
             ["SQ2 – mineração de processos", f"Só {D['pm']} estudo integra mineração de processos a um modelo de decisão.", "É a lacuna mais nítida da revisão; a pesquisa não a cobre e a registra como trabalho futuro."],
@@ -233,23 +234,23 @@ def blocos(D: dict | None = None) -> list:
             ["SQ5 – setor público e transferência", f"Contexto público em {_br(D['publico_ctx'])} estudos ({_pct(D['publico_ctx'], n)}); transporte e frotas em {_br(D['dominio'].get('Transporte e frotas', 0))}; compras públicas em {_br(D['dominio'].get('Compras públicas', 0))}. Evidência: propostas conceituais sem avaliação em {_br(D['conceitual'])} ({_pct(D['conceitual'], n)}); estudo de caso com dados reais em {_br(D['caso_real'])} ({_pct(D['caso_real'], n)}).",
              "Estudos empíricos com dados reais de frotas públicas são escassos; o caso de Santa Catarina contribui com evidência desse tipo."]],
            "revisao_sistematica/dados/09_extracao_qualidade.csv."),
-          ("box", "O que a PBS mostra, em síntese",
-           f"A explicabilidade é um campo maduro em técnicas (SHAP em {_pct(D['xai'].get('SHAP', 0), n)} e LIME em {_pct(D['xai'].get('LIME', 0), n)} dos estudos), mas pouco avaliado com quem decide: só {_pct(D['v_usuarios'], n)} dos estudos testam a explicação com usuários. "
-           f"A literatura prevê muito ({_pct(D['problema'].get('Previsão', 0), n)}) e prescreve pouco ({_pct(D['problema'].get('Otimização e prescrição', 0), n)}), e o setor público aparece em {_pct(D['publico_ctx'], n)} dos estudos. "
-           "Essas três lacunas, prescrição, avaliação da explicação e contexto público, definem o espaço em que esta pesquisa se posiciona."),
+          ("box", "Síntese preliminar da PBS (triagem automatizada sem dupla conferência humana)",
+           f"Em caráter preliminar — condicionado à futura dupla conferência humana das {_br(n)} inclusões e à limitação de recuperação de textos completos ({_pct(rec_total, D['buscados'])}) — os achados sugerem que a explicabilidade possui técnicas consolidadas (SHAP em {_pct(D['xai'].get('SHAP', 0), n)} e LIME em {_pct(D['xai'].get('LIME', 0), n)}), mas rara avaliação com usuários ({_pct(D['v_usuarios'], n)}). "
+           f"Predominam estudos preditivos ({_pct(D['problema'].get('Previsão', 0), n)}) frente a prescritivos ({_pct(D['problema'].get('Otimização e prescrição', 0), n)}), e o setor público aparece em {_pct(D['publico_ctx'], n)} dos registros. "
+           "Essas tendências preliminares orientam o posicionamento da pesquisa na interseção entre prescrição, avaliação de explicabilidade e contexto público, sem pretender conclusões definitivas sobre o estado da arte antes da conferência humana."),
           ("h", "Desvios do protocolo e limitações"),
           ("ul", ["A ACM Digital Library, prevista no protocolo, não foi consultada.",
                   "As consultas exatas submetidas à Scopus e à IEEE Xplore não foram arquivadas no momento da exportação; o registro das fontes marca essa pendência.",
                   "A busca por API (OpenAlex e Semantic Scholar) usou uma consulta própria, diferente da frase do protocolo, e por isso foi tratada como “outros métodos”.",
-                  f"A triagem e a elegibilidade foram aplicadas por regras explícitas em código, por um único avaliador. Das {_br(D['incluidos'])} inclusões, {_br(D['validados'])} foram conferidas por avaliador humano até esta versão; os números são preliminares.",
-                  f"Dos {_br(D['buscados'])} textos completos buscados, {_br(nrec_total)} ({_pct(nrec_total, D['buscados'])}) não foram recuperados, sobretudo por acesso fechado. O resultado favorece estudos de acesso aberto.",
+                  f"A triagem e a elegibilidade foram aplicadas por regras explícitas em código, sem dupla avaliação humana independente até o momento. Das {_br(D['incluidos'])} inclusões, {_br(D['validados'])} foram conferidas por avaliador humano nesta versão (a planilha-modelo de conferência em `revisao_sistematica/dados/09_validacao_avaliador.csv` está preparada, porém ainda não preenchida); portanto, os quantitativos da PBS são preliminares.",
+                  f"Dos {_br(D['buscados'])} textos completos buscados, apenas {_br(rec_total)} ({_pct(rec_total, D['buscados'])}) foram recuperados e {_br(nrec_total)} ({_pct(nrec_total, D['buscados'])}) não puderam ser obtidos por barreiras de acesso fechado (paywalls). Essa taxa de recuperação constitui uma limitação relevante de completude e favorece estudos de acesso aberto.",
                   "A restrição a inglês e português e o uso de bibliotecas pessoais como fonte podem introduzir viés de seleção.",
                   f"A frase de busca une governança e setor público no mesmo bloco, com OR, e o critério de inclusão repete essa escolha (CI3 OU CI4). Lida pela estratégia PICOC, a escolha deixa o contexto opcional: só {_br(D['publico_ctx'])} dos {_br(n)} incluídos ({_pct(D['publico_ctx'], n)}) são do setor público. A escolha foi mantida para não perder estudos de governança de outros setores, e o efeito é declarado aqui.",
                   "Os números desta seção substituem os de versões anteriores do artigo da PBS, que vinham de uma execução anterior do protocolo, com 274 inclusões."]),
           ("h", "Uso de ferramentas computacionais e de IA na revisão"),
           ("p", "A triagem não foi feita por modelo de linguagem: os critérios foram traduzidos em regras explícitas (expressões regulares sobre título, resumo e palavras-chave) no script `scripts/rsl_prisma.py`, e cada decisão fica registrada com o motivo. "
                 "O sistema Biblio-now automatizou a coleta por API, a deduplicação e o download de textos de acesso aberto. Ferramentas de IA generativa apoiaram a escrita e a correção desses scripts, sob revisão do autor, conforme a declaração de uso ético de IA do trabalho. "
-                "A decisão final sobre cada inclusão é do autor, e a validação humana das inclusões está registrada em `revisao_sistematica/dados/09_validacao_avaliador.csv`."),
+                "A responsabilidade final sobre o protocolo é do autor; o instrumento estruturado preparado para registrar a futura validação humana independente das 245 inclusões encontra-se versionado em `revisao_sistematica/dados/09_validacao_avaliador.csv` (ainda com 0 registros conferidos nesta versão, conforme declarado nas limitações acima)."),
           ("h", "Artefatos e reprodutibilidade"),
           ("ul", ["Protocolo: `Metodologia de Pesquisa/protocolo_pesquisa_bibliografica_sistematica.pdf`.",
                   "Execução: `scripts/rsl_prisma.py` gera `revisao_sistematica/resultados_prisma.json` e as planilhas de 01 a 09 em `revisao_sistematica/dados/`.",
@@ -297,7 +298,7 @@ def html(numero: str, estilo: str = "qualif") -> str:
     """Seção em HTML. numero: indicativo da seção (por exemplo "3.6" na qualificação, "2.3" no TCC)."""
     box_cls = "box-info" if estilo == "qualif" else "box-destaque"
     tab_cls = ' class="academic"' if estilo == "qualif" else ""
-    h, sub, ntab = [MARCA, f"<h2>{numero} Pesquisa Bibliográfica Sistemática (PBS): protocolo, execução e resultados</h2>"], 0, 0
+    h, sub, ntab = [MARCA, f"<h2>{numero} Pesquisa Bibliográfica Sistemática (PBS) preliminar: protocolo, execução e resultados</h2>"], 0, 0
     for b in blocos():
         tipo = b[0]
         if tipo == "intro":
@@ -310,14 +311,14 @@ def html(numero: str, estilo: str = "qualif") -> str:
         elif tipo == "ul":
             h.append("<ul>" + "".join(f"<li>{_md_html(x)}</li>" for x in b[1]) + "</ul>")
         elif tipo == "code":
-            h.append(f'<p style="font-family: \'DejaVu Sans Mono\', monospace; font-size: 7.6pt; background: #f4f6fb; border: 1px solid #d0d7e2; padding: 6px 8px; line-height: 1.35; text-align: left;">{_html.escape(b[1])}</p>')
+            h.append(f'<p style="font-family: \'DejaVu Sans Mono\', monospace; font-size: 10pt; background: #f4f6fb; border: 1px solid #d0d7e2; padding: 6px 8px; line-height: 1.35; text-align: left; overflow-wrap: anywhere;">{_html.escape(b[1])}</p>')
         elif tipo == "tab":
             ntab += 1
             _, leg, cab, linhas, fonte = b
-            h.append(f'<p style="font-weight: bold; font-size: 9pt; margin: 10px 0 3px; text-align: left;">Quadro {numero}.{ntab} – {_html.escape(leg)}</p>')
-            h.append(f'<table{tab_cls} style="font-size: 8.2pt;"><tr>' + "".join(f"<th>{_html.escape(c)}</th>" for c in cab) + "</tr>"
+            h.append(f'<p style="font-weight: bold; font-size: 10pt; margin: 10px 0 3px; text-align: left;">Quadro {numero}.{ntab} – {_html.escape(leg)}</p>')
+            h.append(f'<table{tab_cls} style="font-size: 10pt;"><tr>' + "".join(f"<th>{_html.escape(c)}</th>" for c in cab) + "</tr>"
                      + "".join("<tr>" + "".join(f"<td>{_md_html(c)}</td>" for c in l) + "</tr>" for l in linhas) + "</table>")
-            h.append(f'<div class="fonte-tabela" style="font-size: 8pt; margin-bottom: 8px;">Fonte: {_md_html(fonte)}</div>')
+            h.append(f'<div class="fonte-tabela" style="font-size: 10pt; margin-bottom: 8px;">Fonte: {_md_html(fonte)}</div>')
         elif tipo == "box":
             h.append(f'<div class="{box_cls}"><strong>{_html.escape(b[1])}.</strong> {_md_html(b[2])}</div>')
     h.append(MARCA_FIM)

@@ -30,7 +30,8 @@ EXT = {".pdf", ".docx", ".odt", ".pptx", ".html", ".epub", ".xlsx", ".md", ".csv
 PULAR = ("backup_arquivos_desatualizados", "archives", ".git", ".venv", "node_modules", "artigos", "artigos_por_eixo",
          "arquivos_traduzidos", "biblio_now", "revisao_sistematica/textos_completos", "logs_livro/img_cache", "logs_livro/artigos/txt_cache",
          "versao_final_congelada", "dados", "dissertacao_frotas/dados", "leis_e_normativas", "R", "logs_atualizacao_noturna",
-         "logs_atualizacao_completa", "Metodologia de Pesquisa/exportacoes_capes", "Metodologia de Pesquisa/buscas")
+         "logs_atualizacao_completa", "Metodologia de Pesquisa/exportacoes_capes", "Metodologia de Pesquisa/buscas",
+         "Mestrado_2026_2028")
 # extensões em que o nome repetido em pastas diferentes é comum e legítimo (dados de entrada, figuras de pacotes)
 SO_VARIANTE = {".json", ".csv", ".md", ".png"}
 VARIANTE = re.compile(r"^(?P<base>.+?)(?:[ _-]+(?:backup|bkp|antigo|old|copia|cópia|anterior)(?:[ _-]?\d[\d_-]*)?|[ _-]v\d+|[ _-]\d{8}(?:[ _-]\d{4,6})?| \(\d+\))$", re.I)

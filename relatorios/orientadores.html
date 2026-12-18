@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório de Acompanhamento aos Orientadores — PPGCAP/UDESC</title>
+<style>
+@page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @top-left {
+        content: "PPGCAP / CCT / UDESC — Relatório de Acompanhamento aos Orientadores";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.4pt;
+        color: #5b6b64;
+    }
+    @top-right {
+        content: "Eduardo Lopes Jonker · 13/12/2026";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.4pt;
+        color: #5b6b64;
+    }
+    @bottom-left {
+        content: "Analítica Prescritiva, Grafos e XAI na Gestão de Frota Pública (SEA/SC)";
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.4pt;
+        color: #5b6b64;
+    }
+    @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: 'DejaVu Sans', sans-serif;
+        font-size: 7.4pt;
+        font-weight: bold;
+        color: #00693e;
+    }
+}
+@page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+}
+@page folha_rosto {
+    margin: 22mm 20mm 20mm 20mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+}
+body {
+    font-family: 'DejaVu Sans', sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.45;
+    color: #1f2937;
+    margin: 0;
+}
+.capa {
+    page-break-after: always;
+    background: linear-gradient(155deg, #004d2c 0%, #00693e 55%, #0c3b5e 100%);
+    color: #ffffff;
+    min-height: 297mm;
+    padding: 24mm 20mm 20mm 20mm;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.capa-topo {
+    border-bottom: 1.5pt solid rgba(255,255,255,0.35);
+    padding-bottom: 7mm;
+}
+.capa-topo img {
+    height: 17mm;
+    background: #ffffff;
+    padding: 2mm 4mm;
+    border-radius: 3pt;
+    margin-bottom: 4mm;
+}
+.capa-inst {
+    font-size: 9.3pt;
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    opacity: 0.93;
+    margin: 2pt 0;
+}
+.capa-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1pt solid rgba(255,255,255,0.42);
+    padding: 3pt 9pt;
+    border-radius: 12pt;
+    font-size: 8.3pt;
+    font-weight: bold;
+    letter-spacing: 0.5pt;
+    margin-top: 7mm;
+    text-transform: uppercase;
+}
+.capa h1 {
+    font-size: 22pt;
+    line-height: 1.22;
+    margin: 5mm 0 4mm 0;
+    color: #ffffff;
+    border: none;
+    padding: 0;
+}
+.capa h2 {
+    font-size: 11.2pt;
+    font-weight: normal;
+    line-height: 1.45;
+    color: #e6f4ee;
+    margin: 0 0 7mm 0;
+    border: none;
+}
+.capa-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8pt;
+    margin: 4mm 0 7mm 0;
+}
+.capa-kpi {
+    flex: 1 1 28%;
+    background: rgba(255,255,255,0.12);
+    border: 0.8pt solid rgba(255,255,255,0.28);
+    border-radius: 4pt;
+    padding: 6.5pt 8.5pt;
+}
+.capa-kpi b {
+    display: block;
+    font-size: 14.5pt;
+    color: #ffe082;
+    margin-bottom: 1.5pt;
+}
+.capa-kpi span {
+    font-size: 7.9pt;
+    color: #f0fdf4;
+}
+.capa-rodape {
+    text-align: center;
+    font-size: 9.5pt;
+    letter-spacing: 0.6pt;
+    border-top: 1pt solid rgba(255,255,255,0.3);
+    padding-top: 5mm;
+    color: #e6f4ee;
+}
+.folha-rosto {
+    page: folha_rosto;
+    page-break-after: always;
+    min-height: 250mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+.fr-autor {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    color: #004d2c;
+}
+.fr-titulo {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #111827;
+    margin: 18mm 0 4mm 0;
+    line-height: 1.3;
+}
+.fr-sub {
+    font-size: 10.5pt;
+    color: #374151;
+    margin-bottom: 14mm;
+}
+.fr-natureza {
+    width: 62%;
+    margin-left: 38%;
+    text-align: justify;
+    font-size: 9pt;
+    line-height: 1.45;
+    border-left: 2.5pt solid #00693e;
+    padding-left: 8pt;
+    color: #1f2937;
+}
+.fr-ficha {
+    text-align: left;
+    border: 0.8pt solid #b7cfc3;
+    border-radius: 4pt;
+    padding: 9pt 12pt;
+    background: #f6faf8;
+    font-size: 8.6pt;
+    line-height: 1.55;
+    margin: 10mm 0;
+}
+.fr-local {
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: #004d2c;
+}
+h1 {
+    font-size: 13pt;
+    color: #004d2c;
+    border-bottom: 1.8pt solid #00693e;
+    padding-bottom: 3pt;
+    margin-top: 13pt;
+    margin-bottom: 7pt;
+    page-break-after: avoid;
+}
+h2 {
+    font-size: 10.5pt;
+    color: #0c3b5e;
+    margin-top: 9.5pt;
+    margin-bottom: 4pt;
+    page-break-after: avoid;
+}
+h3 {
+    font-size: 9.4pt;
+    color: #1f2937;
+    margin-top: 6.5pt;
+    margin-bottom: 2.5pt;
+    page-break-after: avoid;
+}
+p {
+    margin: 3.5pt 0 5.5pt 0;
+    text-align: justify;
+}
+ul, ol {
+    margin: 3pt 0 6pt 14pt;
+    padding: 0;
+}
+li {
+    margin: 2pt 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5.5pt 0 8.5pt 0;
+    font-size: 8.0pt;
+    page-break-inside: auto;
+}
+tr {
+    page-break-inside: avoid;
+}
+th {
+    background: #00693e;
+    color: #ffffff;
+    text-align: left;
+    padding: 4.2pt 5pt;
+    font-weight: bold;
+    border: 0.5pt solid #005733;
+}
+td {
+    border: 0.5pt solid #cbd5e1;
+    padding: 3.8pt 5pt;
+    vertical-align: top;
+}
+tr:nth-child(even) td {
+    background: #f6faf8;
+}
+code {
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 7.5pt;
+    background: #eef3f0;
+    padding: 0.5pt 2.5pt;
+    border-radius: 2pt;
+    color: #0f3d29;
+}
+.box {
+    background: #f4f9f6;
+    border-left: 3.5pt solid #00693e;
+    padding: 6.5pt 10pt;
+    margin: 5.5pt 0 7.5pt 0;
+    border-radius: 0 3pt 3pt 0;
+    page-break-inside: avoid;
+}
+.box-warn {
+    background: #fffbeb;
+    border-left: 3.5pt solid #d97706;
+    padding: 6.5pt 10pt;
+    margin: 5.5pt 0 7.5pt 0;
+    border-radius: 0 3pt 3pt 0;
+    page-break-inside: avoid;
+}
+.box-crit {
+    background: #fef2f2;
+    border-left: 3.5pt solid #dc2626;
+    padding: 6.5pt 10pt;
+    margin: 5.5pt 0 7.5pt 0;
+    border-radius: 0 3pt 3pt 0;
+    page-break-inside: avoid;
+}
+.box-blue {
+    background: #eff6ff;
+    border-left: 3.5pt solid #1d4ed8;
+    padding: 6.5pt 10pt;
+    margin: 5.5pt 0 7.5pt 0;
+    border-radius: 0 3pt 3pt 0;
+    page-break-inside: avoid;
+}
+.split-grid {
+    display: flex;
+    gap: 8pt;
+    margin: 6pt 0 8pt 0;
+    page-break-inside: avoid;
+}
+.split-grid > div {
+    flex: 1;
+    padding: 7pt 9pt;
+    border-radius: 4pt;
+    font-size: 8.3pt;
+}
+.split-ok {
+    background: #f0fdf4;
+    border: 0.9pt solid #86efac;
+    border-top: 3pt solid #15803d;
+}
+.split-ask {
+    background: #eff6ff;
+    border: 0.9pt solid #93c5fd;
+    border-top: 3pt solid #1d4ed8;
+}
+.kpi-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6pt;
+    margin: 6pt 0 9pt 0;
+    page-break-inside: avoid;
+}
+.kpi-card {
+    flex: 1 1 22%;
+    border: 0.9pt solid #b7cfc3;
+    border-top: 3pt solid #00693e;
+    border-radius: 3pt;
+    padding: 5pt 6.5pt;
+    background: #ffffff;
+}
+.kpi-card b {
+    display: block;
+    font-size: 12pt;
+    color: #004d2c;
+}
+.kpi-card span {
+    font-size: 7.5pt;
+    color: #4b5563;
+}
+.badge {
+    display: inline-block;
+    padding: 1.5pt 5pt;
+    border-radius: 3pt;
+    font-size: 7.1pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.b-ok { background: #dcfce7; color: #166534; border: 0.5pt solid #86efac; }
+.b-par { background: #fef3c7; color: #92400e; border: 0.5pt solid #fcd34d; }
+.b-no { background: #fee2e2; color: #991b1b; border: 0.5pt solid #fca5a5; }
+.b-open { background: #e0e7ff; color: #1e40af; border: 0.5pt solid #a5b4fc; }
+.fig-box {
+    text-align: center;
+    margin: 7pt 0 9pt 0;
+    page-break-inside: avoid;
+}
+.fig-box img {
+    max-width: 98%;
+    max-height: 90mm;
+    border: 0.7pt solid #cbd5e1;
+    border-radius: 3pt;
+    padding: 2pt;
+    background: #ffffff;
+}
+.fig-cap {
+    font-size: 7.7pt;
+    color: #4b5563;
+    margin-top: 3pt;
+    text-align: center;
+}
+.two-col {
+    display: flex;
+    gap: 8pt;
+    margin: 6pt 0;
+    page-break-inside: avoid;
+}
+.two-col > div {
+    flex: 1;
+    text-align: center;
+}
+.two-col img {
+    max-width: 100%;
+    max-height: 74mm;
+    border: 0.7pt solid #cbd5e1;
+    border-radius: 3pt;
+    background: #ffffff;
+}
+.refs p {
+    font-size: 7.5pt;
+    text-align: left;
+    padding-left: 14pt;
+    text-indent: -14pt;
+    margin: 1.5pt 0 2.2pt 0;
+    line-height: 1.32;
+}
+.pb { page-break-before: always; }
+.small { font-size: 7.7pt; color: #4b5563; }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<section class="capa">
+  <div>
+    <div class="capa-topo">
+      
+      <div class="capa-inst">Universidade do Estado de Santa Catarina — UDESC</div>
+      <div class="capa-inst">Centro de Ciências Tecnológicas (CCT) · Programa de Pós-Graduação em Computação Aplicada (PPGCAP)</div>
+    </div>
+
+    <div class="capa-tag">Relatório Técnico-Científico de Acompanhamento aos Orientadores</div>
+    <h1>Analítica Prescritiva, Teoria dos Grafos e Inteligência Artificial Explicável para a Gestão de Frota Veicular no Setor Público</h1>
+    <h2>Prestação de Contas do Mestrado: Construções Realizadas, Resultados Auditados, Revisão Sistemática, Perguntas Respondidas e Plano de Fechamento para a Defesa</h2>
+
+    <div class="capa-kpis">
+      <div class="capa-kpi"><b>350.737 itens</b><span>77.867 OSs · R$ 138,76M liquidados (SEA/SC)</span></div>
+      <div class="capa-kpi"><b>1.000× bootstrap</b><span>Robustez estatística (100% estável em H1–H4)</span></div>
+      <div class="capa-kpi"><b>245 estudos</b><span>PBS PRISMA 2020 + PICOC (5.330 rastreados)</span></div>
+      <div class="capa-kpi"><b>13,66% economia</b><span>MILP HiGHS em S0 (R$ 6.990.697,14 vs BL0)</span></div>
+      <div class="capa-kpi"><b>Q = 0,5649</b><span>Grafo Neo4j (7.291 veículos · 1.039 oficinas)</span></div>
+      <div class="capa-kpi"><b>230 scripts</b><span>88.638 linhas · 112 rotas FastAPI</span></div>
+    </div>
+  </div>
+
+  <div class="capa-rodape">
+    <b>Eduardo Lopes Jonker</b><br>
+    Joinville / Florianópolis — SC · 18/12/2026
+  </div>
+</section>
+
+<!-- ==================== FOLHA DE ROSTO ==================== -->
+<section class="folha-rosto">
+  <div>
+    <div class="fr-autor">Eduardo Lopes Jonker</div>
+    <div class="fr-titulo">Analítica Prescritiva, Teoria dos Grafos e Inteligência Artificial Explicável para a Gestão de Frota Veicular no Setor Público</div>
+    <div class="fr-sub">Relatório de Andamento, Resultados Parciais Auditados e Plano de Fechamento da Pesquisa de Mestrado</div>
+  </div>
+
+  <div class="fr-natureza">
+    Relatório técnico-científico submetido à equipe de orientação do Programa de Pós-Graduação em Computação Aplicada (PPGCAP) do Centro de Ciências Tecnológicas (CCT) da Universidade do Estado de Santa Catarina (UDESC), como instrumento formal de acompanhamento metodológico, auditoria de resultados e deliberação de escopo para qualificação e defesa final de dissertação de Mestrado.
+  </div>
+
+  <div class="fr-ficha">
+    <b>Mestrando:</b> Eduardo Lopes Jonker (Linha de Metodologia e Técnicas de Computação)<br>
+    <b>Orientadora:</b> Profa. Dra. Vivian Kremer Kalempa (CCT / UDESC)<br>
+    <b>Coorientador:</b> Prof. Dr. Yuri Kaszubowski Lopes (CCT / UDESC)<br>
+    <b>Instituição Parceira (Base Empírica):</b> Secretaria de Estado da Administração de Santa Catarina (SEA/SC)<br>
+    <b>Data de Auditoria dos Logs e Emissão:</b> 18/12/2026 (métricas lidas diretamente de artefatos JSON/CSV/Parquet em disco)<br>
+    <b>Repositório Público (Código e Protocolos):</b> <code>github.com/Edujonker/public-fleet-prescriptive-analytics</code>
+  </div>
+
+  <div class="fr-local">
+    Joinville — Santa Catarina<br>
+    Dezembro de 2026
+  </div>
+</section>
+
+<!-- ==================== RESUMO EXECUTIVO ==================== -->
+<h1>Resumo Executivo</h1>
+
+<p>Este relatório consolida, com rigor factual e total transparência sobre resultados negativos e desvios de protocolo, o estado atual da pesquisa de mestrado em <b>18/12/2026</b>. O trabalho concebeu, implementou e avaliou uma arquitetura computacional analítico-prescritiva aplicada ao censo de manutenção da frota pública do Estado de Santa Catarina (<b>350.737 itens</b>, <b>77.867 ordens de serviço</b>, <b>R$ 138,76 milhões liquidados</b> e <b>R$ 60,05 milhões glosados</b> entre out/2020 e ago/2026), integrando detecção de anomalias (<i>Isolation Forest</i>), aprendizado de máquina calibrado (<i>HistGradientBoosting</i> e <i>SVR/SVC</i>), explicabilidade (SHAP e LIME), redes complexas em grafo Neo4j e otimização linear inteira mista (MILP via solver HiGHS).</p>
+
+<p>O núcleo experimental, estatístico e de engenharia de software atingiu maturidade superior a <b>92%</b> (com estudo de robustez de <b>1.000 repetições bootstrap</b>, 10/10 testes automatizados aprovados e grafo Neo4j validado contra modelo nulo). Os achados mais importantes incluem a <b>sustentação de P1 e H3</b> (economia contrafactual de <b>13,66% / R$ 6,99M</b> em cenário S0 semissintético), a <b>sustentação parcial de H1</b> (+0,0095 ROC-AUC, mas +0,62% MAE) e a <b>refutação robusta de H2 e H4</b> (SVR-RBF supera ensembles em MAE; LIME apresenta baixa fidelidade local R² = 0,243 frente à exatidão do SHAP). Na revisão sistemática (PBS), <b>245 estudos</b> foram incluídos e avaliados via PRISMA 2020 e PICOC, evidenciando que <b>apenas 1 estudo</b> em toda a literatura reúne comparação, avaliação de explicação e resultado de decisão no setor público.</p>
+
+<div class="split-grid">
+  <div class="split-ok">
+    <h3 style="margin-top:0;color:#166534">O QUE JÁ ESTÁ FECHADO / AUDITADO (“CERTO”)</h3>
+    <ul style="margin-left:12pt">
+      <li>Base censitária SEA/SC saneada e protegida por hashes SHA-256 e conformidade LGPD (HMAC-SHA-256 + Presidio).</li>
+      <li>Pipeline científico (Etapas 01–09) 100% determinístico e certificado em <code>13/12/2026</code>.</li>
+      <li>Decisões de P1 e H1–H4 confirmadas em <b>1.000 de 1.000</b> repetições bootstrap (Python + gráficos em R/<code>renv</code>).</li>
+      <li>Grafo Neo4j verificado (T1–T3 aprovados; 30 sementes Louvain Q = 0,565; z = 39,9 vs modelo nulo).</li>
+      <li>Sistemas próprios em FastAPI (112 rotas), Biblio-now (1.196 PDFs abertos) e Protocolo SIGMA.</li>
+      <li>Pré-registro SHA-256 das hipóteses exploratórias E1–E3 para teste confirmatório na base de 2026.</li>
+    </ul>
+  </div>
+  <div class="split-ask">
+    <h3 style="margin-top:0;color:#1e40af">ONDE PRECISO DE VALIDAÇÃO / O QUE FALTA (“DÚVIDAS”)</h3>
+    <ul style="margin-left:12pt">
+      <li><b>Dupla revisão humana da PBS:</b> definir tamanho amostral (n = 88 ou n = 196) e segundo avaliador para o <b>Kappa de Cohen</b>.</li>
+      <li><b>ACM Digital Library:</b> manter como desvio declarado no protocolo ou rodar busca complementar?</li>
+      <li><b>Recorte da base 2026 (E1–E3):</b> fechar defesa com 2020–2025/26 parcial ou aguardar extração completa de 2026?</li>
+      <li><b>Expansão da redação no Overleaf:</b> capítulos 4–8, 11 e 12 ainda curtos (5–16 linhas) e harmonização de 11 métricas legadas.</li>
+      <li><b>Estratégia de publicação:</b> definir quais 1–2 artigos priorizar (PBS, MILP, Grafos/Neo4j ou XAI) para SBC 2027 / periódico.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 1. INTRODUÇÃO E OBJETIVOS ==================== -->
+<h1 class="pb">1. Introdução, Problema, Objetivos e Ajustes frente ao Anteprojeto</h1>
+
+<h2>1.1 Contextualização do Problema e Pergunta de Pesquisa</h2>
+<p>Na frota do Poder Executivo de Santa Catarina, a decisão de manutenção ainda é predominantemente <b>reativa</b>: o veículo segue à oficina após a quebra, e a decisão entre reparar, manter em uso ou desmobilizar raramente utiliza previsões calibradas de risco e custo sob restrição fiscal. Embora existam dados operacionais ricos, eles permanecem fragmentados em sistemas distintos (ordens de serviço das oficinas credenciadas, cadastro patrimonial e registros de abastecimento). Falta um método computacional integrado que transforme esses registros em recomendações prescritivas que respeitem o teto orçamentário e sejam explicáveis a gestores e órgãos de controle.</p>
+
+<div class="box">
+  <b>Pergunta de Pesquisa da Dissertação:</b><br>
+  <i>“Como conceber, validar e avaliar uma arquitetura computacional analítico-prescritiva orientada por dados empíricos censitários que integre aprendizado de máquina probabilístico, inteligência artificial explicável, teoria dos grafos e otimização inteira mista, de modo a estimar a probabilidade de ocorrência de manutenção corretiva no próximo mês ativo do veículo e seu custo esperado, reduzir custos simulados sob restrições fiscais estritas e fornecer suporte à decisão auditável para a gestão de frotas no setor público?”</i>
+</div>
+
+<h2>1.2 Justificativa em Três Dimensões</h2>
+<ul>
+  <li><b>Dimensão Econômica:</b> Entre out/2020 e ago/2026, a base da SEA/SC soma <b>R$ 198,81 milhões orçados</b>, sendo <b>R$ 60,05 milhões (30,2%)</b> retidos em glosas técnicas da fiscalização e <b>R$ 138,76 milhões (69,8%)</b> aprovados nas 77.867 OSs (dos quais <b>R$ 131,51 milhões</b> efetivamente faturados/liquidados nas 60.114 OSs COBRADAS e R$ 7,25 milhões em 17.753 OSs substituídas, canceladas, reprovadas ou bloqueadas). Nessa escala, qualquer melhoria alocativa gera impacto orçamentário expressivo.</li>
+  <li><b>Dimensão Jurídica e de Governança:</b> A Lei Complementar nº 101/2000 (LRF) exige controle e planejamento contínuo da despesa; a Lei nº 14.133/2021 consagra planejamento, eficiência e economicidade nas contratações; e a Lei nº 13.709/2018 (LGPD, art. 20) assegura revisão de decisões automatizadas, reforçando a obrigatoriedade de explicabilidade auditável e supervisão humana final.</li>
+  <li><b>Dimensão Científica:</b> Conforme comprovado pela PBS do Capítulo 2, a literatura de IA explicável prevê muito (86,1%) e prescreve pouco (3,3%), raramente valida a explicação com usuários (20,4%) e pouco investiga o setor público (17,1%). Apenas <b>1 estudo</b> entre 245 atende simultaneamente ao PICOC completo no setor público.</li>
+</ul>
+
+<h2>1.3 Objetivo Geral, Objetivos Específicos e Cruzamento com Evidências</h2>
+<p><b>Objetivo Geral:</b> Desenvolver, calibrar, avaliar e documentar uma arquitetura computacional analítico-prescritiva de apoio à decisão para a manutenção da frota veicular pública de Santa Catarina, integrando detecção de anomalias, previsão calibrada de risco e custo, explicabilidade algorítmica, análise de redes e otimização inteira mista sob restrições de orçamento e capacidade.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:8%">OE</th><th style="width:34%">Objetivo Específico (e Hipótese Vinculada)</th><th style="width:44%">Evidência Já Coletada e Analisada em Disco</th><th style="width:14%">Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>OE-a</b></td>
+      <td>Auditar e sanear as bases de OS, patrimônio e abastecimento (P1).</td>
+      <td>Base de 350.737 itens / 77.867 OSs auditada (SHA-256), painel longitudinal de 5.914 veículos (42.278 veículo-mês), P1 sustentada (KS = 0,2905, p &lt; 10⁻¹⁵).</td>
+      <td><span class="badge b-ok">Atendido</span></td>
+    </tr>
+    <tr>
+      <td><b>OE-b</b></td>
+      <td>Avaliar estabilidade multissemente do <i>Isolation Forest</i> e aderência às glosas.</td>
+      <td>Estabilidade certificada em 50 sementes (Jaccard 0,8055; 662 OSs anômalas; R$ 16,58M). Aderência confirmatória às glosas pré-registrada em E2 para base 2026.</td>
+      <td><span class="badge b-par">Parcial (E2)</span></td>
+    </tr>
+    <tr>
+      <td><b>OE-c</b></td>
+      <td>Treinar, calibrar e comparar modelos de risco e custo sob validação temporal (H2).</td>
+      <td>5 classificadores + 5 regressores + SVR/SVC-RBF comparados em Walk-Forward (5 dobras) e Holdout (n=4.754), mais 1.000× bootstrap. H2 refutada de forma robusta.</td>
+      <td><span class="badge b-ok">Atendido</span></td>
+    </tr>
+    <tr>
+      <td><b>OE-d</b></td>
+      <td>Medir ganho preditivo da integração de patrimônio e abastecimento às OSs (H1).</td>
+      <td>Estudo ablativo M vs M+P (<code>04b_ablacao_h1.py</code>) + 1.000× bootstrap: ROC-AUC +0,0095 [0,0045; 0,0146]; MAE +0,62% [−0,26%; 1,52%]. H1 parcialmente sustentada.</td>
+      <td><span class="badge b-ok">Atendido</span></td>
+    </tr>
+    <tr>
+      <td><b>OE-e</b></td>
+      <td>Comparar SHAP e LIME em fidelidade, estabilidade e concordância (H4).</td>
+      <td>Avaliação formal F1, F2, E1, E2 (<code>07b</code>) + 1.000× bootstrap: SHAP exato (erro 4,5×10⁻¹⁵, est. 0,979), LIME infiel (R² = 0,243), concordância 0,448 / 42,9%. H4 refutada.</td>
+      <td><span class="badge b-ok">Atendido</span></td>
+    </tr>
+    <tr>
+      <td><b>OE-f</b></td>
+      <td>Formular e resolver modelo MILP sob orçamento e capacidade (H3).</td>
+      <td>Solver HiGHS sobre 72.000 variáveis binárias (S0, 36 meses): economia de 13,66% (R$ 6,99M) vs BL0, gap 0,00044% em 9,24 s. H3 sustentada (instância semissintética).</td>
+      <td><span class="badge b-ok">Atendido</span></td>
+    </tr>
+    <tr>
+      <td><b>OE-g</b></td>
+      <td>Mapear rede veículos–oficinas em grafo e medir comunidades e concentração.</td>
+      <td>Grafo Neo4j verificado (7.291 veículos, 1.039 oficinas, 18–19 comunidades Louvain Q = 0,565, z = 39,9 vs modelo nulo, Top 10% = 69,7% do gasto).</td>
+      <td><span class="badge b-ok">Atendido</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>1.4 Ajustes e Desvios Registrados em Relação ao Anteprojeto Inicial</h2>
+<p>Em observância ao método lógico (Volpato, 2015), todos os ajustes feitos entre o anteprojeto inicial e a execução atual foram formalmente documentados em <code>docs/hipoteses/desvios_do_protocolo.md</code>:</p>
+<ul>
+  <li><b>Regra de Decisão Dupla para Hipóteses:</b> Como o anteprojeto definia critérios qualitativos e a qualificação introduziu limiares numéricos (H1 ≥ 15% MAE; H3 &gt; 10%; H4 &gt; 0,85), passou-se a avaliar cada hipótese sob <i>ambos</i> os critérios simultaneamente (SUSTENTADA / PARCIALMENTE / NÃO SUSTENTADA).</li>
+  <li><b>Expansão para 1.000 Repetições Bootstrap:</b> Não prevista originalmente no anteprojeto, foi pré-registrada com SHA-256 (<code>aditivo_01_estudo_robustez.md</code>) para blindar as decisões de H1–H4 contra variabilidade amostral e de sementes.</li>
+  <li><b>Correções Metodológicas de Integridade:</b> Foram corrigidos o mapeamento de índices do LIME (<code>as_map</code>), a retirada do limite de 2 s do solver HiGHS (eliminando flutuações de otimalidade), a remoção de valores de reserva hardcoded nos scripts 07/09 e a remoção da trava de contagem de veículos antieconômicos (de 313 fixos para 242 calculados).</li>
+  <li><b>Separação das Hipóteses Exploratórias E1–E3:</b> Fenômenos descobertos durante a análise exploratória (grafos, dissociação glosa×anomalia e previsão LOA 2026) não foram enxertados em H1–H4 (evitando <i>HARKing</i>), mas isolados em um pré-registro confirmatório separado para os dados de 2026.</li>
+</ul>
+
+<!-- ==================== 2. REVISÃO DA LITERATURA E PBS ==================== -->
+<h1 class="pb">2. Revisão da Literatura, Referencial Teórico e PBS</h1>
+
+<h2>2.1 Referencial Teórico Estruturado (40 Obras Norteadoras)</h2>
+<p>O referencial teórico da dissertação foi consolidado em relatório próprio (<code>conciliação do trabalho prático com o referencial teórico.pdf</code>, 25 páginas, 40 referências seminais com verificação bidirecional de citações), articulando cinco eixos conceituais: (i) <b>Analítica Prescritiva e Valor Público</b> (Davenport &amp; Harris, 2007; Lepenioti et al., 2020; Moore, 1995; Janssen et al., 2017); (ii) <b>Aprendizado de Máquina, Anomalias e Séries Temporais</b> (Liu et al., 2008 — <i>Isolation Forest</i>; Friedman, 2001; DeLong et al., 1988); (iii) <b>Inteligência Artificial Explicável (XAI)</b> (Arrieta et al., 2020; Lundberg &amp; Lee, 2017 — SHAP; Ribeiro et al., 2016 — LIME; Molnar, 2022; Doshi-Velez &amp; Kim, 2017); (iv) <b>Pesquisa Operacional e Redes Complexas</b> (Blondel et al., 2008 — Louvain; Maslov &amp; Sneppen, 2002 — modelo nulo; Traag et al., 2019; Huangfu &amp; Hall, 2018 — HiGHS); e (v) <b>Governança, Privacidade e Teoria Econômica</b> (Cavoukian, 2011; Jensen &amp; Meckling, 1976; O’Neil, 2016).</p>
+
+<h2>2.2 Pesquisa Bibliográfica Sistemática (PBS — PRISMA 2020, SSF e PICOC)</h2>
+<p>A PBS foi conduzida seguindo Kitchenham &amp; Charters (2007), Petersen et al. (2008), Wohlin (2014), o fluxo <b>SystematicSearchFlow (SSF)</b> atualizado para a era da IA (Ferenhof &amp; Fernandes, 2016, 2025), a estrutura <b>PICOC</b> (Santos et al., 2007) e o relato <b>PRISMA 2020</b> (Page et al., 2021). A data-limite de execução do corte fixo foi <b>25/11/2026</b>, com auditoria estatística de qualidade executada em <b>13/12/2026</b> (<code>scripts/rsl_prisma.py</code> e <code>scripts/pbs_modelo_qualidade.py</code>).</p>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><b>5.330 registros</b><span>Identificados (691 bases + 4.639 outros)</span></div>
+  <div class="kpi-card"><b>3.020 únicos</b><span>Após deduplicação DOI/título (56,7%)</span></div>
+  <div class="kpi-card"><b>245 incluídos</b><span>56 bases · 134 outros · 55 snowball</span></div>
+  <div class="kpi-card"><b>Q = 6,80 / 8,0</b><span>Qualidade média (estável após ajuste)</span></div>
+</div>
+
+<div class="two-col">
+  <div>
+    <img src="file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/revisao_sistematica/modelo_qualidade/fig_funil.png" alt="Funil PRISMA PBS">
+    <div class="fig-cap"><b>Figura 1a:</b> Funil PRISMA 2020 e taxa de retenção da PBS (13/12/2026).</div>
+  </div>
+  <div>
+    <img src="file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/revisao_sistematica/modelo_qualidade/fig_qualidade.png" alt="Modelo de Qualidade PBS">
+    <div class="fig-cap"><b>Figura 1b:</b> Avaliação de qualidade Q1–Q4 e sensibilidade por tamanho do texto.</div>
+  </div>
+</div>
+
+<h2>2.3 Síntese das Lacunas Identificadas e Qualidade Metodológica da PBS</h2>
+<ul>
+  <li><b>Lacuna 1 — Muito foco em predição, quase nada em prescrição (SQ1):</b> Entre os 245 estudos incluídos, <b>86,1% (211)</b> concentram-se em previsão e apenas <b>3,3% (8)</b> avançam para otimização/prescrição matemática.</li>
+  <li><b>Lacuna 2 — Baixa validação das explicações XAI (SQ3):</b> SHAP (60,4%) e LIME (42,0%) dominam como ferramentas, porém <b>61,6% (151)</b> dos estudos não executam nenhuma forma de validação da explicação (somente 20,4% testam com usuários e 24,5% reportam fidelidade/estabilidade).</li>
+  <li><b>Lacuna 3 — Escassez no setor público e em PICOC completo (SQ4–SQ5):</b> Apenas <b>17,1% (42)</b> tratam do setor público e <b>11,8% (29)</b> trazem estudo de caso com dados reais. Somente <b>9 estudos</b> reúnem comparação + qualidade da explicação + resultado da decisão, e <b>apenas 1 estudo</b> o faz no setor público. Além disso, <b>apenas 1 estudo</b> integra mineração de processos à decisão (SQ2).</li>
+  <li><b>Auditoria da Própria PBS:</b> A análise estatística detectou <b>viés de disponibilidade</b> entre fontes (χ² = 20,40, p &lt; 0,0001; recuperação de 18,7% em bases comerciais vs 32,5% em acesso aberto; 836 de 1.152 textos não recuperados por paywall) e dependência da nota original Q em relação ao tamanho do artigo (ρ = 0,485), corrigida pela nota ajustada por densidade/1.000 palavras (ρ = 0,052, p = 0,42), que manteve intactas todas as conclusões.</li>
+  <li><b>Acervo Contínuo (Biblio-now + SIGMA):</b> Em paralelo ao corte fixo da PBS, desenvolveu-se o sistema local <b>Biblio-now</b> (Scopus Search API, OpenAlex, Semantic Scholar, Crossref, cofre Fernet, anti-SSRF), acumulando <b>1.196 PDFs abertos</b> e <b>5.447 registros rastreados</b> com protocolo SIGMA encadeado por SHA-256.</li>
+</ul>
+
+<!-- ==================== 3. METODOLOGIA E ANDAMENTO ==================== -->
+<h1 class="pb">3. Metodologia Executada e Andamento do Projeto</h1>
+
+<h2>3.1 Enquadramento Metodológico Tripartite e Ciclo Operacional</h2>
+<p>A pesquisa combinou três referenciais metodológicos complementares sobre o ciclo operacional <b>CRISP-DM</b>: <b>Gil (2002, 2019)</b> forneceu a tipologia estrutural (pesquisa aplicada, quantitativa, explicativa/prescritiva, estudo de caso censitário); <b>Volpato (2015, 2017)</b> governou a coerência lógica problema–hipótese–evidência e a vedação estrita a <i>HARKing</i> e <i>p-hacking</i>; e <b>Ferenhof &amp; Fernandes (2016, 2025)</b> estruturou a condução auditável da PBS via SSF com suporte computacional sob o Guia de IA da UDESC (2025).</p>
+
+<div class="fig-box">
+  <img src="file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/dissertacao_frotas/resultados/figuras/articulacao_tripartite_gil_volpato_ferenhof.png" alt="Triangulação Metodológica">
+  <div class="fig-cap"><b>Figura 2:</b> Articulação metodológica tripartite (Gil, Volpato e Ferenhof) e justificativa da complementariedade na dissertação.</div>
+</div>
+
+<h2>3.2 O Que Já Foi Executado (Etapas Concluídas)</h2>
+<ol>
+  <li><b>Coleta, Auditoria e Saneamento de Dados (Concluído):</b> Foram ingeridas as bases oficiais da SEA/SC (ordens de serviço, cruzamento patrimonial e abastecimentos), registrados os hashes SHA-256 dos arquivos brutos imutáveis, pseudonimizados todos os identificadores (HMAC-SHA-256 + Microsoft Presidio, em conformidade com a LGPD) e estruturado o painel longitudinal veículo-mês (5.914 veículos; 42.278 instâncias).</li>
+  <li><b>Modelagem Preditiva e Validação Temporal (Concluído):</b> Foram treinados e calibrados 5 classificadores e 5 regressores mais SVR/SVC-RBF sob dois protocolos independentes sem vazamento temporal: Protocolo A (<i>Walk-Forward</i> expansivo em 5 dobras com embargo estrito de 30 dias) e Protocolo B (Holdout out-of-time: treino até dez/2024, teste em 2025–2026 com 4.754 amostras e calibração isotônica).</li>
+  <li><b>Detecção de Anomalias e Explicabilidade XAI (Concluído):</b> Foi calibrado o <i>Isolation Forest</i> (ν = 0,0085) com teste de estabilidade em 50 sementes, e executada a bateria de fidelidade e estabilidade de SHAP (TreeExplainer) e LIME (métricas F1, F2, E1, E2 e concordância Spearman/Jaccard).</li>
+  <li><b>Otimização Prescritiva MILP e Estudo de Robustez 1.000× (Concluído):</b> Foi resolvido o problema MILP de 72.000 variáveis binárias (2.000 veículos × 36 meses) via HiGHS (sem limite artificial de tempo, gap &lt; 0,0005%) e executado o estudo pré-registrado de <b>1.000 repetições bootstrap</b> (Python + gráficos em R com <code>renv</code>), com 34/34 verificações de controle aprovadas.</li>
+  <li><b>Banco de Grafos Neo4j e Engenharia de Sistemas (Concluído):</b> Foi implantado o grafo bipartido e projetado em Neo4j 5.26 (Docker local), aprovados os testes T1–T3 e realizadas 5 análises topológicas (30 sementes Louvain + 30 redes nulas). Adicionalmente, foram construídos e testados (10/10 <code>pytest</code>) o Sistema de Gestão de Frotas FastAPI (112 rotas), o Biblio-now e o experimento retrospectivo LOA/PCA 2026.</li>
+</ol>
+
+<h2>3.3 Painel de Andamento Atual (O que Está Pronto vs. Pendente)</h2>
+<div class="fig-box">
+  <img src="file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/dissertacao_frotas/resultados/figuras/progresso_pesquisa_orientadores.png" alt="Andamento da Pesquisa">
+  <div class="fig-cap"><b>Figura 3:</b> Grau de maturidade por frente de trabalho da dissertação em 18/12/2026.</div>
+</div>
+
+<!-- ==================== 4. RESULTADOS PARCIAIS E DISCUSSÃO ==================== -->
+<h1 class="pb">4. Resultados Parciais, Hipóteses e Discussão</h1>
+
+<h2>4.1 Avaliação Oficial das Hipóteses (P1, H1–H4) e Robustez 1.000×</h2>
+<p>A tabela a seguir reproduz o veredito oficial de <code>certificado_reprodutibilidade_cientifica.json</code> (gerado em 13/12/2026). No estudo complementar de sensibilidade sob <b>1.000 repetições bootstrap</b> (<code>resultado_robustez.json</code>), <b>100% das repetições (1.000/1.000) confirmaram integralmente a decisão oficial de todas as hipóteses H1–H4</b>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:5%">ID</th>
+      <th style="width:17%">Hipótese</th>
+      <th style="width:20%">Critério Anteprojeto</th>
+      <th style="width:16%">Limiar Qualificação</th>
+      <th style="width:21%">Evidência Auditada (13/12/2026)</th>
+      <th style="width:21%">Decisão &amp; Ressalva</th>
+    </tr>
+  </thead>
+  <tbody>
+        <tr>
+            <td><b>P1</b></td>
+            <td>Premissa P1: Não normalidade dos custos</td>
+            <td>—<br><span class="small">Atende: <b>—</b></span></td>
+            <td>KS p &lt; 0,05 e assimetria em módulo &gt; 1<br><span class="small">Atende: <b>sim</b></span></td>
+            <td>KS = 0,2905 (p &lt; 1e-15); assimetria 9,83; curtose 228,75</td>
+            <td><span class="badge b-ok">SUSTENTADA</span><br><span class="small"></span></td>
+        </tr>
+        <tr>
+            <td><b>H1</b></td>
+            <td>Hipótese H1: Fusão parcial de manutenção e patrimônio (M vs. M+P; abastecimento não testado)</td>
+            <td>M+P melhora ao menos uma métrica principal (IC95 exclui zero)<br><span class="small">Atende: <b>sim</b></span></td>
+            <td>ganho no MAE &gt;= 15%<br><span class="small">Atende: <b>não</b></span></td>
+            <td>M vs. M+P (sem abastecimento por ausência de sobreposição temporal com 2025–2026): ROC-AUC +0,0095 [IC95 0,0045; 0,0146]; MAE 0,62% [IC95 -0,26%; 1,52%]</td>
+            <td><span class="badge b-par">PARCIALMENTE SUSTENTADA</span><br><span class="small">Avaliação restrita a M versus M+P (o abastecimento não entrou no holdout por falta de sobreposição temporal com 2025–2026; a integração multimodal completa M+P+A não foi testada). Ganho pequeno na classificação (+0,0095 AUC); na regressão, o ganho médio relativo do MAE (+0,62%) apresenta IC 95% cruzando zero [−0,26%; +1,52%] e fica muito abaixo da meta de 15%.</span></td>
+        </tr>
+        <tr>
+            <td><b>H2</b></td>
+            <td>Hipótese H2: Ensembles competitivos frente a SVR-RBF</td>
+            <td>algum ensemble não inferior ao SVR (margem 5% no MAE; −0,02 na AUC) nas duas tarefas<br><span class="small">Atende: <b>não</b></span></td>
+            <td>—<br><span class="small">Atende: <b>—</b></span></td>
+            <td>HistGB × SVR: MAE 8,65% [IC95 6,83%; 10,52%]; AUC +0,0463 [IC95 0,0342; 0,0595]</td>
+            <td><span class="badge b-no">NÃO SUSTENTADA</span><br><span class="small">Os ensembles superam o SVC-RBF na classificação, mas erram mais que o SVR-RBF na regressão.</span></td>
+        </tr>
+        <tr>
+            <td><b>H3</b></td>
+            <td>Hipótese H3: Política MILP reduz o custo esperado (Cenário S0)</td>
+            <td>custo MILP &lt; prática reconstruída (só obrigatórias) e &lt; heurística<br><span class="small">Atende: <b>sim</b></span></td>
+            <td>economia contrafactual &gt; 10% sobre prática reconstruída<br><span class="small">Atende: <b>sim</b></span></td>
+            <td>economia contrafactual simulada de 13,66% (R$ 6.990.697,14) frente à prática reconstruída que executa apenas manutenções obrigatórias; aprox. 0,000% (R$ 848,32) sobre a heurística gulosa viável (soluções praticamente equivalentes em termos econômicos na instância S0); sem piloto operacional</td>
+            <td><span class="badge b-no">RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0</span><br><span class="small">Sustentada exclusivamente na instância semissintética S0 frente à prática reconstruída (apenas manutenções obrigatórias), sem piloto operacional real; sob as mesmas restrições, a heurística gulosa viável atinge custo praticamente idêntico (diferença de R$ 848,32 / 0,002%).</span></td>
+        </tr>
+        <tr>
+            <td><b>H4</b></td>
+            <td>Hipótese H4: Explicações SHAP e LIME fiéis e estáveis</td>
+            <td>fidelidade e estabilidade suficientes (F1, F2, E1, E2)<br><span class="small">Atende: <b>não</b></span></td>
+            <td>concordância SHAP×LIME &gt; 0,85<br><span class="small">Atende: <b>não</b></span></td>
+            <td>fidelidade LIME R² = 0,243 (mín. 0,50); estabilidade LIME 1,000; SHAP 0,979; concordância Spearman 0,448, Jaccard 42,9%</td>
+            <td><span class="badge b-no">NÃO SUSTENTADA</span><br><span class="small">O SHAP apresentou estabilidade superior à observada para o LIME nas métricas utilizadas, mantendo as propriedades de atribuição aditiva definidas pelo método; o LIME mostrou baixa fidelidade local (R² = 0,243). Esse resultado não implica, isoladamente, validação substantiva das explicações ou comprovação de sua utilidade para gestores humanos.</span></td>
+        </tr></tbody>
+</table>
+
+<div class="fig-box">
+  <img src="file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/dissertacao_frotas/resultados/figuras_r/fig_r_hipoteses_1000.png" alt="Robustez 1000 repetições">
+  <div class="fig-cap"><b>Figura 4:</b> Distribuições empíricas das métricas de decisão de H1–H4 ao longo de 1.000 repetições bootstrap (gerada em R).</div>
+</div>
+
+<h2>4.2 Síntese dos Principais Resultados Quantitativos e Diálogo Teórico</h2>
+<table>
+  <thead>
+    <tr><th style="width:21%">Eixo Experimental</th><th style="width:47%">Métricas Auditadas (Logs de 13/12/2026)</th><th style="width:32%">Discussão e Diálogo com a Literatura</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Base SEA/SC e Contabilidade</b></td>
+      <td><b>350.737 itens</b>; <b>77.867 OSs</b> (60.114 cobradas = 77,20%; 11.507 reprovadas = 14,78%). Orçado: R$ 198,81M = Glosas R$ 60,05M (30,2%) + Liquidado R$ 138,76M (69,8%). <b>242 veículos</b> acima de 40% do valor contábil.</td>
+      <td>Confirma a forte assimetria de custos de manutenção (P1: curtose 228,75), invalidando premissas paramétricas gaussianas e reforçando a necessidade de testes não paramétricos.</td>
+    </tr>
+    <tr>
+      <td><b>Predição de Risco e Custo (ML)</b></td>
+      <td><b>Classificação (HistGB, n=4.754):</b> ROC-AUC = <b>0,8737</b> [0.8613, 0.8871]; PR-AUC = <b>0,9510</b>; F1 = <b>0,9111</b>; Brier = <b>0,1046</b>; ECE = <b>0,0189</b>; DeLong vs LogReg (0,8292) <b>z = 7,74 (p = 9,81×10⁻¹⁵)</b>.<br><b>Walk-Forward (5 dobras, 30d embargo):</b> PR-AUC = 0,8941 ± 0,0089; MAE = R$ 2.273,16 ± 35,15.<br><b>Regressão:</b> HistGB MAE = R$ 2.223,84 (RMSE −10,23% vs mediana); <b>SVR-RBF</b> atingiu MAE <b>R$ 2.032,76</b> (subamostra 12k; 5,9s vs 0,3s).</td>
+      <td>Refutação instrutiva de H2: não existe algoritmo universalmente ótimo. Ensembles de gradiente dominam a classificação calibrada de risco, mas kernels RBF (SVR) lidam melhor com caudas pesadas em regressão de custo, sugerindo arquitetura híbrida.</td>
+    </tr>
+    <tr>
+      <td><b>Anomalias (Isolation Forest)</b></td>
+      <td>ν = 0,0085: <b>662 OSs anômalas</b> (0,85%), somando <b>R$ 16.581.923,07</b> aprovados e R$ 513,33 mil em glosas (taxa 3,0%). Estabilidade em 50 sementes: <b>Jaccard = 0,8055</b>.</td>
+      <td>Alta estabilidade para triagem de auditoria, porém anomalia estatística ≠ irregularidade jurídica. A baixa separação linear frente às glosas motivou a hipótese confirmatória <b>E2</b>.</td>
+    </tr>
+    <tr>
+      <td><b>Explicabilidade (SHAP &amp; LIME)</b></td>
+      <td><b>SHAP TreeExplainer:</b> erro aditivo 4,50×10⁻¹⁵; estabilidade = <b>0,979</b>. Top fatores: corretivas no mês (30,1%), corretivas t−1 (16,0%), valor do bem (8,3%), idade (8,0%).<br><b>LIME:</b> estabilidade 1,000, mas fidelidade local <b>R² = 0,243</b> (&lt; 0,50). Concordância SHAP×LIME: Spearman <b>0,4481</b>; Jaccard Top-5 <b>42,9%</b>.</td>
+      <td>Dialoga diretamente com a Lacuna 2 da PBS (61,6% sem validação de XAI) e com o “problema do desacordo” em XAI: prova empiricamente por que o LIME não deve ser usado isoladamente para fundamentar atos administrativos (LGPD art. 20), elegendo o SHAP como apoio à revisão humana.</td>
+    </tr>
+    <tr>
+      <td><b>Otimização MILP (HiGHS)</b></td>
+      <td>Cenário S0 (2.000 veículos × 36 meses = 72.000 variáveis): ótimo inteiro <b>R$ 44.190.036,47</b>; LP R$ 44.189.843,21; gap <b>0,00044% (R$ 193,27)</b> em 7,59 s; 100% obrigatórias.<br>Economia de <b>13,66% (R$ 6.990.697,14)</b> vs BL0 (R$ 51.180.733,62). Heurística gulosa: R$ 44.190.884,80 (diferença de R$ 848,32). Gargalo orçamentário ativo em 58,33% dos meses; oficinas em 0%.</td>
+      <td>Preenche a Lacuna 1 da PBS (apenas 3,3% prescritivos). Ressalva transparente: instância semissintética (contrafactual) e proximidade com a heurística gulosa, o que evidencia boa qualidade poliedral e oferece alternativa leve de implantação.</td>
+    </tr>
+    <tr>
+      <td><b>Grafos &amp; Neo4j + LOA 2026</b></td>
+      <td><b>Neo4j (T1–T3 OK):</b> 7.291 veículos, 1.039 oficinas, 803 nós projetados, 6.937 arestas. Louvain (30 sementes): Q = <b>0,5649 ± 0,0002</b> (ARI 0,983) vs modelo nulo Q = 0,3917 (<b>z = 39,9</b>). Top 10% oficinas = <b>69,7%</b> do gasto (Gini 0,803, HHI 116).<br><b>LOA 2026:</b> Backtest BT1 SARIMA (log) erro −4,29%; proposta 2026 congelada em <b>R$ 33.594.176,58</b> (E3).</td>
+      <td>Evidencia forte estruturação comunitária e concentração econômica da rede credenciada (Teoria da Agência — Jensen &amp; Meckling, 1976), sem inferência causal indevida (ρ centralidade×anomalia = 0,186).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="fig-box">
+  <img src="file:///home/eduardo-note/Documentos/Disserta%C3%A7%C3%A3o/Geral_de_OS_23439885_202609110934%20%281%29/dissertacao_frotas/resultados/figuras/grafos_modelo_nulo_e_concentracao.png" alt="Grafos e Concentração">
+  <div class="fig-cap"><b>Figura 5:</b> Validação da modularidade do grafo Neo4j contra 30 redes nulas (z = 39,9) e curva de concentração do gasto nas oficinas (Top 10% = 69,7%).</div>
+</div>
+
+<h2>4.3 Matriz de Perguntas Respondidas vs. Ainda Não Respondidas</h2>
+<table>
+  <thead>
+    <tr><th style="width:16%">Pergunta / Eixo</th><th style="width:36%">Questão Investigada</th><th style="width:15%">Situação</th><th style="width:33%">Síntese da Resposta ou Lacuna em Aberto</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Pergunta Central</b></td><td>Viabilidade e avaliação da arquitetura prescritiva auditável (ML + XAI + Grafos + MILP) para frota pública.</td><td><span class="badge b-par">Parcial / Avançada</span></td><td>Viável e auditada em dados censitários + 1.000× bootstrap. Faltam piloto operacional real e teste de usabilidade com gestores.</td></tr>
+    <tr><td><b>P1, H1, H2, H3, H4</b></td><td>Não normalidade, ganho de fusão M+P, ensembles vs SVR, economia MILP e fidelidade/concordância XAI.</td><td><span class="badge b-ok">Respondidas</span></td><td>Todas respondidas com 100% de estabilidade sob 1.000× bootstrap (P1 e H3 sustentadas; H1 parcial; H2 e H4 refutadas).</td></tr>
+    <tr><td><b>Grafos (OE-g)</b></td><td>Estrutura de comunidades, modelo nulo e concentração de gasto na rede veículos–oficinas.</td><td><span class="badge b-ok">Respondida</span></td><td>18–19 comunidades não aleatórias (z = 39,9) e Gini de 0,803; confirmação intertemporal em 2026 prevista em E1.</td></tr>
+    <tr><td><b>PBS (SQ1–SQ5)</b></td><td>Panorama da literatura de analítica, PM, XAI, governança e transferência ao setor público.</td><td><span class="badge b-par">Preliminar</span></td><td>Todas as 5 SQs respondidas em 245 estudos + PICOC + qualidade; <b>falta validação por dupla avaliação humana (Kappa)</b>.</td></tr>
+    <tr><td><b>E1, E2, E3 (2026)</b></td><td>Confirmação cega em 2026 de comunidades (E1), anomalia×glosa (E2) e proposta LOA R$ 33,59M (E3).</td><td><span class="badge b-open">Não Respondida</span></td><td>Pré-registradas com SHA-256 em 15/11/2026; aguardando a chegada da extração fechada de 2026 da SEA/SC.</td></tr>
+    <tr><td><b>Validação Humana XAI &amp; PM+MILP</b></td><td>Compreensão de SHAP por auditores reais, economia de caixa em campo e acoplamento de Mineração de Processos ao MILP.</td><td><span class="badge b-open">Não Respondida</span></td><td>Fora da base administrativa atual (sem logs de eventos de processo nem piloto em campo); candidatas a trabalhos futuros.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== 5. DIFICULDADES, RISCOS E PRÓXIMOS PASSOS ==================== -->
+<h1 class="pb">5. Dificuldades, Riscos, O Que Falta e Próximos Passos</h1>
+
+<h2>5.1 Gargalos Técnicos, Metodológicos e Institucionais Identificados</h2>
+<ul>
+  <li><b>Burocrático / Institucional (Acesso a Dados):</b> A extração completa de 2026 da SEA/SC ainda não foi recebida (condicionando o teste confirmatório de E1–E3), e o cadastro patrimonial não traz código FIPE por modelo/ano, limitando a regra de desfazimento ao valor contábil ou estimado por categoria.</li>
+  <li><b>Metodológico (PBS):</b> 72,6% dos textos completos buscados na PBS não puderam ser recuperados por barreiras de paywall (viés de disponibilidade declarado); a ACM Digital Library não foi consultada; as strings exatas de exportação Scopus/IEEE não foram arquivadas no ato; e a triagem/extração ainda aguarda dupla validação humana.</li>
+  <li><b>Documental e de Consistência Interna:</b> A rápida evolução experimental deixou capítulos curtos no Overleaf (7 arquivos <code>.tex</code> com 5–16 linhas) e <b>11 métricas marcadas como “digitado no script; sem fonte reproduzível”</b> na <code>tabela_unica_resultados_oficiais.md</code> (M12, M13, M16, M22, M40, M41, M47, M54, M55, M57, M58), além de textos antigos citando 17,51% no MILP, 313 veículos antieconômicos e 274 estudos na PBS.</li>
+  <li><b>Técnico / Segurança de Código:</b> O teste KS de P1 usa as 5.000 primeiras linhas em vez de amostra aleatória; há senha de demonstração em texto claro em 8 arquivos do sistema de gestão no repositório público; há indicadores constantes em <code>src/indicadores_gfi.py</code> e <code>scripts/criar_banco_dados_resultados.py</code>; e a homologação Linux × Windows precisa ser refeita após as correções de nov–dez/2026.</li>
+</ul>
+
+<h2>5.2 O Que Ainda Falta para Considerarmos a Pesquisa de Mestrado Completa</h2>
+<div class="box-crit">
+  <b>Bloco 1 — Prioridade Crítica (Bloqueantes para Defesa Final):</b>
+  <ol>
+    <li><b>Expandir e fechar a redação da Dissertação no Overleaf (<code>overleaf_dissertacao_udesc/</code>):</b> Desenvolver os capítulos curtos (Caps. 4, 5, 6, 7, 8, 11 e 12) com discussão crítica aprofundada e aderência às normas BU/UDESC.</li>
+    <li><b>Harmonização Numérica Integral (Fonte Única da Verdade):</b> Garantir 100% de convergência em toda a dissertação, artigos e slides: MILP S0 = <b>13,66% / R$ 6,99M</b>; PBS = <b>245 estudos</b>; desfazimento = <b>242 veículos</b> (corrigindo Decreto MG nº 47.539/2018 para art. 44); e eliminar ou recalcular formalmente as 11 métricas sem fonte reproduzível da Tabela Única.</li>
+    <li><b>Concluir a Validação Humana da PBS (Kappa de Cohen):</b> Preencher <code>revisao_sistematica/validacao_humana/avaliador_A.xlsx</code> e <code>avaliador_B.xlsx</code> na amostra pactuada (n = 88 ou n = 196) e reportar a concordância interavaliadores.</li>
+    <li><b>Saneamento de Código e Reprodutibilidade Final:</b> Tornar aleatória a amostra do teste KS de P1; mover senha de teste para variável de ambiente; eliminar métricas fixas no SQLite/GFI; e concluir nova homologação Linux × Windows.</li>
+  </ol>
+</div>
+
+<div class="box-warn">
+  <b>Bloco 2 — Prioridade Alta (Consolidação Acadêmica e Artigos):</b>
+  <ol>
+    <li><b>Submissão de 1 a 2 Artigos Científicos:</b> Revisar com os orientadores e submeter os manuscritos prioritários (ex.: SBSI 2027, SBRC 2027 ou periódico na área de Sistemas de Informação / Governo Digital).</li>
+    <li><b>Execução de E1–E3 (se a base de 2026 chegar a tempo):</b> Caso a extração fechada de 2026 chegue antes do depósito, rodar o teste confirmatório cego; caso contrário, manter o pré-registro SHA-256 em apêndice e reservar a execução para artigo pós-defesa.</li>
+  </ol>
+</div>
+
+<h2>5.3 Dúvidas Objetivas para Deliberação na Reunião de Orientação</h2>
+<div class="box-blue">
+  <ol>
+    <li><b>Recorte Temporal da Defesa:</b> Fechamos a dissertação com a base já auditada (2020–2025/26 parcial) — deixando E1–E3 condicionado à chegada tempestiva da base fechada de 2026 — ou devemos aguardar a extração completa de 2026 antes de agendar a defesa?</li>
+    <li><b>Dupla Validação Humana da PBS:</b> Adotamos a amostra de <b>n = 88 registros</b> (margem d = 0,15) ou <b>n = 196 registros</b> (d = 0,10) para o Kappa de Cohen, e quem atuará como segundo avaliador independente?</li>
+    <li><b>ACM Digital Library na PBS:</b> Os orientadores consideram suficiente manter a ausência da ACM DL como desvio formalmente declarado no protocolo, ou recomendam realizar uma busca complementar antes de fechar o Capítulo 2?</li>
+    <li><b>Priorização de Artigos Científicos:</b> Entre os manuscritos já estruturados (PBS, MILP Prescritivo, Grafos/Neo4j e XAI/Auditoria), quais 1 ou 2 priorizamos para submissão imediata em 2027?</li>
+    <li><b>Escopo de Limitações (Piloto Real e Estudo com Usuários):</b> Concordam em manter o piloto operacional em secretaria estadual, o estudo com auditores humanos e a integração de Mineração de Processos ao MILP formalmente delimitados como <i>Trabalhos Futuros</i>?</li>
+  </ol>
+</div>
+
+<h2>5.4 Cronograma Atualizado até a Defesa Final</h2>
+<table>
+  <thead><tr><th style="width:19%">Período</th><th style="width:45%">Atividades Principais</th><th style="width:36%">Marco de Entrega (Verificável)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dez/2026 – Jan/2027</b></td><td>Dupla validação humana da PBS (Kappa); remoção/recálculo das 11 métricas sem fonte; correção de KS (P1), senha de teste e indicadores fixos; definição sobre ACM DL.</td><td>Kappa publicado no Cap. 2; 0 métricas legadas na Tabela Única; 100% de consistência entre logs e textos.</td></tr>
+    <tr><td><b>Jan/2027 – Fev/2027</b></td><td>Expansão redacional completa dos capítulos 4–13 no Overleaf; submissão de 1–2 artigos científicos; execução de E1–E3 (se a base 2026 chegar).</td><td>Dissertação completa compilando sem erros no Overleaf; recibo de submissão de artigo.</td></tr>
+    <tr><td><b>Mar/2027</b></td><td>Revisão crítica pelos orientadores; ajustes de qualificação/pré-banca; homologação final Linux × Windows.</td><td>Versão pré-defesa aprovada pelos orientadores com rastreabilidade integral.</td></tr>
+    <tr><td><b>Abr/2027 – Mai/2027</b></td><td>Depósito formal no PPGCAP/UDESC, defesa pública da dissertação e entrega da versão definitiva pós-banca à BU/UDESC.</td><td>Ata de aprovação e depósito final concluído.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== DECLARAÇÃO DE USO ÉTICO DE IA ==================== -->
+<div class="pb">
+<!-- secao-uso-etico-ia --><section class='uso-etico-ia'><h2>Uso ético de inteligência artificial</h2><p>Esta seção informa onde a inteligência artificial aparece neste trabalho: como objeto da pesquisa e como ferramenta de apoio ao desenvolvimento. Para cada caso, diz o que foi usado, como e por quê.</p><h3>1. IA como objeto da pesquisa</h3><p><b>O que:</b></p><ul><li>Detecção de anomalias com Isolation Forest.</li><li>Classificação do risco de manutenção corretiva e regressão do custo mensal (HistGradientBoosting, Random Forest, Extra Trees, árvore de decisão, regressão logística, SVR e SVC).</li><li>Explicação das previsões com SHAP e LIME.</li><li>Comunidades de oficinas em grafos (Louvain) e previsão de séries temporais (SARIMA, ETS) para o planejamento orçamentário.</li><li>Otimização da manutenção preventiva com programação linear inteira mista (MILP), que é otimização matemática e não aprendizado de máquina.</li></ul><p><b>Como:</b></p><ul><li>Dados administrativos da SEA/SC usados com autorização institucional, mantidos no computador do autor e fora do repositório público.</li><li>Identificadores de veículos e oficinas pseudonimizados com HMAC-SHA-256 e campos pessoais anonimizados (Microsoft Presidio), conforme a LGPD (Lei nº 13.709/2018).</li><li>Validação temporal (treino até dez/2024, teste a partir de jan/2025), intervalos de confiança e hipóteses com critérios registrados antes da execução.</li><li>Resultados negativos são publicados: H2 e H4 não foram sustentadas, e o LIME se mostrou pouco fiel ao modelo.</li><li>Os modelos apoiam a decisão e não a substituem. Uma anomalia indica um caso para conferência, não uma irregularidade; a decisão é sempre de um servidor responsável.</li></ul><p><b>Por quê:</b></p><ul><li>Apoiar a gestão pública da frota com informação verificável, em linha com a transparência e a motivação dos atos exigidas pela Lei nº 14.133/2021.</li><li>Explicações auditáveis permitem que gestores e órgãos de controle contestem cada recomendação.</li></ul><h3>2. Ferramentas de IA generativa no desenvolvimento do trabalho</h3><p><b>O que:</b></p><ul><li>Gemini Code Assist e GitHub Copilot, como assistentes de código.</li><li>Kiro IDE e Google Antigravity IDE, ambientes de desenvolvimento com agentes de IA.</li><li>Overleaf e Visual Studio Code, editores em que essas ferramentas foram usadas na redação em LaTeX e no código.</li></ul><p><b>Como (tarefas):</b></p><ul><li>Análise e correção de erros de código.</li><li>Escrita e alteração de scripts de análise, de busca de literatura e de geração de relatórios e slides (principalmente no Kiro IDE).</li><li>Revisão da redação e adequação às normas da ABNT.</li><li>Montagem de slides e de relatórios a partir dos resultados calculados.</li><li>Todas as sugestões foram revisadas pelo autor. O código foi validado por execução e por verificações automáticas que comparam os números entre as etapas.</li></ul><p><b>O que as ferramentas não fizeram:</b></p><ul><li>Não gerou dados nem resultados: todo número vem da execução dos scripts sobre os dados.</li><li>Não gerou figuras: os gráficos são produzidos pelos scripts a partir dos resultados.</li><li>Não definiu nem ajustou hipóteses ou critérios, que foram registrados antes da execução.</li><li>Não substituiu a leitura das fontes: as referências são conferidas pelo DOI.</li></ul><p><b>Por quê:</b></p><ul><li>Ganhar tempo em tarefas repetitivas, achar erros de código mais cedo e padronizar o texto e a formatação.</li></ul><p><b>Dados:</b> As bases administrativas ficaram no computador do autor. As ferramentas operaram sobre o código, os registros de execução e resultados agregados; também se aplicam as políticas de privacidade de cada fornecedor.</p><p style='border-left:3pt solid #00693e;padding-left:6pt'><b>Responsabilidade.</b> O autor revisou todo o conteúdo gerado ou sugerido por essas ferramentas e assume integral responsabilidade pelo texto, pelo código, pelos dados e pelas conclusões deste trabalho. Declaração feita em 16/11/2026.</p></section>
+</div>
+
+<!-- ==================== 6. REFERÊNCIAS ==================== -->
+<h1 class="pb">6. Referências</h1>
+<p class="small">Listadas estritamente as obras efetivamente citadas neste relatório de acompanhamento.</p>
+<div class="refs">
+  <p>ARRIETA, A. B. et al. Explainable Artificial Intelligence (XAI): concepts, taxonomies, opportunities and challenges toward responsible AI. <i>Information Fusion</i>, v. 58, p. 82–115, 2020. DOI: 10.1016/j.inffus.2019.12.012.</p>
+  <p>BLONDEL, V. D. et al. Fast unfolding of communities in large networks. <i>Journal of Statistical Mechanics: Theory and Experiment</i>, P10008, 2008. DOI: 10.1088/1742-5468/2008/10/P10008.</p>
+  <p>BRASIL. Lei Complementar nº 101, de 4 de maio de 2000 (Lei de Responsabilidade Fiscal). Brasília, DF: Presidência da República, 2000.</p>
+  <p>BRASIL. Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais — LGPD). Brasília, DF: Presidência da República, 2018.</p>
+  <p>BRASIL. Lei nº 14.133, de 1º de abril de 2021 (Lei de Licitações e Contratos Administrativos). Brasília, DF: Presidência da República, 2021.</p>
+  <p>CAVOUKIAN, A. <i>Privacy by Design: The 7 Foundational Principles</i>. Toronto: Information and Privacy Commissioner of Ontario, 2011.</p>
+  <p>DAVENPORT, T. H.; HARRIS, J. G. <i>Competing on Analytics: The New Science of Winning</i>. Boston: Harvard Business School Press, 2007.</p>
+  <p>DELONG, E. R.; DELONG, D. M.; CLARKE-PEARSON, D. L. Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach. <i>Biometrics</i>, v. 44, n. 3, p. 837–845, 1988. DOI: 10.2307/2531595.</p>
+  <p>DOSHI-VELEZ, F.; KIM, B. Towards a rigorous science of interpretable machine learning. <i>arXiv preprint arXiv:1702.08608</i>, 2017. DOI: 10.48550/arXiv.1702.08608.</p>
+  <p>FERENHOF, H. A.; FERNANDES, R. F. Desmistificando a revisão de literatura como base para redação científica: método SSF. <i>Revista ACB</i>, v. 21, n. 3, p. 550–563, 2016.</p>
+  <p>FERENHOF, H. A.; FERNANDES, R. F. Demystifying literature review in the AI Era: updating the SSF method with Generative Artificial Intelligence support. <i>Biblios</i>, n. 88, e003, 2025. DOI: 10.5195/biblios.2025.1317.</p>
+  <p>FRIEDMAN, J. H. Greedy function approximation: a gradient boosting machine. <i>Annals of Statistics</i>, v. 29, n. 5, p. 1189–1232, 2001. DOI: 10.1214/aos/1013203451.</p>
+  <p>GIL, A. C. <i>Como elaborar projetos de pesquisa</i>. 4. ed. São Paulo: Atlas, 2002.</p>
+  <p>GIL, A. C. <i>Métodos e técnicas de pesquisa social</i>. 7. ed. São Paulo: Atlas, 2019.</p>
+  <p>HUANGFU, Q.; HALL, J. A. J. Parallelizing the dual revised simplex method. <i>Mathematical Programming Computation</i>, v. 10, p. 119–142, 2018. DOI: 10.1007/s12532-017-0130-5.</p>
+  <p>JANSSEN, M.; VAN DER VOORT, H.; WAHYUDI, A. Factors influencing big data decision-making quality. <i>Journal of Business Research</i>, v. 70, p. 338–345, 2017. DOI: 10.1016/j.jbusres.2016.08.007.</p>
+  <p>JENSEN, M. C.; MECKLING, W. H. Theory of the firm: managerial behavior, agency costs and ownership structure. <i>Journal of Financial Economics</i>, v. 3, n. 4, p. 305–360, 1976. DOI: 10.1016/0304-405X(76)90026-X.</p>
+  <p>KITCHENHAM, B.; CHARTERS, S. <i>Guidelines for performing systematic literature reviews in software engineering</i>. Technical Report EBSE 2007-001, Keele University / Durham University, 2007.</p>
+  <p>LEPENIOTI, K. et al. Prescriptive analytics: literature review and research challenges. <i>International Journal of Information Management</i>, v. 50, p. 57–70, 2020. DOI: 10.1016/j.ijinfomgt.2019.04.003.</p>
+  <p>LIU, F. T.; TING, K. M.; ZHOU, Z.-H. Isolation Forest. In: <i>IEEE International Conference on Data Mining (ICDM)</i>, p. 413–422, 2008. DOI: 10.1109/ICDM.2008.17.</p>
+  <p>LUNDBERG, S. M.; LEE, S.-I. A unified approach to interpreting model predictions. In: <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, v. 30, 2017. DOI: 10.48550/arXiv.1705.07874.</p>
+  <p>MASLOV, S.; SNEPPEN, K. Specificity and stability in topology of protein networks. <i>Science</i>, v. 296, p. 910–913, 2002. DOI: 10.1126/science.1065103.</p>
+  <p>MINAS GERAIS. Decreto nº 47.539, de 23 de novembro de 2018 (Dispõe sobre a gestão da frota oficial). Belo Horizonte: ALMG, 2018.</p>
+  <p>MOLNAR, C. <i>Interpretable Machine Learning: A Guide for Making Black Box Models Explainable</i>. 2. ed. 2022.</p>
+  <p>MOORE, M. H. <i>Creating Public Value: Strategic Management in Government</i>. Cambridge: Harvard University Press, 1995.</p>
+  <p>O’NEIL, C. <i>Weapons of Math Destruction</i>. New York: Crown, 2016.</p>
+  <p>PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <i>BMJ</i>, v. 372, n71, 2021. DOI: 10.1136/bmj.n71.</p>
+  <p>PETERSEN, K. et al. Systematic mapping studies in software engineering. In: <i>EASE</i>, p. 68–77, 2008. DOI: 10.14236/ewic/ease2008.8.</p>
+  <p>RIBEIRO, M. T.; SINGH, S.; GUESTRIN, C. “Why should I trust you?”: explaining the predictions of any classifier. In: <i>ACM SIGKDD</i>, p. 1135–1144, 2016. DOI: 10.1145/2939672.2939778.</p>
+  <p>SANTOS, C. M. C.; PIMENTA, C. A. M.; NOBRE, M. R. C. A estratégia PICO para a construção da pergunta de pesquisa e busca de evidências. <i>Revista Latino-Americana de Enfermagem</i>, v. 15, n. 3, p. 508–511, 2007. DOI: 10.1590/S0104-11692007000300023.</p>
+  <p>TRAAG, V. A.; WALTMAN, L.; VAN ECK, N. J. From Louvain to Leiden: guaranteeing well-connected communities. <i>Scientific Reports</i>, v. 9, 5233, 2019. DOI: 10.1038/s41598-019-41695-z.</p>
+  <p>UDESC. <i>Guia de Uso de Inteligência Artificial na Universidade do Estado de Santa Catarina</i>. Florianópolis: UDESC, 2025.</p>
+  <p>VOLPATO, G. L. O método lógico para redação científica. <i>RECIIS</i>, v. 9, n. 1, p. 1–14, 2015. DOI: 10.29397/reciis.v9i1.932.</p>
+  <p>VOLPATO, G. L. <i>Método lógico para redação científica</i>. 2. ed. São Paulo: Best Writing, 2017.</p>
+  <p>WOHLIN, C. Guidelines for snowballing in systematic literature studies and a replication in software engineering. In: <i>EASE</i>, p. 1–10, 2014. DOI: 10.1145/2601248.2601268.</p>
+</div>
+
+<!-- ==================== APÊNDICE A ==================== -->
+<h1 class="pb">Apêndice A — Inventário de Códigos, Sistemas e Artefatos Auditáveis</h1>
+
+<p>Para conferência rápida pelos orientadores, apresenta-se abaixo o inventário automatizado de todo o código-fonte ativo e dos principais artefatos produzidos na pesquisa até 18/12/2026.</p>
+
+<table style="font-size:7.6pt;margin:4pt 0 6pt 0">
+  <thead><tr><th>Camada / Módulo Construído</th><th style="width:14%;text-align:right">Arquivos</th><th style="width:16%;text-align:right">Linhas de Código</th></tr></thead>
+  <tbody><tr><td>Pipeline científico (dissertacao_frotas/src)</td><td style='text-align:right'>12</td><td style='text-align:right'>3.455</td></tr><tr><td>Módulos analíticos auxiliares (src)</td><td style='text-align:right'>11</td><td style='text-align:right'>4.956</td></tr><tr><td>API acadêmica (src/api)</td><td style='text-align:right'>10</td><td style='text-align:right'>1.228</td></tr><tr><td>Plataforma enterprise e segurança (src/enterprise)</td><td style='text-align:right'>11</td><td style='text-align:right'>2.717</td></tr><tr><td>Sistema de gestão de frotas (sistema_gestao_frotas)</td><td style='text-align:right'>34</td><td style='text-align:right'>9.038</td></tr><tr><td>Grafo Neo4j local (graphdb)</td><td style='text-align:right'>1</td><td style='text-align:right'>389</td></tr><tr><td>Sistema Biblio-now (biblio_now/biblionow)</td><td style='text-align:right'>9</td><td style='text-align:right'>3.749</td></tr><tr><td>Scripts de PBS, robustez e relatórios (scripts)</td><td style='text-align:right'>137</td><td style='text-align:right'>62.566</td></tr><tr><td>Análise estatística e gráficos em R (R)</td><td style='text-align:right'>3</td><td style='text-align:right'>254</td></tr><tr><td>Testes automatizados (tests)</td><td style='text-align:right'>2</td><td style='text-align:right'>286</td></tr><tr style='font-weight:bold;background:#e6f4ee'><td>TOTAL DO REPOSITÓRIO ATIVO</td><td style='text-align:right'>230</td><td style='text-align:right'>88.638</td></tr></tbody>
+</table>
+
+<h2>A.1 Mapa de Artefatos de Apoio Disponíveis para Inspeção</h2>
+<table style="font-size:7.6pt;margin:4pt 0 4pt 0">
+  <thead><tr><th style="width:28%">Categoria</th><th style="width:44%">Principais Arquivos no Repositório</th><th style="width:28%">Finalidade</th></tr></thead>
+  <tbody>
+    <tr><td><b>Certificação e Resultados</b></td><td><code>dissertacao_frotas/resultados/logs/certificado_reprodutibilidade_cientifica.json</code><br><code>dissertacao_frotas/resultados/logs/tabela_unica_resultados_oficiais.md</code></td><td>Fonte única auditada das hipóteses P1, H1–H4 e métricas oficiais.</td></tr>
+    <tr><td><b>Pré-Registros &amp; Robustez</b></td><td><code>docs/hipoteses/preregistro_estudo_100_repeticoes.md</code> (.sha256)<br><code>docs/hipoteses/preregistro_hipoteses_exploratorias_2026.md</code> (.sha256)<br><code>resultados_robustez_100/resultado_robustez.json</code> + <code>R/</code></td><td>Prova criptográfica anti-HARKing e 1.000 repetições bootstrap (Python + R).</td></tr>
+    <tr><td><b>PBS &amp; Validação Humana</b></td><td><code>revisao_sistematica/resultados_prisma.json</code> · <code>picoc_resumo.json</code><br><code>revisao_sistematica/modelo_qualidade/RELATORIO.md</code><br><code>revisao_sistematica/validacao_humana/avaliador_A.xlsx</code> (e <code>B</code>)</td><td>Fluxo PRISMA 2020 (245 incluídos), modelo de qualidade e planilhas de Kappa.</td></tr>
+    <tr><td><b>Sistemas e Grafos</b></td><td><code>sistema_gestao_frotas/</code> (112 rotas com <code>src/api/</code>) · <code>tests/</code> (10/10 OK)<br><code>graphdb/</code> · <code>biblio_now/</code> · <code>artigos/protocolo_sigma.pdf</code></td><td>Implementação executável da arquitetura, grafo Neo4j e coleta auditável.</td></tr>
+    <tr><td><b>Dissertação e Manuscritos</b></td><td><code>overleaf_dissertacao_udesc/Textuais/</code> (22 arquivos <code>.tex</code>)<br><code>SBC/</code> (5 artigos) · <code>artigos_internacionais/</code> (6 manuscritos)<br><code>PBS.pdf</code> · <code>qualificação de pesquisa.pdf</code> · <code>declaraçãode uso de ia.pdf</code></td><td>Redação acadêmica em LaTeX, submissões científicas e relatórios de banca.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

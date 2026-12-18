@@ -221,7 +221,7 @@ def verificar(D):
     m = D["milp"]
     chk(abs(m["confronto_inercial"]["custo_inercial_as_is_brl"] - m["solucao_inteira_mip_brl"]
             - m["confronto_inercial"]["economia_prescritiva_brl"]) < 0.02, "MILP: economia ≠ BL0 − MILP")
-    chk(m["hipotese_h3_sustentada"] == (HO.H["H3"]["decisao"] == "SUSTENTADA"), "H3: JSON do MILP ≠ hipóteses oficiais")
+    chk(m["hipotese_h3_sustentada"] == HO.H["H3"]["decisao"].startswith("SUSTENTADA"), "H3: JSON do MILP ≠ hipóteses oficiais")
     chk(D["xai"]["hipotese_h4_sustentada"] is False and HO.H["H4"]["decisao"] == "NÃO SUSTENTADA", "H4 inconsistente")
     chk(D["svr"]["h2_sustentada"] is False and HO.H["H2"]["decisao"] == "NÃO SUSTENTADA", "H2 inconsistente")
     chk(D["prisma"]["n_incluidos"] == sum(D["prisma"]["incluidos"].values()), "PRISMA: soma dos incluídos ≠ total")
@@ -801,7 +801,7 @@ def montar(D):
     # 17. Síntese --------------------------------------------------------
     s = d.base("18. Síntese e Próximos Passos", "O que os resultados sustentam e o que falta")
     dec = {k: HO.H[k]["decisao"] for k in HO.H}
-    sust = [k for k, v in dec.items() if v == "SUSTENTADA"]
+    sust = [k for k, v in dec.items() if v.startswith("SUSTENTADA")]
     parc = [k for k, v in dec.items() if v == "PARCIALMENTE SUSTENTADA"]
     nao = [k for k, v in dec.items() if v == "NÃO SUSTENTADA"]
     cartao(s, 0.5, 1.35, 6.0, 5.45, "Resultados",

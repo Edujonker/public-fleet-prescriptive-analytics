@@ -1,0 +1,1460 @@
+[2026-12-12 23:11:42] >>> bash executar_tudo.sh
+================================================================================
+Iniciando execução integrada da Dissertação de Mestrado PPGCAP/UDESC...
+Interpretador: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python3
+================================================================================
+=====================================================================================
+INICIANDO SCRIPT 01: AUDITORIA INTEGRAL DOS DADOS BRUTOS
+Timestamp: 2026-12-12T23:11:42.580653
+=====================================================================================
+
+[1/6] Calculando assinaturas criptográficas dos dados brutos...
+  -> Geral_de_OS_23439885_202609110934.csv (265.65 MB): SHA256=5c3f89ea9c112bc5... (Read-Only: True)
+  -> Memorias_Calculo_por_OS.csv (28.0 MB): SHA256=b117bbddbada6afe... (Read-Only: True)
+  -> Cruzamento_Patrimonio_Manutencao.csv (406.15 MB): SHA256=71cde68dc7af5356... (Read-Only: True)
+  -> RelatorioVeiculosMobiliario (2).xlsx (2.73 MB): SHA256=46c71526c4513d02... (Read-Only: True)
+
+[2/6] Carregando e auditando estrutura do dataset Geral de OS...
+  -> Linhas físicas no arquivo (incluindo quebras dentro de campos de texto): 427,179
+  -> Registros tabulares lógicos (linhas de itens de OS): 350,737
+  -> Total de colunas: 69
+
+[3/6] Auditando granularidade, entidades e cardinalidade...
+  -> Ordens de Serviço Únicas (OS): 77,867
+  -> Itens Únicos de Manutenção: 349,443
+  -> Relação média de Itens por OS: 4.50 (Mediana: 3, Max: 86, Min: 1)
+  -> Veículos Únicos (Placas): 7,580
+  -> Oficinas / Prestadores Únicos: 1,120
+  -> Órgãos Públicos / Clientes Únicos: 35
+
+[4/6] Auditando integridade financeira e reconciliação contábil...
+  -> Total Orçado Inicial (Itens): R$ 198,806,964.49
+  -> Total Aprovado Final (Itens): R$ 138,759,653.82
+     * Peças Aprovadas: R$ 94,647,192.74 (68.2%)
+     * Mão de Obra Aprovada: R$ 44,112,461.08 (31.8%)
+  -> Total de Glosas / Reprovações: R$ 60,047,310.67 (30.20% de retenção)
+
+  -> Distribuição por Status de OS:
+     * COBRADAS                    : 60,114 OSs (77.20%) | R$ 131,506,578.94
+     * REPROVADAS                  : 11,507 OSs (14.78%) | R$   1,591,516.64
+     * CANCELADAS                  :  2,151 OSs ( 2.76%) | R$   2,043,749.30
+     * BLOQUEADAS                  :  2,104 OSs ( 2.70%) | R$     828,830.95
+     * NAO ENVIADAS AO CLIENTE     :    865 OSs ( 1.11%) | R$      76,512.44
+     * SUBSTITUIDAS                :    817 OSs ( 1.05%) | R$   2,516,481.13
+     * APROVADAS E NAO INICIADAS   :    205 OSs ( 0.26%) | R$     155,175.16
+     * EM REVISAO                  :     78 OSs ( 0.10%) | R$           0.00
+     * CONCLUIDAS E NAO COBRADAS   :     20 OSs ( 0.03%) | R$      23,922.26
+     * INICIADAS                   :      5 OSs ( 0.01%) | R$       4,612.00
+     * APROVADAS PARCIALMENTE      :      1 OSs ( 0.00%) | R$      12,275.00
+
+[5/6] Auditando coerência cronológica e distribuição temporal...
+  -> Cobertura Temporal Geral (dt_transacao): 2020-10-21 08:46:56 até 2026-07-21 19:00:44
+  -> Entrada na Oficina (dt_entrada): 2020-10-13 10:15:00 até 2026-08-13 16:08:00
+  -> Inconsistências temporais detectadas:
+     * Conclusão anterior à Entrada na oficina: 0 registros
+     * Aprovação formal anterior à Entrada física: 5946 registros
+
+[6/6] Mapeando perfil de completude e qualidade das 69 colunas...
+
+Salvando artefatos tabulares e relatórios de auditoria...
+
+[SUCESSO] Auditoria concluída em 8.08s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_auditoria_dados_brutos.json
+  -> Markdown: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_auditoria_dados_brutos.md
+  -> Tabelas: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/tabelas
+=====================================================================================
+INICIANDO SCRIPT 02: PRÉ-PROCESSAMENTO E SANEAMENTO COM RASTREABILIDADE
+Timestamp: 2026-12-12T23:11:51.085945
+=====================================================================================
+
+[1/6] Carregando dataset bruto de ordens de serviço...
+  -> Itens brutos carregados: 350,737
+  -> OSs únicas brutas: 77,867
+  -> Veículos únicos: 7,580
+
+[2/6] Aplicando pseudonimização (LGPD) e padronização de tipos de dados...
+
+[3/6] Saneando itens com inconsistências cadastrais graves...
+  -> Itens descartados por ausência de data/placa: 0 (Restam: 350,737 itens)
+  -> Dataset de itens salvo com sucesso: os_itens_processados.parquet (12.28 MB)
+
+[4/6] Consolidando agregados no nível de Ordem de Serviço (OS)...
+  -> Total de Ordens de Serviço consolidadas: 77,867
+  -> Dataset de OSs consolidadas salvo: os_consolidadas_processadas.parquet (6.11 MB)
+
+[5/6] Integrando atributos patrimoniais dos veículos (Espaço P)...
+
+[6/6] Construindo o Painel Longitudinal Veículo-Mês com Alvos t+1 e Lags...
+  -> Dataset ML Veículo-Mês salvo: painel_veiculo_mes_longitudinal.parquet (1.70 MB)
+     * Instâncias veículo-mês válidas: 42,278
+     * Veículos no painel: 5,914
+     * Prevalência de corretiva em t+1: 83.78%
+
+Salvando relatórios e logs de rastreabilidade...
+
+[SUCESSO] Script 02 concluído com êxito em 13.52s!
+  -> Parquet Itens: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/dados/processados/os_itens_processados.parquet
+  -> Parquet OSs: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/dados/processados/os_consolidadas_processadas.parquet
+  -> Parquet ML: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/dados/processados/painel_veiculo_mes_longitudinal.parquet
+  -> Rastreabilidade JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/rastreabilidade_saneamento.json
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/03_analise_descritiva.py:183: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.boxplot(x="tipo_manutencao_codigo", y="vl_aprovado_total", data=cobradas[cobradas["tipo_manutencao_codigo"].isin(["CORRETIVA", "PREVENTIVA"])], ax=ax2, palette="Set2")
+=====================================================================================
+INICIANDO SCRIPT 03: ANÁLISE DESCRITIVA E TESTES NÃO PARAMÉTRICOS
+Timestamp: 2026-12-12T23:12:05.889829
+=====================================================================================
+
+[1/5] Carregando dataset consolidado de Ordens de Serviço...
+  -> Total de OSs carregadas: 77,867 (Cobradas: 60,114)
+
+[2/5] Calculando momentos estatísticos e medidas de dispersão robustas...
+  -> Tabela de estatísticas descritivas salva.
+
+[3/5] Executando testes de normalidade...
+  -> Valor Aprovado      : Shapiro W=0.5563 (p=1.38e-77) | Normalidade Rejeitada: True
+  -> Duração Reparo      : Shapiro W=0.6836 (p=1.45e-70) | Normalidade Rejeitada: True
+  -> Hodômetro           : Shapiro W=0.6887 (p=3.06e-70) | Normalidade Rejeitada: True
+
+[4/5] Executando testes não paramétricos de Mann-Whitney U...
+
+[5/5] Gerando figuras científicas em alta resolução...
+  -> Figura 1 salva: distribuicao_custos_log_boxplot.png
+  -> Figura 2 salva: serie_temporal_mensal_despesas.png
+
+[SUCESSO] Script 03 finalizado em 1.18s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_analise_descritiva.json
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 500 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=500).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+=====================================================================================
+INICIANDO SCRIPT 04: MODELAGEM PREDITIVA COM VALIDAÇÃO TEMPORAL
+Timestamp: 2026-12-12T23:12:08.481277
+=====================================================================================
+
+[1/6] Carregando painel longitudinal veículo-mês...
+  -> Total de instâncias supervisionadas: 42,278
+  -> Amostras de Treino (<= 2024): 37,524
+  -> Amostras de Teste Out-of-Sample (>= 2025): 4,754
+  -> Taxa de classe corretiva no teste: 78.38%
+
+[2/6] Treinando e avaliando modelos de Classificação...
+  -> HistGradientBoosting  : ROC-AUC=0.8737 | PR-AUC=0.9510 | F1=0.9111 | Brier=0.1046 | ECE=0.0189
+  -> RandomForest          : ROC-AUC=0.8693 | PR-AUC=0.9489 | F1=0.9096 | Brier=0.1085 | ECE=0.0417
+  -> ExtraTrees            : ROC-AUC=0.8585 | PR-AUC=0.9456 | F1=0.8820 | Brier=0.1287 | ECE=0.0810
+  -> DecisionTree          : ROC-AUC=0.8450 | PR-AUC=0.9443 | F1=0.9084 | Brier=0.1107 | ECE=0.0200
+  -> LogisticRegression    : ROC-AUC=0.8292 | PR-AUC=0.9323 | F1=0.8944 | Brier=0.1238 | ECE=0.0484
+  -> DeLong HistGB vs RandomForest        : Δ AUC = +0.0044 | EP = 0.0024 | z = 1.82 | p = 6.90e-02
+  -> DeLong HistGB vs ExtraTrees          : Δ AUC = +0.0152 | EP = 0.0034 | z = 4.40 | p = 1.09e-05
+  -> DeLong HistGB vs DecisionTree        : Δ AUC = +0.0287 | EP = 0.0044 | z = 6.57 | p = 5.13e-11
+  -> DeLong HistGB vs LogisticRegression  : Δ AUC = +0.0445 | EP = 0.0057 | z = 7.74 | p = 9.81e-15
+
+[3/6] Treinando e avaliando modelos de Regressão de Custos...
+  -> HistGradientBoosting  : MAE=R$ 2,223.84 | RMSE=R$ 3,769.31 | R2=0.1190 | Redução MAE=-4.23%
+  -> ExtraTrees            : MAE=R$ 2,260.16 | RMSE=R$ 3,818.92 | R2=0.0957 | Redução MAE=-5.94%
+  -> RandomForest          : MAE=R$ 2,262.00 | RMSE=R$ 3,816.26 | R2=0.0969 | Redução MAE=-6.02%
+  -> DecisionTree          : MAE=R$ 2,320.85 | RMSE=R$ 3,877.24 | R2=0.0678 | Redução MAE=-8.78%
+
+[4/6] Executando teste de Wilcoxon Signed-Rank nos resíduos de erro...
+  -> Wilcoxon HGB vs Mediana: W=6215503.0, p=1.00e+00 (Significativo: False)
+
+[5/6] Ajustando regressão não paramétrica de Passing-Bablok (1983)...
+  -> Passing-Bablok: Intercepto Alpha = R$ 1,991.42 | Coeficiente Angular Beta = 0.2629
+
+[6/6] Gerando figuras científicas das curvas ROC/PR e dispersão...
+
+[SUCESSO] Script 04 concluído com êxito em 32.23s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_modelagem_preditiva.json
+  -> Tabelas: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/tabelas
+  -> Modelos: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/modelos
+MAE M = R$ 2237.81 | MAE M+P = R$ 2223.84 | ganho = +0.62% [IC95 -0.26%; +1.52%] | Wilcoxon p = 1.87e-08 | sementes: -0.06% a +1.24% | H1 sustentada: False
+[SUCESSO] Etapa 04b -> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_ablacao_h1.json
+semente 42 concluída (9s)
+semente 7 concluída (19s)
+semente 101 concluída (28s)
+semente 2024 concluída (37s)
+semente 31337 concluída (46s)
+HistGradientBoosting: ΔMAE +8.65% IC[+6.83; +10.52] | ΔAUC +0.0463 IC[+0.0342; +0.0595] | competitivo: False
+RandomForest: ΔMAE +12.49% IC[+10.42; +14.60] | ΔAUC +0.0439 IC[+0.0309; +0.0575] | competitivo: False
+ExtraTrees: ΔMAE +12.34% IC[+10.54; +14.21] | ΔAUC +0.0398 IC[+0.0268; +0.0544] | competitivo: False
+H2 sustentada (anteprojeto): False | -> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_h2_svr.json
+=====================================================================================
+INICIANDO SCRIPT 05: DETECÇÃO DE ANOMALIAS E ESTABILIDADE MULTISSEMENTE
+Timestamp: 2026-12-12T23:13:47.335289
+=====================================================================================
+
+[1/5] Carregando dataset consolidado de Ordens de Serviço...
+  -> Total de OSs carregadas: 77,867
+
+[2/5] Avaliando estabilidade de Jaccard e sensibilidade do parâmetro de contaminação...
+  -> Nu=0.50%:   390 OSs anômalas | Jaccard Médio=0.7883 (Estável: False)
+  -> Nu=0.85%:   662 OSs anômalas | Jaccard Médio=0.8055 (Estável: True)
+  -> Nu=1.00%:   779 OSs anômalas | Jaccard Médio=0.8239 (Estável: True)
+  -> Nu=2.00%:  1558 OSs anômalas | Jaccard Médio=0.8323 (Estável: True)
+  -> Nu=5.00%:  3894 OSs anômalas | Jaccard Médio=0.8393 (Estável: True)
+
+[3/5] Ajustando modelo de referência (nu = 0,85%) e computando scores de anomalia...
+  -> Total de OSs Anômalas Isoladas (nu=0.8500000000000001%): 662 OSs (0.85%)
+  -> Montante Orçado pelas Ordens Anômalas: R$ 17,095,252.89
+  -> Montante Efetivamente Aprovado: R$ 16,581,923.07
+  -> Glosas e Reprovações Concentradas: R$ 513,329.82 (Retenção: 3.00%)
+
+[4/5] Executando teste de hipóteses sobre scores de anomalia vs intervenções fiscais...
+  -> Teste Welch t-test (Scores Glosadas vs Sem Glosa): t=26.08, p=1.94e-148
+  -> Mann-Whitney U (Scores Glosadas menores): U=677435279.0, p=1.00e+00
+  -> Dataset completo com scores de anomalia salvo: os_anomalias_detectadas.parquet
+
+[5/5] Gerando figuras científicas de auditoria de anomalias...
+
+[SUCESSO] Script 05 concluído com êxito em 11.75s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_deteccao_anomalias.json
+=====================================================================================
+INICIANDO SCRIPT 06: MODELAGEM DE GRAFOS E COMUNIDADES MECÂNICAS
+Timestamp: 2026-12-12T23:14:00.447644
+=====================================================================================
+
+[1/5] Carregando dataset consolidado de Ordens de Serviço...
+  -> Ordens cobradas ativas na rede: 60,114
+
+[2/5] Construindo o grafo bipartido Veículo-Oficina e projetando na rede de prestadores...
+  -> Nós de Veículos: 7,291
+  -> Nós de Oficinas Credenciadas: 1,039
+  -> Arestas Bipartidas (Interações): 25,122
+
+[3/5] Calculando projeção e métricas topológicas da rede de oficinas...
+  -> Rede de Oficinas Filtrada: 803 nós, 6937 arestas.
+  -> Densidade da Rede: 0.0215
+  -> Coeficiente Médio de Agrupamento (Clustering): 0.0164
+  -> Tamanho do Componente Gigante: 780 nós (97.1%)
+
+[4/5] Executando Algoritmo de Louvain e calculando a Modularidade Q...
+  -> Total de Comunidades Detectadas: 18
+  -> Modularidade de Louvain Q = 0.5646 (Estrutura Comunitária Significativa: True)
+  -> Tamanho das maiores comunidades: [187, 102, 95, 85, 83, 72]
+
+[5/5] Gerando figuras científicas da topologia da rede...
+
+[SUCESSO] Script 06 finalizado com êxito em 6.03s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_teoria_grafos.json
+=====================================================================================
+INICIANDO SCRIPT 07: EXPLICABILIDADE ALGORÍTMICA (XAI: SHAP & LIME)
+Timestamp: 2026-12-12T23:14:07.895959
+=====================================================================================
+
+[1/5] Carregando modelo campeão HistGradientBoosting e dataset longitudinal...
+  -> Total de instâncias na partição de teste: 4,754
+
+[2/5] Calculando valores de Shapley (SHAP TreeExplainer)...
+  -> Top-3 atributos mais influentes: Falhas Corretivas no Mês, Corretivas Defasadas t-1, Valor de Aquisição do Bem (R$) (54.3% da importância global)
+
+[3/5] Executando LIME e calculando estabilidade explicativa cruzada...
+  -> Coeficiente de Spearman Médio (SHAP vs LIME): rho = 0.4481
+  -> Similaridade de Jaccard no Top-5: 42.9%
+
+[4/5] Gerando figuras científicas de XAI...
+
+[SUCESSO] Script 07 finalizado com êxito em 2.08s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/relatorio_explicabilidade_xai.json
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but HistGradientBoostingClassifier was fitted with feature names
+  warnings.warn(
+{
+ "medidas": {
+  "F1_shap_erro_aditivo_max": 4.496403249731884e-15,
+  "F2_lime_r2_medio": 0.24346110614840166,
+  "E1_lime_jaccard_medio": 1.0,
+  "E2_shap_spearman_medio": 0.9789285714285713,
+  "E2_shap_spearman_min": 0.9607142857142855
+ },
+ "suficiente": {
+  "F1": true,
+  "F2": false,
+  "E1": true,
+  "E2": true
+ },
+ "h4_anteprojeto": false
+}
+=====================================================================================
+INICIANDO SCRIPT 08: OTIMIZAÇÃO PRESCRITIVA MILP E ANÁLISE POLIEDRAL
+Timestamp: 2026-12-12T23:14:21.951725
+=====================================================================================
+
+[1/5] Carregando painel de veículos e instanciando parâmetros do MILP Cenário S0...
+
+[2/5] Resolvendo MILP Inteiro Exato (Solucionador HiGHS)...
+  -> MILP (HiGHS): R$ 44,190,036.47 | LP: R$ 44,189,843.21 | gap 0.00044%
+  -> BL0 (só obrigatórias): R$ 51,180,733.62 | Heurística gulosa: R$ 44,190,884.80
+  -> Economia vs BL0: R$ 6,990,697.14 (13.66%) | vs heurística: R$ 848.32 (0.00%)
+  -> Orçamento ativo em 58.3% dos meses | oficina ativa em 0.0% | obrigatórias cumpridas 100.0%
+  -> H3 (anteprojeto): True | H3 (limiar > 10%): True
+
+[3/5] Gerando figura com os custos calculados...
+
+[SUCESSO] Script 08 concluído com êxito em 9.05s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/results/solver_logs/relatorio_otimizacao_milp.json
+=====================================================================================
+INICIANDO SCRIPT 09: VALIDAÇÃO ESTATÍSTICA DAS HIPÓTESES E CERTIFICAÇÃO
+Timestamp: 2026-12-12T23:14:32.083499
+=====================================================================================
+
+[1/5] Carregando relatórios auditados das etapas anteriores...
+
+[2/5] Testando Hipótese H1 (Distribuição Empírica e Não Normalidade)...
+  -> KS Stat: 0.2905 | p-valor: 0.00e+00
+  -> Assimetria (Skewness): 9.83 | Curtose: 228.75
+  -> Premissa P1 (não normalidade) sustentada: True
+
+[3/5] Testando Hipótese H2 (Superioridade Preditiva de Gradient Boosting)...
+  -> Classificação: HistGB ROC-AUC (0.8737) vs LogReg (0.8292) | Δ = +0.0445 (p = 9.81e-15)
+  -> Regressão: HistGB MAE (R$ 2,223.84) vs Mediana (R$ 2,133.49) | Δ MAE = -4.23% (p = 1.00)
+  -> H1: ganho MAE M+P = +0.62% [IC95 -0.26%; +1.52%] | meta 15.0% | sustentada: False
+  -> Critério antigo (HistGB × regressão logística e mediana), só informativo: não atendido. A decisão oficial de H2 usa a comparação com SVR/SVC (etapa 04c) e está no certificado.
+
+[4/5] Testando Hipótese H3 (Economia Prescritiva MILP no Cenário S0)...
+  -> Economia Prescritiva Cenário S0: R$ 6,990,697.14 (13.66%)
+  -> Gap de Integralidade Poliedral: 0.00044%
+  -> Tolerância de otimalidade do HiGHS (mip_rel_gap): 0.0001
+  -> Hipótese H3 Sustentada: True
+
+[5/5] Testando Hipótese H4 (Estabilidade Explicativa SHAP vs LIME)...
+  -> Spearman Rho (SHAP vs LIME): 0.4481
+  -> Jaccard Top-5: 42.9%
+  -> Hipótese H4 no limiar de 85%: não sustentada
+  -> P1: SUSTENTADA | anteprojeto — | limiar sim
+  -> H1: PARCIALMENTE SUSTENTADA | anteprojeto sim | limiar não
+  -> H2: NÃO SUSTENTADA | anteprojeto não | limiar —
+  -> H3: SUSTENTADA | anteprojeto sim | limiar sim
+  -> H4: NÃO SUSTENTADA | anteprojeto não | limiar não
+
+[SUCESSO] Script 09 concluído com êxito em 0.30s!
+  -> JSON: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/resultados/logs/certificado_reprodutibilidade_cientifica.json
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python3: can't open file '/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_dissertacao_mestrado_docx.py': [Errno 2] No such file or directory
+================================================================================
+COMPILANDO DISSERTAÇÃO DE MESTRADO INTEGRAL (PPGCAP / CCT / UDESC)
+UNIFICANDO ANTEPROJETO, RELATÓRIO GERENCIAL, EXPERIMENTOS E TODAS AS 97 FIGURAS
+================================================================================
+Gerando PDF com WeasyPrint (300 DPI - Dissertação Completa)...
+Total de páginas (ficha catalográfica sincronizada): 138
+Dissertação compilada com sucesso em: dissertacao_versao_revisada.pdf (31.25 MB)
+Nota na compilação do Word com compilar_dissertacao_mestrado_docx: Command '['/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python3', '/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_dissertacao_mestrado_docx.py']' returned non-zero exit status 2.
+Link simbólico sincronizado: tcc_eduardo.pdf -> dissertacao_versao_revisada.pdf
+Link simbólico sincronizado: dissertacao.pdf -> dissertacao_versao_revisada.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/dissertacao_mestrado_completa_ppgcap_udesc.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_dissertacao_completo.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/relatorio_dissertacao_completo.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/Documentos/dissertacao_mestrado_completa_ppgcap_udesc.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dashboard/relatorios_pdf/relatorio_dissertacao_completo.pdf
+Compilando auditoria.pdf com WeasyPrint...
+Sucesso! Arquivo gerado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/auditoria.pdf (0.08 MB)
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/auditoria.pdf
+================================================================================
+ INGESTÃO E PROCESSAMENTO DA BASE DE ABASTECIMENTOS (PPGCAP/UDESC)
+ Arquivo de Origem: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dados/2161_abastecimentos_pg0001.xlsb
+ Início: 2026-12-12 23:15:05
+================================================================================
+
+[1/5] Lendo registros do arquivo binário .xlsb...
+  -> 200,000 registros lidos...
+  -> 400,000 registros lidos...
+  -> 600,000 registros lidos...
+  -> 800,000 registros lidos...
+  -> 1,000,000 registros lidos...
+  -> Total de registros brutos extraídos: 1,000,000
+
+[2/5] Convertendo para DataFrame e saneando atributos...
+  -> Convertendo datas e períodos...
+  -> Padronizando placas, veículos e unidades...
+  -> Aplicando anonimização criptográfica LGPD nos condutores...
+  -> Convertendo variáveis contínuas monetárias e volumétricas...
+  -> Identificando anomalias de abastecimento...
+
+[3/5] Salvando base estruturada em formato Parquet de alta performance...
+  ✔ Arquivo salvo: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dados/abastecimentos_processados.parquet (35.76 MB)
+
+[4/5] Gravando no banco relacional analítico SQLite...
+  -> Criando índices analíticos...
+  ✔ Tabela 'abastecimentos' e índices criados no banco SQLite com sucesso!
+
+[5/5] Calculando KPIs agregados e gerando JSON para o Dashboard Interativo...
+  ✔ JSON para o Dashboard gravado: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dashboard/data/abastecimentos_stats.json
+================================================================================
+ PROCESSAMENTO CONCLUÍDO COM SUCESSO!
+ Registros Processados: 1,000,000
+ Gasto Total em Combustível: R$ 153,488,476.96
+ Volume Total: 34,311,319.00 Litros
+ Veículos Atendidos: 12,291
+ Tempo de Execução: 125.21s (2.09 min)
+================================================================================
+
+Compilando laudo executivo e científico em PDF...
+✔ Relatório atualizado com sucesso!
+  -> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/relatorio_gestao_completa_abastecimentos.pdf (2209.9 KB)
+================================================================================
+CONSOLIDANDO TABELA DE VEÍCULOS E SERVIDORES PARA O DASHBOARD
+================================================================================
+
+Processando tabela consolidada de veículos (Abastecimento + Manutenção + Leilão)...
+✔ Tabela 'veiculos_frota_consolidada' criada com 17,252 veículos cadastrados!
+  - Veículos elegíveis para leilão (>40% venal): 22
+  - Veículos com valor venal auditado: 23; sem valor venal (não avaliados): 17,229
+  - Veículos com algum atributo ausente: 4,961
+================================================================================
+================================================================================
+GERANDO DICIONÁRIO DE DADOS DO BANCO RELACIONAL DA DISSERTAÇÃO
+Banco de Origem: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dados/resultados_dissertacao.db
+================================================================================
+✔ Tabela 'dicionario_dados' criada com 163 atributos catalogados!
+✔ Arquivo Markdown gerado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dados/dicionario_de_dados_banco.md
+✔ PDF compilado com sucesso: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/dicionario_de_dados_banco.pdf (129.0 KB)
+================================================================================
+================================================================================
+COMPILANDO TODOS OS ARTIGOS CIENTÍFICOS EM SUAS RESPECTIVAS SUBPASTAS EM PDF
+================================================================================
+
+[Processando] 01_artigo1_analitica_prescritiva_milp_pt/artigo1_analitica_prescritiva_milp_gestao_frotas_pt.md
+✔ Compilado com sucesso: artigo1_analitica_prescritiva_milp_gestao_frotas_pt.pdf (136.5 KB)
+
+[Processando] 01_artigo1_analitica_prescritiva_milp_pt/resumo_expandido_artigo1_milp.md
+✔ Compilado com sucesso: resumo_expandido_artigo1_milp.pdf (40.8 KB)
+
+[Processando] 02_paper1_prescriptive_analytics_milp_en/extended_abstract_paper1_milp.md
+✔ Compilado com sucesso: extended_abstract_paper1_milp.pdf (37.4 KB)
+
+[Processando] 02_paper1_prescriptive_analytics_milp_en/paper1_prescriptive_analytics_milp_fleet_management.md
+✔ Compilado com sucesso: paper1_prescriptive_analytics_milp_fleet_management.pdf (129.0 KB)
+
+[Processando] 03_artigo2_auditoria_xai_redes_complexas_pt/artigo2_auditoria_ia_xai_shap_lime_redes_complexas_pt.md
+✔ Compilado com sucesso: artigo2_auditoria_ia_xai_shap_lime_redes_complexas_pt.pdf (156.2 KB)
+
+[Processando] 03_artigo2_auditoria_xai_redes_complexas_pt/resumo_expandido_artigo2_xai_grafos.md
+✔ Compilado com sucesso: resumo_expandido_artigo2_xai_grafos.pdf (39.3 KB)
+
+[Processando] 04_paper2_xai_audit_network_graphs_en/extended_abstract_paper2_xai_graphs.md
+✔ Compilado com sucesso: extended_abstract_paper2_xai_graphs.pdf (36.5 KB)
+
+[Processando] 04_paper2_xai_audit_network_graphs_en/paper2_xai_audit_shap_lime_network_graphs.md
+✔ Compilado com sucesso: paper2_xai_audit_shap_lime_network_graphs.pdf (137.0 KB)
+
+[Processando] 05_artigo3_regressoes_lineares_comparativo_pt/artigo3_regressoes_lineares_frotas_comparativo_pt.md
+✔ Compilado com sucesso: artigo3_regressoes_lineares_frotas_comparativo_pt.pdf (133.0 KB)
+
+[Processando] 05_artigo3_regressoes_lineares_comparativo_pt/resumo_expandido_artigo3_regressoes.md
+✔ Compilado com sucesso: resumo_expandido_artigo3_regressoes.pdf (38.2 KB)
+
+[Processando] 06_artigo_consad_gestao_publica_iot_prescritiva/artigo_consad_gestao_publica_prescritiva_iot_dados.md
+✔ Compilado com sucesso: artigo_consad_gestao_publica_prescritiva_iot_dados.pdf (123.2 KB)
+
+[Processando] 06_artigo_consad_gestao_publica_iot_prescritiva/resumo_expandido_artigo_consad.md
+✔ Compilado com sucesso: resumo_expandido_artigo_consad.pdf (37.1 KB)
+
+================================================================================
+TODOS OS ARTIGOS NAS SUBPASTAS FORAM COMPILADOS EM PDF COM SUCESSO!
+================================================================================
+================================================================================
+CARREGANDO E PROCESSANDO DADOS DE ANOMALIAS (MANUTENÇÃO E COMBUSTÍVEIS)
+================================================================================
+Lendo base de manutenção: os_anomalias.csv...
+Consultando banco SQLite para anomalias em abastecimentos (postos)...
+✔ Processadas 6954 Ordens de Serviço anômalas em 126 secretarias.
+✔ Processadas 250 transações anômalas de combustível.
+✔ CSV gerado com sucesso em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_anomalias_detalhado.csv
+✔ JSON estruturado gerado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_anomalias_por_secretaria.json
+Renderizando HTML do Relatório de Anomalias e compilando PDF via WeasyPrint...
+✔ PDF gerado com sucesso em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/relatorio_de_anomalias_detalhado.pdf (0.15 MB)
+✔ Cópias sincronizadas em /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_de_anomalias_detalhado.pdf e /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/docs/relatorio_de_anomalias_detalhado.pdf
+
+================================================================================
+RELATÓRIO DE ANOMALIAS COMPILADO COM SUCESSO!
+================================================================================
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-12 23:17:32,936 [INFO] httpx: HTTP Request: GET http://testserver/api/health "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,028 [INFO] httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,100 [INFO] httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,170 [INFO] httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-12 23:17:33,193 [INFO] httpx: HTTP Request: POST http://testserver/api/telemetry/ping "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,198 [INFO] httpx: HTTP Request: POST http://testserver/api/fuel/transactions "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,202 [INFO] httpx: HTTP Request: POST http://testserver/api/maintenance/tires "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,207 [INFO] httpx: HTTP Request: POST http://testserver/api/trips/checklists "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,211 [INFO] httpx: HTTP Request: POST http://testserver/api/maintenance/os "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,215 [INFO] httpx: HTTP Request: PATCH http://testserver/api/maintenance/os/46a94782-1fa3-46ef-a672-105bc45d03d6/status "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,219 [INFO] httpx: HTTP Request: GET http://testserver/api/compliance/fines "HTTP/1.1 200 OK"
+2026-12-12 23:17:33,222 [INFO] httpx: HTTP Request: POST http://testserver/api/compliance/fines/d216e59f-37b2-49d4-be63-94bd634fc0eb/indicar "HTTP/1.1 400 Bad Request"
+======================================================================
+INICIANDO SUÍTE DE TESTES: SISTEMA DE GESTÃO DE FROTAS
+======================================================================
+✓ [TESTE 1/10] Health Check OK: healthy
+✓ [TESTE 2/10] Autenticação FROTAGOV OK: Login por CPF e Senha 'Iprev@2021' Validados com Sucesso.
+✓ [TESTE 3/10] Ingestão IoT com X-API-Key e Alerta de Condução Agressiva OK.
+✓ [TESTE 4/10] Auditoria Antifraude Detectada com Sucesso: 'VOLUME ANÔMALO: Abastecido 130.0 L em tanque com capacidade máxima de 80.0 L (Excedente de 50.0 L). | ODÔMETRO INCONSISTENTE: Km atual (39100) <= Km anterior (39100).'
+✓ [TESTE 5/10] Gestão de Pneus CONTRAN OK: Status CRÍTICO (< 1.6mm) aplicado.
+✓ [TESTE 6/10] Trava de Segurança Pré-Viagem OK: Bloqueio 'REPROVADO_IMPEDIDO' acionado.
+✓ [TESTE 7/10] Ordem de Serviço concluída e veículo liberado no pátio.
+Traceback (most recent call last):
+  File "/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/testar_sistema.py", line 166, in <module>
+    assert indicar_res.status_code == 200
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-12 23:17:34,227 [INFO] httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,241 [INFO] httpx: HTTP Request: POST http://testserver/api/assets/veiculos "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,246 [INFO] httpx: HTTP Request: POST http://testserver/api/assets/motoristas "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,254 [INFO] httpx: HTTP Request: POST http://testserver/api/assets/equipamentos "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,267 [INFO] httpx: HTTP Request: POST http://testserver/api/maintenance/tires "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,275 [INFO] httpx: HTTP Request: POST http://testserver/api/maintenance/tires "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,298 [INFO] httpx: HTTP Request: POST http://testserver/api/trips "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,303 [INFO] httpx: HTTP Request: POST http://testserver/api/trips/checklists "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,309 [INFO] httpx: HTTP Request: POST http://testserver/api/trips/57fab2c9-edf4-4a99-abff-036f731eaa8a/dispatch "HTTP/1.1 400 Bad Request"
+2026-12-12 23:17:34,314 [INFO] httpx: HTTP Request: POST http://testserver/api/trips/checklists "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,318 [INFO] httpx: HTTP Request: POST http://testserver/api/trips/57fab2c9-edf4-4a99-abff-036f731eaa8a/dispatch "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,324 [INFO] httpx: HTTP Request: POST http://testserver/api/telemetry/ping "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,328 [INFO] httpx: HTTP Request: POST http://testserver/api/telemetry/ping "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,333 [INFO] httpx: HTTP Request: POST http://testserver/api/telemetry/ping "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,337 [INFO] httpx: HTTP Request: GET http://testserver/api/telemetry/live?placa=FRO8254 "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,341 [INFO] httpx: HTTP Request: POST http://testserver/api/fuel/transactions "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,346 [INFO] httpx: HTTP Request: POST http://testserver/api/fuel/transactions "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,350 [INFO] httpx: HTTP Request: POST http://testserver/api/maintenance/os "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,355 [INFO] httpx: HTTP Request: PATCH http://testserver/api/maintenance/os/4dd43822-46d0-4280-b68b-3c94e584740c/status "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,365 [INFO] httpx: HTTP Request: POST http://testserver/api/compliance/fines "HTTP/1.1 200 OK"
+2026-12-12 23:17:34,369 [INFO] httpx: HTTP Request: POST http://testserver/api/compliance/fines/22dc5f83-7719-40bf-bdd5-bdb9ceafa358/indicar "HTTP/1.1 400 Bad Request"
+[96mInicializando banco de dados e sementes corporativas...[0m
+[92m✔ Autenticação JWT efetuada com sucesso (Perfil: Administrador Master FrotaSaaS).[0m
+
+================================================================================
+INICIANDO SIMULAÇÃO COMPLETA DO SISTEMA DE GESTÃO DE FROTAS & TELEMETRIA IoT
+================================================================================
+
+[94m--- [CADASTRO 1/4] Simulação de Cadastro de Veículo Comercial ---[0m
+[92m✔ Veículo Cadastrado com Sucesso:[0m
+  - Placa: FRO8254 | Marca/Modelo: VOLVO FH 540 6X4 TRACTOR
+  - Categoria: PESADO | Tanque: 600.0L | Odômetro: 12500.0 km
+  - Secretaria / Centro de Custo: SECRETARIA_INFRAESTRUTURA_LOGISTICA (OPERACAO_RODOVIARIA_SUL)
+
+[94m--- [CADASTRO 2/4] Simulação de Cadastro de Motorista Profissional ---[0m
+  - Nome: Marcos Vinicius de Oliveira | CPF: 017.***.***-54 (Anonimizado LGPD)
+  - CNH: 07128254241 (Cat. E) - Validade: 2029-12-31
+  - Exame Toxicológico: VALIDO (Vencimento: 2028-06-30)
+  - Score Inicial de Condução: 100.0 pts
+
+[94m--- [CADASTRO 3/4] Cadastro de Rastreador IoT / Telemetria CANBus ---[0m
+[92m✔ Dispositivo de Telemetria Instalado com Sucesso:[0m
+  - Serial: TEL-CANBUS-1797128254 | Tipo: TELEMETRIA_CANBUS
+  - Fabricante/Modelo: Suntech ST340LC 4G LTE | Veículo Vinculado: FRO8254
+  - Status Operacional: ATIVO
+
+[94m--- [CADASTRO 4/4] Cadastro de Pneu & Inspeção Resolução CONTRAN ---[0m
+[92m✔ Pneu Dianteiro Direito Cadastrado (Conforme):[0m
+  - Fogo: FOG-OK-1797128254 | Sulco: 11.5 mm | Status: BOM
+[91m⚠ Pneu Traseiro Esquerdo Cadastrado com Alerta CONTRAN:[0m
+  - Fogo: FOG-CRIT-1797128254 | Sulco: 1.2 mm (< 1.6mm!)
+  - Status CONTRAN Automático: [91mCRITICO (Recapagem/Troca Mandatória)[0m
+
+[94m--- [OPERAÇÃO] Simulação de Viagem, Trava de Segurança e Despacho ---[0m
+[92m✔ Solicitação de Viagem Gerada:[0m
+  - ID: 57fab2c9-edf4-4a99-abff-036f731eaa8a | Código: VG-202612-E2850
+  - Rota: Curitiba - PR (Pátio Central DER) ➔ Cascavel - PR (Base Operacional Oeste) (498.0 km)
+
+[93m➔ Simulação 1: Submissão de Checklist Pré-Viagem com Falha Grave de Segurança...[0m
+[91m✖ Trava Automática de Segurança Acionada:[0m
+  - Status do Checklist: REPROVADO_IMPEDIDO
+  - Motivo do Bloqueio: Bloqueio de segurança operacional: Itens críticos não-conformes identificados na vistoria: Sistema de Freios a Ar (CRÍTICO - Vazamento de ar na cuíca de freio)
+[92m✔ Despacho Corretamente Impedido pelo Sistema:[0m Não é permitido despachar viagem sem checklist pré-viagem devidamente aprovado.
+
+[92m➔ Simulação 2: Submissão de Novo Checklist após Inspeção da Oficina (100% Conforme)...[0m
+[92m✔ Checklist Aprovado com Sucesso: Veículo apto para circulação rodoviária.[0m
+[92m✔ Viagem Despachada! Status Operacional: EM_VIAGEM.[0m
+
+[94m--- [TELEMETRIA IoT] Simulação de Ingestão de Telemetria e Condução ---[0m
+  ➔ Ping 1/3 (Normal urbano): Lat -25.4389, Lng -49.2785 | Vel: 62.0 km/h | RPM: 1450
+     [92m✔ Telemetria em faixa segura de condução.[0m
+  ➔ Ping 2/3 (Cruzeiro rodovia): Lat -25.46, Lng -49.35 | Vel: 85.0 km/h | RPM: 1550
+     [92m✔ Telemetria em faixa segura de condução.[0m
+  ➔ Ping 3/3 (Condução Agressiva / Excesso Velocidade): Lat -25.485, Lng -49.42 | Vel: 118.5 km/h | RPM: 2200
+     [91m⚠ Alertas Disparados pelo Gateway IoT: Excesso de velocidade: 118 km/h (limite: 110 km/h)[0m
+[92m✔ Monitoramento em Tempo Real Sincronizado (20 veículo ativo monitorado).[0m
+
+[94m--- [COMBUSTÍVEL] Simulação de Auditoria Antifraude e Abastecimento ---[0m
+[93m➔ Tentativa 1: Lançamento de Abastecimento com 850L (Tanque Suporta no Máximo 600L)...[0m
+[91m✔ MOTOR ANTIFRAUDE DETECTOU A ANOMALIA COM SUCESSO:[0m
+  - Motivo Registrado: VOLUME ANÔMALO: Abastecido 850.0 L em tanque com capacidade máxima de 600.0 L (Excedente de 250.0 L).
+  - Flag de Anomalia: True (Encaminhado para auditoria)
+
+[92m➔ Tentativa 2: Lançamento de Abastecimento Legítimo Conforme Padrões (100 Litros)...[0m
+[92m✔ Abastecimento Homologado e Auditado:[0m
+  - Litros: 100.0L @ R$ 6.05/L | Total: R$ 605.00
+  - Consumo Apurado: 3.20 km/L
+
+[94m--- [MANUTENÇÃO] Simulação do Ciclo de Vida da Ordem de Serviço (OS) ---[0m
+[92m✔ Ordem de Serviço (OS) Aberta com Sucesso:[0m
+  - ID: 4dd43822-46d0-4280-b68b-3c94e584740c | Tipo: PREVENTIVA | Oficina: Centro Automotivo Pesados PR
+  - Itens de Peças: 3 | Serviços: 1
+  - Valor Total Aprovado: R$ 3,850.00
+[92m✔ OS Finalizada: Status 'CONCLUIDA' aplicado e veículo liberado no pátio.[0m
+
+[94m--- [COMPLIANCE] Simulação de Gestão de Multa e Indicação DETRAN ---[0m
+[92m✔ Autuação Notificada:[0m Auto DER-PR-1797128254 | Valor: R$ 130.16 (4 pontos)
+Traceback (most recent call last):
+  File "/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/simulador_e_teste_completo_frota.py", line 614, in <module>
+    simulador.executar_simulacao_completa()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/simulador_e_teste_completo_frota.py", line 527, in executar_simulacao_completa
+    self.simular_compliance_detran(placa=placa_teste, motorista=motorista_teste)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/simulador_e_teste_completo_frota.py", line 451, in simular_compliance_detran
+    assert res_ind.status_code == 200
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[1m[96m🔍 [1/3] ANALISANDO 100% DOS SCRIPTS E CÓDIGOS FONTE...[0m
+[92m✓ 1224 arquivos escaneados com sucesso em 10 linguagens/formatos.[0m
+
+[1m[96m🗄️ [2/3] AUDITANDO BANCOS DE DADOS E POLÍTICAS DE ACESSO...[0m
+  • [1mMongita Disk Engine (MongoDB Compatible)[0m: APROVADO (0.0 MB)
+  • [1mSQLite 3 (sistema_seguro.db)[0m: APROVADO (0.05 MB)
+  • [1mSQLite 3 (resultados_dissertacao.db)[0m: APROVADO (567.65 MB)
+
+[1m[96m📦 [3/4] AUDITANDO BIBLIOTECAS, PATCHES & ATUALIZAÇÕES DE SEGURANÇA (SCA)...[0m
+  • [92m✔ fastapi          v0.143.0   [0m - Framework Web & Roteamento REST
+  • [92m✔ starlette        v1.8.0     [0m - Núcleo ASGI & Middleware
+  • [92m✔ uvicorn          v0.54.0    [0m - Servidor ASGI de Produção
+  • [92m✔ pydantic         v2.14.1    [0m - Validação de Schemas e Contratos de Dados
+  • [92m✔ cryptography     v48.0.1    [0m - Criptografia Simétrica AES-256-GCM e AEAD
+  • [92m✔ argon2-cffi      v25.1.0    [0m - Hashing de Senhas (Argon2id - Padrão Ouro)
+  • [92m✔ bcrypt           v5.0.0     [0m - Hashing Secundário com Salt
+  • [92m✔ pyjwt            v2.15.1    [0m - Emissão e Validação de Tokens JWT
+  • [92m✔ httpx            v0.28.1    [0m - Cliente HTTP Assíncrono para Telemetria
+  • [92m✔ pymongo          v4.19.0    [0m - Driver de Banco de Dados NoSQL
+  • [92m✔ weasyprint       v70.0      [0m - Motor de Compilação Segura de Relatórios PDF
+[92m✓ 11 bibliotecas críticas de segurança analisadas. Nenhuma vulnerabilidade (CVE) ativa encontrada.[0m
+
+[1m[96m📊 [4/4] CALCULANDO MATRIZ DE RISCO & CONFORMIDADE DEVSECOPS...[0m
+  Críticas: 0 | Altas: 18 | Médias: 6 | Baixas: 0
+  [1mScore DevSecOps Geral: 10.0/100.0[0m
+
+================================================================================
+[1m[95mRELATÓRIO DE AUDITORIA DE SEGURANÇA DESDE O DESENVOLVIMENTO (DEVSECOPS)[0m
+================================================================================
+[93m⚠️ FORAM IDENTIFICADAS OPORTUNIDADES DE MELHORIA / AMEAÇAS POTENCIAIS:[0m
+
+[1] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/artigos_analise.py:198[0m
+    Linha:   h = hashlib.md5(p.read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[2] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/gerar_epubs.py:150[0m
+    Linha:   tcc_hash = hashlib.md5((ROOT / "tcc_eduardo.pdf").resolve().read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[3] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/gerar_epubs.py:152[0m
+    Linha:   h = hashlib.md5(p.read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[4] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/gerar_protocolo_sigma_artigos.py:54[0m
+    Linha:   h = hashlib.md5()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[5] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/gerar_relatorio_pbs.py:328[0m
+    Linha:   hashes = {hashlib.md5(p.read_bytes()).hexdigest() for p in arquivos}
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[6] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/rsl_prisma.py:354[0m
+    Linha:   md5 = hashlib.md5(path.read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[7] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/epub_util.py:64[0m
+    Linha:   h = hashlib.md5(data).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[8] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/gerar_protocolo_e_relatorio_rsl.py:42[0m
+    Linha:   h = hashlib.md5()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[9] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/buscar_artigos.py:813[0m
+    Linha:   slug += "_" + hashlib.sha1((r["doi"] or r["titulo"]).encode("utf-8")).hexdigest()[:10]
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[10] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mscripts/buscar_artigos.py:1292[0m
+    Linha:   md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[11] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mbiblio_now/biblionow/nucleo.py:257[0m
+    Linha:   return hashlib.md5(f.read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[12] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mbiblio_now/biblionow/validacao.py:153[0m
+    Linha:   md5.setdefault(hashlib.md5(f.read_bytes()).hexdigest(), []).append(f.name)
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[13] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mbiblio_now/biblionow/base.py:379[0m
+    Linha:   slug += "_" + hashlib.sha1((r["doi"] or r["titulo"]).encode("utf-8")).hexdigest()[:10]
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[14] [91m[HIGH][0m [1mAlgoritmo de Hashing Fraco / Depreciado (MD5 / SHA1)[0m
+    Arquivo: [96mbiblio_now/biblionow/base.py:821[0m
+    Linha:   md5 = lambda f: hashlib.md5(f.read_bytes()).hexdigest()
+    Ameaça:  Uso de funções hash vulneráveis a colisões para fins de segurança ou senhas.
+    [92mSugestão de Correção: Para senhas, utilize exclusivamente Argon2id ou Bcrypt com salt. Para integridade geral de arquivos, prefira SHA-256 ou SHA-512.[0m
+--------------------------------------------------------------------------------
+[15] [91m[HIGH][0m [1mManipulação Insegura do DOM (XSS em JavaScript)[0m
+    Arquivo: [96mbiblio_now/biblionow/static/app.js:277[0m
+    Linha:   sel.innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${i === 0 ? (n > 1 ? "OU · qualquer bloco 
+    Ameaça:  Inserção direta de dados dinâmicos no DOM através de 'innerHTML' sem sanitização contra XSS.
+    [92mSugestão de Correção: Prefira 'textContent' ou 'innerText' para strings normais, ou utilize sanitizadores DOM (DOMPurify) antes de renderizar HTML dinâmico.[0m
+--------------------------------------------------------------------------------
+... e mais 9 ocorrências registradas no relatório detalhado.
+
+[92m✓ Relatório Markdown salvo em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_auditoria_seguranca_devsecops.md[0m
+[92m✓ Relatório JSON salvo em:     /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/auditoria_seguranca.json[0m
+
+============================================================================
+COMPILANDO RELATÓRIO DE CONSISTÊNCIA E SEGURANÇA DAS NORMAS EM PDF
+============================================================================
+Renderizando PDF de alta qualidade com WeasyPrint Engine...
+✓ PDF gerado com sucesso em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/relatorio_consistencia_seguranca_normas_e_patches.pdf
+✓ Cópia espelhada em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_consistencia_seguranca_normas_e_patches.pdf
+✓ Cópia espelhada em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/Documentos/relatorio_consistencia_seguranca_normas_e_patches.pdf
+============================================================================
+CONCLUÍDO COM SUCESSO!
+============================================================================
+====================================================================================
+ DISSERTAÇÃO DE MESTRADO PPGCAP/UDESC — SISTEMA UNIFICADO DE EXECUÇÃO
+ Interpretador Python: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python3
+ Diretório Raiz: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)
+====================================================================================
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 01. Auditoria Forense dos Dados Brutos (SHA-256)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/01_auditoria_dados.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 8.64s: 01. Auditoria Forense dos Dados Brutos (SHA-256)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 02. Saneamento e Rastreabilidade Formal de Exclusões
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/02_preprocessamento.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 13.95s: 02. Saneamento e Rastreabilidade Formal de Exclusões
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 03. Estatística Descritiva e Testes Não Paramétricos
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/03_analise_descritiva.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 2.66s: 03. Estatística Descritiva e Testes Não Paramétricos
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 04. Modelagem Preditiva com Validação Temporal
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/04_modelos_preditivos.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 33.69s: 04. Modelagem Preditiva com Validação Temporal
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 04b. Ablação de H1 (M vs M+P vs M+P+A, IC 95% bootstrap)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/04b_ablacao_h1.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 12.14s: 04b. Ablação de H1 (M vs M+P vs M+P+A, IC 95% bootstrap)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 04c. H2: comparação com SVR/SVC (5 sementes, não inferioridade)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/04c_comparacao_svr_h2.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 52.99s: 04c. H2: comparação com SVR/SVC (5 sementes, não inferioridade)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 05. Detecção de Anomalias Calibrada com Estabilidade
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/05_deteccao_anomalias.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 13.24s: 05. Detecção de Anomalias Calibrada com Estabilidade
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 06. Modelagem de Grafos e Comunidades de Oficinas
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/06_teoria_grafos.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 7.34s: 06. Modelagem de Grafos e Comunidades de Oficinas
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 07. Explicabilidade Algorítmica (SHAP TreeExplainer / LIME)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/07_explicabilidade_xai.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 3.57s: 07. Explicabilidade Algorítmica (SHAP TreeExplainer / LIME)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 07b. H4: fidelidade e estabilidade SHAP/LIME
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/07b_fidelidade_estabilidade_xai.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 10.98s: 07b. H4: fidelidade e estabilidade SHAP/LIME
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 08. Otimização Prescritiva MILP e Preços-Sombra
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/08_otimizacao_milp.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 9.90s: 08. Otimização Prescritiva MILP e Preços-Sombra
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 09. Validação Estatística de Hipóteses (Wilcoxon/DeLong)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_frotas/src/09_validacao_estatistica.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 1.44s: 09. Validação Estatística de Hipóteses (Wilcoxon/DeLong)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 10. Compilação da Dissertação em PDF com Figuras Inline
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_dissertacao_mestrado_completa.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 31.39s: 10. Compilação da Dissertação em PDF com Figuras Inline
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 11. Emissão do Laudo de Auditoria Científica (auditoria.pdf)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/gerar_relatorio_auditoria_pdf.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 1.32s: 11. Emissão do Laudo de Auditoria Científica (auditoria.pdf)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 12. Ingestão e Processamento da Base de Abastecimentos (Parquet/SQLite)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/processar_abastecimentos.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 125.70s: 12. Ingestão e Processamento da Base de Abastecimentos (Parquet/SQLite)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 13. Emissão do Relatório Executivo de Abastecimentos (PDF)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/gerar_relatorio_abastecimentos_pdf.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 2.08s: 13. Emissão do Relatório Executivo de Abastecimentos (PDF)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 14. Consolidação da Frota Veicular, Gastos e Leilão (Art. 5º Decreto 47.539)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/criar_tabela_veiculos_consolidada.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 2.46s: 14. Consolidação da Frota Veicular, Gastos e Leilão (Art. 5º Decreto 47.539)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 15. Geração do Dicionário de Dados do Banco e Relatório em PDF
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/gerar_dicionario_dados.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 2.22s: 15. Geração do Dicionário de Dados do Banco e Relatório em PDF
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 16. Compilação dos 4 Artigos Científicos Qualis A1 (PT e EN) em PDF
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_artigos_internacionais_pdf.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 7.40s: 16. Compilação dos 4 Artigos Científicos Qualis A1 (PT e EN) em PDF
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 17. Relatório de Anomalias Detalhado (PDF, CSV e JSON por Secretaria)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_relatorio_anomalias_detalhado.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 6.58s: 17. Relatório de Anomalias Detalhado (PDF, CSV e JSON por Secretaria)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 19. Testes Unitários e de Integração do Sistema de Frotas (15 testes)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/testar_sistema.py
+------------------------------------------------------------------------------------
+✘ ERRO NA EXECUÇÃO (Código 1): 19. Testes Unitários e de Integração do Sistema de Frotas (15 testes)
+[CONTINUANDO] Modo não interativo detectado, prosseguindo com os próximos scripts...
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 20. Simulador End-to-End e Teste Completo da Frota (Cadastro, Análise e Despacho)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/sistema_gestao_frotas/simulador_e_teste_completo_frota.py
+------------------------------------------------------------------------------------
+✘ ERRO NA EXECUÇÃO (Código 1): 20. Simulador End-to-End e Teste Completo da Frota (Cadastro, Análise e Despacho)
+[CONTINUANDO] Modo não interativo detectado, prosseguindo com os próximos scripts...
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 21. Auditoria DevSecOps e Conformidade de Segurança (OWASP Top 10 / ISO 27001)
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/auditoria_seguranca_devsecops.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 190.53s: 21. Auditoria DevSecOps e Conformidade de Segurança (OWASP Top 10 / ISO 27001)
+
+------------------------------------------------------------------------------------
+▶ EXECUTANDO: 22. Compilação do Relatório de Segurança, Normas, Patches e Criptografia em PDF
+  Caminho: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_relatorio_seguranca_normas_pdf.py
+------------------------------------------------------------------------------------
+✔ CONCLUÍDO COM SUCESSO em 1.12s: 22. Compilação do Relatório de Segurança, Normas, Patches e Criptografia em PDF
+
+====================================================================================
+ RESUMO DA EXECUÇÃO INTEGRADA
+ Total de Etapas Concluídas: 22
+ Falhas / Pendências: 2
+ Tempo Total Decorrido: 544.09 segundos (9.07 minutos)
+====================================================================================
+  • 01. Auditoria Forense dos Dados Brutos (SHA-256)             :    8.64s
+  • 02. Saneamento e Rastreabilidade Formal de Exclusões         :   13.95s
+  • 03. Estatística Descritiva e Testes Não Paramétricos         :    2.66s
+  • 04. Modelagem Preditiva com Validação Temporal               :   33.69s
+  • 04b. Ablação de H1 (M vs M+P vs M+P+A, IC 95% bootstrap)     :   12.14s
+  • 04c. H2: comparação com SVR/SVC (5 sementes, não inferioridade) :   52.99s
+  • 05. Detecção de Anomalias Calibrada com Estabilidade         :   13.24s
+  • 06. Modelagem de Grafos e Comunidades de Oficinas            :    7.34s
+  • 07. Explicabilidade Algorítmica (SHAP TreeExplainer / LIME)  :    3.57s
+  • 07b. H4: fidelidade e estabilidade SHAP/LIME                 :   10.98s
+  • 08. Otimização Prescritiva MILP e Preços-Sombra              :    9.90s
+  • 09. Validação Estatística de Hipóteses (Wilcoxon/DeLong)     :    1.44s
+  • 10. Compilação da Dissertação em PDF com Figuras Inline      :   31.39s
+  • 11. Emissão do Laudo de Auditoria Científica (auditoria.pdf) :    1.32s
+  • 12. Ingestão e Processamento da Base de Abastecimentos (Parquet/SQLite) :  125.70s
+  • 13. Emissão do Relatório Executivo de Abastecimentos (PDF)   :    2.08s
+  • 14. Consolidação da Frota Veicular, Gastos e Leilão (Art. 5º Decreto 47.539) :    2.46s
+  • 15. Geração do Dicionário de Dados do Banco e Relatório em PDF :    2.22s
+  • 16. Compilação dos 4 Artigos Científicos Qualis A1 (PT e EN) em PDF :    7.40s
+  • 17. Relatório de Anomalias Detalhado (PDF, CSV e JSON por Secretaria) :    6.58s
+  • 19. Testes Unitários e de Integração do Sistema de Frotas (15 testes) :    1.61s
+  • 20. Simulador End-to-End e Teste Completo da Frota (Cadastro, Análise e Despacho) :    1.14s
+  • 21. Auditoria DevSecOps e Conformidade de Segurança (OWASP Top 10 / ISO 27001) :  190.53s
+  • 22. Compilação do Relatório de Segurança, Normas, Patches e Criptografia em PDF :    1.12s
+Documento Final Atualizado: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dissertacao_versao_revisada.pdf
+Documentação do Sistema:    /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/documentacao_gestao_de_frotas.pdf
+Auditoria de Segurança:     /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_auditoria_seguranca_devsecops.md
+====================================================================================
+[2026-12-12 23:20:46] <<< ok em 544s
+[2026-12-12 23:20:46] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/rsl_prisma.py --sem-rede
+▶ 01 identificação
+    {'bases': 691, 'outros': 4639}
+▶ 02 enriquecimento (OpenAlex por DOI)
+   resumos completados pelo OpenAlex: 1894
+▶ 03 deduplicação
+▶ 04 critérios objetivos
+▶ 05 triagem
+▶ 06 texto completo (855 relatos)
+▶ 08 snowballing
+   regressivo: 3735 referências de 172 sementes
+   progressivo: 1718 citações recebidas
+▶ 09 qualidade e extração
+{"bases": 56, "outros": 134, "snowballing": 55} → total 245
+[2026-12-12 23:21:24] <<< ok em 38s
+[2026-12-12 23:21:24] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/pbs_picoc.py
+{
+ "n": 245,
+ "lidos": 245,
+ "sem_texto": 0,
+ "setor_publico": 42,
+ "comparacao": {
+  "Modelo de referência (baseline)": 129,
+  "Sem comparação identificada": 85,
+  "Modelo opaco x interpretável": 53,
+  "Decisão humana ou prática atual": 44
+ },
+ "desfecho": {
+  "Conformidade e auditabilidade": 212,
+  "Desempenho preditivo": 200,
+  "Qualidade da explicação": 69,
+  "Estudo com pessoas": 68,
+  "Resultado da decisão (custo, tempo, eficiência)": 30
+ },
+ "cruzamentos": {
+  "comparação e qualidade da explicação": 77,
+  "comparação e resultado da decisão": 22,
+  "setor público com comparação": 27,
+  "setor público com resultado da decisão": 9,
+  "picoc completo (C, O de explicação e O de decisão)": 9,
+  "picoc completo no setor público": 1
+ }
+}
+[2026-12-12 23:21:31] <<< ok em 7s
+[2026-12-12 23:21:31] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/pbs_modelo_qualidade.py analisar
+OK: revisao_sistematica/modelo_qualidade/ (resultados.json, RELATORIO.md, indice_qualidade_por_estudo.csv, fig_funil.png, fig_qualidade.png)
+[2026-12-12 23:21:37] <<< ok em 6s
+[2026-12-12 23:21:37] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/pbs_secao.py
+identificados 5330 (bases 691, outros 4639); únicos 3020; snowballing 5451; textos buscados 1152; incluídos 245; validados 0
+bib acrescentadas: nenhuma | overleaf_dissertacao_udesc/Textuais/Secao02_PBS.tex
+qualificação: seção substituída | relatorios/qualificacao_pesquisa.html
+[2026-12-12 23:21:37] <<< ok em 0s
+[2026-12-12 23:21:37] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/atualizar_artigo_pbs_dados.py
+artigo atualizado: Metodologia de Pesquisa/artigo_pbs_prescritiva_xai_governanca.docx (10 tabelas)
+PDF: ok
+[2026-12-12 23:21:38] <<< ok em 1s
+[2026-12-12 23:21:38] >>> bash scripts/atualizacao_noturna.sh  /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/backup_arquivos_desatualizados/arquivados_20261212/antes_atualizacao_completa 2026-12-13 04:21
+[2026-12-12 23:21:38] >>> [1/28] scripts/executar_validacao_temporal_5dobras.py (limite 3600s)
+[2026-12-12 23:21:49] <<< scripts/executar_validacao_temporal_5dobras.py: ok em 11s
+[2026-12-12 23:21:49] >>> [2/28] scripts/gerar_figuras_oficiais.py (limite 3600s)
+[2026-12-12 23:21:54] <<< scripts/gerar_figuras_oficiais.py: ok em 5s
+[2026-12-12 23:21:54] >>> [3/28] scripts/gerar_tabela_unica_resultados_oficiais.py (limite 3600s)
+[2026-12-12 23:21:54] <<< scripts/gerar_tabela_unica_resultados_oficiais.py: ok em 0s
+[2026-12-12 23:21:54] >>> [4/28] scripts/gerar_blocos_hipoteses.py (limite 3600s)
+[2026-12-12 23:21:54] <<< scripts/gerar_blocos_hipoteses.py: ok em 0s
+[2026-12-12 23:21:54] >>> [5/28] scripts/analise_grafos_frotas.py (limite 3600s)
+[2026-12-12 23:22:10] <<< scripts/analise_grafos_frotas.py: ok em 16s
+[2026-12-12 23:22:10] >>> [6/28] scripts/gerar_artigo_grafos.py (limite 3600s)
+[2026-12-12 23:22:11] <<< scripts/gerar_artigo_grafos.py: ok em 1s
+[2026-12-12 23:22:11] >>> [7/28] scripts/gerar_figura_h4_xai.py (limite 3600s)
+[2026-12-12 23:22:12] <<< scripts/gerar_figura_h4_xai.py: ok em 1s
+[2026-12-12 23:22:12] >>> [8/28] scripts/execucao_orcamentaria_frota.py (limite 3600s)
+[2026-12-12 23:22:17] <<< scripts/execucao_orcamentaria_frota.py: ok em 5s
+[2026-12-12 23:22:17] >>> [9/28] scripts/planejamento_loa_pca_2026.py (limite 3600s)
+[2026-12-12 23:22:25] <<< scripts/planejamento_loa_pca_2026.py: ok em 8s
+[2026-12-12 23:22:25] >>> [10/28] scripts/gerar_secao_loa_pca_tcc.py (limite 3600s)
+[2026-12-12 23:22:25] <<< scripts/gerar_secao_loa_pca_tcc.py: ok em 0s
+[2026-12-12 23:22:25] >>> [11/28] scripts/gerar_mep_pdf.py (limite 3600s)
+[2026-12-12 23:22:26] <<< scripts/gerar_mep_pdf.py: ok em 1s
+[2026-12-12 23:22:26] >>> [12/28] scripts/gerar_apresentacao_sic.py (limite 3600s)
+[2026-12-12 23:22:27] <<< scripts/gerar_apresentacao_sic.py: **falhou (código 1)** em 1s
+[2026-12-12 23:22:27] >>> [13/28] scripts/gerar_relatorio_qualificacao_pdf.py (limite 3600s)
+[2026-12-12 23:22:29] <<< scripts/gerar_relatorio_qualificacao_pdf.py: ok em 2s
+[2026-12-12 23:22:29] >>> [14/28] scripts/gerar_mapeamento_pesquisa_pdf.py (limite 3600s)
+[2026-12-12 23:22:32] <<< scripts/gerar_mapeamento_pesquisa_pdf.py: ok em 3s
+[2026-12-12 23:22:32] >>> [15/28] scripts/gerar_html_conciliacao_expandido.py (limite 3600s)
+[2026-12-12 23:22:32] <<< scripts/gerar_html_conciliacao_expandido.py: ok em 0s
+[2026-12-12 23:22:32] >>> [16/28] scripts/gerar_relatorio_conciliacao_teorico_pratica_pdf.py (limite 3600s)
+[2026-12-12 23:22:35] <<< scripts/gerar_relatorio_conciliacao_teorico_pratica_pdf.py: ok em 3s
+[2026-12-12 23:22:35] >>> [17/28] scripts/compilar_relatorio_gerencial_frotas.py (limite 3600s)
+[2026-12-12 23:22:43] <<< scripts/compilar_relatorio_gerencial_frotas.py: ok em 8s
+[2026-12-12 23:22:43] >>> [18/28] scripts/compilar_relatorio_tecnico_processamento_pdf.py (limite 3600s)
+[2026-12-12 23:22:45] <<< scripts/compilar_relatorio_tecnico_processamento_pdf.py: ok em 2s
+[2026-12-12 23:22:45] >>> [19/28] scripts/compilar_documentacao_gestao_frotas_pdf.py (limite 3600s)
+[2026-12-12 23:22:46] <<< scripts/compilar_documentacao_gestao_frotas_pdf.py: ok em 1s
+[2026-12-12 23:22:46] >>> [20/28] scripts/compilar_readme_sistema_frotas_pdf.py (limite 3600s)
+[2026-12-12 23:22:48] <<< scripts/compilar_readme_sistema_frotas_pdf.py: ok em 2s
+[2026-12-12 23:22:48] >>> [21/28] scripts/compilar_mapa_mental_frotas_pdf.py (limite 3600s)
+[2026-12-12 23:22:48] <<< scripts/compilar_mapa_mental_frotas_pdf.py: ok em 0s
+[2026-12-12 23:22:49] >>> [22/28] scripts/compilar_catalogo_todas_figuras_pdf.py (limite 3600s)
+[2026-12-12 23:23:08] <<< scripts/compilar_catalogo_todas_figuras_pdf.py: ok em 19s
+[2026-12-12 23:23:08] >>> [23/28] scripts/gerar_relatorio_figuras_memoria_calculo.py (limite 3600s)
+[2026-12-12 23:23:13] <<< scripts/gerar_relatorio_figuras_memoria_calculo.py: ok em 5s
+[2026-12-12 23:23:13] >>> [24/28] scripts/gerar_mapeamento_bpm.py (limite 3600s)
+[2026-12-12 23:23:14] <<< scripts/gerar_mapeamento_bpm.py: ok em 1s
+[2026-12-12 23:23:14] >>> [25/28] scripts/gerar_protocolo_e_relatorio_rsl.py (limite 3600s)
+[2026-12-12 23:23:16] <<< scripts/gerar_protocolo_e_relatorio_rsl.py: ok em 2s
+[2026-12-12 23:23:16] >>> [26/28] scripts/gerar_lista_cafe.py (limite 3600s)
+[2026-12-12 23:23:16] <<< scripts/gerar_lista_cafe.py: ok em 0s
+[2026-12-12 23:23:16] >>> [27/28] scripts/gerar_relatorio_pbs.py (limite 3600s)
+[2026-12-12 23:23:21] <<< scripts/gerar_relatorio_pbs.py: ok em 5s
+[2026-12-12 23:23:21] >>> [28/28] scripts/propagar_hipoteses.py (limite 3600s)
+[2026-12-12 23:23:21] <<< scripts/propagar_hipoteses.py: ok em 0s
+[2026-12-12 23:23:21] Comparando métricas de dissertacao_frotas/resultados/logs com /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/backup_arquivos_desatualizados/arquivados_20261212/antes_atualizacao_completa/resultados/logs ...
+[2026-12-12 23:23:21] Comparando métricas de relatorios com /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/backup_arquivos_desatualizados/arquivados_20261212/antes_atualizacao_completa/relatorios ...
+[2026-12-12 23:23:21] Comparando métricas de resultados_loa_pca_2026 com /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/backup_arquivos_desatualizados/arquivados_20261212/antes_atualizacao_completa/resultados_loa_pca_2026 ...
+[2026-12-12 23:23:21] Fim. Resumo em logs_atualizacao_noturna/2026-12-12_2321/RESUMO.md
+[2026-12-12 23:23:21] <<< ok em 103s
+[2026-12-12 23:23:21] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/gerar_relatorio_vieses.py
+textos: 1304 de 1304 extraídos (cache logs_livro/artigos/txt_cache)
+OK: vieses.pdf; 645 de 1304 artigos com viés; tratamento {'só menciona': 320, 'discute medida ou correção': 305, 'aplica correção': 17, 'mede': 3}; 14 vieses da pesquisa
+[2026-12-12 23:23:38] <<< ok em 17s
+[2026-12-12 23:23:38] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/gerar_bib_por_eixo.py
+04_Manutencao_Confiabilidade_e_Frotas.bib: 23 entradas
+03_Analitica_Prescritiva_e_Otimizacao.bib: 49 entradas
+07_Anomalias_Fraude_e_Auditoria.bib: 68 entradas
+08_Grafos_e_Redes_Complexas.bib: 28 entradas
+09_Series_Temporais_e_Previsao.bib: 16 entradas
+06_Setor_Publico_e_Governo_Digital.bib: 31 entradas
+05_Governanca_Etica_e_Privacidade_de_IA.bib: 276 entradas
+02_Explicabilidade_XAI.bib: 531 entradas
+01_Aprendizado_de_Maquina_e_Analitica_Preditiva.bib: 173 entradas
+10_Metodologia_e_Revisoes_de_Literatura.bib: 10 entradas
+11_Outros_e_Texto_Nao_Extraivel.bib: 99 entradas
+total: 1304 entradas em 11 arquivos; metadados por DOI 1143, por título 150, só análise 11
+[2026-12-12 23:23:39] <<< ok em 1s
+[2026-12-12 23:23:39] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/gerar_livro_gestao_frotas.py
+OK: livro de frotas.pdf 267 páginas, 18.1 MB
+[2026-12-12 23:23:46] <<< ok em 7s
+[2026-12-12 23:23:46] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/gerar_relatorio_artigos.py
+OK: relatorioartigos.pdf 365 páginas, 3.0 MB
+pastas: 1304 hardlinks, 0 cópias
+[2026-12-12 23:24:12] <<< ok em 26s
+[2026-12-12 23:24:12] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/compilar_dissertacao_mestrado_completa.py
+/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python: can't open file '/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_dissertacao_mestrado_docx.py': [Errno 2] No such file or directory
+================================================================================
+COMPILANDO DISSERTAÇÃO DE MESTRADO INTEGRAL (PPGCAP / CCT / UDESC)
+UNIFICANDO ANTEPROJETO, RELATÓRIO GERENCIAL, EXPERIMENTOS E TODAS AS 97 FIGURAS
+================================================================================
+Gerando PDF com WeasyPrint (300 DPI - Dissertação Completa)...
+Total de páginas (ficha catalográfica sincronizada): 138
+Dissertação compilada com sucesso em: dissertacao_versao_revisada.pdf (31.25 MB)
+Nota na compilação do Word com compilar_dissertacao_mestrado_docx: Command '['/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python', '/home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/scripts/compilar_dissertacao_mestrado_docx.py']' returned non-zero exit status 2.
+Link simbólico sincronizado: tcc_eduardo.pdf -> dissertacao_versao_revisada.pdf
+Link simbólico sincronizado: dissertacao.pdf -> dissertacao_versao_revisada.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/dissertacao_mestrado_completa_ppgcap_udesc.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios/relatorio_dissertacao_completo.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/relatorios_pdf/relatorio_dissertacao_completo.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/Documentos/dissertacao_mestrado_completa_ppgcap_udesc.pdf
+Sincronizado em: /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/dashboard/relatorios_pdf/relatorio_dissertacao_completo.pdf
+[2026-12-12 23:24:40] <<< ok em 28s
+[2026-12-12 23:24:40] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/auditar_estilo.py
+================================================================================
+COMPILANDO DISSERTAÇÃO DE MESTRADO INTEGRAL (PPGCAP / CCT / UDESC)
+UNIFICANDO ANTEPROJETO, RELATÓRIO GERENCIAL, EXPERIMENTOS E TODAS AS 97 FIGURAS
+================================================================================
+Gerando PDF com WeasyPrint (300 DPI - Dissertação Completa)...
+TCC (PDF gerado por compilar_dissertacao_mestrado_completa.py): 18831 palavras; resumo_numeros 2, resumo_parenteses 0, par_lista 61, par_explicação longa 15, par_exemplo 3, ital_ingles_sem 102, ital_portugues 27, neg_inicio_paragrafo 80, neg_rotulo_meio 9
+TCC Overleaf (LaTeX): 8756 palavras; resumo_numeros 1, resumo_parenteses 8, par_lista 26, par_explicação longa 10, par_exemplo 1, ital_ingles_sem 37, ital_portugues 6, neg_inicio_paragrafo 40, neg_rotulo_meio 5
+Qualificação (relatorios/qualificacao_pesquisa.html): 9106 palavras; par_lista 30, par_exemplo 3, par_explicação longa 5, ital_portugues 9, ital_ingles_sem 33, neg_inicio_paragrafo 122, neg_rotulo_meio 7
+Artigo da PBS (docx): 7997 palavras; resumo_numeros 1, resumo_parenteses 0, par_lista 14, par_explicação longa 5, par_exemplo 2, ital_ingles_sem 48, ital_portugues 2, neg_inicio_paragrafo 2
+Livro (logs_livro/livro.html): 37583 palavras; resumo_numeros 2, resumo_parenteses 1, par_lista 102, par_exemplo 19, par_explicação longa 12, ital_ingles_sem 148, ital_portugues 44, neg_inicio_paragrafo 849, neg_rotulo_meio 1
+SBC/artigo1_milp_prescritivo_completo_sbc.tex: 6323 palavras; resumo_numeros 1, resumo_parenteses 3, par_lista 9, par_explicação longa 1, ital_ingles_sem 29, neg_inicio_paragrafo 3
+SBC/artigo1_milp_prescritivo_sbc.tex: 813 palavras; resumo_numeros 1, resumo_parenteses 1, par_lista 2, ital_ingles_sem 7, neg_inicio_paragrafo 1
+SBC/artigo2_xai_redes_complexas_completo_sbc.tex: 6067 palavras; resumo_numeros 1, resumo_parenteses 3, par_explicação longa 5, par_lista 14, par_exemplo 5, ital_ingles_sem 15, neg_inicio_paragrafo 3
+SBC/artigo2_xai_redes_complexas_sbc.tex: 726 palavras; resumo_numeros 1, resumo_parenteses 4, par_lista 3, ital_ingles_sem 3, neg_inicio_paragrafo 1
+SBC/artigo3_regressoes_robustas_completo_sbc.tex: 5247 palavras; resumo_numeros 1, resumo_parenteses 9, par_lista 16, par_explicação longa 2, ital_ingles_sem 14, neg_inicio_paragrafo 3
+SBC/artigo3_regressoes_robustas_sbc.tex: 754 palavras; resumo_numeros 1, resumo_parenteses 7, par_lista 5, ital_ingles_sem 4, neg_inicio_paragrafo 1
+SBC/artigo4_consad_iot_frotas_completo_sbc.tex: 5826 palavras; resumo_numeros 1, resumo_parenteses 1, par_explicação longa 7, par_exemplo 5, par_lista 5, ital_ingles_sem 20, neg_inicio_paragrafo 3
+SBC/artigo4_consad_iot_frotas_sbc.tex: 714 palavras; resumo_numeros 1, resumo_parenteses 1, par_lista 2, ital_ingles_sem 4, neg_inicio_paragrafo 1
+SBC/artigo5_grafos_gestao_frotas_sbc.tex: 1621 palavras; resumo_numeros 2, resumo_parenteses 5, par_lista 14, par_explicação longa 1, ital_ingles_sem 7, neg_inicio_paragrafo 1
+artigos_internacionais/01/artigo1_analitica_prescritiva_milp_gestao_frotas_pt.tex: 4031 palavras; resumo_numeros 1, resumo_parenteses 5, par_lista 5, par_explicação longa 1, ital_ingles_sem 17
+artigos_internacionais/01/resumo_expandido_artigo1_milp.tex: 107 palavras; resumo_numeros 1, resumo_parenteses 1, ital_ingles_sem 1
+artigos_internacionais/02/extended_abstract_paper1_milp.tex: 83 palavras; resumo_numeros 1, resumo_parenteses 0
+artigos_internacionais/02/paper1_prescriptive_analytics_milp_fleet_management.tex: 2582 palavras; resumo_numeros 1, resumo_parenteses 5, par_lista 5, par_explicação longa 1
+artigos_internacionais/03/artigo2_auditoria_ia_xai_shap_lime_redes_complexas_pt.tex: 3549 palavras; resumo_numeros 1, resumo_parenteses 1, par_lista 4, par_exemplo 5, par_explicação longa 3, ital_ingles_sem 10
+artigos_internacionais/03/resumo_expandido_artigo2_xai_grafos.tex: 95 palavras; resumo_parenteses 0
+artigos_internacionais/04/extended_abstract_paper2_xai_graphs.tex: 78 palavras; resumo_numeros 1, resumo_parenteses 0
+artigos_internacionais/04/paper2_xai_audit_shap_lime_network_graphs.tex: 2236 palavras; resumo_numeros 1, resumo_parenteses 1, par_lista 5, par_exemplo 2, par_explicação longa 1
+artigos_internacionais/05/artigo3_regressoes_lineares_frotas_comparativo_pt.tex: 677 palavras; resumo_numeros 1, resumo_parenteses 12, par_lista 2, neg_inicio_paragrafo 2
+artigos_internacionais/05/resumo_expandido_artigo3_regressoes.tex: 94 palavras; resumo_numeros 1, resumo_parenteses 0, ital_ingles_sem 1
+artigos_internacionais/06/artigo_consad_gestao_publica_prescritiva_iot_dados.tex: 3138 palavras; resumo_numeros 1, resumo_parenteses 2, par_explicação longa 4, par_exemplo 1, ital_ingles_sem 8
+artigos_internacionais/06/resumo_expandido_artigo_consad.tex: 97 palavras; resumo_parenteses 0
+SIC/Resumo_Expandido_34_SIC_UDESC.tex: 455 palavras; par_lista 1, ital_ingles_sem 1, neg_inicio_paragrafo 5
+SIC/Resumo_Expandido_36_SIC_2026_SIGAA.tex: 923 palavras; resumo_numeros 2, resumo_parenteses 7, par_lista 3, ital_ingles_sem 12, neg_inicio_paragrafo 1
+OK: logs_livro/auditoria_estilo/RELATORIO.md
+[2026-12-12 23:24:43] <<< ok em 3s
+[2026-12-12 23:24:43] >>> /home/eduardo-note/Documentos/Dissertação/Geral_de_OS_23439885_202609110934 (1)/.venv/bin/python -W ignore scripts/gerar_epubs.py
+livro: 52 arquivos, 106 imagens, 7.8 MB
+tcc: {'paginas': 138, 'capitulos': 24, 'imagens': 121} 7.5 MB
+  Anteprojeto_Analitica_Prescritiva_Frota_Veicular.docx.pdf: 15 pág. -> Anteprojeto_Analitica_Prescritiva_Frota_Veicular.docx.epub (0.1 MB)
+  MAPA_MENTAL_SISTEMA_FROTAS.pdf: 5 pág. -> MAPA_MENTAL_SISTEMA_FROTAS.epub (0.1 MB)
+  PBS.pdf: 32 pág. -> PBS.epub (0.5 MB)
+  README_SISTEMA_FROTAS.pdf: 11 pág. -> README_SISTEMA_FROTAS.epub (0.2 MB)
+  ajuste.pdf: 9 pág. -> ajuste.epub (0.4 MB)
+  apendice.pdf: 7 pág. -> apendice.epub (0.2 MB)
+  (duplicata de apendice.pdf) apendice_estrutura_e_codigos_projeto.pdf
+  auditoria.pdf: 9 pág. -> auditoria.epub (0.2 MB)
+  catalogo_97_figuras.pdf: 60 pág. -> catalogo_97_figuras.epub (7.2 MB)
+  (duplicata de catalogo_97_figuras.pdf) catalogo_todas_figuras.pdf
+  catalogo_todas_figuras_explicadas.pdf: 104 pág. -> catalogo_todas_figuras_explicadas.epub (7.1 MB)
+  computação aplicada.pdf: 10 pág. -> computação_aplicada.epub (0.1 MB)
+  conciliacao_teorico_pratica.pdf: 27 pág. -> conciliacao_teorico_pratica.epub (0.6 MB)
+  declaracao_de_uso_de_ia.pdf: 4 pág. -> declaracao_de_uso_de_ia.epub (0.2 MB)
+  dicionario_de_dados_banco.pdf: 14 pág. -> dicionario_de_dados_banco.epub (0.1 MB)
+  dissertacao_mestrado_completa_ppgcap_udesc.pdf: 120 pág. -> dissertacao_mestrado_completa_ppgcap_udesc.epub (7.1 MB)
+  documentacao_gestao_de_frotas.pdf: 11 pág. -> documentacao_gestao_de_frotas.epub (0.2 MB)
+  mapeamento_de_pesquisa.pdf: 19 pág. -> mapeamento_de_pesquisa.epub (0.8 MB)
+  protocolo_sigma_base_artigos.pdf: 7 pág. -> protocolo_sigma_base_artigos.epub (0.2 MB)
+  qualificacao_de_pesquisa.pdf: 62 pág. -> qualificacao_de_pesquisa.epub (0.2 MB)
+  registro_comunicação.pdf: 6 pág. -> registro_comunicação.epub (0.2 MB)
+  relatorio.biblionow.pdf: 5 pág. -> relatorio.biblionow.epub (0.2 MB)
+  relatorio_40.pdf: 19 pág. -> relatorio_40.epub (2.6 MB)
+  (duplicata de relatorio_40.pdf) relatorio_40_figuras_e_tabelas_mais_importantes.pdf
+  relatorio_anomalias_despesas_e_baixa_patrimonio.pdf: 4 pág. -> relatorio_anomalias_despesas_e_baixa_patrimonio.epub (0.3 MB)
+  relatorio_consistencia_seguranca_normas_e_patches.pdf: 7 pág. -> relatorio_consistencia_seguranca_normas_e_patches.epub (0.2 MB)
+  relatorio_de_anomalias_detalhado.pdf: 23 pág. -> relatorio_de_anomalias_detalhado.epub (0.1 MB)
+  relatorio_dissertacao_completo.pdf: 138 pág. -> relatorio_dissertacao_completo.epub (7.5 MB)
+  relatorio_figuras_memoria_calculo.pdf: 23 pág. -> relatorio_figuras_memoria_calculo.epub (1.3 MB)
+  relatorio_gerencial_frotas_executivo.pdf: 11 pág. -> relatorio_gerencial_frotas_executivo.epub (2.4 MB)
+  relatorio_gestao_completa_abastecimentos.pdf: 5 pág. -> relatorio_gestao_completa_abastecimentos.epub (0.5 MB)
+  relatorio_loa_pca_2026.pdf: 13 pág. -> relatorio_loa_pca_2026.epub (0.7 MB)
+  relatorio_previsao_gastos_2027_2029.pdf: 3 pág. -> relatorio_previsao_gastos_2027_2029.epub (0.3 MB)
+  relatorio_tecnico_processamento_e_cruzamento_dados.pdf: 8 pág. -> relatorio_tecnico_processamento_e_cruzamento_dados.epub (0.7 MB)
+  relatorio_teoria_dos_grafos_e_redes_complexas.pdf: 5 pág. -> relatorio_teoria_dos_grafos_e_redes_complexas.epub (0.5 MB)
+  relatorioartigos.pdf: 365 pág. -> relatorioartigos.epub (0.4 MB)
+  (duplicata de dissertacao_mestrado_completa_ppgcap_udesc.pdf) tcc.pdf
+  (duplicata de dissertacao_mestrado_completa_ppgcap_udesc.pdf) tcc_eduardo.pdf
+relatórios convertidos: 33
+OK   versao_epub/livro/livro_de_frotas.epub
+OK   versao_epub/relatorios/Anteprojeto_Analitica_Prescritiva_Frota_Veicular.docx.epub
+OK   versao_epub/relatorios/MAPA_MENTAL_SISTEMA_FROTAS.epub
+OK   versao_epub/relatorios/PBS.epub
+OK   versao_epub/relatorios/README_SISTEMA_FROTAS.epub
+OK   versao_epub/relatorios/ajuste.epub
+OK   versao_epub/relatorios/apendice.epub
+OK   versao_epub/relatorios/auditoria.epub
+OK   versao_epub/relatorios/catalogo_97_figuras.epub
+OK   versao_epub/relatorios/catalogo_todas_figuras_explicadas.epub
+OK   versao_epub/relatorios/computação_aplicada.epub
+OK   versao_epub/relatorios/conciliacao_teorico_pratica.epub
+OK   versao_epub/relatorios/declaracao_de_uso_de_ia.epub
+OK   versao_epub/relatorios/dicionario_de_dados_banco.epub
+OK   versao_epub/relatorios/dissertacao_mestrado_completa_ppgcap_udesc.epub
+OK   versao_epub/relatorios/documentacao_gestao_de_frotas.epub
+OK   versao_epub/relatorios/mapeamento_de_pesquisa.epub
+OK   versao_epub/relatorios/protocolo_sigma_base_artigos.epub
+OK   versao_epub/relatorios/qualificacao_de_pesquisa.epub
+OK   versao_epub/relatorios/registro_comunicação.epub
+OK   versao_epub/relatorios/relatorio.biblionow.epub
+OK   versao_epub/relatorios/relatorio_40.epub
+OK   versao_epub/relatorios/relatorio_anomalias_despesas_e_baixa_patrimonio.epub
+OK   versao_epub/relatorios/relatorio_consistencia_seguranca_normas_e_patches.epub
+OK   versao_epub/relatorios/relatorio_de_anomalias_detalhado.epub
+OK   versao_epub/relatorios/relatorio_dissertacao_completo.epub
+OK   versao_epub/relatorios/relatorio_figuras_memoria_calculo.epub
+OK   versao_epub/relatorios/relatorio_gerencial_frotas_executivo.epub
+OK   versao_epub/relatorios/relatorio_gestao_completa_abastecimentos.epub
+OK   versao_epub/relatorios/relatorio_loa_pca_2026.epub
+OK   versao_epub/relatorios/relatorio_previsao_gastos_2027_2029.epub
+OK   versao_epub/relatorios/relatorio_tecnico_processamento_e_cruzamento_dados.epub
+OK   versao_epub/relatorios/relatorio_teoria_dos_grafos_e_redes_complexas.epub
+OK   versao_epub/relatorios/relatorioartigos.epub
+OK   versao_epub/tcc/tcc_eduardo.epub
+[2026-12-12 23:34:59] <<< ok em 616s

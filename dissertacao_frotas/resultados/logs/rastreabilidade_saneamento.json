@@ -3,9 +3,9 @@
     "script": "02_preprocessamento.py",
     "autor": "Eduardo Lopes Jonker",
     "instituicao": "PPGCAP / CCT / UDESC",
-    "timestamp_inicio": "2026-12-13T15:42:58.857030",
-    "timestamp_fim": "2026-12-13T15:43:14.758805",
-    "duracao_segundos": 15.9,
+    "timestamp_inicio": "2026-12-14T08:54:57.057514",
+    "timestamp_fim": "2026-12-14T08:55:09.482895",
+    "duracao_segundos": 12.43,
     "status": "SUCESSO"
   },
   "etapas_rastreabilidade": [
@@ -51,5 +51,19 @@
       "descarte_ultimos_meses_sem_alvo": 7291,
       "justificativa": "Última observação de cada veículo não possui período futuro t+1 registrado para supervisão."
     }
-  ]
+  ],
+  "auditoria_odometria": {
+    "os_consolidadas_com_km_positivo": 77763,
+    "os_transicoes_consecutivas": 70183,
+    "os_transicoes_monotonicas_validas": 63392,
+    "os_transicoes_saltos_negativos": 6791,
+    "os_pct_saltos_negativos": 9.68,
+    "os_veiculos_unicos_com_salto_negativo": 3111,
+    "painel_ml_transicoes_consecutivas": 36364,
+    "painel_ml_transicoes_monotonicas_validas": 34573,
+    "painel_ml_transicoes_saneadas_truncamento_zero": 1791,
+    "painel_ml_pct_saneadas": 4.93,
+    "painel_ml_veiculos_unicos_saneados": 1263,
+    "regra_saneamento": "km_diff = max(diff(km_max), 0.0) por veiculo_id ordenado cronologicamente, sem descarte de itens"
+  }
 }

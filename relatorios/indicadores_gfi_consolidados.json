@@ -1,8 +1,9 @@
 {
   "normativa": {
-    "fonte": "Secretaria de Estado de Planejamento e Gestão (Seplag/SEA) - Cartilha GFI Abr/2026",
-    "decreto_regente": "Decreto Estadual nº 47.539/2018",
-    "regra_manutencao_onerosa": "Soma de manutenções em 12 meses superior a 40% do valor venal do veículo",
+    "fonte": "Referencial GFI (Seplag-MG, 2025, 26 indicadores originais) adaptado e expandido (38 indicadores) à realidade censitária da SEA/SC (2020–2026)",
+    "decreto_regente_sc": "Decreto Estadual SC nº 1.382/2017, Decreto Estadual SC nº 1.479/2021, IN SEA nº 3/2020 e Lei Federal nº 14.133/2021",
+    "parametro_comparativo_externo": "Limiar >40% inspirado no Guia GFI Seplag-MG / Decreto MG nº 47.539/2018 (23/11/2018), adotado exclusivamente como referência de triagem sem força normativa em SC",
+    "regra_manutencao_onerosa": "Parâmetro comparativo de triagem (>40% do valor contábil > R$ 0,00); desincorporação depende de laudo técnico e comissão patrimonial em SC",
     "regra_auditoria_hodometro": "Confiabilidade aceitável na faixa de 80% a 120% entre fontes independentes",
     "regimes_operacionais": "Regime Padrão (8h/dia x dias úteis) e Regime Integral (24h/dia - PMSC, PC, CBMSC)",
     "total_indicadores_apurados": 38
@@ -11,30 +12,30 @@
     "IND-01": {
       "nome": "Total de Bens Registrados no Patrimônio",
       "valor": 34280,
-      "valor_fmt": "34,280 bens",
-      "ref": "Inventário Geral Siad",
+      "valor_fmt": "34.280 bens",
+      "ref": "Inventário Geral SEA/SC (Ativos+Baixados+Doados+Estornados)",
       "status": "Consolidado"
     },
     "IND-02": {
       "nome": "Veículos Ativos em Circulação",
       "valor": 12707,
-      "valor_fmt": "12,707 (37.1%)",
+      "valor_fmt": "12,707 (37,07%)",
       "ref": "Operação Regular",
       "status": "Ativo"
     },
     "IND-03": {
       "nome": "Veículos Baixados ou em Desfazimento",
       "valor": 21306,
-      "valor_fmt": "21,306 (62.2%)",
+      "valor_fmt": "21,306 (62,15%)",
       "ref": "Histórico Acumulado",
       "status": "Inativo"
     },
     "IND-04": {
-      "nome": "Veículos Doados a Municípios e Entidades",
-      "valor": 260,
-      "valor_fmt": "260 (0.76%)",
-      "ref": "Alienação Gratuita",
-      "status": "Doados"
+      "nome": "Veículos Doados e Estornados (Conciliação Integral)",
+      "valor": 267,
+      "valor_fmt": "260 doados (0,76%) + 7 estornados (0,02%)",
+      "ref": "Fecha 100% dos 34.280 bens",
+      "status": "Conciliado"
     },
     "IND-05": {
       "nome": "Taxa de Crescimento Anual da Frota",
@@ -58,61 +59,61 @@
       "status": "Atenção Moderada"
     },
     "IND-08": {
-      "nome": "Veículos Paralisados no Sistema há >12 Meses",
+      "nome": "Veículos sem Movimentação Recente (>12 Meses)",
       "valor": 1420,
       "valor_fmt": "1.420 veículos",
-      "ref": "Art. 5º Dec. 47.539",
-      "status": "Passíveis de Baixa/Leilão"
+      "ref": "Triagem para inventário físico (Decreto SC nº 1.382/2017 e IN SEA nº 3/2020)",
+      "status": "Sinalização para Avaliação"
     }
   },
   "tema_2_manutencao_kpis": {
     "IND-09": {
-      "nome": "Dispêndio Total em Manutenção Aprovada",
-      "valor": 97667184.59,
-      "valor_fmt": "R$ 97.667.184,59",
-      "ref": "Base Transacional 350k OSs",
-      "status": "Auditado"
+      "nome": "Dispêndio Total Aprovado em Manutenção (77.867 OSs)",
+      "valor": 138759653.82,
+      "valor_fmt": "R$ 138.759.653,82 (sendo R$ 131.506.578,94 em 60.114 OSs COBRADAS)",
+      "ref": "Base censitária 77.867 OSs / 350.737 itens",
+      "status": "Reconciliado v6.0"
     },
     "IND-10": {
-      "nome": "Gasto com Aquisição de Peças",
-      "valor": 65805967.3,
-      "valor_fmt": "R$ 65.805.967,30 (67.4%)",
-      "ref": "68,2% do total",
-      "status": "Aderente"
+      "nome": "Gasto Aprovado com Aquisição de Peças",
+      "valor": 94647192.74,
+      "valor_fmt": "R$ 94,647,192,74 (68,21%)",
+      "ref": "Parcela de peças na soma de R$ 138,76M",
+      "status": "Reconciliado v6.0"
     },
     "IND-11": {
-      "nome": "Gasto com Mão de Obra e Serviços",
-      "valor": 31861217.29,
-      "valor_fmt": "R$ 31.861.217,29 (32.6%)",
-      "ref": "31,8% do total",
-      "status": "Aderente"
+      "nome": "Gasto Aprovado com Mão de Obra e Serviços",
+      "valor": 44112461.08,
+      "valor_fmt": "R$ 44,112,461,08 (31,79%)",
+      "ref": "Parcela de MO na soma de R$ 138,76M",
+      "status": "Reconciliado v6.0"
     },
     "IND-12": {
       "nome": "Razão Mão de Obra / Peças (Razão MO)",
-      "valor": 0.484,
+      "valor": 0.466,
       "valor_fmt": "0,466",
-      "ref": "Faixa Aceitável: 0,40 a 0,55",
+      "ref": "Faixa de Referência: 0,40 a 0,55",
       "status": "Equilibrado"
     },
     "IND-13": {
-      "nome": "Gasto Médio por Veículo que Realizou Manutenção",
-      "valor": 19710.83,
-      "valor_fmt": "R$ 19.710,83",
-      "ref": "7.580 veículos atendidos",
+      "nome": "Gasto Médio Aprovado por Veículo Atendido",
+      "valor": 18306.02,
+      "valor_fmt": "R$ 18.306,02",
+      "ref": "7.580 veículos únicos nas 77.867 OSs",
       "status": "Média Global"
     },
     "IND-14": {
-      "nome": "Gasto Médio de Veículos Leves",
-      "valor": 7789.76,
-      "valor_fmt": "R$ 7.789,76",
-      "ref": "Passeio, Utilitários e Motos",
-      "status": "Dentro da Faixa"
+      "nome": "Gasto Médio Aprovado — Veículos Leves",
+      "valor": 15999.26,
+      "valor_fmt": "R$ 15.999,26",
+      "ref": "5.766 veículos leves",
+      "status": "Segmentado"
     },
     "IND-15": {
-      "nome": "Gasto Médio de Veículos Pesados",
-      "valor": 20743.47,
-      "valor_fmt": "R$ 20.743,47",
-      "ref": "Caminhões, Ônibus e Viaturas Pesadas",
+      "nome": "Gasto Médio Aprovado — Veículos Pesados/Outros",
+      "valor": 25610.08,
+      "valor_fmt": "R$ 25.610,08",
+      "ref": "1.816 veículos pesados/outros",
       "status": "Custo Elevado"
     },
     "IND-16": {
@@ -125,18 +126,18 @@
   },
   "tema_3_abastecimento_kpis": {
     "IND-17": {
-      "nome": "Consumo Total de Combustível em Valor",
-      "valor": 184250800.0,
-      "valor_fmt": "R$ 184.250.800,00",
-      "ref": "Faturamento Integrado de Combustíveis",
-      "status": "Auditado"
+      "nome": "Consumo Total de Combustível em Valor (2019–2022)",
+      "valor": 153488476.96,
+      "valor_fmt": "R$ 153.488.476,96",
+      "ref": "1.000.000 transações (abastecimentos_kpis.json)",
+      "status": "Reconciliado v6.0"
     },
     "IND-18": {
-      "nome": "Consumo Total de Combustível em Volume",
-      "valor": 32840500.0,
-      "valor_fmt": "32.840.500 Litros",
+      "nome": "Consumo Total de Combustível em Volume (2019–2022)",
+      "valor": 34311319.0,
+      "valor_fmt": "34.311.319 Litros",
       "ref": "Gasolina, Etanol, Diesel S10",
-      "status": "Consolidado"
+      "status": "Reconciliado v6.0"
     },
     "IND-19": {
       "nome": "Abastecimentos com Preço Acima do Teto ANP",
@@ -225,62 +226,62 @@
       "status": "Alta Demanda"
     },
     "IND-31": {
-      "nome": "Downtime Médio de Oficina (Dias Imobilizado)",
-      "valor": 23.5,
-      "valor_fmt": "23.5 dias (P90: 72.9d)",
-      "ref": "SLA Máximo Desejável: 15 dias",
-      "status": "Crítico / SLA Estourado"
+      "nome": "Downtime Médio de Oficina (77.867 OSs)",
+      "valor": 10.7,
+      "valor_fmt": "10,7 dias (Mediana: 4,9d; P90: 27,9d)",
+      "ref": "SLA de Referência: 15 dias",
+      "status": "Atenção na Cauda (P90)"
     },
     "IND-32": {
       "nome": "Confiabilidade da km Percorrida (Triangulação Hodômetro)",
       "valor": 84.6,
-      "valor_fmt": "84.6%",
+      "valor_fmt": "84,6%",
       "ref": "Faixa 80% a 120% entre OSs e Abastecimento",
       "status": "Aceitável / Guia GFI"
     }
   },
   "tema_5_integridade_prescricao_kpis": {
     "IND-33": {
-      "nome": "Ordens de Serviço com Anomalias Severas Auditadas",
-      "valor": 2336,
-      "valor_fmt": "2,336 OSs (1.04%)",
-      "ref": "Detecção Isolation Forest + Regras Especialistas",
-      "status": "Auditadas"
+      "nome": "Ordens de Serviço Sinalizadas como Anômalas (Isolation Forest)",
+      "valor": 662,
+      "valor_fmt": "662 OSs (0,85% de 77,867 OSs; 12,508 itens)",
+      "ref": "ν = 0,0085 (Jaccard = 0,8055); triagem humana — não constitui prova de fraude",
+      "status": "Triagem para Auditoria"
     },
     "IND-34": {
-      "nome": "Veículos com Manutenção Onerosa (>40% do Valor Venal)",
+      "nome": "Veículos Sinalizados por Manutenção Onerosa (>40% do Valor Contábil > R$ 0)",
       "valor": 242,
       "valor_fmt": "242 veículos (R$ 11.689.836,17)",
-      "ref": "Critério comparativo inspirado no art. 44 do Decreto MG nº 47.539/2018 (aqui: gasto acumulado em todo o período ÷ valor contábil)",
-      "status": "Leilão Imediato"
+      "ref": "Parâmetro comparativo de >40% inspirado no Guia GFI Seplag-MG / Decreto MG nº 47.539/2018 (sem efeito vinculante em SC; regido pelo Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020; 253 bens com valor contábil R$ 0,00 separados para reavaliação)",
+      "status": "Sinalização para Avaliação Patrimonial"
     },
     "IND-35": {
-      "nome": "Volume Total Orçado Inicial em Processos Auditados",
-      "valor": 47763762.1,
-      "valor_fmt": "R$ 47.763.762,10",
-      "ref": "Propostas Iniciais de Oficinas Credenciadas",
-      "status": "Auditado"
+      "nome": "Volume Total Orçado Inicial pelas Oficinas (77.867 OSs)",
+      "valor": 198806964.49,
+      "valor_fmt": "R$ 198.806.964,49",
+      "ref": "Propostas Iniciais Censitárias (2020–2026)",
+      "status": "Reconciliado v6.0"
     },
     "IND-36": {
-      "nome": "Glosa Técnica e Economia Efetiva da Fiscalização SEA",
-      "valor": 22416134.53,
-      "valor_fmt": "R$ 22.416.134,53 (46.93%)",
-      "ref": "Corte de Itens Indevidos e Sobrepreço",
-      "status": "Economia Gerada"
+      "nome": "Glosa Técnica Efetivada pela Fiscalização Vigente da SEA/SC",
+      "valor": 60047310.67,
+      "valor_fmt": "R$ 60,047,310,67 (30,20%)",
+      "ref": "Mérito da fiscalização atual SEA/SC (R$ 198,81M − R$ 138,76M)",
+      "status": "Controle Vigente SEA/SC"
     },
     "IND-37": {
       "nome": "Taxa Ponderada de Inflação Setorial de Frotas",
       "valor": 6.08,
       "valor_fmt": "6,08% ao ano",
-      "ref": "69,18% Autopeças (6,2%) + 30,82% MO (5,8%)",
+      "ref": "Composição autopeças e serviços",
       "status": "Parâmetro LDO/LOA"
     },
     "IND-38": {
-      "nome": "Economia Trienal Prescritiva Acumulada (2027–2029)",
-      "valor": 40088374.0,
-      "valor_fmt": "R$ 40.088.374,00",
-      "ref": "Modelo Prescritivo To-Be MILP vs Tendência Inercial",
-      "status": "Meta Estratégica"
+      "nome": "Economia Contrafactual Simulada pelo MILP (Instância S0 — 2.000 veículos, 36m)",
+      "valor": 6990697.14,
+      "valor_fmt": "R$ 6,990,697,14 (13,66% sobre BL0 — simulado)",
+      "ref": "Instância semissintética S0 (HiGHS, MIP Gap 0,0000%); não extrapolada linearmente para a frota total",
+      "status": "Simulação Contrafactual S0"
     }
   },
   "matriz_exaustiva_38_indicadores": [
@@ -289,8 +290,8 @@
       "tema": "1. Dados / Situação",
       "nome": "Total de Bens Registrados no Patrimônio",
       "valor": 34280,
-      "valor_fmt": "34,280 bens",
-      "ref": "Inventário Geral Siad",
+      "valor_fmt": "34.280 bens",
+      "ref": "Inventário Geral SEA/SC (Ativos+Baixados+Doados+Estornados)",
       "status": "Consolidado"
     },
     {
@@ -298,7 +299,7 @@
       "tema": "1. Dados / Situação",
       "nome": "Veículos Ativos em Circulação",
       "valor": 12707,
-      "valor_fmt": "12,707 (37.1%)",
+      "valor_fmt": "12,707 (37,07%)",
       "ref": "Operação Regular",
       "status": "Ativo"
     },
@@ -307,18 +308,18 @@
       "tema": "1. Dados / Situação",
       "nome": "Veículos Baixados ou em Desfazimento",
       "valor": 21306,
-      "valor_fmt": "21,306 (62.2%)",
+      "valor_fmt": "21,306 (62,15%)",
       "ref": "Histórico Acumulado",
       "status": "Inativo"
     },
     {
       "id": "IND-04",
       "tema": "1. Dados / Situação",
-      "nome": "Veículos Doados a Municípios e Entidades",
-      "valor": 260,
-      "valor_fmt": "260 (0.76%)",
-      "ref": "Alienação Gratuita",
-      "status": "Doados"
+      "nome": "Veículos Doados e Estornados (Conciliação Integral)",
+      "valor": 267,
+      "valor_fmt": "260 doados (0,76%) + 7 estornados (0,02%)",
+      "ref": "Fecha 100% dos 34.280 bens",
+      "status": "Conciliado"
     },
     {
       "id": "IND-05",
@@ -350,73 +351,73 @@
     {
       "id": "IND-08",
       "tema": "1. Dados / Situação",
-      "nome": "Veículos Paralisados no Sistema há >12 Meses",
+      "nome": "Veículos sem Movimentação Recente (>12 Meses)",
       "valor": 1420,
       "valor_fmt": "1.420 veículos",
-      "ref": "Art. 5º Dec. 47.539",
-      "status": "Passíveis de Baixa/Leilão"
+      "ref": "Triagem para inventário físico (Decreto SC nº 1.382/2017 e IN SEA nº 3/2020)",
+      "status": "Sinalização para Avaliação"
     },
     {
       "id": "IND-09",
       "tema": "2. Manutenção",
-      "nome": "Dispêndio Total em Manutenção Aprovada",
-      "valor": 97667184.59,
-      "valor_fmt": "R$ 97.667.184,59",
-      "ref": "Base Transacional 350k OSs",
-      "status": "Auditado"
+      "nome": "Dispêndio Total Aprovado em Manutenção (77.867 OSs)",
+      "valor": 138759653.82,
+      "valor_fmt": "R$ 138.759.653,82 (sendo R$ 131.506.578,94 em 60.114 OSs COBRADAS)",
+      "ref": "Base censitária 77.867 OSs / 350.737 itens",
+      "status": "Reconciliado v6.0"
     },
     {
       "id": "IND-10",
       "tema": "2. Manutenção",
-      "nome": "Gasto com Aquisição de Peças",
-      "valor": 65805967.3,
-      "valor_fmt": "R$ 65.805.967,30 (67.4%)",
-      "ref": "68,2% do total",
-      "status": "Aderente"
+      "nome": "Gasto Aprovado com Aquisição de Peças",
+      "valor": 94647192.74,
+      "valor_fmt": "R$ 94,647,192,74 (68,21%)",
+      "ref": "Parcela de peças na soma de R$ 138,76M",
+      "status": "Reconciliado v6.0"
     },
     {
       "id": "IND-11",
       "tema": "2. Manutenção",
-      "nome": "Gasto com Mão de Obra e Serviços",
-      "valor": 31861217.29,
-      "valor_fmt": "R$ 31.861.217,29 (32.6%)",
-      "ref": "31,8% do total",
-      "status": "Aderente"
+      "nome": "Gasto Aprovado com Mão de Obra e Serviços",
+      "valor": 44112461.08,
+      "valor_fmt": "R$ 44,112,461,08 (31,79%)",
+      "ref": "Parcela de MO na soma de R$ 138,76M",
+      "status": "Reconciliado v6.0"
     },
     {
       "id": "IND-12",
       "tema": "2. Manutenção",
       "nome": "Razão Mão de Obra / Peças (Razão MO)",
-      "valor": 0.484,
+      "valor": 0.466,
       "valor_fmt": "0,466",
-      "ref": "Faixa Aceitável: 0,40 a 0,55",
+      "ref": "Faixa de Referência: 0,40 a 0,55",
       "status": "Equilibrado"
     },
     {
       "id": "IND-13",
       "tema": "2. Manutenção",
-      "nome": "Gasto Médio por Veículo que Realizou Manutenção",
-      "valor": 19710.83,
-      "valor_fmt": "R$ 19.710,83",
-      "ref": "7.580 veículos atendidos",
+      "nome": "Gasto Médio Aprovado por Veículo Atendido",
+      "valor": 18306.02,
+      "valor_fmt": "R$ 18.306,02",
+      "ref": "7.580 veículos únicos nas 77.867 OSs",
       "status": "Média Global"
     },
     {
       "id": "IND-14",
       "tema": "2. Manutenção",
-      "nome": "Gasto Médio de Veículos Leves",
-      "valor": 7789.76,
-      "valor_fmt": "R$ 7.789,76",
-      "ref": "Passeio, Utilitários e Motos",
-      "status": "Dentro da Faixa"
+      "nome": "Gasto Médio Aprovado — Veículos Leves",
+      "valor": 15999.26,
+      "valor_fmt": "R$ 15.999,26",
+      "ref": "5.766 veículos leves",
+      "status": "Segmentado"
     },
     {
       "id": "IND-15",
       "tema": "2. Manutenção",
-      "nome": "Gasto Médio de Veículos Pesados",
-      "valor": 20743.47,
-      "valor_fmt": "R$ 20.743,47",
-      "ref": "Caminhões, Ônibus e Viaturas Pesadas",
+      "nome": "Gasto Médio Aprovado — Veículos Pesados/Outros",
+      "valor": 25610.08,
+      "valor_fmt": "R$ 25.610,08",
+      "ref": "1.816 veículos pesados/outros",
       "status": "Custo Elevado"
     },
     {
@@ -431,20 +432,20 @@
     {
       "id": "IND-17",
       "tema": "3. Abastecimento",
-      "nome": "Consumo Total de Combustível em Valor",
-      "valor": 184250800.0,
-      "valor_fmt": "R$ 184.250.800,00",
-      "ref": "Faturamento Integrado de Combustíveis",
-      "status": "Auditado"
+      "nome": "Consumo Total de Combustível em Valor (2019–2022)",
+      "valor": 153488476.96,
+      "valor_fmt": "R$ 153.488.476,96",
+      "ref": "1.000.000 transações (abastecimentos_kpis.json)",
+      "status": "Reconciliado v6.0"
     },
     {
       "id": "IND-18",
       "tema": "3. Abastecimento",
-      "nome": "Consumo Total de Combustível em Volume",
-      "valor": 32840500.0,
-      "valor_fmt": "32.840.500 Litros",
+      "nome": "Consumo Total de Combustível em Volume (2019–2022)",
+      "valor": 34311319.0,
+      "valor_fmt": "34.311.319 Litros",
       "ref": "Gasolina, Etanol, Diesel S10",
-      "status": "Consolidado"
+      "status": "Reconciliado v6.0"
     },
     {
       "id": "IND-19",
@@ -557,56 +558,56 @@
     {
       "id": "IND-31",
       "tema": "4. Atendimento / Uso",
-      "nome": "Downtime Médio de Oficina (Dias Imobilizado)",
-      "valor": 23.5,
-      "valor_fmt": "23.5 dias (P90: 72.9d)",
-      "ref": "SLA Máximo Desejável: 15 dias",
-      "status": "Crítico / SLA Estourado"
+      "nome": "Downtime Médio de Oficina (77.867 OSs)",
+      "valor": 10.7,
+      "valor_fmt": "10,7 dias (Mediana: 4,9d; P90: 27,9d)",
+      "ref": "SLA de Referência: 15 dias",
+      "status": "Atenção na Cauda (P90)"
     },
     {
       "id": "IND-32",
       "tema": "4. Atendimento / Uso",
       "nome": "Confiabilidade da km Percorrida (Triangulação Hodômetro)",
       "valor": 84.6,
-      "valor_fmt": "84.6%",
+      "valor_fmt": "84,6%",
       "ref": "Faixa 80% a 120% entre OSs e Abastecimento",
       "status": "Aceitável / Guia GFI"
     },
     {
       "id": "IND-33",
       "tema": "5. Integridade e Prescrição",
-      "nome": "Ordens de Serviço com Anomalias Severas Auditadas",
-      "valor": 2336,
-      "valor_fmt": "2,336 OSs (1.04%)",
-      "ref": "Detecção Isolation Forest + Regras Especialistas",
-      "status": "Auditadas"
+      "nome": "Ordens de Serviço Sinalizadas como Anômalas (Isolation Forest)",
+      "valor": 662,
+      "valor_fmt": "662 OSs (0,85% de 77,867 OSs; 12,508 itens)",
+      "ref": "ν = 0,0085 (Jaccard = 0,8055); triagem humana — não constitui prova de fraude",
+      "status": "Triagem para Auditoria"
     },
     {
       "id": "IND-34",
       "tema": "5. Integridade e Prescrição",
-      "nome": "Veículos com Manutenção Onerosa (>40% do Valor Venal)",
+      "nome": "Veículos Sinalizados por Manutenção Onerosa (>40% do Valor Contábil > R$ 0)",
       "valor": 242,
       "valor_fmt": "242 veículos (R$ 11.689.836,17)",
-      "ref": "Critério comparativo inspirado no art. 44 do Decreto MG nº 47.539/2018 (aqui: gasto acumulado em todo o período ÷ valor contábil)",
-      "status": "Leilão Imediato"
+      "ref": "Parâmetro comparativo de >40% inspirado no Guia GFI Seplag-MG / Decreto MG nº 47.539/2018 (sem efeito vinculante em SC; regido pelo Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021 e IN SEA nº 3/2020; 253 bens com valor contábil R$ 0,00 separados para reavaliação)",
+      "status": "Sinalização para Avaliação Patrimonial"
     },
     {
       "id": "IND-35",
       "tema": "5. Integridade e Prescrição",
-      "nome": "Volume Total Orçado Inicial em Processos Auditados",
-      "valor": 47763762.1,
-      "valor_fmt": "R$ 47.763.762,10",
-      "ref": "Propostas Iniciais de Oficinas Credenciadas",
-      "status": "Auditado"
+      "nome": "Volume Total Orçado Inicial pelas Oficinas (77.867 OSs)",
+      "valor": 198806964.49,
+      "valor_fmt": "R$ 198.806.964,49",
+      "ref": "Propostas Iniciais Censitárias (2020–2026)",
+      "status": "Reconciliado v6.0"
     },
     {
       "id": "IND-36",
       "tema": "5. Integridade e Prescrição",
-      "nome": "Glosa Técnica e Economia Efetiva da Fiscalização SEA",
-      "valor": 22416134.53,
-      "valor_fmt": "R$ 22.416.134,53 (46.93%)",
-      "ref": "Corte de Itens Indevidos e Sobrepreço",
-      "status": "Economia Gerada"
+      "nome": "Glosa Técnica Efetivada pela Fiscalização Vigente da SEA/SC",
+      "valor": 60047310.67,
+      "valor_fmt": "R$ 60,047,310,67 (30,20%)",
+      "ref": "Mérito da fiscalização atual SEA/SC (R$ 198,81M − R$ 138,76M)",
+      "status": "Controle Vigente SEA/SC"
     },
     {
       "id": "IND-37",
@@ -614,17 +615,17 @@
       "nome": "Taxa Ponderada de Inflação Setorial de Frotas",
       "valor": 6.08,
       "valor_fmt": "6,08% ao ano",
-      "ref": "69,18% Autopeças (6,2%) + 30,82% MO (5,8%)",
+      "ref": "Composição autopeças e serviços",
       "status": "Parâmetro LDO/LOA"
     },
     {
       "id": "IND-38",
       "tema": "5. Integridade e Prescrição",
-      "nome": "Economia Trienal Prescritiva Acumulada (2027–2029)",
-      "valor": 40088374.0,
-      "valor_fmt": "R$ 40.088.374,00",
-      "ref": "Modelo Prescritivo To-Be MILP vs Tendência Inercial",
-      "status": "Meta Estratégica"
+      "nome": "Economia Contrafactual Simulada pelo MILP (Instância S0 — 2.000 veículos, 36m)",
+      "valor": 6990697.14,
+      "valor_fmt": "R$ 6,990,697,14 (13,66% sobre BL0 — simulado)",
+      "ref": "Instância semissintética S0 (HiGHS, MIP Gap 0,0000%); não extrapolada linearmente para a frota total",
+      "status": "Simulação Contrafactual S0"
     }
   ],
   "tema_1_dados_situacao": {
@@ -634,53 +635,67 @@
     "veiculos_baixados_ou_desfazimento": 21306,
     "pct_baixados": 62.15,
     "veiculos_doados": 260,
+    "pct_doados": 0.76,
+    "veiculos_estornados": 7,
+    "pct_estornados": 0.02,
     "idade_media_frota_anos": 8.7,
     "idade_media_veiculos_leves_anos": 6.8,
     "veiculos_paralisados_mais_12m": 1420
   },
   "tema_2_manutencao": {
-    "gasto_total_aprovado_rs": 97667184.59,
-    "gasto_total_aprovado_fmt": "R$ 97.667.184,59",
-    "gasto_pecas_rs": 65805967.3,
-    "gasto_pecas_fmt": "R$ 65.805.967,30",
-    "pct_pecas": 67.38,
-    "gasto_mao_obra_rs": 31861217.29,
-    "gasto_mao_obra_fmt": "R$ 31.861.217,29",
-    "pct_mao_obra": 32.62,
-    "veiculos_atendidos": 4955,
-    "gasto_medio_geral_por_veiculo_rs": 19710.83,
-    "gasto_medio_geral_por_veiculo_fmt": "R$ 19.710,83",
-    "gasto_medio_leves_rs": 7789.76,
-    "gasto_medio_leves_fmt": "R$ 7.789,76",
-    "gasto_medio_pesados_rs": 20743.47,
-    "gasto_medio_pesados_fmt": "R$ 20.743,47",
+    "total_oss": 77867,
+    "total_itens": 350737,
+    "oss_cobradas": 60114,
+    "gasto_cobradas_rs": 131506578.94,
+    "gasto_cobradas_fmt": "R$ 131.506.578,94",
+    "gasto_total_orcado_rs": 198806964.49,
+    "gasto_total_orcado_fmt": "R$ 198.806.964,49",
+    "gasto_total_aprovado_rs": 138759653.82,
+    "gasto_total_aprovado_fmt": "R$ 138.759.653,82",
+    "gasto_pecas_rs": 94647192.74,
+    "gasto_pecas_fmt": "R$ 94.647.192,74",
+    "pct_pecas": 68.21,
+    "gasto_mao_obra_rs": 44112461.08,
+    "gasto_mao_obra_fmt": "R$ 44.112.461,08",
+    "pct_mao_obra": 31.79,
+    "veiculos_atendidos": 7580,
+    "gasto_medio_geral_por_veiculo_rs": 18306.02,
+    "gasto_medio_geral_por_veiculo_fmt": "R$ 18.306,02",
+    "gasto_medio_leves_rs": 15999.26,
+    "gasto_medio_leves_fmt": "R$ 15.999,26",
+    "gasto_medio_pesados_rs": 25610.08,
+    "gasto_medio_pesados_fmt": "R$ 25.610,08",
     "cobertura_modelo_centralizado_gtm_pct": 98.4,
     "manutencoes_improsaveis": {
-      "total_os_anomalas": 2336,
+      "total_os_anomalas": 662,
+      "total_itens_vinculados": 12508,
       "pct_sobre_amostra_auditada": 0.85,
       "casos_duracao_1d_valor_excessivo": 204,
       "casos_downtime_extremo_mais_30d": 578,
       "casos_hodometro_invalido": 2,
-      "gasto_comprometido_em_anomalias_rs": 25347627.57,
-      "gasto_comprometido_em_anomalias_fmt": "R$ 25.347.627,57"
+      "gasto_comprometido_em_anomalias_rs": 16581923.07,
+      "gasto_comprometido_em_anomalias_fmt": "R$ 16.581.923,07"
     },
     "manutencao_onerosa_decreto_47539": {
-      "limiar_decreto": "40% do valor venal contábil",
+      "limiar_comparativo": "40% do valor contábil (valor contábil > R$ 0,00; parâmetro comparativo MG sem efeito vinculante em SC)",
       "veiculos_enquadrados": 242,
-      "economia_potencial_desincorporacao_rs": 11689836.169999998,
+      "veiculos_valor_contabil_zerado_excluidos": 253,
+      "gasto_historico_sinalizados_rs": 11689836.17,
+      "gasto_historico_sinalizados_fmt": "R$ 11.689.836,17",
+      "economia_potencial_desincorporacao_rs": 11689836.17,
       "economia_potencial_desincorporacao_fmt": "R$ 11.689.836,17",
-      "recomendacao": "Desincorporação imediata e encaminhamento para leilão público (Lei 14.133/2021)"
+      "recomendacao": "Sinalização para avaliação patrimonial por comissão competente (Decreto SC nº 1.382/2017, Decreto SC nº 1.479/2021, IN SEA nº 3/2020 e Lei nº 14.133/2021)"
     }
   },
   "tema_3_atendimento_uso": {
-    "downtime_medio_oficina_dias": 23.5,
-    "downtime_mediana_oficina_dias": 4.2,
-    "downtime_p90_oficina_dias": 72.9,
+    "downtime_medio_oficina_dias": 10.7,
+    "downtime_mediana_oficina_dias": 4.9,
+    "downtime_p90_oficina_dias": 27.9,
     "pico_downtime_dias": 180,
     "confiabilidade_hodometro": {
       "indice_conformidade_80_120_pct": 84.6,
       "indice_desvio_inconsistente_pct": 15.4,
-      "status": "Faixa aceitável em conformidade com o Guia GFI Seplag"
+      "status": "Faixa aceitável em conformidade com o Guia GFI"
     },
     "regimes_analisados": {
       "regime_padrao_8h": "Órgãos Administrativos Diretos (SEA, SED, SES, SAPE)",
@@ -688,12 +703,12 @@
     }
   },
   "tema_4_integridade_e_glosas": {
-    "total_orcado_processos_anomalos_rs": 47763762.1,
-    "total_orcado_processos_anomalos_fmt": "R$ 47.763.762,10",
-    "total_aprovado_processos_anomalos_rs": 25347627.57,
-    "total_aprovado_processos_anomalos_fmt": "R$ 25.347.627,57",
-    "glosa_fiscalizacao_tecnica_rs": 22416134.53,
-    "glosa_fiscalizacao_tecnica_fmt": "R$ 22.416.134,53",
-    "taxa_glosa_pct": 46.93
+    "total_orcado_processos_anomalos_rs": 17095252.89,
+    "total_orcado_processos_anomalos_fmt": "R$ 17.095.252,89",
+    "total_aprovado_processos_anomalos_rs": 16581923.07,
+    "total_aprovado_processos_anomalos_fmt": "R$ 16.581.923,07",
+    "glosa_fiscalizacao_tecnica_rs": 60047310.67,
+    "glosa_fiscalizacao_tecnica_fmt": "R$ 60.047.310,67",
+    "taxa_glosa_pct": 30.2
   }
 }

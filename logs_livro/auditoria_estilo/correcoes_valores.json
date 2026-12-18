@@ -1,0 +1,298 @@
+{
+ "aplicado": false,
+ "trocas": {},
+ "revisao_manual": {
+  "scripts/compilar_relatorio_gerencial_frotas.py": {
+   "40\\.088\\.374|40,088,374": 1
+  },
+  "scripts/gerar_html_conciliacao_expandido.py": {
+   "Holm": 6
+  },
+  "scripts/criar_banco_dados_resultados.py": {
+   "40\\.088\\.374|40,088,374": 1
+  },
+  "scripts/gerar_apresentacao_orientadores_pptx.py": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "scripts/gerar_relatorio_figuras_memoria_calculo.py": {
+   "H2[^.]{0,20}parcialmente sustentada": 2
+  },
+  "scripts/gerar_tabela_unica_resultados_oficiais.py": {
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 1,
+   "Holm": 5
+  },
+  "scripts/livro_cap_d.py": {
+   "H2[^.]{0,20}parcialmente sustentada": 1,
+   "Holm": 1
+  },
+  "scripts/gerar_relatorio_auditoria_pdf.py": {
+   "95,26%|95\\.26%": 1
+  },
+  "scripts/gerar_apresentacao_sic.py": {
+   "Holm": 4
+  },
+  "scripts/livro_cap_b.py": {
+   "Holm": 1
+  },
+  "scripts/gerar_mep_pdf.py": {
+   "40\\.088\\.374|40,088,374": 1,
+   "Holm": 1,
+   "1,13%|1\\.13%": 1
+  },
+  "scripts/gerar_artigos_sbc.py": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "scripts/livro_cap_c.py": {
+   "Holm": 1
+  },
+  "scripts/propagar_hipoteses.py": {
+   "H2[^.]{0,20}parcialmente sustentada": 1,
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "95,26%|95\\.26%": 2
+  },
+  "scripts/executar_experimentos_completos.py": {
+   "Holm": 3
+  },
+  "scripts/livro_conteudo.py": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1,
+   "Holm": 3,
+   "BCa": 1
+  },
+  "scripts/gerar_artigos_sbc_completos.py": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "scripts/gerar_relatorio_orientadores_pdf.py": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "scripts/gerar_livro_gestao_frotas.py": {
+   "BCa": 1
+  },
+  "scripts/executar_bateria_testes_estatisticos_avancados.py": {
+   "BCa": 2
+  },
+  "scripts/previsao_orcamentaria_inflacao.py": {
+   "40\\.088\\.374|40,088,374": 2
+  },
+  "scripts/compilar_relatorio_tecnico_processamento_pdf.py": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "scripts/qualif_conteudo.py": {
+   "Holm": 2
+  },
+  "scripts/gerar_manual_apresentacao_orientadores_pdf.py": {
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "src/04_compilar_relatorio_pdf.py": {
+   "40\\.088\\.374|40,088,374": 3
+  },
+  "src/ai_assistant.py": {
+   "40\\.088\\.374|40,088,374": 1,
+   "Holm": 1
+  },
+  "src/03_experimentos_supervisionados.py": {
+   "Holm": 3
+  },
+  "src/indicadores_gfi.py": {
+   "40\\.088\\.374|40,088,374": 1
+  },
+  "artigos_internacionais/02_paper1_prescriptive_analytics_milp_en/extended_abstract_paper1_milp.tex": {
+   "40\\.088\\.374|40,088,374": 1
+  },
+  "artigos_internacionais/02_paper1_prescriptive_analytics_milp_en/paper1_prescriptive_analytics_milp_fleet_management.tex": {
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 3,
+   "Holm": 1,
+   "BCa": 1
+  },
+  "artigos_internacionais/05_artigo3_regressoes_lineares_comparativo_pt/resumo_expandido_artigo3_regressoes.tex": {
+   "Holm": 1
+  },
+  "artigos_internacionais/06_artigo_consad_gestao_publica_iot_prescritiva/artigo_consad_gestao_publica_prescritiva_iot_dados.tex": {
+   "40\\.088\\.374|40,088,374": 3,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "artigos_internacionais/01_artigo1_analitica_prescritiva_milp_pt/artigo1_analitica_prescritiva_milp_gestao_frotas_pt.tex": {
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 2,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3,
+   "Holm": 2,
+   "BCa": 3
+  },
+  "artigos_internacionais/01_artigo1_analitica_prescritiva_milp_pt/resumo_expandido_artigo1_milp.tex": {
+   "40\\.088\\.374|40,088,374": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "artigos_internacionais/04_paper2_xai_audit_network_graphs_en/paper2_xai_audit_shap_lime_network_graphs.tex": {
+   "BCa": 3
+  },
+  "artigos_internacionais/03_artigo2_auditoria_xai_redes_complexas_pt/artigo2_auditoria_ia_xai_shap_lime_redes_complexas_pt.tex": {
+   "BCa": 3
+  },
+  "artigos_internacionais/02_paper1_prescriptive_analytics_milp_en/extended_abstract_paper1_milp.md": {
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 1
+  },
+  "artigos_internacionais/02_paper1_prescriptive_analytics_milp_en/paper1_prescriptive_analytics_milp_fleet_management.md": {
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 3,
+   "95,26%|95\\.26%": 5,
+   "Holm": 1,
+   "BCa": 1
+  },
+  "artigos_internacionais/05_artigo3_regressoes_lineares_comparativo_pt/artigo3_regressoes_lineares_frotas_comparativo_pt.md": {
+   "Holm": 4,
+   "BCa": 7
+  },
+  "artigos_internacionais/05_artigo3_regressoes_lineares_comparativo_pt/resumo_expandido_artigo3_regressoes.md": {
+   "Holm": 1,
+   "BCa": 1
+  },
+  "artigos_internacionais/06_artigo_consad_gestao_publica_iot_prescritiva/resumo_expandido_artigo_consad.md": {
+   "95,26%|95\\.26%": 1
+  },
+  "artigos_internacionais/06_artigo_consad_gestao_publica_iot_prescritiva/artigo_consad_gestao_publica_prescritiva_iot_dados.md": {
+   "40\\.088\\.374|40,088,374": 3,
+   "95,26%|95\\.26%": 4,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "artigos_internacionais/01_artigo1_analitica_prescritiva_milp_pt/artigo1_analitica_prescritiva_milp_gestao_frotas_pt.md": {
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 2,
+   "95,26%|95\\.26%": 6,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3,
+   "Holm": 2,
+   "BCa": 3
+  },
+  "artigos_internacionais/01_artigo1_analitica_prescritiva_milp_pt/resumo_expandido_artigo1_milp.md": {
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "artigos_internacionais/04_paper2_xai_audit_network_graphs_en/paper2_xai_audit_shap_lime_network_graphs.md": {
+   "BCa": 3
+  },
+  "artigos_internacionais/03_artigo2_auditoria_xai_redes_complexas_pt/artigo2_auditoria_ia_xai_shap_lime_redes_complexas_pt.md": {
+   "BCa": 3
+  },
+  "SBC/artigo1_milp_prescritivo_completo_sbc.tex": {
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3,
+   "Holm": 2,
+   "BCa": 2
+  },
+  "SBC/artigo1_milp_prescritivo_sbc.tex": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "SBC/artigo3_regressoes_robustas_completo_sbc.tex": {
+   "Holm": 4,
+   "BCa": 7
+  },
+  "SBC/artigo2_xai_redes_complexas_completo_sbc.tex": {
+   "BCa": 2
+  },
+  "SBC/artigo4_consad_iot_frotas_completo_sbc.tex": {
+   "40\\.088\\.374|40,088,374": 2,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "SBC/artigo1_milp_prescritivo_sbc.md": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "SBC/artigo3_regressoes_robustas_completo_sbc.md": {
+   "Holm": 4,
+   "BCa": 7
+  },
+  "SBC/artigo2_xai_redes_complexas_completo_sbc.md": {
+   "BCa": 2
+  },
+  "SBC/artigo4_consad_iot_frotas_completo_sbc.md": {
+   "40\\.088\\.374|40,088,374": 2,
+   "95,26%|95\\.26%": 3,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2
+  },
+  "SBC/artigo1_milp_prescritivo_completo_sbc.md": {
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "2\\.569,20|2,569\\.20": 1,
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 5,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3,
+   "Holm": 2,
+   "BCa": 2
+  },
+  "SIC/Resumo_Expandido_36_SIC_2026_SIGAA.tex": {
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 4,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3,
+   "BCa": 1
+  },
+  "SIC/Resumo_Expandido_34_SIC_UDESC.tex": {
+   "40\\.088\\.374|40,088,374": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "SIC/Roteiro_de_fala_Seminario_Inovacao_UDESC.md": {
+   "95,26%|95\\.26%": 1
+  },
+  "SIC/Resumo_Expandido_36_SIC_2026_SIGAA.md": {
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 4,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3,
+   "BCa": 1
+  },
+  "SIC/Relatorio_tecnico_apresentacao_SIC.md": {
+   "95,26%|95\\.26%": 5,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 3
+  },
+  "SIC/Guia_teorico_e_preparacao_banca_SIC.md": {
+   "95,26%|95\\.26%": 6,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1,
+   "Holm": 1,
+   "BCa": 2
+  },
+  "SIC/Resumo_Expandido_34_SIC_UDESC.md": {
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1,
+   "BCa": 2
+  },
+  "SIC/apresentacao_slides_sic.html": {
+   "40\\.088\\.374|40,088,374": 1,
+   "95,26%|95\\.26%": 1,
+   "BCa": 1
+  },
+  "relatorios/catalogo_figuras_gerado.html": {
+   "40\\.088\\.374|40,088,374": 2,
+   "95,26%|95\\.26%": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 2,
+   "Holm": 1
+  },
+  "relatorios/qualificacao_pesquisa.html": {
+   "Holm": 3
+  },
+  "relatorios/manual_apresentacao_orientadores.html": {
+   "H1[^.]{0,40}n[ãa]o sustentada": 1,
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "relatorios/conciliacao_teorico_pratica.html": {
+   "Holm": 6
+  },
+  "relatorios/orientadores.html": {
+   "calibra[çc][ãa]o isot[ôo]nica|isotonic calibration": 1
+  },
+  "relatorios/mapeamento_pesquisa.html": {
+   "Holm": 1
+  },
+  "README.md": {
+   "Holm": 6,
+   "1,13%|1\\.13%": 1
+  },
+  "dissertacao_frotas/README.md": {
+   "BCa": 1
+  }
+ }
+}

@@ -1,9 +1,10 @@
 {
   "script": "04b_ablacao_h1.py",
-  "gerado_em": "2026-12-13T15:44:02",
+  "gerado_em": "2026-12-17T07:07:25",
   "painel": "dados/processados/painel_veiculo_mes_longitudinal.parquet",
   "n_treino": 37524,
   "n_teste": 4754,
+  "n_veiculos_unicos_teste": 2272,
   "corte_temporal": "treino <= 2024-12; teste >= 2025-01",
   "atributos_M": [
     "custo_mes",
@@ -40,9 +41,21 @@
     -0.0025622829554185424,
     0.015195495711215385
   ],
+  "ic95_ganho_bootstrap_cluster_veiculo": [
+    -0.006086724595612449,
+    0.017544192184310334
+  ],
   "wilcoxon_pareado": {
     "estatistica": 5119098.5,
-    "p_valor": 1.8688798283012916e-08
+    "p_valor": 1.8688798283012916e-08,
+    "alternativa": "two-sided",
+    "unidade": "observacao_veiculo_mes (n=4.754)"
+  },
+  "wilcoxon_pareado_por_veiculo": {
+    "estatistica": 1133202.0,
+    "p_valor": 4.466478940160957e-07,
+    "alternativa": "two-sided",
+    "unidade": "erro_absoluto_medio_por_veiculo (n=2272)"
   },
   "estresse_sementes": {
     "ganho_min": -0.0006336419811128036,
@@ -123,6 +136,10 @@
   "ic95_dif_roc_auc": [
     0.004461126444780741,
     0.014552099740590982
+  ],
+  "ic95_dif_roc_auc_cluster_veiculo": [
+    0.004526837507810072,
+    0.014528239902298483
   ],
   "criterio_anteprojeto": "IC95 da diferença M+P − M exclui zero a favor de M+P em MAE ou ROC-AUC",
   "h1_sustentada_anteprojeto": true,

@@ -250,10 +250,10 @@ def popular_banco(conn):
                     float(v.get("valor_ref", 0.0)),
                     float(v.get("Valor_Aprovado", 0.0)),
                     float(v.get("razao_gasto_venal", 0.0)),
-                    v.get("status_decreto", "MANUTENÇÃO ONEROSA (>40% VENAL)"),
-                    "LEILÃO IMEDIATO"
+                    v.get("status_decreto", "SINALIZAÇÃO (>40% VALOR CONTÁBIL)"),
+                    "AVALIAÇÃO PATRIMONIAL"
                 ))
-        print(f"-> Inseridos {len(leilao_list)} veículos prioritários de leilão (Decreto 47.539/2018).")
+        print(f"-> Inseridos {len(leilao_list)} veículos sinalizados para avaliação patrimonial (parâmetro comparativo >40%).")
 
         # 4. Auditoria por Órgão
         orgaos_list = data_sc.get("custos_anomalias_por_orgao", [])
@@ -309,7 +309,7 @@ def popular_banco(conn):
         (2025, 156340000.0, 147500000.0, 8840000.0, 6.08, "Homologação Inicial da Plataforma Preditiva"),
         (2026, 165845472.0, 154200000.0, 11645472.0, 6.08, "Plena Adesão aos 38 Indicadores GFI / SEA"),
         (2027, 175928876.0, 163574000.0, 12354876.0, 6.08, "Execução da Prescrição MILP sob Inflação de 6,08%"),
-        (2028, 186625352.0, 173519000.0, 13106352.0, 6.08, "Desincorporação e Leilão de 313 Veículos Onerosos"),
+        (2028, 186625352.0, 173519000.0, 13106352.0, 6.08, "Avaliação Patrimonial dos 242 Veículos Sinalizados (Decreto SC nº 1.382/2017 e IN SEA nº 3/2020)"),
         (2029, 197972173.0, 183345027.0, 14627146.0, 6.08, "Estabilidade Dinâmica e Contratos com SLA Rígido")
     ]
     for p in projecoes:
@@ -336,18 +336,18 @@ def popular_banco(conn):
         ))
     print(f"-> Inseridas {len(cat)} ilustrações oficiais catalogadas.")
 
-    # 8. Resumo Executivo da Pesquisa
+    # 8. Resumo Executivo da Pesquisa (Reconciliado v6.0)
     resumo = [
-        ("total_ordens_servico", 350737, "350.737 OSs", "Total de ordens transacionadas entre 2020 e 2026"),
-        ("total_dispendio_aprovado", 138759653.82, "R$ 138.759.653,82", "Dispêndio global aprovado em oficinas credenciadas"),
-        ("glosa_tecnica_economizada", 22416134.53, "R$ 22.416.134,53", "Valor glosado pela fiscalização técnica da SEA DITI (46,93%)"),
+        ("total_ordens_servico", 77867, "77.867 OSs (350.737 itens)", "Ordens de serviço únicas e itens transacionados entre 2020 e 2026"),
+        ("total_dispendio_aprovado", 138759653.82, "R$ 138.759.653,82", "Dispêndio global aprovado (69,80% de R$ 198,81M orçados)"),
+        ("glosa_tecnica_economizada", 60047310.67, "R$ 60.047.310,67", "Glosas técnicas efetivadas pela fiscalização vigente da SEA/SC (30,20%)"),
         ("veiculos_unicos_atendidos", 7580, "7.580 veículos", "Veículos atendidos em pelo menos uma manutenção"),
-        ("veiculos_leilao_antieconomicos", 313, "242 veículos", "Veículos com manutenção acumulada >40% do valor venal"),
-        ("economia_trienal_milp", 40088374.00, "R$ 40.088.374,00", "Economia projetada no triênio 2027-2029 sob prescrição MILP"),
-        ("consumo_combustivel_litros", 32840500.0, "32.840.500 Litros", "Volume total de combustível abastecido na frota"),
-        ("consumo_combustivel_valor", 184250800.0, "R$ 184.250.800,00", "Faturamento total de combustíveis via cartões magnéticos"),
-        ("concordancia_xai_shap_lime", 91.4, "91,4%", "Índice de concordância estrutural entre métodos SHAP e LIME"),
-        ("modularidade_louvain_redes", 0.384, "Q = 0,384", "Modularidade do grafo de falhas mecânicas com 4 comunidades")
+        ("veiculos_leilao_antieconomicos", 242, "242 veículos", "Veículos sinalizados para avaliação patrimonial (>40% do valor contábil > R$ 0)"),
+        ("economia_simulada_milp_s0", 6990697.14, "R$ 6.990.697,14 (13,66%)", "Economia contrafactual simulada na instância S0 (2.000 veículos, 36 meses)"),
+        ("consumo_combustivel_litros", 34311319.0, "34.311.319 Litros", "Volume total de combustível abastecido (1.000.000 transações, 2019–2022)"),
+        ("consumo_combustivel_valor", 153488476.96, "R$ 153.488.476,96", "Faturamento total de combustíveis (2019–2022, abastecimentos_kpis.json)"),
+        ("concordancia_xai_shap_lime", 42.86, "42,86% (Jaccard Top-5)", "Concordância SHAP vs LIME (Spearman 0,4481; H4 não sustentada)"),
+        ("modularidade_louvain_redes", 0.5646, "Q = 0,5646", "Modularidade da rede bipartida veículos-oficinas (18 comunidades, z = 39,9)")
     ]
     for r in resumo:
         cursor.execute("""
@@ -372,6 +372,9 @@ def main():
     # Criar cópias para relatorios/ e dashboard/
     for dest_dir in [RELATORIOS_DIR, DASHBOARD_DIR]:
         dest_file = dest_dir / "resultados_dissertacao.db"
+        if dest_file.exists() and dest_file.resolve() == DB_PATH.resolve():
+            print(f"Já sincronizado via link simbólico: {dest_file}")
+            continue
         shutil.copy2(DB_PATH, dest_file)
         print(f"Cópia sincronizada em: {dest_file}")
         

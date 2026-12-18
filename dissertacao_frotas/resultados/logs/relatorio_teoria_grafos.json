@@ -1,9 +1,9 @@
 {
   "metadados": {
     "script": "06_teoria_grafos.py",
-    "timestamp_inicio": "2026-12-13T15:45:49.092927",
-    "timestamp_fim": "2026-12-13T15:45:56.659230",
-    "duracao_segundos": 7.57,
+    "timestamp_inicio": "2026-12-13T21:48:06.075920",
+    "timestamp_fim": "2026-12-13T21:48:18.420301",
+    "duracao_segundos": 12.34,
     "status": "SUCESSO"
   },
   "topologia_rede": {

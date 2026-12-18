@@ -30,33 +30,34 @@ OV = ROOT / "overleaf_dissertacao_udesc"
 
 REF = {  # chave: (citação narrativa, referência ABNT em HTML)
     "gil2002": ("Gil (2002)", "GIL, A. C. <strong>Como elaborar projetos de pesquisa</strong>. 4. ed. São Paulo: Atlas, 2002."),
-    "wazlawick2017": ("Wazlawick (2017)", "WAZLAWICK, R. S. <strong>Metodologia de pesquisa em ciência da computação</strong>. Rio de Janeiro: Campus/Elsevier, 2017."),
-    "volpato2017": ("Volpato (2017)", "VOLPATO, G. L. <strong>Método lógico para redação científica</strong>. 2. ed. rev. e atual. Botucatu: Best Writing, 2017."),
+    "wazlawick2014": ("Wazlawick (2014)", "WAZLAWICK, R. S. <strong>Metodologia de pesquisa para ciência da computação</strong>. 2. ed. Rio de Janeiro: Elsevier, 2014. ISBN 978-85-352-7782-1."),
+    "volpato2017": ("Volpato (2017)", "VOLPATO, G. L. <strong>Método lógico para redação científica</strong>. 2. ed. rev. e atual. Botucatu: Best Writing, 2017. ISBN 978-85-64201-12-5."),
 }
-BUSCA_REF = {"gil2002": "como elaborar projetos de pesquisa", "wazlawick2017": "metodologia de pesquisa em ciência da computação",
+BUSCA_REF = {"gil2002": "como elaborar projetos de pesquisa", "wazlawick2014": "metodologia de pesquisa para ciência da computação",
              "volpato2017": "método lógico para redação científica"}
 
-PERGUNTA = ("Como conceber, validar e avaliar uma arquitetura computacional analítico-prescritiva orientada por dados empíricos censitários "
-            "que integre aprendizado de máquina calibrado, inteligência artificial explicável, teoria dos grafos e otimização inteira mista, "
-            "de modo a antecipar falhas críticas, minimizar custos de manutenção sob restrições fiscais estritas e fornecer suporte à decisão "
-            "auditável para a gestão de frotas no setor público?")
+PERGUNTA = ("Como conceber, validar e avaliar uma arquitetura computacional analítico-prescritiva orientada por dados administrativos disponibilizados "
+            "que integre aprendizado de máquina probabilístico, inteligência artificial explicável, teoria dos grafos e otimização inteira mista, "
+            "de modo a estimar condicionalmente a probabilidade de ocorrência de manutenção corretiva na próxima visita mensal ativa à oficina "
+            "(definição operacional única, distinta da previsão no próximo mês-calendário) e seu custo esperado, avaliar políticas contrafactuais em cenário simulado sob restrições fiscais "
+            "e fornecer suporte computacional à priorização e à revisão humana na gestão de frotas no setor público?")
 
 OBJETIVOS = [
-    ("a", "Auditar e sanear a base de ordens de serviço, patrimônio e abastecimento, corrigindo hodômetros inconsistentes e classificações de manutenção divergentes.", "3"),
-    ("b", "Avaliar a estabilidade do detector de anomalias *Isolation Forest* entre sementes aleatórias e sua aderência às glosas da fiscalização.", "4"),
-    ("c", "Treinar, calibrar e comparar modelos de aprendizado de máquina que preveem o risco de falha e o custo da manutenção, sob validação temporal.", "5 e 6"),
-    ("d", "Medir o ganho preditivo de integrar o cadastro patrimonial e o abastecimento às ordens de serviço.", "6"),
-    ("e", "Comparar as explicações de SHAP e LIME quanto à fidelidade, à estabilidade e à concordância entre os dois métodos.", "8"),
-    ("f", "Formular e resolver um modelo de programação linear inteira mista que planeje as intervenções sob limites de orçamento e de capacidade das oficinas.", "9"),
-    ("g", "Mapear a rede entre veículos e oficinas credenciadas e identificar comunidades e concentração de mercado.", "10"),
+    ("a", "Auditar e sanear a base de ordens de serviço, patrimônio e abastecimento, corrigindo hodômetros inconsistentes e classificações de manutenção divergentes.", "Cap. 3"),
+    ("b", "Avaliar a estabilidade do detector de anomalias *Isolation Forest* entre sementes aleatórias e sua aderência às glosas da fiscalização.", "Cap. 4"),
+    ("c", "Treinar, avaliar a calibração e comparar modelos de aprendizado de máquina que preveem condicionalmente a ocorrência de manutenção corretiva na próxima visita mensal ativa à oficina (não equivalente ao próximo mês-calendário) e o custo esperado, sob validação temporal fora do tempo (Protocolo B), complementada por análise de estabilidade em nível de OS (Protocolo A).", "Caps. 5 e 6"),
+    ("d", "Medir o ganho preditivo de integrar o cadastro patrimonial às ordens de serviço (M vs. M+P) e documentar a restrição temporal que impediu incluir o abastecimento no holdout 2025–2026.", "Cap. 6"),
+    ("e", "Comparar as explicações de SHAP e LIME quanto à fidelidade, à estabilidade e à concordância entre os dois métodos.", "Cap. 8"),
+    ("f", "Formular e resolver um modelo de programação linear inteira mista (MILP) em instância contrafactual simulada (S0) que planeje as intervenções sob limites de orçamento e de capacidade das oficinas.", "Cap. 9"),
+    ("g", "Mapear a rede entre veículos e oficinas credenciadas e identificar comunidades e concentração de mercado.", "Cap. 10"),
 ]
 ENTREGAS = {
-    "a": "Base auditada e saneada, com a correção dos hodômetros e o registro de cada exclusão.",
+    "a": "Base auditada e saneada (350.737 itens / 77.867 OSs sem descartes na carga): 6.791 regressões negativas de hodômetro identificadas em 70.183 transições consecutivas de OS (3.111 veículos únicos) e 1.791 transições veículo-mês (1.263 veículos) saneadas por truncamento monotônico no painel longitudinal.",
     "b": "Detector calibrado, com estabilidade medida entre sementes. A aderência às glosas ficou para o teste confirmatório com os dados de 2026.",
-    "c": "Modelos de risco e de custo comparados sob validação temporal. O resultado da hipótese H2 está na síntese das hipóteses, a seguir.",
-    "d": "Estudo de ablação das fontes de dados. O resultado da hipótese H1 está na síntese das hipóteses, a seguir.",
-    "e": "Medidas de fidelidade, estabilidade e concordância das explicações. O resultado da hipótese H4 está na síntese das hipóteses, a seguir.",
-    "f": "Modelo resolvido de forma exata no cenário S0, comparado à prática reconstruída e a uma heurística. O resultado da hipótese H3 está na síntese das hipóteses, a seguir.",
+    "c": "Modelos de previsão condicional de manutenção corretiva na próxima visita mensal ativa (distinta do próximo mês-calendário) e de custo comparados sob validação temporal (Protocolo B, com Protocolo A como análise complementar de estabilidade em nível de OS), acompanhados de análise operacional por limiares, custo de falsos negativos e benefício líquido. O resultado de H2 está na síntese das hipóteses.",
+    "d": "Estudo de ablação restrito a M versus M+P (abastecimento não testado por ausência de sobreposição temporal com o holdout 2025–2026; integração multimodal completa M+P+A permanece não avaliada). O resultado de H1 está na síntese das hipóteses.",
+    "e": "Medidas computacionais de fidelidade local, estabilidade e concordância entre SHAP e LIME (sem avaliação com usuários humanos, listada como trabalho futuro). O resultado da hipótese H4 está na síntese das hipóteses, a seguir.",
+    "f": "Instância semissintética S0 resolvida à otimalidade matemática pelo HiGHS (redução contrafactual simulada de 13,66% frente à prática reconstruída que executa apenas obrigatórias), separando-se ótimo matemático da instância, margem residual frente à heurística gulosa viável (R$ 848,32 / 0,002%) e ausência de validação de benefício operacional real para a SEA/SC. O resultado de H3 está na síntese das hipóteses.",
     "g": "Rede bipartida entre veículos e oficinas, com detecção de comunidades e medida de concentração.",
 }
 CLASSIFICACAO = [
@@ -94,7 +95,7 @@ def intro() -> list:
                "Delimitado desse modo, o problema leva à seguinte pergunta de pesquisa:"),
          ("pergunta", PERGUNTA),
          ("h2", "1.2", "Justificativa"),
-         ("p", "A justificativa tem três dimensões. A primeira é econômica. Entre outubro de 2020 e agosto de 2026, a base reúne 77.867 ordens de serviço e R$ 138,76 milhões liquidados em manutenção. "
+         ("p", "A justificativa tem três dimensões. A primeira é econômica. Entre outubro de 2020 e agosto de 2026, a base reúne 77.867 ordens de serviço e R$ 138,76 milhões aprovados em manutenção (dos quais R$ 131,51 milhões efetivamente liquidados/faturados em 60.114 OSs COBRADAS e R$ 7,25 milhões em 17.753 OSs substituídas, canceladas, reprovadas ou bloqueadas). "
                "Com esse volume, decisões tomadas sem previsão pesam diretamente no orçamento, e mesmo ganhos percentuais pequenos têm valor absoluto relevante."),
          ("p", "A segunda dimensão é jurídica e de governança. A Lei Complementar nº 101/2000 exige planejamento e controle da despesa, e a Lei nº 14.133/2021 inclui o planejamento, a eficiência e a economicidade entre os princípios das contratações públicas. "
                "Um modelo que apoie essas decisões precisa ser auditável. A Lei nº 13.709/2018, no art. 20, garante ao titular dos dados o direito de pedir a revisão de decisões tomadas apenas com base em tratamento automatizado, o que reforça a exigência de explicação e de decisão humana final.")]
@@ -108,9 +109,9 @@ def intro() -> list:
                        "A pesquisa ocupa esse espaço com um estudo de caso sobre dados reais de uma frota pública."))
     B += [("h2", "1.3", "Objetivos"),
           ("h3", "1.3.1", "Objetivo geral"),
-          ("p", "Desenvolver, calibrar, avaliar e documentar uma arquitetura computacional analítico-prescritiva de apoio à decisão para a manutenção da frota veicular do setor público, "
-                "com base em dados longitudinais do Estado de Santa Catarina, integrando detecção de anomalias, previsão calibrada de risco e de custo, explicabilidade algorítmica, "
-                "análise de redes e otimização inteira mista sob restrições de orçamento e de capacidade."),
+          ("p", "Desenvolver, avaliar e documentar uma arquitetura computacional analítico-prescritiva de apoio à decisão para a manutenção da frota veicular do setor público, "
+                "com base em dados longitudinais do Estado de Santa Catarina, integrando detecção de anomalias, previsão probabilística de ocorrência de manutenção corretiva no próximo mês ativo e de seu custo esperado, "
+                "explicabilidade algorítmica, análise de redes e otimização inteira mista em cenário contrafactual sob restrições de orçamento e de capacidade."),
           ("h3", "1.3.2", "Objetivos específicos"),
           ("ol", [(l, t) for l, t, _ in OBJETIVOS]),
           ("p", "O objetivo c testa a hipótese H2, o objetivo d testa a hipótese H1, o objetivo e testa a hipótese H4, e o objetivo f testa a hipótese H3. As hipóteses são apresentadas adiante, neste capítulo.")]
@@ -123,17 +124,25 @@ def estrutura_trabalho(numero: str) -> list:
                   "O capítulo 3 caracteriza a pesquisa e descreve a base de dados, o saneamento e os protocolos de validação. "
                   "Os capítulos 4 a 10 apresentam os resultados de cada componente: detecção de anomalias, classificação de risco, regressão de custos, modelagem temporal, explicabilidade, otimização prescritiva e análise de redes. "
                   "O capítulo 11 relaciona os resultados à governança pública e aos indicadores de gestão de frota. "
-                  "O capítulo 12 reúne as figuras da pesquisa, e o capítulo 13 retoma os objetivos, avalia as hipóteses e aponta limitações e trabalhos futuros.")]
+                  "O capítulo 12 retoma os objetivos, avalia as hipóteses e aponta limitações e trabalhos futuros, enquanto a galeria complementar de figuras é apresentada no Apêndice D.")]
 
 
 def metodo() -> list:
     return [("h2", "3.1", "Caracterização da pesquisa"),
-            ("p", "A pesquisa é classificada segundo os eixos de {cite:gil2002}, a tipologia de pesquisa em Computação de {cite:wazlawick2017} e a lógica de argumentação de {cite:volpato2017}. O quadro a seguir resume a classificação."),
+            ("p", "A pesquisa é classificada segundo os eixos de {cite:gil2002}, a tipologia de pesquisa em Computação de {cite:wazlawick2014} e a lógica de argumentação de {cite:volpato2017}. O quadro a seguir resume a classificação."),
             ("tab", "Caracterização da pesquisa", ["Eixo", "Classificação", "Justificativa"], CLASSIFICACAO,
-             "Elaborado pelo autor (2026), com base em Gil (2002), Wazlawick (2017) e Volpato (2017)."),
-            ("p", "O universo da pesquisa é a frota do Poder Executivo estadual atendida pela rede credenciada de manutenção gerida pela Secretaria de Estado da Administração. "
-                  "Como a pesquisa usa todas as ordens de serviço registradas de outubro de 2020 a agosto de 2026, não há amostragem: o estudo é censitário, com 77.867 ordens de serviço. "
-                  "O painel mensal usado na previsão acompanha 5.914 veículos. A otimização trabalha com um recorte, uma instância de 2.000 veículos sorteados da base em um horizonte de 36 meses."),
+             "Elaborado pelo autor (2026), com base em Gil (2002), Wazlawick (2014) e Volpato (2017)."),
+            ("p", "O universo da pesquisa corresponde aos registros administrativos disponibilizados pela Secretaria de Estado da Administração (SEA/SC) para a frota do Poder Executivo estadual atendida pela rede credenciada entre outubro de 2020 e agosto de 2026 (77.867 ordens de serviço, 350.737 itens e 34.280 registros patrimoniais). "
+                  "Essa base histórica é censitária exclusivamente em relação ao universo de registros disponibilizados para o estudo — não necessariamente a todos os eventos reais da frota —, e o termo censitário não se estende aos experimentos baseados em recortes ou instâncias simuladas, como o painel longitudinal (5.914 veículos) ou a instância semissintética de otimização S0 (2.000 veículos sorteados em horizonte de 36 meses)."),
+            ("p", "Para eliminar qualquer ambiguidade entre os experimentos, o quadro seguinte consolida a unidade de análise de cada frente empírica, diferenciando ainda a validação temporal fora do tempo (divisão treino/teste em períodos distintos da mesma administração) da validação externa institucional (em outra administração ou população, não realizada neste trabalho):"),
+            ("tab", "Unidades de análise por experimento", ["Experimento", "Unidade de análise", "Escopo e protocolo"],
+             [["Detecção de anomalias (Cap. 4)", "Ordem de serviço (OS)", "77.867 OSs únicas (350.737 itens vinculados)"],
+              ["Classificação preditiva (Cap. 5)", "Veículo-mês (visita ativa)", "42.278 obs. (4.754 no holdout fora do tempo — Protocolo B); estabilidade complementar em nível de OS (Protocolo A)"],
+              ["Regressão de custos (Cap. 6)", "Observação de manutenção (veículo-mês)", "42.278 obs. (4.754 no holdout fora do tempo; subamostra de 12.000 no confronto SVR-RBF)"],
+              ["Análise de redes (Cap. 10)", "Relação veículo-oficina e co-ocorrência de subsistemas", "7.291 veículos × 1.039 oficinas (rede bipartida) e co-ocorrência de subsistemas em OSs"],
+              ["Otimização prescritiva (Cap. 9)", "Veículo-mês na instância S0", "Recorte semissintético de 2.000 veículos × 36 meses (72.000 variáveis binárias; eficácia nominal η = 1,0)"],
+              ["Pesquisa bibliográfica preliminar (Seção 2.3)", "Estudo científico", "245 registros incluídos por triagem automatizada preliminar (pendente de dupla conferência humana)"]],
+             "Elaborado pelo autor (2026)."),
             ("p", "Os dados foram obtidos por acesso autorizado aos sistemas da Secretaria, exportados e preservados em arquivo somente leitura, com resumo criptográfico SHA-256 para verificar a integridade. "
                   "Não houve questionários, entrevistas nem coleta de dados com pessoas. Os dados pessoais foram pseudonimizados antes da análise, conforme o protocolo descrito neste capítulo."),
             ("p", "A análise segue as fases do CRISP-DM. Cada hipótese tem um teste definido antes da execução: comparação pareada com intervalo de confiança por *bootstrap* e teste de Wilcoxon para os modelos, "
@@ -141,30 +150,35 @@ def metodo() -> list:
 
 
 def conclusao_objetivos() -> list:
-    return [("h2", "13.1", "Retomada dos objetivos e resposta à pergunta"),
+    return [("h2", "12.1", "Retomada dos objetivos e resposta à pergunta"),
             ("p", "O objetivo geral foi atendido. A arquitetura foi construída, calibrada e avaliada com os dados de Santa Catarina, e o código e os resultados estão documentados no repositório público do projeto. "
                   "O quadro a seguir indica onde cada objetivo específico foi tratado e o que o trabalho entregou."),
             ("tab", "Objetivos específicos e entregas", ["Objetivo específico", "Capítulo", "Entrega"],
              [[f"{l}) {t}", cap, ENTREGAS[l]] for l, t, cap in OBJETIVOS], "Elaborado pelo autor (2026)."),
-            ("p", "Em resposta à pergunta de pesquisa, a arquitetura mostrou-se viável e auditável. No cenário simulado, a otimização reduziu o custo esperado frente à prática reconstruída. "
-                  "A integração de fontes trouxe ganho preditivo pequeno, e as explicações de SHAP e LIME divergiram mais do que o critério da hipótese admitia. "
-                  "Por isso, o trabalho recomenda usar as explicações como apoio à revisão humana, e não como justificativa única de uma decisão administrativa.")]
+            ("p", "Em resposta à pergunta de pesquisa, os resultados demonstram a viabilidade computacional de integrar dados administrativos, modelos preditivos, explicabilidade, análise de redes e otimização na gestão de frotas. "
+                  "A contribuição empírica, porém, é delimitada: a previsão estima a ocorrência de manutenção corretiva na próxima visita mensal ativa à oficina, e não no mês-calendário para toda a frota. "
+                  "A integração do histórico de manutenção com o cadastro patrimonial (M vs. M+P; abastecimento não testado por ausência de sobreposição temporal) produziu ganho pequeno na classificação, enquanto a melhora na previsão de custo não foi robusta. "
+                  "As explicações SHAP e LIME não atingiram os critérios de concordância e fidelidade definidos para a pesquisa; por isso, recomenda-se empregar as previsões e explicações estritamente como apoio à revisão humana e à priorização, e jamais como justificativa automática de decisão administrativa."),
+            ("p", "Na instância semissintética S0, o MILP encontrou a solução ótima sob os parâmetros adotados e reduziu o custo esperado em 13,66% frente à política reconstruída que executa apenas as manutenções obrigatórias. "
+                  "Essa redução é simulada, depende, entre outras premissas, de eficácia preventiva nominal η = 1,0 e não foi observada em operação. "
+                  "Sob as mesmas restrições, a heurística gulosa apresentou custo praticamente igual ao do MILP, com diferença de R$ 848,32. "
+                  "Portanto, os resultados sustentam a viabilidade matemática do modelo, mas não comprovam economia operacional nem vantagem prática relevante sobre a heurística."),
+            ("p", "A revisão bibliográfica sistemática também deve ser interpretada como preliminar: a triagem humana independente ainda não foi realizada, parte dos textos completos não foi recuperada e uma das bases previstas não foi consultada. "
+                  "As conclusões da dissertação ficam, assim, circunscritas aos dados administrativos de Santa Catarina e aos experimentos efetivamente reproduzíveis. "
+                  "Estudos futuros devem completar a revisão, avaliar as explicações com usuários e testar os modelos e a política prescritiva em dados externos e em piloto prospectivo.")]
 
 
 def conclusao_futuros(numero: str) -> list:
     return [("h2", numero, "Limitações e trabalhos futuros"),
-            ("p", "O trabalho tem quatro limitações principais. A economia estimada vem de uma simulação contrafactual e só pode ser confirmada em uma implantação real. "
-                  "Os dados vêm de um único ente federativo e de registros administrativos digitados nas oficinas, sem telemetria dos veículos. "
-                  "A avaliação das explicações usou medidas computacionais, sem teste com gestores ou auditores. "
-                  "Na pesquisa bibliográfica sistemática, a triagem foi feita por regras automáticas e ainda não passou por dupla avaliação humana."),
-            ("p", "Essas limitações orientam os trabalhos futuros:"),
-            ("ul", ["Testar as hipóteses exploratórias E1 a E3, já pré-registradas, com os dados de 2026.",
-                    "Implantar a política prescritiva de forma piloto em um órgão e medir a economia efetiva.",
-                    "Avaliar as explicações com gestores e auditores, em um estudo com usuários.",
-                    "Incorporar dados de telemetria e verificar se o ganho de integrar fontes aumenta.",
-                    "Integrar a mineração de processos ao modelo de decisão, lacuna apontada pela revisão sistemática.",
-                    "Replicar a arquitetura em outros entes federativos com bases administrativas compatíveis.",
-                    "Concluir a dupla avaliação humana da revisão sistemática e calcular a concordância entre os avaliadores."])]
+            ("p", "O trabalho apresenta quatro limitações centrais que delimitam o alcance de suas conclusões. Primeiro, a economia estimada pelo MILP provém de uma simulação contrafactual em instância semissintética (S0), sem mensuração direta de disponibilidade operacional nem validação prospectiva em campo. "
+                  "Segundo, os dados provêm de um único ente federativo e de registros administrativos digitados em oficinas (sem telemetria veicular e sem sobreposição temporal do abastecimento com o holdout 2025–2026). "
+                  "Terceiro, a avaliação das explicações SHAP e LIME foi exclusivamente computacional, sem estudo empírico de utilidade com gestores ou auditores. "
+                  "Quarto, na pesquisa bibliográfica sistemática, a triagem foi executada por protocolo automatizado auditável e ainda requer dupla avaliação humana independente com cálculo de concordância."),
+            ("p", "Essas limitações estruturam uma agenda de trabalhos futuros organizada em quatro frentes, conectando cada lacuna a um desenho de estudo e a métricas objetivas de sucesso:"),
+            ("ul", ["Validação prospectiva da política prescritiva (piloto controlado): implantar a política de agendamento em piloto controlado em órgão ou subfrota selecionada, com grupo de comparação sob prática vigente e medição pré-registrada de custo realizado por veículo-mês, proporção de manutenções corretivas, tempo real de indisponibilidade, cumprimento das revisões obrigatórias e adesão dos gestores.",
+                    "Validação externa, telemetria e integração temporal completa (M+P+A): incorporar telemetria embarcada e extrair séries contemporâneas de abastecimento (2025–2026) para reavaliar H1 em configuração completa (M+P+A), além de replicar a arquitetura em outros órgãos ou entes federativos separando validação temporal de validação externa institucional (incluindo o teste confirmatório das hipóteses exploratórias E1 a E3 com os dados de 2026).",
+                    "Calibração operacional e robustez do modelo MILP: substituir gradualmente os parâmetros semissintéticos de S0 por custos, tempos de indisponibilidade, capacidades regionais de oficina e eficácia preventiva (η) estimados da operação real, avaliando cenários de sensibilidade e confrontando o MILP com políticas vigentes e heurísticas viáveis em custo, risco residual e tempo de solução.",
+                    "Avaliação de XAI com usuários, mineração de processos e dupla triagem da PBS: conduzir estudo controlado com gestores de frota e auditores sobre casos reais anonimizados — medindo acurácia na identificação de risco, tempo de análise, consistência interavaliadores e confiança calibrada —, integrar mineração de processos ao fluxo decisório e concluir a dupla triagem humana independente na revisão sistemática com cálculo do kappa de Cohen (COHEN, 1960) ou alfa de Krippendorff."])]
 
 
 # ───────────────────────── HTML ─────────────────────────
@@ -175,8 +189,8 @@ def _md_html(t: str) -> str:
 
 
 def html(blocos: list, quadro: str | None = None) -> str:
-    """quadro: numeração ABNT do quadro do bloco (por exemplo "3.1")."""
-    h = []
+    """quadro: numeração ABNT inicial do quadro do bloco (por exemplo "3.1", incrementando para "3.2" se houver mais de um)."""
+    h, q_idx = [], 0
     for b in blocos:
         if b[0] in ("h2", "h3"):
             h.append(f"<{b[0]}>{b[1]} {_html.escape(b[2])}</{b[0]}>")
@@ -190,8 +204,16 @@ def html(blocos: list, quadro: str | None = None) -> str:
             h.append("<ul>" + "".join(f"<li>{_md_html(t)}</li>" for t in b[1]) + "</ul>")
         elif b[0] == "tab":
             _, leg, cab, linhas, fonte = b
-            h.append(f'<p class="sem-recuo" style="font-size: 10pt; margin: 10px 0 3px; text-align: center;">Quadro{" " + quadro if quadro else ""} – {_html.escape(leg)}</p>')
-            h.append('<table style="font-size: 9pt;"><tr>' + "".join(f"<th>{_html.escape(c)}</th>" for c in cab) + "</tr>"
+            q_label = ""
+            if quadro:
+                if "." in quadro:
+                    cap_q, num_q = quadro.rsplit(".", 1)
+                    q_label = f" {cap_q}.{int(num_q) + q_idx}"
+                else:
+                    q_label = f" {quadro}"
+            q_idx += 1
+            h.append(f'<p class="sem-recuo" style="font-size: 10pt; margin: 10px 0 3px; text-align: center;">Quadro{q_label} – {_html.escape(leg)}</p>')
+            h.append('<table style="font-size: 10pt;"><tr>' + "".join(f"<th>{_html.escape(c)}</th>" for c in cab) + "</tr>"
                      + "".join("<tr>" + "".join(f'<td style="text-align: left;">{_md_html(c)}</td>' for c in l) + "</tr>" for l in linhas) + "</table>")
             h.append(f'<p class="sem-recuo" style="font-size: 10pt; margin-bottom: 8px;">Fonte: {_md_html(fonte)}</p>')
     return "\n".join(h)

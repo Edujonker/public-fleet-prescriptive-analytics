@@ -82,6 +82,27 @@ def bootstrap_ci(metric_func, y_true, y_pred, n_boot=1000, seed=42):
     return round(ci_lower, 4), round(ci_upper, 4)
 
 
+def bootstrap_ci_cluster(metric_func, y_true, y_pred, cluster_ids, n_boot=1000, seed=42):
+    """Calcula IC 95% via bootstrap por conglomerado (veiculo_id) para acomodar dependência longitudinal intra-veículo."""
+    rng = np.random.default_rng(seed)
+    clusters = np.asarray(cluster_ids)
+    uniq = np.unique(clusters)
+    idx_by_cluster = [np.flatnonzero(clusters == c) for c in uniq]
+    m = len(uniq)
+    point_est = metric_func(y_true, y_pred)
+    boot_vals = []
+    for _ in range(n_boot):
+        chosen = rng.integers(0, m, size=m)
+        idx = np.concatenate([idx_by_cluster[k] for k in chosen])
+        try:
+            boot_vals.append(float(metric_func(y_true[idx], y_pred[idx])))
+        except Exception:
+            continue
+    ci_lower = min(float(np.percentile(boot_vals, 2.5)), point_est)
+    ci_upper = max(float(np.percentile(boot_vals, 97.5)), point_est)
+    return round(ci_lower, 4), round(ci_upper, 4)
+
+
 def _ranks_medios(x):
     """Postos médios (empates recebem a média), base do algoritmo rápido de DeLong."""
     return stats.rankdata(x, method="average")
@@ -179,6 +200,8 @@ def executar_modelagem():
 
     y_train_reg = df_ml.loc[train_mask, "target_reg_custo_t1"].values
     y_test_reg = df_ml.loc[test_mask, "target_reg_custo_t1"].values
+    veiculos_test = df_ml.loc[test_mask, "veiculo_id"].values
+    n_veiculos_test = int(pd.Series(veiculos_test).nunique())
 
     print(f"  -> Amostras de Treino (<= 2024): {len(X_train):,}")
     print(f"  -> Amostras de Teste Out-of-Sample (>= 2025): {len(X_test):,}")
@@ -210,8 +233,9 @@ def executar_modelagem():
         brier = round(float(brier_score_loss(y_test_cls, probs)), 4)
         ece = compute_ece(y_test_cls, probs)
 
-        # Intervalo Bootstrap do ROC-AUC
+        # Intervalo Bootstrap do ROC-AUC (nível observação e nível conglomerado veiculo_id)
         ci_roc_low, ci_roc_high = bootstrap_ci(roc_auc_score, y_test_cls, probs)
+        ci_roc_cl_low, ci_roc_cl_high = bootstrap_ci_cluster(roc_auc_score, y_test_cls, probs, veiculos_test)
 
         # Salvar binário
         joblib.dump(clf, res_modelos / f"classificador_{nome.lower()}.joblib")
@@ -220,6 +244,7 @@ def executar_modelagem():
             "modelo": nome,
             "roc_auc": roc_auc,
             "ci_95_roc_auc": f"[{ci_roc_low:.4f}, {ci_roc_high:.4f}]",
+            "ci_95_roc_auc_cluster_veiculo": f"[{ci_roc_cl_low:.4f}, {ci_roc_cl_high:.4f}]",
             "pr_auc": pr_auc,
             "f1_score": f1,
             "brier_score": brier,
@@ -239,6 +264,77 @@ def executar_modelagem():
 
     df_res_cls = pd.DataFrame(tabela_cls).sort_values(by="roc_auc", ascending=False)
     df_res_cls.to_csv(res_tabelas / "metricas_classificacao_temporal.csv", index=False, sep=";", encoding="utf-8")
+
+    # 1b. CONTEXTUALIZAÇÃO OPERACIONAL DE DECISÃO (PREVALÊNCIA, LIMIARES, CUSTO DE FN E BENEFÍCIO LÍQUIDO)
+    probs_hgb = probs_dict["HistGradientBoosting"]
+    prev_teste = float(y_test_cls.mean())
+    pr_auc_hgb = float(next(x["pr_auc"] for x in tabela_cls if x["modelo"] == "HistGradientBoosting"))
+    custo_total_positivos = float(y_test_reg[y_test_cls == 1].sum())
+    n_test = int(len(y_test_cls))
+
+    limiares_op = []
+    for thr in [0.50, 0.60, 0.70, 0.80, 0.90]:
+        pred_t = (probs_hgb >= thr).astype(int)
+        tp = int(((pred_t == 1) & (y_test_cls == 1)).sum())
+        fp = int(((pred_t == 1) & (y_test_cls == 0)).sum())
+        tn = int(((pred_t == 0) & (y_test_cls == 0)).sum())
+        fn = int(((pred_t == 0) & (y_test_cls == 1)).sum())
+        prec_t = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        rec_t = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        spec_t = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+        f1_t = (2 * prec_t * rec_t / (prec_t + rec_t)) if (prec_t + rec_t) > 0 else 0.0
+        custo_fn = float(y_test_reg[(pred_t == 0) & (y_test_cls == 1)].sum())
+        custo_tp = float(y_test_reg[(pred_t == 1) & (y_test_cls == 1)].sum())
+        # Decision-Curve Analysis Net Benefit (Vickers & Elkin): NB = TP/N - (FP/N) * (thr / (1 - thr))
+        odds_t = thr / (1.0 - thr)
+        nb_modelo = (tp / n_test) - (fp / n_test) * odds_t
+        nb_tratar_todos = prev_teste - (1.0 - prev_teste) * odds_t
+        limiares_op.append({
+            "limiar": thr,
+            "sinalizados_n": tp + fp,
+            "taxa_sinalizacao_pct": round(100.0 * (tp + fp) / n_test, 2),
+            "tp": tp, "fp": fp, "tn": tn, "fn": fn,
+            "precisao": round(prec_t, 4),
+            "sensibilidade_recall": round(rec_t, 4),
+            "especificidade": round(spec_t, 4),
+            "f1_score": round(f1_t, 4),
+            "custo_observado_fn_brl": round(custo_fn, 2),
+            "pct_custo_corretivo_capturado": round(100.0 * custo_tp / custo_total_positivos, 2) if custo_total_positivos > 0 else 0.0,
+            "beneficio_liquido_modelo": round(nb_modelo, 4),
+            "beneficio_liquido_tratar_todos": round(nb_tratar_todos, 4),
+            "ganho_beneficio_liquido_vs_todos": round(nb_modelo - nb_tratar_todos, 4),
+        })
+    pd.DataFrame(limiares_op).to_csv(res_tabelas / "metricas_decisao_operacional_limiares.csv", index=False, sep=";", encoding="utf-8")
+
+    # Precisão e captura de custo nos decis priorizados (Top-K% maior risco previsto)
+    ordem_risco = np.argsort(-probs_hgb)
+    topk_op = []
+    for pct_k in [10, 20, 30, 50]:
+        k = int(round(n_test * pct_k / 100.0))
+        idx_k = ordem_risco[:k]
+        prec_k = float(y_test_cls[idx_k].mean())
+        custo_k = float(y_test_reg[idx_k][y_test_cls[idx_k] == 1].sum())
+        topk_op.append({
+            "top_pct": pct_k,
+            "n_casos": k,
+            "precisao_priorizados": round(prec_k, 4),
+            "lift_vs_prevalencia": round(prec_k / prev_teste, 4),
+            "custo_corretivo_capturado_brl": round(custo_k, 2),
+            "pct_custo_corretivo_capturado": round(100.0 * custo_k / custo_total_positivos, 2) if custo_total_positivos > 0 else 0.0,
+        })
+
+    analise_decisao_operacional = {
+        "modelo_referencia": "HistGradientBoosting",
+        "prevalencia_positiva_teste": round(prev_teste, 4),
+        "baseline_pr_auc_aleatorio": round(prev_teste, 4),
+        "pr_auc_modelo": round(pr_auc_hgb, 4),
+        "ganho_pr_auc_absoluto_vs_prevalencia": round(pr_auc_hgb - prev_teste, 4),
+        "ganho_pr_auc_relativo_pct": round(100.0 * (pr_auc_hgb - prev_teste) / prev_teste, 2),
+        "custo_total_corretivo_observado_holdout_brl": round(custo_total_positivos, 2),
+        "metricas_por_limiar": limiares_op,
+        "priorizacao_top_k": topk_op,
+    }
+    print(f"  -> Decisão operacional (prevalência={prev_teste*100:.2f}%): PR-AUC={pr_auc_hgb:.4f} (ganho +{pr_auc_hgb-prev_teste:.4f}); Top-20% precisão={topk_op[1]['precisao_priorizados']*100:.2f}%")
 
     # 2. TAREFA DE REGRESSÃO
     print("\n[3/6] Treinando e avaliando modelos de Regressão de Custos...")
@@ -282,6 +378,7 @@ def executar_modelagem():
         red_mae = round(((mae_base - mae) / mae_base) * 100.0, 2)
 
         ci_mae_low, ci_mae_high = bootstrap_ci(mean_absolute_error, y_test_reg, preds)
+        ci_mae_cl_low, ci_mae_cl_high = bootstrap_ci_cluster(mean_absolute_error, y_test_reg, preds, veiculos_test)
 
         joblib.dump(reg, res_modelos / f"regressor_{nome.lower()}.joblib")
 
@@ -289,6 +386,7 @@ def executar_modelagem():
             "modelo": nome,
             "mae_reais": mae,
             "ci_95_mae": f"[{ci_mae_low:.2f}, {ci_mae_high:.2f}]",
+            "ci_95_mae_cluster_veiculo": f"[{ci_mae_cl_low:.2f}, {ci_mae_cl_high:.2f}]",
             "rmse_reais": rmse,
             "r2_score": r2,
             "reducao_mae_pct": red_mae
@@ -410,7 +508,22 @@ def executar_modelagem():
             "duracao_segundos": round(duracao_seg, 2),
             "status": "SUCESSO"
         },
+        "protocolo_validacao_e_alvo": {
+            "unidade_analise": "veiculo-mes ativo (i, t) derivado de OSs COBRADAS",
+            "definicao_alvo_classificacao": "y=1 se o veiculo i registrar ao menos uma manutencao corretiva no proximo mes ativo t+1; y=0 caso contrario",
+            "definicao_alvo_regressao": "custo total aprovado em manutencao (R$) do veiculo i no proximo mes ativo t+1",
+            "corte_temporal": "treino <= 2024-12; teste holdout intocado >= 2025-01",
+            "n_treino": int(len(X_train)),
+            "n_teste": int(len(X_test)),
+            "veiculos_unicos_teste": n_veiculos_test,
+            "prevalencia_positiva_teste": round(float(y_test_cls.mean()), 4),
+            "prevalencia_positiva_painel": round(float(df_ml["target_class_corretiva_t1"].mean()), 4),
+            "hiperparametros_fixados_a_priori": True,
+            "calibracao_ajustada_no_teste": False,
+            "bootstrap_conglomerado_veiculo": True
+        },
         "metricas_classificacao": tabela_cls,
+        "analise_decisao_operacional": analise_decisao_operacional,
         "metricas_regressao": tabela_reg,
         "wilcoxon_inferencial": res_wilcoxon,
         "delong_classificacao": delong,

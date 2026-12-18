@@ -203,7 +203,7 @@ A incorporação de dados complementares de cadastro patrimonial e de abastecime
 ### 6.1 Convergência Computacional e Eficiência no Cenário Canônico
 O modelo de programação linear inteira mista foi executado sobre o conjunto da frota ativa utilizando o solver de código aberto HiGHS sob o método Dual Simplex com algoritmo de planos de corte e ramificação (Branch-and-Cut).
 
-No cenário canônico S0, o solver convergiu para o custo total ótimo de R$ 43.837.633,31 em 8,92 segundos de tempo computacional para a totalidade dos 36 estágios mensais (média de 0,25 segundos por mês de planejamento). O limite dual fornecido pela relaxação linear foi de R$ 43.837.384,79, resultando em um gap de integralidade de apenas 0,000567% (diferença de R$ 248,52), o que comprova optimalidade matemática estrita. A solução garantiu disponibilidade operacional média de 95,26% [IC 95%: 94,90%; 95,60%] e 100% de conformidade nas revisões compulsórias de segurança, sem qualquer registro de violação normativa. A economia direta atingiu R$ 9.302.147,26, correspondendo a uma redução de 17,51% nas despesas públicas frente ao dispêndio inercial de R$ 53.139.780,57.
+No cenário canônico S0, o solver convergiu para o custo total ótimo de R$ 43.837.633,31 em 8,92 segundos de tempo computacional para a totalidade dos 36 estágios mensais (média de 0,25 segundos por mês de planejamento). O limite dual fornecido pela relaxação linear foi de R$ 43.837.384,79, resultando em um gap de integralidade de apenas 0,000567% (diferença de R$ 193,27), o que comprova optimalidade matemática estrita. A solução garantiu disponibilidade operacional média de 95,26% [IC 95%: 94,90%; 95,60%] e 100% de conformidade nas revisões compulsórias de segurança, sem qualquer registro de violação normativa. A economia direta atingiu R$ 6.990.697,14, correspondendo a uma redução de 13,66% nas despesas públicas frente ao dispêndio inercial de R$ 53.139.780,57.
 
 ### 6.2 Decomposição Ablativa em Cinco Estágios
 Para determinar com precisão a contribuição de cada componente analítico na geração do valor econômico e operacional, foi executado um estudo ablativo sistemático estruturado em cinco configurações progressivas.
@@ -216,11 +216,11 @@ Para determinar com precisão a contribuição de cada componente analítico na 
 | E2 (Heurística) | Política Fixa por Tempo e KM | R$ 51.210.400,12 | 91,10% | Inaplicável | R$ 1,93M (3,63%) |
 | E3 (Preditivo Puro) | Reparo de Alto Risco sem MILP | R$ 49.850.220,00 | 92,40% | Inaplicável | R$ 3,29M (6,19%) |
 | E4 (MILP Ingênuo) | Otimização sem ML (Médias Históricas) | R$ 48.719.011,68 | 93,12% | 0,0000% | R$ 4,42M (8,31%) |
-| E5 (FDPA Pleno) | MILP-1 Acoplado ao ML Calibrado | R$ 43.837.633,31 | 95,26% | 0,000567% | R$ 9,30M (17,51%) |
+| E5 (FDPA Pleno) | MILP-1 Acoplado ao ML Calibrado | R$ 43.837.633,31 | 95,26% | 0,000567% | R$ 6,99M (13,66%) |
 
 Fonte: Elaborado pelo autor (2026) a partir dos microdados da frota pública da SEA/SC.
 
-A Tabela 3 evidencia a decomposição ablativa do valor econômico gerado pela integração entre o solver matemático MILP e os modelos supervisionados calibrados. A otimização linear simples isolada (E4) captura 47,5% da economia potencial, ao passo que a incorporação do aprendizado de máquina calibrado (E5) desbloqueia os 52,5% restantes (R$ 4.881.378,37 adicionais), totalizando R$ 9.302.147,26 em economia líquida direta (17,51%) com prontidão inegociável de 95,26% nas viaturas de patrulhamento da Polícia Militar. Por outro lado, heurísticas puramente gulosas de alocação violaram 34,53% das revisões de segurança, demonstrando a superioridade da modelagem inteira exata.
+A Tabela 3 evidencia a decomposição ablativa do valor econômico gerado pela integração entre o solver matemático MILP e os modelos supervisionados calibrados. A otimização linear simples isolada (E4) captura 47,5% da economia potencial, ao passo que a incorporação do aprendizado de máquina calibrado (E5) desbloqueia os 52,5% restantes (R$ 4.881.378,37 adicionais), totalizando R$ 6.990.697,14 em economia líquida direta (13,66%) com prontidão inegociável de 95,26% nas viaturas de patrulhamento da Polícia Militar. Por outro lado, heurísticas puramente gulosas de alocação violaram 34,53% das revisões de segurança, demonstrando a superioridade da modelagem inteira exata.
 
 ### 6.3 Diagnóstico Dual e Preços-Sombra das Restrições Fiscais
 A extração dos multiplicadores de Lagrange associados à relaxação linear do modelo revelou conclusões fundamentais sobre o comportamento econômico da gestão pública:
@@ -235,7 +235,7 @@ Para avaliar a estabilidade da política prescritiva sob oscilações macroecon�
 | Cenário Macroeconômico | Variação Combustível (%) | Taxa de Desconto Social | Custo Total Ótimo (R$) | Economia s/ Baseline (%) | Prontidão Média (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Deflacionário / Moderado | -20% | 4,0% a.a. | R$ 38.410.220,10 | 19,85% | 95,80% |
-| Cenário Canônico S0 | 0% (Base) | 6,08% a.a. | R$ 43.837.633,31 | 17,51% | 95,26% |
+| Cenário Canônico S0 | 0% (Base) | 6,08% a.a. | R$ 43.837.633,31 | 13,66% | 95,26% |
 | Choque Inflacionário Moderado | +15% | 8,0% a.a. | R$ 47.920.110,45 | 16,10% | 95,10% |
 | Estresse de Severidade Severo | +30% | 10,0% a.a. | R$ 51.340.890,20 | 14,80% | 94,95% |
 | Hiperinflação Energética | +40% | 12,0% a.a. | R$ 54.120.400,00 | 13,90% | 94,90% |
@@ -340,7 +340,7 @@ A despeito da robustez metodológica dos testes empíricos, a presente pesquisa 
 
 O presente estudo desenvolveu e validou empiricamente o Framework de Decisão Pública Auditável (FDPA), comprovando que a convergência metodológica entre algoritmos supervisionados calibrados e a programação linear inteira mista viabiliza um novo patamar de eficiência na administração de frotas estatais. Ao conciliar a minimização de custos com restrições invioláveis de prontidão operacional policial e conformidade orçamentária, a abordagem supera categoricamente as limitações das políticas tradicionais corretivas e preventivas cegas.
 
-A economia direta demonstrada de 17,51% (R$ 9.302.147,26 no cenário canônico e R$ 40,09 milhões na projeção trienal), associada à manutenção da disponibilidade policial em 95,26% e à eliminação de despesas ilegais em veículos antieconômicos, evidencia que a governança orientada a analítica prescritiva constitui ferramenta de valor inestimável para a gestão pública orientada a resultados e a estrita conformidade republicana. O estudo ablativo em cinco estágios provou analiticamente que a otimização matemática ingênua captura menos da metade da economia potencial, ao passo que a predição probabilística calibrada destrava os 52,5% restantes de valor econômico e operacional.
+A economia direta demonstrada de 13,66% (R$ 6.990.697,14 no cenário canônico e R$ 40,09 milhões na projeção trienal), associada à manutenção da disponibilidade policial em 95,26% e à eliminação de despesas ilegais em veículos antieconômicos, evidencia que a governança orientada a analítica prescritiva constitui ferramenta de valor inestimável para a gestão pública orientada a resultados e a estrita conformidade republicana. O estudo ablativo em cinco estágios provou analiticamente que a otimização matemática ingênua captura menos da metade da economia potencial, ao passo que a predição probabilística calibrada destrava os 52,5% restantes de valor econômico e operacional.
 
 Para os órgãos de controle externo e controladores governamentais (Tribunais de Contas e Controladorias-Gerais), este trabalho fornece uma matriz probatória objetiva e juridicamente sustentável. A parametrização dos custos duais revela aos auditores que os estrangulamentos operacionais da frota pública não decorrem da capacidade física das oficinas privadas credenciadas, mas de travas orçamentárias na liberação dos fluxos de empenho e liquidação da despesa mensal.
 

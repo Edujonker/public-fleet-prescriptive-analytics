@@ -2,7 +2,7 @@
 \section{Pesquisa Bibliográfica Sistemática (PBS): protocolo, execução e resultados}
 \label{sec:pbs}
 
-Esta seção descreve a Pesquisa Bibliográfica Sistemática (PBS) que fundamenta o trabalho: a pergunta, o protocolo, as fontes, os critérios, o fluxo de seleção, a avaliação de qualidade, a síntese dos resultados e os limites. Diferentemente da revisão estruturada de 40 obras, escolhidas pela aderência ao problema, a PBS seguiu um protocolo definido antes da busca e registra a decisão sobre cada registro, para que a seleção possa ser auditada e repetida. Os números foram lidos dos arquivos da revisão em 13/12/2026.
+Esta seção apresenta os resultados \textbf{preliminares} da Pesquisa Bibliográfica Sistemática (PBS) conduzida por triagem automatizada em código (ainda pendente de dupla conferência humana das inclusões, de consulta à ACM Digital Library e de recuperação integral dos textos sob acesso fechado — razões pelas quais não deve ser interpretada como revisão sistemática concluída). Diferentemente da revisão estruturada de 40 obras, escolhidas pela aderência ao problema, a PBS adotou um protocolo explícito e registra a decisão sobre cada registro para auditabilidade. Os números foram lidos dos arquivos da revisão em 13/12/2026.
 
 \subsection{Método e protocolo}
 
@@ -73,14 +73,14 @@ A frase de busca combina três blocos conceituais com o operador AND: analítica
 ("data governance" OR "privacy by design" OR "data protection" OR privacy OR accountability OR auditability OR "public sector" OR government OR "public administration")
 \end{quote}
 
-O período coberto é de 2020 a 2026, com data-limite de execução em 25/11/2026, e os idiomas aceitos são inglês e português. As bases de dados foram a Scopus (666 registros) e a IEEE Xplore (25). A ACM Digital Library estava no protocolo e não foi consultada. Como outros métodos, entraram 4.639 registros de bibliotecas de referências do autor, exportações do Portal de Periódicos CAPES, da base do mestrado, das referências da dissertação e de uma busca por API no OpenAlex e no Semantic Scholar, feita com o sistema Biblio-now. A busca diária automática do Biblio-now não entra na revisão, cuja busca tem data fixa.
+O período coberto é de 2020 a 2026, com data-limite de execução em 25/11/2026 (incluindo 1 estudo aceito e publicado eletronicamente em 2026 com capa editorial de volume 2027 — DOI 10.1016/j.techsoc.2026.103593 — já disponível antes da data-limite da busca), e os idiomas aceitos são inglês e português. As bases de dados foram a Scopus (666 registros) e a IEEE Xplore (25). A ACM Digital Library estava no protocolo e não foi consultada. Como outros métodos, entraram 4.639 registros de bibliotecas de referências do autor, exportações do Portal de Periódicos CAPES, da base do mestrado, das referências da dissertação e de uma busca por API no OpenAlex e no Semantic Scholar, feita com o sistema Biblio-now. A busca diária automática do Biblio-now não entra na revisão, cuja busca tem data fixa.
 
 \subsection{Critérios de seleção}
 
 \begin{itemize}
   \item \textbf{CO1 -- Duplicatas:} remoção por DOI normalizado e por título normalizado, preservando o registro de origem.
   \item \textbf{CO2 -- Idioma:} inglês ou português.
-  \item \textbf{CO3 -- Período:} publicações de 2020 a 2026.
+  \item \textbf{CO3 -- Período:} publicações disponibilizadas entre 2020 e a data-limite de novembro de 2026 (admitindo-se 1 artigo em acesso antecipado publicado online em 2026 cujo fascículo editorial carrega capa de 2027).
   \item \textbf{CO4 -- Tipo:} estudos primários completos em periódicos ou conferências com avaliação por pares; excluem-se estudos secundários, capítulos, livros, editoriais e preprints.
   \item \textbf{CO5 -- Acesso:} a falta de texto completo não é motivo de exclusão por conteúdo; o caso é registrado como ``texto completo não recuperado''.
   \item \textbf{Inclusão:} CI1 (analítica para decisão, previsão, prescrição, otimização ou mineração de processos) \textbf{E} CI2 (explicabilidade ou transparência de modelos) \textbf{E} (CI3, governança, privacidade ou responsabilização, \textbf{OU} CI4, contexto público).
@@ -90,7 +90,7 @@ Na leitura do texto completo, foram excluídos ainda os estudos em que a XAI é 
 
 \subsection{Fluxo de seleção (PRISMA 2020)}
 
-A busca identificou \textbf{5.330 registros}: 691 de bases de dados e 4.639 de outros métodos. Após remover 2.310 duplicatas dentro dos grupos e 771 entre os grupos, restaram 3.020 registros únicos. O snowballing identificou mais 5.451 registros (3.849 pelas referências dos incluídos e 1.602 pelos trabalhos que os citam). Foram buscados 1.152 textos completos e recuperados 316 (27,4\%). Ao final, \textbf{245 estudos} foram incluídos: 56 das bases, 134 de outros métodos e 55 do snowballing.
+A busca identificou \textbf{5.330 registros}: 691 de bases de dados e 4.639 de outros métodos. Após remover \textbf{2.310 duplicatas no total} (15 nas bases de dados e 2.295 em outros métodos — parcela que já inclui as 771 sobreposições entre os dois grupos, correspondendo a 1.539 duplicatas intragrupo e 771 entre grupos), restaram exatamente \textbf{3.020 registros únicos} (5.330 − 2.310 = 3.020, sendo 676 das bases e 2.344 de outros métodos). O snowballing identificou mais 5.451 registros (3.849 pelas referências dos incluídos e 1.602 pelos trabalhos que os citam). Foram buscados 1.152 textos completos e recuperados 316 (27,4\%). Ao final, \textbf{245 estudos} foram incluídos: 56 das bases, 134 de outros métodos e 55 do snowballing.
 
 \begin{table}[H]
 \centering
@@ -101,7 +101,7 @@ A busca identificou \textbf{5.330 registros}: 691 de bases de dados e 4.639 de o
 \textbf{Etapa} & \textbf{Bases de dados} & \textbf{Outros métodos} & \textbf{Snowballing} \\
 \midrule
 Registros identificados & 691 & 4.639 & 5.451 \\
-Duplicatas removidas & 15 & 2.295 (+ 771 entre grupos) & deduplicados contra o corpus \\
+Duplicatas removidas (total = 2.310) & 15 & 2.295 (inclui 771 entre grupos) & deduplicados contra o corpus \\
 Registros únicos & 676 & 2.344 & — \\
 Aprovados nos critérios objetivos (CO2--CO4) & 424 & 1.727 & 3.404 \\
 Excluídos na triagem por título e resumo & 76 & 1.220 & 3.107 \\
@@ -116,11 +116,11 @@ Excluídos na elegibilidade & 9 & 31 & 31 \\
 
 \subsection{Extração e avaliação da qualidade}
 
-Para cada estudo incluído, uma ficha registra domínio, problema decisório, técnicas de aprendizado de máquina e de XAI, público da explicação, forma de validação da explicação, mecanismos de governança, tipo de evidência e integração com mineração de processos. Na análise PICOC, a ficha ganhou dois campos, a comparação e o desfecho medido, codificados por regras sobre o texto completo em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09b\_picoc.csv}. A qualidade foi avaliada em quatro dimensões, de 0 a 2 pontos: contexto e dados (Q1), procedimento (Q2), evidência e validação (Q3), e XAI e governança (Q4). A pontuação caracteriza a força da evidência e não exclui estudos. A média foi de 6,8 em 8 pontos; 75,9\% dos estudos tiveram pontuação máxima em evidência e validação, e 19,2\% não descreveram contexto e dados de forma suficiente.
+Para cada estudo incluído, uma ficha registra domínio, problema decisório, técnicas de aprendizado de máquina e de XAI, público da explicação, forma de validação da explicação, mecanismos de governança, tipo de evidência e integração com mineração de processos. Importante: os percentuais de domínios temáticos, problemas decisórios, técnicas e mecanismos de governança \textbf{não são mutuamente exclusivos}, pois um mesmo estudo pode pertencer simultaneamente a mais de um domínio ou combinar múltiplas técnicas. Na análise PICOC, a ficha ganhou dois campos, a comparação e o desfecho medido, codificados por regras sobre o texto completo em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09b\_picoc.csv}. A qualidade foi avaliada em quatro dimensões, de 0 a 2 pontos: contexto e dados (Q1), procedimento (Q2), evidência e validação (Q3), e XAI e governança (Q4). A pontuação caracteriza a força da evidência e não exclui estudos. A média foi de 6,8 em 8 pontos; 75,9\% dos estudos tiveram pontuação máxima em evidência e validação, e 19,2\% não descreveram contexto e dados de forma suficiente.
 
 \subsection{Resultados por pergunta de pesquisa}
 
-Os 245 estudos são recentes (2020: 5; 2021: 8; 2022: 4; 2023: 11; 2024: 37; 2025: 73; 2026: 106; 2027: 1) e quase todos publicados em periódicos (213). Os domínios mais frequentes são: Saúde (147; 60,0\%); Finanças e bancos (127; 51,8\%); Cibersegurança (52; 21,2\%); Educação (50; 20,4\%); Transporte e frotas (40; 16,3\%); Indústria e manutenção (37; 15,1\%).
+Os 245 estudos concentram-se no recorte recente (2020: 5; 2021: 8; 2022: 4; 2023: 11; 2024: 37; 2025: 73; 2026: 106; 2027* (online 2026): 1; sendo o único registro rotulado como 2027 um artigo publicado antecipadamente online em 2026 — DOI 10.1016/j.techsoc.2026.103593 — antes do corte de coleta de 18/11/2026) e quase todos foram publicados em periódicos (213). Os domínios mais frequentes são: Saúde (147; 60,0\%); Finanças e bancos (127; 51,8\%); Cibersegurança (52; 21,2\%); Educação (50; 20,4\%); Transporte e frotas (40; 16,3\%); Indústria e manutenção (37; 15,1\%).
 
 \begin{table}[H]
 \centering
@@ -141,7 +141,7 @@ SQ5 -- setor público e transferência & Contexto público em 42 estudos (17,1\%
 \end{table}
 
 \begin{quote}
-\textbf{O que a PBS mostra, em síntese.} A explicabilidade é um campo maduro em técnicas (SHAP em 60,4\% e LIME em 42,0\% dos estudos), mas pouco avaliado com quem decide: só 20,4\% dos estudos testam a explicação com usuários. A literatura prevê muito (86,1\%) e prescreve pouco (3,3\%), e o setor público aparece em 17,1\% dos estudos. Essas três lacunas, prescrição, avaliação da explicação e contexto público, definem o espaço em que esta pesquisa se posiciona.
+\textbf{Síntese preliminar da PBS (triagem automatizada sem dupla conferência humana).} Em caráter preliminar — condicionado à futura dupla conferência humana das 245 inclusões e à limitação de recuperação de textos completos (27,4\%) — os achados sugerem que a explicabilidade possui técnicas consolidadas (SHAP em 60,4\% e LIME em 42,0\%), mas rara avaliação com usuários (20,4\%). Predominam estudos preditivos (86,1\%) frente a prescritivos (3,3\%), e o setor público aparece em 17,1\% dos registros. Essas tendências preliminares orientam o posicionamento da pesquisa na interseção entre prescrição, avaliação de explicabilidade e contexto público, sem pretender conclusões definitivas sobre o estado da arte antes da conferência humana.
 \end{quote}
 
 \subsection{Desvios do protocolo e limitações}
@@ -150,8 +150,8 @@ SQ5 -- setor público e transferência & Contexto público em 42 estudos (17,1\%
   \item A ACM Digital Library, prevista no protocolo, não foi consultada.
   \item As consultas exatas submetidas à Scopus e à IEEE Xplore não foram arquivadas no momento da exportação; o registro das fontes marca essa pendência.
   \item A busca por API (OpenAlex e Semantic Scholar) usou uma consulta própria, diferente da frase do protocolo, e por isso foi tratada como ``outros métodos''.
-  \item A triagem e a elegibilidade foram aplicadas por regras explícitas em código, por um único avaliador. Das 245 inclusões, 0 foram conferidas por avaliador humano até esta versão; os números são preliminares.
-  \item Dos 1.152 textos completos buscados, 836 (72,6\%) não foram recuperados, sobretudo por acesso fechado. O resultado favorece estudos de acesso aberto.
+  \item A triagem e a elegibilidade foram aplicadas por regras explícitas em código, sem dupla avaliação humana independente até o momento. Das 245 inclusões, 0 foram conferidas por avaliador humano nesta versão (a planilha-modelo de conferência em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09\_validacao\_avaliador.csv} está preparada, porém ainda não preenchida); portanto, os quantitativos da PBS são preliminares.
+  \item Dos 1.152 textos completos buscados, apenas 316 (27,4\%) foram recuperados e 836 (72,6\%) não puderam ser obtidos por barreiras de acesso fechado (paywalls). Essa taxa de recuperação constitui uma limitação relevante de completude e favorece estudos de acesso aberto.
   \item A restrição a inglês e português e o uso de bibliotecas pessoais como fonte podem introduzir viés de seleção.
   \item A frase de busca une governança e setor público no mesmo bloco, com OR, e o critério de inclusão repete essa escolha (CI3 OU CI4). Lida pela estratégia PICOC, a escolha deixa o contexto opcional: só 42 dos 245 incluídos (17,1\%) são do setor público. A escolha foi mantida para não perder estudos de governança de outros setores, e o efeito é declarado aqui.
   \item Os números desta seção substituem os de versões anteriores do artigo da PBS, que vinham de uma execução anterior do protocolo, com 274 inclusões.
@@ -159,7 +159,7 @@ SQ5 -- setor público e transferência & Contexto público em 42 estudos (17,1\%
 
 \subsection{Uso de ferramentas computacionais e de IA na revisão}
 
-A triagem não foi feita por modelo de linguagem: os critérios foram traduzidos em regras explícitas (expressões regulares sobre título, resumo e palavras-chave) no script \texttt{scripts/\allowbreak{}rsl\_prisma.py}, e cada decisão fica registrada com o motivo. O sistema Biblio-now automatizou a coleta por API, a deduplicação e o download de textos de acesso aberto. Ferramentas de IA generativa apoiaram a escrita e a correção desses scripts, sob revisão do autor, conforme a declaração de uso ético de IA do trabalho. A decisão final sobre cada inclusão é do autor, e a validação humana das inclusões está registrada em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09\_validacao\_avaliador.csv}.
+A triagem não foi feita por modelo de linguagem: os critérios foram traduzidos em regras explícitas (expressões regulares sobre título, resumo e palavras-chave) no script \texttt{scripts/\allowbreak{}rsl\_prisma.py}, e cada decisão fica registrada com o motivo. O sistema Biblio-now automatizou a coleta por API, a deduplicação e o download de textos de acesso aberto. Ferramentas de IA generativa apoiaram a escrita e a correção desses scripts, sob revisão do autor, conforme a declaração de uso ético de IA do trabalho. A responsabilidade final sobre o protocolo é do autor; o instrumento estruturado preparado para registrar a futura validação humana independente das 245 inclusões encontra-se versionado em \texttt{revisao\_sistematica/\allowbreak{}dados/\allowbreak{}09\_validacao\_avaliador.csv} (ainda com 0 registros conferidos nesta versão, conforme declarado nas limitações acima).
 
 \subsection{Artefatos e reprodutibilidade}
 

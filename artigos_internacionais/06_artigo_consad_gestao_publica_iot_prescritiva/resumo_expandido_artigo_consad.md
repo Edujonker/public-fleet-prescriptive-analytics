@@ -32,7 +32,7 @@ Apoiado em microdados censitários de 350.737 itens em 77.867 ordens de serviço
 
 ## 5. Resultado
 
-O framework proporcionou redução direta de 17,51% nas despesas de manutenção (economia de R$ 9.302.147,26 no cenário S0), além de uma economia evitada adicional de R$ 492.464,00 mediante os 8 pilares prescritivos operacionais. No módulo de controle e auditoria, foram flagradas 6.954 transações anômalas únicas (R$ 4.924.617,92 sob auditoria ativa), coibindo fraudes volumétricas de combustível (abastecimentos excedendo a capacidade do tanque em até 1.000L) e sobrepreços mecânicos com hiper-substituição (até 31 itens por OS). O modelo prescreveu a desincorporação e leilão de 313 veículos deficitários (>40% FIPE), projetando uma economia acumulada de R$ 40,19 milhões no triênio 2027 a 2029 e assegurando 95,26% de prontidão nas viaturas essenciais.
+O framework proporcionou redução direta de 13,66% nas despesas de manutenção (economia de R$ 6.990.697,14 no cenário S0), além de uma economia evitada adicional de R$ 492.464,00 mediante os 8 pilares prescritivos operacionais. No módulo de controle e auditoria, foram flagradas 6.954 transações anômalas únicas (R$ 4.924.617,92 sob auditoria ativa), coibindo fraudes volumétricas de combustível (abastecimentos excedendo a capacidade do tanque em até 1.000L) e sobrepreços mecânicos com hiper-substituição (até 31 itens por OS). O modelo prescreveu a desincorporação e leilão de 313 veículos deficitários (>40% FIPE), projetando uma economia acumulada de R$ 40,19 milhões no triênio 2027 a 2029 e assegurando 95,26% de prontidão nas viaturas essenciais.
 
 ## Referências Bibliográficas
 

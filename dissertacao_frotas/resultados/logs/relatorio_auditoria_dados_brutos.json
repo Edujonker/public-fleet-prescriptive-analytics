@@ -3,9 +3,9 @@
     "script": "01_auditoria_dados.py",
     "autor": "Eduardo Lopes Jonker",
     "instituicao": "PPGCAP / CCT / UDESC",
-    "timestamp_inicio": "2026-12-13T15:42:47.083968",
-    "timestamp_fim": "2026-12-13T15:42:58.379626",
-    "duracao_segundos": 11.3,
+    "timestamp_inicio": "2026-12-14T08:54:49.253597",
+    "timestamp_fim": "2026-12-14T08:54:56.760229",
+    "duracao_segundos": 7.51,
     "status": "SUCESSO"
   },
   "certificados_criptograficos": [

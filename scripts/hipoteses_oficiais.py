@@ -83,7 +83,7 @@ for k, v in CERT["hipoteses"].items():
 #   2. fração dos critérios atendidos;
 #   3. mais critérios não atendidos vem antes;
 #   4. com ressalva vem antes de sem ressalva.
-_RANK = {"NÃO SUSTENTADA": 0, "PARCIALMENTE SUSTENTADA": 1, "SUSTENTADA": 2}
+_RANK = {"NÃO SUSTENTADA": 0, "PARCIALMENTE SUSTENTADA": 1, "RESULTADO FAVORÁVEL APENAS SOB AS PREMISSAS SIMULADAS DE S0": 2, "SUSTENTADA SOB PREMISSAS SIMULADAS (S0)": 2, "SUSTENTADA (CENÁRIO S0)": 2, "SUSTENTADA": 2}
 
 
 def _chave_ordem(k):
@@ -101,9 +101,9 @@ FRASES = {
            f"mas reduz o MAE em apenas {V['h1_ganho_mae']} (IC 95% {V['h1_ic_mae']}), abaixo da meta de 15%."),
     "H2": (f"H2 não foi sustentada: os ensembles superam o SVC-RBF na classificação (AUC {V['h2_dif_auc_svc']}), "
            f"mas erram {V['h2_dif_mae_svr'].lstrip('+')} a mais que o SVR-RBF na regressão de custos (IC 95% {V['h2_ic_mae_svr']})."),
-    "H3": (f"H3 foi sustentada no cenário S0: a política MILP custa {V['h3_milp']}, {V['h3_economia_pct']} ({V['h3_economia_mi']}) "
-           f"menos que a prática reconstruída ({V['h3_bl0']}); a heurística gulosa chega praticamente ao mesmo custo "
-           f"(diferença de {V['h3_vs_heur_brl']}), e a instância é semissintética."),
+    "H3": (f"H3 apresentou resultado favorável apenas sob as premissas simuladas da instância S0: a política MILP custa {V['h3_milp']}, {V['h3_economia_pct']} ({V['h3_economia_mi']}) "
+           f"menos que a prática reconstruída ({V['h3_bl0']}), que executa apenas manutenções obrigatórias; entretanto, a heurística gulosa viável sob as mesmas restrições "
+           f"atinge custo praticamente idêntico (diferença de {V['h3_vs_heur_brl']} / 0,002%), e o resultado contrafactual semissintético não demonstra economia realizada em operação real."),
     "H4": (f"H4 não foi sustentada: o SHAP é exato e estável (estabilidade {V['h4_shap_estab']}), mas o LIME é pouco fiel ao modelo "
            f"(R² local {V['h4_lime_r2']}) e a concordância SHAP × LIME fica em Spearman {V['h4_spearman']} e Jaccard {V['h4_jaccard']}, "
            f"abaixo de 0,85."),

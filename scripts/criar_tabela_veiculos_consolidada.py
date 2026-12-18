@@ -198,10 +198,10 @@ def criar_tabelas():
     venal_ok = df_merged["valor_venal_fipe"] > 0
     df_merged["razao_gasto_venal"] = np.where(venal_ok, df_merged["gasto_manutencao"] / df_merged["valor_venal_fipe"], np.nan).round(4)
     df_merged["elegivel_leilao"] = (df_merged["razao_gasto_venal"] >= 0.40).astype(int)
-    df_merged["enquadramento_decreto"] = np.where(venal_ok, "CONFORME", "NÃO AVALIADO (SEM VALOR VENAL AUDITADO)")
-    df_merged.loc[df_merged["elegivel_leilao"] == 1, "enquadramento_decreto"] = "MANUTENÇÃO ONEROSA (>40% VENAL) • LEILÃO IMEDIATO"
+    df_merged["enquadramento_decreto"] = np.where(venal_ok, "CONFORME", "VALOR CONTÁBIL ZERADO / PENDENTE DE REAVALIAÇÃO")
+    df_merged.loc[df_merged["elegivel_leilao"] == 1, "enquadramento_decreto"] = "SINALIZAÇÃO (>40% VALOR CONTÁBIL) • AVALIAÇÃO PATRIMONIAL"
     df_merged["status_operacional"] = "ATIVO"
-    df_merged.loc[df_merged["elegivel_leilao"] == 1, "status_operacional"] = "LEILÃO_RECOMENDADO"
+    df_merged.loc[df_merged["elegivel_leilao"] == 1, "status_operacional"] = "AVALIACAO_PATRIMONIAL"
 
     # Salva na tabela SQLite
     df_merged.to_sql("veiculos_frota_consolidada", conn, if_exists="replace", index=False)

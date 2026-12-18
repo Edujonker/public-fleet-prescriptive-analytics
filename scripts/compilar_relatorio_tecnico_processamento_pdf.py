@@ -817,7 +817,7 @@ def main():
         <strong>Etapa 4 (Mineração e Detecção de Anomalias):</strong> Ajuste do Isolation Forest com contaminação em 0,85%, isolando 2.336 ordens suspeitas de superfaturamento e retenção indevida.<br>
         <strong>Etapa 5 (Modelagem Preditiva e Testes Estatísticos):</strong> Treino de classificadores supervisionados, calibração isotônica, validação temporal deslizante (Rolling-Window), regressão quantílica e cálculo de testes de normalidade e Wilcoxon.<br>
         <strong>Etapa 6 (Modelagem de Redes Complexas):</strong> Construção de grafos bipartidos em NetworkX, detecção de comunidades mecânicas de Louvain (Q = 0,384) e matrizes de transição de Markov.<br>
-        <strong>Etapa 7 (Otimização Prescritiva MILP):</strong> Formulação e resolução de programação inteira mista com taxas de falha de Weibull e inflação de 6,08% a.a., prescrevendo a economia de R$ 40,09M e o leilão de 313 bens.<br>
+        <strong>Etapa 7 (Otimização Prescritiva MILP):</strong> Formulação e resolução de programação linear inteira mista (solver HiGHS) na instância semissintética S0 (2.000 veículos, 36 meses), com redução contrafactual simulada de 13,66% (R$ 6,99M) e triagem patrimonial de 242 bens (&gt;40% do valor contábil &gt; R$ 0,00) para avaliação pela comissão competente.<br>
         <strong>Etapa 8 (Compilação Automatizada de Relatórios):</strong> Renderização concorrente de relatórios em PDF via WeasyPrint e documentos Word (.docx) via Python-Docx.
     </div>
 

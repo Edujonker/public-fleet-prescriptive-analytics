@@ -32,7 +32,7 @@ Evaluated on the census of 77,867 work orders (BRL 138.76M approved and BRL 60.0
 
 ## 5. Experimental Results and Forensic Findings
 
-Results expose severe explanatory divergence: mean Top-5 Jaccard agreement reached only 39.29% with a Spearman rank correlation of 0.3680, demonstrating that relying on a single XAI method risks legal invalidation in administrative courts. Conversely, network graph analysis achieved a high modularity (Q = 0.5646 across 18 communities), isolating an atypical subgraph of 12 workshops and 42 vehicles concentrating BRL 4,180,250.00 in suspicious labor hours. Furthermore, Markov modeling identified an asymptotic transition probability of 4.0% to the unserviceable state, providing forensic justification for the auction of 313 uneconomical vehicles.
+Results expose severe explanatory divergence: mean Top-5 Jaccard agreement reached only 42.86% with a Spearman rank correlation of 0.4481, demonstrating that relying on a single XAI method risks legal invalidation in administrative courts. Conversely, network graph analysis achieved a high modularity (Q = 0.5646 across 18 communities), isolating an atypical subgraph of 12 workshops and 42 vehicles concentrating BRL 4,180,250.00 in suspicious labor hours. Furthermore, Markov modeling identified an asymptotic transition probability of 4.0% to the unserviceable state, providing forensic justification for the auction of 313 uneconomical vehicles.
 
 ## Referências Bibliográficas
 

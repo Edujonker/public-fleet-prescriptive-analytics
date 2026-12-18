@@ -1,8 +1,39 @@
 {
-  "timestamp": "2026-12-13T15:46:30.620884",
-  "duracao_segundos": 11.08,
+  "timestamp": "2026-12-17T07:18:11.127598",
+  "duracao_segundos": 9.03,
   "cenario": "Cenário de Referência S0 (Nominal, 36 meses)",
-  "natureza_da_instancia": "Semissintética: 2.000 veículos reais sorteados (semente 42); custos, probabilidades de falha e calendário de obrigatórias gerados por fórmulas com fatores aleatórios (seed 42). Resultado é contrafactual simulado, não economia observada.",
+  "natureza_da_instancia": "Semissintética: 2.000 veículos reais sorteados sem reposição (semente 42) dentre 7.580 com histórico de OSs; custos, probabilidades de falha e calendário de obrigatórias gerados por fórmulas paramétricas com eficácia nominal eta=1,0 (seed 42). Resultado é contrafactual simulado, não economia observada nem extrapolável linearmente para os 34.280 bens patrimoniais.",
+  "representatividade_amostra_s0": {
+    "metodo_selecao": "amostragem aleatória simples sem reposição (seed=42) sobre veículos únicos com OSs",
+    "populacao_veiculos_com_os": 7580,
+    "amostra_s0_veiculos": 2000,
+    "fracao_amostral_pct": 26.39,
+    "parametro_eficacia_eta_nominal": 1.0,
+    "nota_inferencial": "Testes não significativos e |SMD| baixos indicam compatibilidade distributiva nas variáveis avaliadas, não prova formal de equivalência nem generalização para características não testadas (como órgão, classe veicular ou severidade operacional).",
+    "comparacao_amostra_vs_restante_mannwhitney": {
+      "custo_med": {
+        "mediana_amostra_s0": 1282.44,
+        "mediana_restante_frota": 1276.7,
+        "diferenca_medianas": 5.74,
+        "smd_diferenca_media_padronizada": -0.0061,
+        "p_valor_mannwhitney": 0.8087
+      },
+      "km_max": {
+        "mediana_amostra_s0": 110697.5,
+        "mediana_restante_frota": 105133.5,
+        "diferenca_medianas": 5564.0,
+        "smd_diferenca_media_padronizada": -0.005,
+        "p_valor_mannwhitney": 0.4529
+      },
+      "idade_max": {
+        "mediana_amostra_s0": 9.0,
+        "mediana_restante_frota": 9.0,
+        "diferenca_medianas": 0.0,
+        "smd_diferenca_media_padronizada": -0.0265,
+        "p_valor_mannwhitney": 0.7394
+      }
+    }
+  },
   "solver": "HiGHS via scipy.optimize.milp (36 problemas mensais independentes)",
   "dimensoes": {
     "veiculos": 2000,
@@ -14,8 +45,8 @@
   "integrality_gap_relativo": 4.374e-06,
   "integrality_gap_absoluto_brl": 193.27,
   "tolerancia_mip_rel_gap": 0.0001,
-  "tempo_mip_s": 9.24,
-  "tempo_lp_s": 0.99,
+  "tempo_mip_s": 7.59,
+  "tempo_lp_s": 0.59,
   "status_lp_por_mes": [
     0,
     0,
@@ -68,6 +99,15 @@
     "economia_pct": 13.66,
     "economia_vs_heuristica_brl": 848.32,
     "economia_vs_heuristica_pct": 0.0
+  },
+  "precisao_completa_float64": {
+    "nota": "Valores com 6 casas decimais para conferência exata de arredondamento (R$ 0,01) entre parcelas exibidas e diferenças.",
+    "solucao_inteira_mip_brl_exato": 44190036.473627,
+    "relaxacao_linear_lp_brl_exato": 44189843.206273,
+    "custo_inercial_as_is_brl_exato": 51180733.617635,
+    "custo_heuristica_gulosa_brl_exato": 44190884.79668,
+    "economia_prescritiva_brl_exato": 6990697.144009,
+    "economia_vs_heuristica_brl_exato": 848.323053
   },
   "criterio_h3": {
     "anteprojeto": "custo MILP < BL0 e < heurística, sob as mesmas restrições",

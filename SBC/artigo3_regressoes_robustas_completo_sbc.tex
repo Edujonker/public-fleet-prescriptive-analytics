@@ -485,6 +485,89 @@ Recomenda-se para trabalhos futuros a exploração de modelos lineares generaliz
 
 Os autores declaram ser detentores dos direitos autorais da presente obra, que o artigo não foi publicado anteriormente e que não está sendo considerado por outro periódico. Declaram que as análises, imagens e textos são de responsabilidade dos autores, respeitam a legislação de dados e do setor público, garantindo a originalidade e auditabilidade dos resultados apresentados.
 
+<!-- inicio-uso-etico-ia -->
+
+
+\section{Uso ético de inteligência artificial}
+
+Esta seção informa onde a inteligência artificial aparece neste trabalho: como objeto da pesquisa e como ferramenta de apoio ao desenvolvimento. Para cada caso, diz o que foi usado, como e por quê.
+
+
+\subsection{1. IA como objeto da pesquisa}
+
+**O que:**
+
+- Detecção de anomalias com Isolation Forest.
+
+- Classificação do risco de manutenção corretiva e regressão do custo mensal (HistGradientBoosting, Random Forest, Extra Trees, árvore de decisão, regressão logística, SVR e SVC).
+
+- Explicação das previsões com SHAP e LIME.
+
+- Comunidades de oficinas em grafos (Louvain) e previsão de séries temporais (SARIMA, ETS) para o planejamento orçamentário.
+
+- Otimização da manutenção preventiva com programação linear inteira mista (MILP), que é otimização matemática e não aprendizado de máquina.
+
+**Como:**
+
+- Dados administrativos da SEA/SC usados com autorização institucional, mantidos no computador do autor e fora do repositório público.
+
+- Identificadores de veículos e oficinas pseudonimizados com HMAC-SHA-256 e campos pessoais anonimizados (Microsoft Presidio), conforme a LGPD (Lei nº 13.709/2018).
+
+- Validação temporal (treino até dez/2024, teste a partir de jan/2025), intervalos de confiança e hipóteses com critérios registrados antes da execução.
+
+- Resultados negativos são publicados: H2 e H4 não foram sustentadas, e o LIME se mostrou pouco fiel ao modelo.
+
+- Os modelos apoiam a decisão e não a substituem. Uma anomalia indica um caso para conferência, não uma irregularidade; a decisão é sempre de um servidor responsável.
+
+**Por quê:**
+
+- Apoiar a gestão pública da frota com informação verificável, em linha com a transparência e a motivação dos atos exigidas pela Lei nº 14.133/2021.
+
+- Explicações auditáveis permitem que gestores e órgãos de controle contestem cada recomendação.
+
+
+\subsection{2. Ferramentas de IA generativa no desenvolvimento do trabalho}
+
+**O que:**
+
+- Gemini Code Assist e GitHub Copilot, como assistentes de código.
+
+- Kiro IDE e Google Antigravity IDE, ambientes de desenvolvimento com agentes de IA.
+
+- Overleaf e Visual Studio Code, editores em que essas ferramentas foram usadas na redação em LaTeX e no código.
+
+**Como (tarefas):**
+
+- Análise e correção de erros de código.
+
+- Escrita e alteração de scripts de análise, de busca de literatura e de geração de relatórios e slides (principalmente no Kiro IDE).
+
+- Revisão da redação e adequação às normas da ABNT.
+
+- Montagem de slides e de relatórios a partir dos resultados calculados.
+
+- Todas as sugestões foram revisadas pelo autor. O código foi validado por execução e por verificações automáticas que comparam os números entre as etapas.
+
+**O que as ferramentas não fizeram:**
+
+- Não gerou dados nem resultados: todo número vem da execução dos scripts sobre os dados.
+
+- Não gerou figuras: os gráficos são produzidos pelos scripts a partir dos resultados.
+
+- Não definiu nem ajustou hipóteses ou critérios, que foram registrados antes da execução.
+
+- Não substituiu a leitura das fontes: as referências são conferidas pelo DOI.
+
+**Por quê:**
+
+- Ganhar tempo em tarefas repetitivas, achar erros de código mais cedo e padronizar o texto e a formatação.
+
+**Dados:** As bases administrativas ficaram no computador do autor. As ferramentas operaram sobre o código, os registros de execução e resultados agregados; também se aplicam as políticas de privacidade de cada fornecedor.
+
+**Responsabilidade.** O autor revisou todo o conteúdo gerado ou sugerido por essas ferramentas e assume integral responsabilidade pelo texto, pelo código, pelos dados e pelas conclusões deste trabalho. Declaração feita em 16/11/2026.
+
+<!-- fim-uso-etico-ia -->
+
 
 % inicio-uso-etico-ia
 % Gerado por scripts/uso_etico_ia.py. Não editar à mão.
@@ -549,59 +632,59 @@ Esta seção informa onde a inteligência artificial aparece neste trabalho: com
 
 \begin{thebibliography}{99}
 
-\bibitem{ref312} Belsley, D. A.; Kuh, E.; Welsch, R. E. *Regression Diagnostics: Identifying Influential Data and Sources of Collinearity*. John Wiley \& Sons, New York, 1980.
+\bibitem{ref373} Belsley, D. A.; Kuh, E.; Welsch, R. E. *Regression Diagnostics: Identifying Influential Data and Sources of Collinearity*. John Wiley \& Sons, New York, 1980.
 
-\bibitem{ref313} Brasil. Lei Federal nº 14. 133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos. Diário Oficial da União, Brasília, DF, 2021.
+\bibitem{ref374} Brasil. Lei Federal nº 14. 133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos. Diário Oficial da União, Brasília, DF, 2021.
 
-\bibitem{ref314} Breusch, T. S.; Pagan, A. R. A simple test for heteroscedasticity and random coefficient variation. Econometrica, v. 47, n. 5, p. 1287-1294, 1979.
+\bibitem{ref375} Breusch, T. S.; Pagan, A. R. A simple test for heteroscedasticity and random coefficient variation. Econometrica, v. 47, n. 5, p. 1287-1294, 1979.
 
-\bibitem{ref315} Cook, R. D. Detection of influential observation in linear regression. Technometrics, v. 19, n. 1, p. 15-18, 1977.
+\bibitem{ref376} Cook, R. D. Detection of influential observation in linear regression. Technometrics, v. 19, n. 1, p. 15-18, 1977.
 
-\bibitem{ref316} D'Agostino, R. B.; Pearson, E. S. Tests for departure from normality: Empirical results for the distributions of b2 and sqrt(b1). Biometrika, v. 60, n. 3, p. 613-622, 1973.
+\bibitem{ref377} D'Agostino, R. B.; Pearson, E. S. Tests for departure from normality: Empirical results for the distributions of b2 and sqrt(b1). Biometrika, v. 60, n. 3, p. 613-622, 1973.
 
-\bibitem{ref317} Dietz, E. J. Multivariate generalization of Theil's slope estimator. Communications in Statistics - Theory and Methods, v. 18, n. 10, p. 3769-3783, 1989.
+\bibitem{ref378} Dietz, E. J. Multivariate generalization of Theil's slope estimator. Communications in Statistics - Theory and Methods, v. 18, n. 10, p. 3769-3783, 1989.
 
-\bibitem{ref318} Durbin, J.; Watson, G. S. Testing for serial correlation in least squares regression: I. Biometrika, 37(3/4), 409-428, 1950.
+\bibitem{ref379} Durbin, J.; Watson, G. S. Testing for serial correlation in least squares regression: I. Biometrika, 37(3/4), 409-428, 1950.
 
-\bibitem{ref319} Efron, B. Bootstrap methods: Another look at the jackknife. The Annals of Statistics, v. 7, n. 1, p. 1-26, 1979.
+\bibitem{ref380} Efron, B. Bootstrap methods: Another look at the jackknife. The Annals of Statistics, v. 7, n. 1, p. 1-26, 1979.
 
-\bibitem{ref320} Fischler, M. A.; Bolles, R. C. Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. Communications of the ACM, v. 24, n. 6, p. 381-395, 1981.
+\bibitem{ref381} Fischler, M. A.; Bolles, R. C. Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography. Communications of the ACM, v. 24, n. 6, p. 381-395, 1981.
 
-\bibitem{ref321} Hastie, T.; Tibshirani, R.; Friedman, J. *The Elements of Statistical Learning: Data Mining, Inference, and Prediction*. 2nd ed., Springer, New York, 2009.
+\bibitem{ref382} Hastie, T.; Tibshirani, R.; Friedman, J. *The Elements of Statistical Learning: Data Mining, Inference, and Prediction*. 2nd ed., Springer, New York, 2009.
 
-\bibitem{ref322} Hoerl, A. E.; Kennard, R. W. Ridge regression: Biased estimation for nonorthogonal problems. Technometrics, v. 12, n. 1, p. 55-67, 1970.
+\bibitem{ref383} Hoerl, A. E.; Kennard, R. W. Ridge regression: Biased estimation for nonorthogonal problems. Technometrics, v. 12, n. 1, p. 55-67, 1970.
 
-\bibitem{ref323} Holm, S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, v. 6, n. 2, p. 65-70, 1979.
+\bibitem{ref384} Holm, S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, v. 6, n. 2, p. 65-70, 1979.
 
-\bibitem{ref324} Huber, P. J. *Robust Statistics*. John Wiley \& Sons, New York, 1981.
+\bibitem{ref385} Huber, P. J. *Robust Statistics*. John Wiley \& Sons, New York, 1981.
 
-\bibitem{ref325} Koenker, R. *Quantile Regression*. Cambridge University Press, Cambridge, 2005.
+\bibitem{ref386} Koenker, R. *Quantile Regression*. Cambridge University Press, Cambridge, 2005.
 
-\bibitem{ref326} Koenker, R.; Bassett, G. Regression quantiles. Econometrica, v. 46, n. 1, p. 33-50, 1978.
+\bibitem{ref387} Koenker, R.; Bassett, G. Regression quantiles. Econometrica, v. 46, n. 1, p. 33-50, 1978.
 
-\bibitem{ref327} MacKay, D. J. Bayesian interpolation. Neural Computation, v. 4, n. 3, p. 415-447, 1992.
+\bibitem{ref388} MacKay, D. J. Bayesian interpolation. Neural Computation, v. 4, n. 3, p. 415-447, 1992.
 
-\bibitem{ref328} McCullagh, P.; Nelder, J. A. *Generalized Linear Models*. 2nd ed., Chapman and Hall, London, 1989.
+\bibitem{ref389} McCullagh, P.; Nelder, J. A. *Generalized Linear Models*. 2nd ed., Chapman and Hall, London, 1989.
 
-\bibitem{ref329} Rousseeuw, P. J.; Leroy, A. M. *Robust Regression and Outlier Detection*. John Wiley \& Sons, New York, 1987.
+\bibitem{ref390} Rousseeuw, P. J.; Leroy, A. M. *Robust Regression and Outlier Detection*. John Wiley \& Sons, New York, 1987.
 
-\bibitem{ref330} Santa Catarina. Decreto Estadual nº 47. 539, de 03 de abril de 2018. Dispõe sobre a gestão patrimonial de veículos oficiais do Poder Executivo Estadual. Florianópolis, SC, 2018.
+\bibitem{ref391} Santa Catarina. Decreto Estadual nº 47. 539, de 03 de abril de 2018. Dispõe sobre a gestão patrimonial de veículos oficiais do Poder Executivo Estadual. Florianópolis, SC, 2018.
 
-\bibitem{ref331} Sen, P. K. Estimates of the regression coefficient based on Kendall's tau. Journal of the American Statistical Association, v. 63, n. 324, p. 1379-1389, 1968.
+\bibitem{ref392} Sen, P. K. Estimates of the regression coefficient based on Kendall's tau. Journal of the American Statistical Association, v. 63, n. 324, p. 1379-1389, 1968.
 
-\bibitem{ref332} Theil, H. A rank-invariant method of linear and polynomial regression analysis. Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, v. 53, p. 386-392, 1950.
+\bibitem{ref393} Theil, H. A rank-invariant method of linear and polynomial regression analysis. Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen, v. 53, p. 386-392, 1950.
 
-\bibitem{ref333} Tibshirani, R. Regression shrinkage and selection via the lasso. Journal of the Royal Statistical Society: Series B, v. 58, n. 1, p. 267-288, 1996.
+\bibitem{ref394} Tibshirani, R. Regression shrinkage and selection via the lasso. Journal of the Royal Statistical Society: Series B, v. 58, n. 1, p. 267-288, 1996.
 
-\bibitem{ref334} Tikhonov, A. N.; Arsenin, V. Y. *Solutions of Ill-Posed Problems*. Winston \& Sons, Washington, 1977.
+\bibitem{ref395} Tikhonov, A. N.; Arsenin, V. Y. *Solutions of Ill-Posed Problems*. Winston \& Sons, Washington, 1977.
 
-\bibitem{ref335} White, H. A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, v. 48, n. 4, p. 817-838, 1980.
+\bibitem{ref396} White, H. A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, v. 48, n. 4, p. 817-838, 1980.
 
-\bibitem{ref336} Wilcoxon, F. Individual comparisons by ranking methods. Biometrics Bulletin, v. 1, n. 6, p. 80-83, 1945.
+\bibitem{ref397} Wilcoxon, F. Individual comparisons by ranking methods. Biometrics Bulletin, v. 1, n. 6, p. 80-83, 1945.
 
-\bibitem{ref337} Wooldridge, J. M. *Econometric Analysis of Cross Section and Panel Data*. 2nd ed., MIT Press, Cambridge, 2010.
+\bibitem{ref398} Wooldridge, J. M. *Econometric Analysis of Cross Section and Panel Data*. 2nd ed., MIT Press, Cambridge, 2010.
 
-\bibitem{ref338} Zou, H.; Hastie, T. Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society: Series B, v. 67, n. 2, p. 301-320, 2005.
+\bibitem{ref399} Zou, H.; Hastie, T. Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society: Series B, v. 67, n. 2, p. 301-320, 2005.
 
 \end{thebibliography}
 

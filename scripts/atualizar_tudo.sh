@@ -60,6 +60,8 @@ etapa "$PY" -W ignore scripts/gerar_relatorio_artigos.py
 etapa "$PY" -W ignore scripts/compilar_dissertacao_mestrado_completa.py
 etapa "$PY" -W ignore scripts/auditar_estilo.py
 etapa "$PY" -W ignore scripts/gerar_epubs.py
+etapa "$PY" -W ignore scripts/montar_pasta_orientadores.py
+etapa "$PY" -W ignore scripts/sincronizar_mestrado_2026_2028.py
 # 5. arquivamento das versões antigas, só se nenhuma etapa falhou (senão uma versão antiga ainda válida seria arquivada)
 if [ "${ARQUIVAR:-1}" = "1" ]; then
   if grep -q "falhou\|tempo esgotado" "$RES"; then

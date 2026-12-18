@@ -193,6 +193,11 @@ code{font-family:'DejaVu Sans Mono',monospace;font-size:8pt}.nota{background:#ff
            [f"| {i:02d} | {t} | `{n}` | {m:%d/%m/%Y} |" for i, _g, t, _u, _o, n, m in copiados]
     (DEST / "LEIA-ME.md").write_text("\n".join(leia) + "\n", encoding="utf-8")
     print(f"OK: {DEST.relative_to(ROOT)}/ com o guia, {len(copiados)} relatórios e {len(list(anexos.iterdir()))} anexos" + (f"; faltam {faltam}" if faltam else ""))
+    try:
+        from sincronizar_mestrado_2026_2028 import sincronizar as _sincronizar_mestrado
+        _sincronizar_mestrado()
+    except Exception as exc:
+        print(f"AVISO: falha ao sincronizar Mestrado_2026_2028: {exc}")
 
 
 if __name__ == "__main__":

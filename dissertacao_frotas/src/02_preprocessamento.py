@@ -354,6 +354,35 @@ def executar_preprocessamento():
     print(f"     * Veículos no painel: {n_veiculos_ml:,}")
     print(f"     * Prevalência de corretiva em t+1: {df_ml_final['target_class_corretiva_t1'].mean()*100:.2f}%")
 
+    # Auditoria reproduzível de monotonicidade de odometria (OSs consolidadas e Painel ML)
+    _os_km = df_os[["veiculo_id", "data_referencia", "nr_quilometragem"]].dropna()
+    _os_km = _os_km[_os_km["nr_quilometragem"] > 0].sort_values(["veiculo_id", "data_referencia"])
+    _os_km["diff_km"] = _os_km.groupby("veiculo_id")["nr_quilometragem"].diff()
+    _os_trans = int(_os_km["diff_km"].notna().sum())
+    _os_neg = int((_os_km["diff_km"] < 0).sum())
+    _os_veic_neg = int(_os_km.loc[_os_km["diff_km"] < 0, "veiculo_id"].nunique())
+
+    _pm_km = df_ml_final[["veiculo_id", "ano_mes", "km_max"]].sort_values(["veiculo_id", "ano_mes"])
+    _pm_km["raw_diff"] = _pm_km.groupby("veiculo_id")["km_max"].diff()
+    _pm_trans = int(_pm_km["raw_diff"].notna().sum())
+    _pm_neg = int((_pm_km["raw_diff"] < 0).sum())
+    _pm_veic_neg = int(_pm_km.loc[_pm_km["raw_diff"] < 0, "veiculo_id"].nunique())
+
+    log_rastreabilidade["auditoria_odometria"] = {
+        "os_consolidadas_com_km_positivo": int(len(_os_km)),
+        "os_transicoes_consecutivas": _os_trans,
+        "os_transicoes_monotonicas_validas": _os_trans - _os_neg,
+        "os_transicoes_saltos_negativos": _os_neg,
+        "os_pct_saltos_negativos": round(100.0 * _os_neg / _os_trans, 2) if _os_trans else 0.0,
+        "os_veiculos_unicos_com_salto_negativo": _os_veic_neg,
+        "painel_ml_transicoes_consecutivas": _pm_trans,
+        "painel_ml_transicoes_monotonicas_validas": _pm_trans - _pm_neg,
+        "painel_ml_transicoes_saneadas_truncamento_zero": _pm_neg,
+        "painel_ml_pct_saneadas": round(100.0 * _pm_neg / _pm_trans, 2) if _pm_trans else 0.0,
+        "painel_ml_veiculos_unicos_saneados": _pm_veic_neg,
+        "regra_saneamento": "km_diff = max(diff(km_max), 0.0) por veiculo_id ordenado cronologicamente, sem descarte de itens",
+    }
+
     log_rastreabilidade["etapas_rastreabilidade"].append({
         "etapa": "04_painel_longitudinal_ml",
         "descricao": "Agrupamento de veículo por mês com criação de lags e alvos no horizonte t+1",
