@@ -17,15 +17,13 @@ SCRIPTS=(
   gerar_mep_pdf.py
   gerar_declaracao_uso_ia_pdf.py
   gerar_dicionario_dados.py
+  gerar_dicionario_dados_pipeline.py
   gerar_mapeamento_pesquisa_pdf.py
   gerar_relatorio_abastecimentos_pdf.py
   gerar_relatorio_auditoria_pdf.py
   gerar_relatorio_anomalias_e_prescricao.py
   gerar_relatorio_conciliacao_teorico_pratica_pdf.py
   gerar_relatorio_figuras_memoria_calculo.py
-  gerar_relatorio_gerencial_frotas.py
-  gerar_relatorio_seguranca_normas_pdf.py
-  gerar_relatorio_tecnico_processamento_pdf.py
   gerar_html_conciliacao_expandido.py
   gerar_artigo_grafos.py
   gerar_artigos_sbc.py

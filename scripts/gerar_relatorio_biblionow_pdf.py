@@ -355,7 +355,7 @@ def gerar_relatorio():
 
     <div class="box-alerta">
         <strong>Fórmula Geral de Inclusão PRISMA no BiblioNow:</strong><br>
-        $$\text{{Status}} = \text{{CO1}}_{{\text{{único}}}} \wedge \neg\text{{CO2}}_{{\text{{outro\_idioma}}}} \wedge \neg\text{{CO3}}_{{\text{{fora\_era}}}} \wedge \neg\text{{CO4}}_{{\text{{secundário}}}} \wedge \left[ \text{{CI1}} \wedge \text{{CI2}} \wedge (\text{{CI3}} \vee \text{{CI4}}) \right]_{{\text{{frequência\_mínima}}}}$$
+        $$\\text{{Status}} = \\text{{CO1}}_{{\\text{{único}}}} \\wedge \\neg\\text{{CO2}}_{{\\text{{outro\\_idioma}}}} \\wedge \\neg\\text{{CO3}}_{{\\text{{fora\\_era}}}} \\wedge \\neg\\text{{CO4}}_{{\\text{{secundário}}}} \\wedge \\left[ \\text{{CI1}} \\wedge \\text{{CI2}} \\wedge (\\text{{CI3}} \\vee \\text{{CI4}}) \\right]_{{\\text{{frequência\\_mínima}}}}$$
     </div>
 
     <!-- 4. DIFERENCIAIS DE MERCADO -->
