@@ -93,6 +93,8 @@ MAPEAMENTO: list[tuple[str, str]] = [
     ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios/principais/mapeamento_de_pesquisa.pdf"),
     ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios/principais/mapeamento_bpm_projeto.pdf"),
     ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios/principais/relatorio_loa_pca_2026.pdf"),
+    ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios/principais/dicionario_dados_pipeline.pdf"),
+    ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "docs/dicionario_dados_pipeline.md"),
     ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios/principais/declaracao_de_uso_de_ia.pdf"),
     ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios_pdf/planilha_38_indicadores_gfi.csv"),
     ("03_Pesquisa_e_Dissertacao/Coleta_de_Dados", "relatorios_pdf/planilha_modelos_ml_metricas.csv"),
@@ -217,6 +219,7 @@ MAPEAMENTO: list[tuple[str, str]] = [
     ("06_Codigo_e_Reprodutibilidade/Scripts_Dissertacao_e_Relatorios", "scripts/regenerar_figuras_auditadas_v6.py"),
     ("06_Codigo_e_Reprodutibilidade/Scripts_Dissertacao_e_Relatorios", "scripts/gerar_figuras_oficiais.py"),
     ("06_Codigo_e_Reprodutibilidade/Scripts_Dissertacao_e_Relatorios", "scripts/montar_pasta_orientadores.py"),
+    ("06_Codigo_e_Reprodutibilidade/Scripts_Dissertacao_e_Relatorios", "scripts/gerar_dicionario_dados_pipeline.py"),
     ("06_Codigo_e_Reprodutibilidade/Scripts_Dissertacao_e_Relatorios", "scripts/sincronizar_mestrado_2026_2028.py"),
 
     # 06_Codigo_e_Reprodutibilidade / Testes_e_Certificacao
