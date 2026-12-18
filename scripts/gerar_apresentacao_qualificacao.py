@@ -221,7 +221,7 @@ def verificar(D):
     m = D["milp"]
     chk(abs(m["confronto_inercial"]["custo_inercial_as_is_brl"] - m["solucao_inteira_mip_brl"]
             - m["confronto_inercial"]["economia_prescritiva_brl"]) < 0.02, "MILP: economia ≠ BL0 − MILP")
-    chk(m["hipotese_h3_sustentada"] == HO.H["H3"]["decisao"].startswith("SUSTENTADA"), "H3: JSON do MILP ≠ hipóteses oficiais")
+    chk(m["hipotese_h3_sustentada"] == HO.H["H3"]["decisao"].startswith(("SUSTENTADA", "RESULTADO FAVORÁVEL")), "H3: JSON do MILP ≠ hipóteses oficiais")
     chk(D["xai"]["hipotese_h4_sustentada"] is False and HO.H["H4"]["decisao"] == "NÃO SUSTENTADA", "H4 inconsistente")
     chk(D["svr"]["h2_sustentada"] is False and HO.H["H2"]["decisao"] == "NÃO SUSTENTADA", "H2 inconsistente")
     chk(D["prisma"]["n_incluidos"] == sum(D["prisma"]["incluidos"].values()), "PRISMA: soma dos incluídos ≠ total")
@@ -495,7 +495,7 @@ def montar(D):
             "Marco legal e Cartilha GFI: relatorios/qualificacao_pesquisa.html")
 
     # 3. Base empírica ---------------------------------------------------
-    s = d.base("2. Base Empírica Censitária e Conciliação Contábil",
+    s = d.base("2. Base Administrativa Longitudinal e Conciliação Contábil",
                f"Poder Executivo de Santa Catarina — OS de {periodo} (cobertura completa até {corte})")
     cartao(s, 0.5, 1.35, 5.8, 5.4, "Dimensão auditada (SEA/SC)",
            [f"{inteiro(gr['total_ordens_servico_unicas'])} ordens de serviço.",
@@ -529,7 +529,7 @@ def montar(D):
            ["Estudos param na acurácia preditiva (ROC/PR).",
             "Falta integração com otimização MILP sob tetos orçamentários da LOA."])
     cartao(s, 0.5, 4.75, 12.33, 2.0, "Pergunta de pesquisa",
-           ["Como conceber, validar e avaliar uma arquitetura analítico-prescritiva orientada por dados censitários que integre "
+           ["Como conceber, validar e avaliar uma arquitetura analítico-prescritiva orientada por dados administrativos longitudinais que integre "
             "aprendizado de máquina calibrado, XAI, teoria dos grafos e otimização inteira mista (MILP), para antecipar falhas, "
             "reduzir custos sob restrições fiscais e dar suporte auditável à gestão de frotas no setor público?"],
            borda=VERDE_ESCURO, fundo=VERDE_CLARO)

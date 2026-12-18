@@ -1,6 +1,6 @@
 # Fontes da apresentação de qualificação
 
-Gerado em 14/12/2026 14:31 por `scripts/gerar_apresentacao_qualificacao.py`. 12 verificações cruzadas aprovadas antes de salvar.
+Gerado em 18/12/2026 13:20 por `scripts/gerar_apresentacao_qualificacao.py`. 12 verificações cruzadas aprovadas antes de salvar.
 
 
 ## Slide 1 — Capa
@@ -15,7 +15,7 @@ Gerado em 14/12/2026 14:31 por `scripts/gerar_apresentacao_qualificacao.py`. 12 
 - Corretivas/preventivas: tipo_manutencao_codigo em os_itens_processados.parquet
 - Marco legal e Cartilha GFI: relatorios/qualificacao_pesquisa.html
 
-## Slide 3 — 2. Base Empírica Censitária e Conciliação Contábil
+## Slide 3 — 2. Base Administrativa Longitudinal e Conciliação Contábil
 
 - dissertacao_frotas/resultados/logs/relatorio_auditoria_dados_brutos.json (granularidade, auditoria_financeira, certificados)
 - dissertacao_frotas/resultados/logs/rastreabilidade_saneamento.json (etapa 04_painel_longitudinal_ml)
