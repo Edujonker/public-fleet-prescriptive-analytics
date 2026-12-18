@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
 """
-Etapa 07b – Hipótese H4 conforme o anteprojeto:
-  "As explicações SHAP e LIME podem representar fatores locais e globais das previsões com
-   fidelidade e estabilidade suficientes para revisão por especialistas."
+Script 07b — Auditoria de Fidelidade e Estabilidade das Explicações XAI (Hipótese H4)
+=====================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC · Autor: Eduardo Lopes Jonker
 
-Medidas e critérios (fixados antes da primeira execução deste script):
-  F1 Fidelidade SHAP: erro máximo da propriedade aditiva |Σφ + valor base − saída do modelo (log-odds)|.
-     Suficiente se < 1e-3.
-  F2 Fidelidade LIME: R² médio do modelo linear local (exp.score) nas 25 instâncias de maior risco.
-     Suficiente se >= 0,50.
-  E1 Estabilidade LIME: Jaccard médio do top-5 entre 5 execuções com sementes diferentes na mesma
-     instância. Suficiente se >= 0,80 (mesmo limiar usado para o Isolation Forest).
-  E2 Estabilidade SHAP global: Spearman médio entre os rankings de |SHAP| médio de 5 modelos
-     re-treinados com sementes diferentes. Suficiente se >= 0,80.
-  Concordância SHAP × LIME (etapa 07) e o limiar pré-registrado de 0,85 continuam valendo como
-  critério numérico de H4; este script acrescenta as dimensões citadas no anteprojeto.
-  H4 (anteprojeto) sustentada se F1, F2, E1 e E2 forem suficientes.
+O que este script faz (em linguagem direta):
+  Complementa o Script 07 verificando quatro critérios quantitativos objetivos
+  sobre as explicações produzidas para o classificador HistGradientBoosting:
+    - F1 (Fidelidade aditiva SHAP): erro máximo |Σφ + valor_base − log-odds| < 1e-3.
+    - F2 (Fidelidade local LIME): R² médio do modelo linear local nas 25 instâncias
+      de maior risco >= 0,50 (critério não atingido nos dados da frota).
+    - E1 (Estabilidade LIME): Jaccard Top-5 médio entre 5 sementes >= 0,80.
+    - E2 (Estabilidade global SHAP): Spearman médio entre 5 retreinos >= 0,80.
 
-Saída: dissertacao_frotas/resultados/logs/relatorio_h4_fidelidade_estabilidade.json
+Saída: `dissertacao_frotas/resultados/logs/relatorio_h4_fidelidade_estabilidade.json`.
 """
 from __future__ import annotations
 

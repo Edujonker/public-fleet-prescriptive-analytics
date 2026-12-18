@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """
-Etapa 04c – Hipótese H2 conforme o anteprojeto:
-  "Ensembles de árvores (Random Forest, Extra Trees e Gradient Boosting) apresentam desempenho
-   competitivo frente a SVR-RBF em dados tabulares da frota; não se pressupõe previamente um vencedor."
+Script 04c — Comparativo Controlado da Hipótese H2 (Ensembles de Árvores × SVR/SVC-RBF)
+=======================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC · Autor: Eduardo Lopes Jonker
 
-Critério operacional (fixado em CRITERIO antes da primeira execução deste script; ver campo
-"criterio_registrado_em"): um ensemble é COMPETITIVO na regressão se o limite superior do IC 95%
-de (MAE_ensemble − MAE_SVR) / MAE_SVR for <= +5% (não inferioridade com margem de 5%).
-Na classificação (SVC-RBF), competitivo se o limite inferior do IC 95% de (AUC_ensemble − AUC_SVC)
-for >= −0,02. H2 é sustentada se ao menos um ensemble for competitivo nas duas tarefas.
+O que este script faz (em linguagem direta):
+  Avalia se ensembles de árvores (Random Forest, Extra Trees e HistGradientBoosting)
+  são competitivos simultaneamente em classificação e regressão frente a SVR/SVC-RBF:
+    - Para garantir comparação justa (custo quadrático de SVR/SVC), todos os modelos
+      são treinados na mesma subamostra aleatória de 12.000 linhas (5 repetições).
+    - Critério definido em protocolo interno versionado antes da execução:
+        * Regressão: limite superior do IC 95% de (MAE_ensemble − MAE_SVR)/MAE_SVR <= +5%.
+        * Classificação: limite inferior do IC 95% de (AUC_ensemble − AUC_SVC) >= −0,02.
+    - H2 exige competitividade conjunta nas duas tarefas (não sustentada no experimento).
 
-Protocolo:
-  * Painel veículo-mês e corte temporal da etapa 04 (treino <= 2024-12; teste >= 2025-01).
-  * Mesmos 15 atributos da etapa 04. Padronização (StandardScaler) para SVR/SVC; alvo da SVR
-    padronizado e revertido (TransformedTargetRegressor).
-  * SVR/SVC têm custo quadrático no tamanho do treino; por isso TODOS os modelos são treinados no
-    mesmo subconjunto aleatório de 12.000 linhas do treino (comparação justa). Cinco repetições com
-    sementes diferentes no sorteio e nos modelos. Hiperparâmetros padrão, sem ajuste para nenhum modelo.
-  * IC 95% por bootstrap pareado (2.000 reamostragens) no conjunto de teste completo.
-
-Saída: dissertacao_frotas/resultados/logs/relatorio_h2_svr.json
+Saída: `dissertacao_frotas/resultados/logs/relatorio_h2_svr.json`.
 """
 from __future__ import annotations
 

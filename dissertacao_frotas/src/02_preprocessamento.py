@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 02: Pré-processamento, Saneamento e Engenharia de Atributos com Rastreabilidade
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 02 — Limpeza, Saneamento, Pseudonimização (LGPD) e Engenharia de Atributos
+=================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretrizes:
-- Exigência 1: Leitura estrita dos dados brutos imutáveis (sem sobrescrever).
-- Exigência 2: Rastreabilidade matemática de cada etapa (Nin, Nout, descartes e justificativas).
-- Geração de 3 artefatos processados:
-  1. os_itens_processados.parquet (granularidade item: 350k linhas)
-  2. os_consolidadas_processadas.parquet (granularidade OS: 77k / 60k cobradas)
-  3. painel_veiculo_mes_longitudinal.parquet (granularidade veículo-mês para ML)
+O que este script faz (em linguagem direta):
+  Transforma os arquivos brutos administrativos da SEA/SC nas três bases analíticas
+  limpas e rastreáveis usadas por todo o restante da pesquisa:
+    1. `os_itens_processados.parquet` (350.737 itens de peças e mão de obra).
+    2. `os_consolidadas_processadas.parquet` (77.867 Ordens de Serviço consolidadas).
+    3. `painel_veiculo_mes_longitudinal.parquet` (42.278 visitas mensais ativas de
+       veículos à oficina, integrando histórico de manutenção M + patrimônio P).
+
+Cuidados metodológicos implementados aqui:
+  - LGPD (Lei nº 13.709/2018, art. 13, § 4º): toda placa original é substituída por
+    um identificador pseudonimizado (`veiculo_id`, hash SHA-256 de 12 caracteres).
+  - Saneamento de hodômetros: quedas negativas de leitura são tratadas por
+    `km_diff = max(Δkm, 0)` para evitar ruído nos modelos supervisionados.
+  - Alvo preditivo bem definido: `target_class_corretiva_t1` e `target_reg_custo_t1`
+    olham estritamente para a próxima visita mensal ativa à oficina (`t+1`).
 """
 
 import re

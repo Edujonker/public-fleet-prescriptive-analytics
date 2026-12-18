@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 04: Treinamento e Avaliação dos Modelos Preditivos com Validação Temporal Estrita
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 04 — Modelos Preditivos com Validação Temporal Estrita (Holdout 2025–2026)
+=================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretrizes:
-- Exigência 3: Validação temporal estrita (Rolling-Origin, sem data leakage).
-  Treino: períodos até Dezembro/2024 | Teste: Janeiro/2025 a Julho/2026 (embargo temporal).
-- Exigência 5: Automação completa (todas as métricas, tabelas e figuras geradas por código).
-- Tarefas:
-  1. Classificação de Risco de Manutenção Corretiva em t+1 (ROC-AUC, PR-AUC, F1, Brier, ECE).
-  2. Regressão de Custos de Manutenção em t+1 (MAE, RMSE, R2, Passing-Bablok, Wilcoxon).
+O que este script faz (em linguagem direta):
+  Treina e compara os modelos supervisionados para duas tarefas complementares,
+  sempre respeitando a linha do tempo para reduzir o risco de vazamento futuro:
+    - Treino: visitas mensais ativas até Dezembro/2024.
+    - Teste (holdout temporal): Janeiro/2025 a Julho/2026 (n = 4.754 visitas).
+
+  Tarefas avaliadas:
+    1. Classificação: estimar a probabilidade de manutenção corretiva na próxima
+       visita mensal ativa à oficina (`target_class_corretiva_t1`), reportando
+       ROC-AUC, PR-AUC (confrontado com a prevalência de 78,38%), F1, Brier e ECE.
+    2. Regressão: estimar o custo aprovado dessa próxima visita (`target_reg_custo_t1`),
+       reportando MAE, RMSE, R², Passing-Bablok e Wilcoxon pareado.
+
+Entradas: `painel_veiculo_mes_longitudinal.parquet`.
+Saídas: modelos treinados (`.joblib`), métricas (`.json`/`.csv`) e curvas em `resultados/`.
 """
 
 import sys

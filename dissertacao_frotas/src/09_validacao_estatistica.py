@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 09: Validação Estatística Avançada das Hipóteses e Certificação Científica
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 09 — Consolidação Estatística das Hipóteses (H1–H4) e Certificado Científico
+===================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretriz: Exigência 5 (Resultados 100% Automáticos e Verificáveis).
-Testa formalmente as 4 hipóteses científicas da dissertação:
-  - H1: Não Normalidade e Multimodalidade dos Custos e Operação da Frota
-  - H2: Superioridade Estatística dos Modelos Gradient Boosting (DeLong / Wilcoxon)
-  - H3: Valor Econômico Incremental Prescritivo do MILP vs Heurística Inercial
-  - H4: Robustez e Concordância Algorítmica da Explicabilidade XAI (SHAP vs LIME)
-Emite o Certificado de Reprodutibilidade e Integridade Científica da Pesquisa.
+O que este script faz (em linguagem direta):
+  Reúne os logs JSON produzidos pelas etapas 01 a 08 e emite o veredito objetivo
+  (sem forçar resultados favoráveis) para cada uma das 4 hipóteses da pesquisa:
+    - H1 (Integração M vs M+P): avalia ganho da inclusão de patrimônio sobre
+      manutenção (abastecimento fora do holdout por falta de sobreposição temporal).
+    - H2 (Ensembles vs SVR/SVC-RBF): verifica competitividade conjunta em
+      classificação e regressão (não sustentada porque HGB perde no MAE para SVR).
+    - H3 (MILP na instância S0): verifica viabilidade e otimalidade matemática em S0
+      (resultado favorável apenas sob as premissas simuladas; ganho residual frente
+      à heurística gulosa).
+    - H4 (Fidelidade e estabilidade XAI): verifica concordância SHAP × LIME e
+      fidelidade local do LIME (não sustentada pelos critérios pré-definidos).
+
+Entradas: logs JSON em `dissertacao_frotas/resultados/logs/`.
+Saídas: `certificado_reprodutibilidade_cientifica.json` e tabelas de síntese.
 """
 
 import sys

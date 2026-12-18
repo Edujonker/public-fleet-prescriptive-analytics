@@ -1,17 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 05: Detecção Não Supervisionada de Anomalias e Sobrepreço via Isolation Forest
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 05 — Detecção Não Supervisionada de Atipicidades via Isolation Forest
+============================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretrizes:
-- Aplicação sobre as Ordens de Serviço Consolidadas (espaço contínuo multidimensional).
-- Estudo de sensibilidade hiperparamétrica e estabilidade multissemente (Jaccard).
-- Auditoria de concordância com reprovações/glosas fiscais reais da SEA/SC.
-- Resultados 100% reproduzíveis e automatizados.
+O que este script faz (em linguagem direta):
+  Identifica Ordens de Serviço com perfil estatisticamente atípico (combinações
+  incomuns de custo, quantidade de itens, peças, horas de mão de obra e duração)
+  para apoiar a priorização da conferência documental humana:
+    1. Aplica o algoritmo Isolation Forest (Liu, Ting & Zhou, 2008) sobre as
+       77.867 OSs consolidadas, sinalizando 662 OSs atípicas (0,85% do total).
+    2. Avalia a estabilidade multissemente (índice de Jaccard entre execuções).
+    3. Confronta os escores com as glosas/reprovações históricas da SEA/SC.
+
+Nota ética e metodológica:
+  Um escore elevado de anomalia indica apenas um registro atípico para triagem
+  humana — jamais constitui prova automática de sobrepreço ou irregularidade.
+
+Entradas: `os_consolidadas_processadas.parquet`.
+Saídas: `os_anomalias_detectadas.parquet`, logs JSON e figuras em `resultados/`.
 """
 
 import sys

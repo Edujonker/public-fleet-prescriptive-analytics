@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 08: Otimização Prescritiva Estocástica MILP e Relaxação Linear Contínua
-Repositório: Public Fleet Prescriptive Analytics (GitHub: https://github.com/Edujonker/public-fleet-prescriptive-analytics)
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 08 — Otimização Prescritiva MILP (Cenário Semissintético S0) e Relaxação LP
+==================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretriz: MILP Verificável (Função objetivo, restrições, parâmetros,
-solucionador HiGHS, status, gap de otimalidade e comparação com políticas viáveis).
-Formula e resolve o modelo de Programação Linear Inteira Mista (MILP) com 2.000 veículos
-ao longo de 36 períodos mensais (Triênio 2027-2029), confrontando a solução inteira exata com
-a Relaxação Linear (LP Relaxation) para auditoria poliedral e cálculo de preços-sombra.
+O que este script faz (em linguagem direta):
+  Formula e resolve o problema de alocação ótima de manutenção preventiva via
+  Programação Linear Inteira Mista (MILP), usando o solver HiGHS (via SciPy):
+    - Instância S0: amostra aleatória de 2.000 veículos ao longo de 36 meses
+      (horizonte trienal), com parâmetros semissintéticos de custo, orçamento,
+      capacidade de oficina e eficácia preventiva nominal (η = 1,0).
+    - Compara o ótimo global do MILP contra:
+        (a) Política reconstruída BL0 (executa apenas manutenções obrigatórias);
+        (b) Heurística gulosa viável sob as mesmas restrições;
+        (c) Relaxação Linear Contínua (LP Relaxation) para auditar gap e preços-sombra.
+
+Delimitação científica importante:
+  A redução de 13,66% (R$ 6,99 milhões frente a BL0) é uma economia contrafactual
+  simulada restrita às premissas de S0, não economia observada em operação real.
+  Frente à heurística gulosa viável, a vantagem do MILP é residual (~0,002%, R$ 848,32).
+
+Entradas: `painel_veiculo_mes_longitudinal.parquet`.
+Saídas: métricas JSON, logs do solver HiGHS e figuras em `results/`.
 """
 
 import sys

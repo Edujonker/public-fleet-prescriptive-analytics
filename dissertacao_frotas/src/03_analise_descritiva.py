@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 03: Análise Descritiva Profunda, Testes de Normalidade e Visualização
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 03 — Análise Descritiva, Testes de Normalidade e Gráficos Exploratórios
+==============================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretriz: Exigência 5 (Resultados Automáticos - Tabelas e Figuras geradas por código).
-Este script realiza a caracterização estatística das variáveis contínuas, executa testes de
-normalidade (Shapiro-Wilk, D'Agostino), comparações não paramétricas (Mann-Whitney U) e
-gera gráficos vetoriais/alta resolução (300 DPI) para o documento acadêmico.
+O que este script faz (em linguagem direta):
+  Retrata o comportamento real dos custos e da operação da frota estadual antes
+  de treinar qualquer algoritmo de aprendizado de máquina:
+    1. Calcula média, mediana, quartis, IQR, assimetria e curtose dos custos e
+       durações de reparo (mostrando a forte cauda longa dos gastos públicos).
+    2. Executa testes formais de normalidade (Shapiro-Wilk / D'Agostino) e
+       comparações não paramétricas (Mann-Whitney U), justificando o uso de
+       métricas robustas como MAE e testes não paramétricos nas etapas seguintes.
+    3. Salva tabelas e figuras em alta resolução (300 DPI) prontas para o texto.
+
+Entradas: `os_consolidadas_processadas.parquet` e `painel_veiculo_mes_longitudinal.parquet`.
+Saídas: tabelas descritivas e figuras em `dissertacao_frotas/resultados/`.
 """
 
 import sys

@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 06: Modelagem de Redes Complexas, Teoria dos Grafos e Detecção de Comunidades
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 06 — Redes Complexas, Grafo Bipartido Veículo–Oficina e Comunidades Louvain
+==================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretrizes:
-- Construção do grafo bipartido Veículo-Oficina e projeção monopartita da rede de oficinas.
-- Cálculo de métricas de centralidade (Grau, Intermediação/Betweenness, Proximidade).
-- Detecção de comunidades pelo Algoritmo de Louvain e cálculo da Modularidade Q.
-- Geração de figuras e tabelas automáticas sem hardcoding.
+O que este script faz (em linguagem direta):
+  Mapeia como os veículos da frota estadual se conectam às oficinas credenciadas,
+  permitindo visualizar concentração de atendimento e agrupamentos estruturais:
+    1. Constrói o grafo bipartido Veículo–Oficina e sua projeção entre oficinas.
+    2. Calcula métricas clássicas de centralidade (Grau, Intermediação e Proximidade).
+    3. Detecta comunidades associativas via algoritmo de Louvain (Modularidade Q).
+
+Nota interpretativa:
+  Agrupamentos densos e alta centralidade refletem concentração geográfica,
+  especialização técnica ou desenho contratual — servem como mapa exploratório
+  para priorização de auditoria, não como evidência de conluio ou irregularidade.
+
+Entradas: `os_consolidadas_processadas.parquet`.
+Saídas: métricas de rede em JSON/CSV e visualizações em `resultados/`.
 """
 
 import sys

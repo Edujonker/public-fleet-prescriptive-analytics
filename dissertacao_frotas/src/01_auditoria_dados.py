@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 01: Auditoria Integral e Perfil de Integridade dos Dados Brutos
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 01 — Auditoria Inicial e Integridade dos Dados Brutos
+============================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretriz: Exigência 1 (Imutabilidade) e Exigência 2 (Rastreabilidade Científica).
-Este script audita a base bruta original fornecida pela SEA/SC sem realizar qualquer modificação
-ou sobrescrita nos arquivos originais, gerando relatórios de integridade criptográfica,
-perfil de cardinalidade, integridade referencial, completude e distribuição financeira/temporal.
+O que este script faz (em linguagem direta):
+  Antes de limpar ou modelar qualquer dado, precisamos garantir que os arquivos
+  originais fornecidos pela SEA/SC permaneçam intocados e que conhecemos
+  exatamente o tamanho, a completude e os valores financeiros de partida.
+  Este script funciona como o "cartório de entrada" do pipeline:
+    1. Calcula hashes SHA-256 e MD5 de cada arquivo bruto (prova de imutabilidade).
+    2. Mede volumes, nulos, duplicidades e conciliação financeira inicial.
+    3. Grava os relatórios de auditoria em JSON/CSV sem jamais alterar os brutos.
+
+Entradas: arquivos brutos em `dissertacao_frotas/dados/brutos/` (somente leitura).
+Saídas: relatórios de integridade em `dissertacao_frotas/resultados/logs/` e `tabelas/`.
 """
 
 import os

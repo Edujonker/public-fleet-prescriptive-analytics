@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Script 07: Explicabilidade Algorítmica Global e Local (XAI Auditável)
-Framework de Analítica Prescritiva, Aprendizado de Máquina Multimodal e Teoria dos Grafos
-Dissertação de Mestrado - PPGCAP / CCT / UDESC
+Script 07 — Explicabilidade Algorítmica Global e Local (SHAP e LIME — Hipótese H4)
+==================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC
 Autor: Eduardo Lopes Jonker
 Orientadora: Profa. Dra. Vivian Kremer Kalempa
+Coorientador: Prof. Dr. Yuri Kaszubowski Lopes
 
-Diretriz: Exigência 5 (Resultados Automáticos e Verificáveis) e Hipótese H4.
-Aplica valores de Shapley (SHAP TreeExplainer via Teoria dos Jogos Cooperativos)
-e aproximações locais lineares (LIME) sobre o modelo campeão HistGradientBoosting,
-avaliando a estabilidade explicativa cruzada (Spearman rank correlation e Jaccard top-k).
+O que este script faz (em linguagem direta):
+  Abre a "caixa-preta" do classificador HistGradientBoosting para verificar quais
+  variáveis mais influenciam as previsões de risco corretivo e testa se dois
+  métodos consagrados de XAI concordam entre si:
+    1. Calcula atribuições aditivas via SHAP TreeExplainer (Lundberg et al., 2020).
+    2. Calcula explicações lineares locais via LIME (Ribeiro, Singh & Guestrin, 2016).
+    3. Mede a concordância entre SHAP e LIME (correlação de Spearman e Jaccard Top-5).
+
+Nota interpretativa:
+  A baixa concordância observada (Jaccard Top-5 = 42,86%) leva à refutação de H4
+  e indica que explicações automáticas não devem fundamentar decisões isoladamente,
+  motivando estudos futuros com gestores e auditores humanos.
+
+Entradas: modelo `.joblib` do Script 04 e `painel_veiculo_mes_longitudinal.parquet`.
+Saídas: relatório JSON de concordância e gráficos SHAP/LIME em `resultados/`.
 """
 
 import sys

@@ -1,24 +1,20 @@
 #!/usr/bin/env python3
 """
-Etapa 04b – Estudo ablativo da hipótese H1 (manutenção M × manutenção + patrimônio M+P).
+Script 04b — Estudo Ablativo da Hipótese H1 (Manutenção M × Manutenção + Patrimônio M+P)
+========================================================================================
+Dissertação de Mestrado — PPGCAP / CCT / UDESC · Autor: Eduardo Lopes Jonker
 
-Substitui os valores de ablação que estavam digitados na tabela oficial (R$ 2.311,82;
-+0,41%) e o estudo anterior (scripts/executar_estudo_robustez_ablativo_avancado.py), que
-usava patrimônio constante (arquivo de cruzamento ausente) e abastecimento sintético.
+O que este script faz (em linguagem direta):
+  Testa se acrescentar os atributos patrimoniais (valor de entrada e valor líquido)
+  ao histórico de manutenção (M) melhora de forma relevante a previsão de custo e
+  de manutenção corretiva na próxima visita mensal ativa à oficina:
+    - Compara M (13 atributos) vs M+P (15 atributos) no mesmo corte temporal do Script 04.
+    - Abastecimento (A) não entra no holdout 2025–2026 porque a base encerra em fev/2022.
+    - Executa 5 sementes com HistGradientBoosting, calcula IC 95% via bootstrap pareado
+      (2.000 reamostragens) e teste de Wilcoxon pareado nos erros absolutos.
+    - Critério definido em protocolo interno versionado: redução relativa de MAE >= 15,0%.
 
-Protocolo:
-  * Painel veículo-mês da etapa 02 (mesmo arquivo e corte temporal da etapa 04).
-  * Espaço M: atributos de manutenção da etapa 04 sem patrimônio.
-  * Espaço M+P: M + patrimonio_valor_entrada + patrimonio_valor_liquido.
-  * Espaço A (abastecimento): não testável; a base de abastecimentos termina em fev/2022
-    e o teste começa em jan/2025.
-  * Regressão HistGradientBoosting (mesmos hiperparâmetros da etapa 04), 5 sementes.
-  * Ganho relativo = (MAE_M − MAE_MP) / MAE_M. IC 95% por bootstrap pareado (2.000
-    reamostragens dos erros absolutos no conjunto de teste, semente 42).
-  * Teste de Wilcoxon pareado nos erros absolutos (MAE_M vs MAE_MP).
-  * Critério pré-registrado de H1: ganho >= 15,0%.
-
-Saída: dissertacao_frotas/resultados/logs/relatorio_ablacao_h1.json
+Saída: `dissertacao_frotas/resultados/logs/relatorio_ablacao_h1.json`.
 """
 from __future__ import annotations
 
